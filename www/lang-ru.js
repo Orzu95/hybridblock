@@ -5449,6 +5449,27 @@ I18N.ru = {
 "kein Training geplant": "тренировок нет",
 "Studiendesign": "Дизайн исследования",
 "Teilnehmende": "Участники",
-"Was die Studie nicht zeigt": "Чего исследование не показывает"
+"Was die Studie nicht zeigt": "Чего исследование не показывает",
+"ruhig": "спокойно",
+"spürbar, aber okay": "ощутимо, но терпимо",
+"deutlich": "сильно",
+"Meldet sich heute etwas?": "Что-то беспокоит сегодня?",
+"Seit 3 Einheiten ruhig.": "Уже 3 тренировки спокойно.",
+"Nicht mehr abfragen": "Больше не спрашивать",
+"Deine gemeldeten Stellen": "Отмеченные зоны",
+"Wie fühlt es sich nach dem Aufwärmen an?": "Как ощущается после разминки?",
+"deutlich spürbar": "ощущается сильно",
+"Diese Übungen belasten die Stelle, tausch sie heute gegen eine Variante:": "Эти упражнения нагружают зону, замени их сегодня на вариант:",
+"Heute nichts erzwingen, Gewicht und Bewegungsumfang so wählen, dass es ruhig bleibt.": "Сегодня ничего не форсируй: подбирай вес и амплитуду так, чтобы было спокойно.",
+"Bei starken oder anhaltenden Beschwerden pausieren und ärztlich abklären lassen.": "При сильных или затяжных жалобах сделай паузу и обратись к врачу.",
+"spürbar, aber okay. Trainieren ist in Ordnung, solange es nicht stärker wird. Morgen fragen wir kurz nach.": "ощутимо, но терпимо. Тренироваться можно, пока не становится сильнее. Завтра коротко спросим.",
+"war gestern im Training spürbar. Ist es heute schlechter als gestern?": "ощущалась вчера на тренировке. Сегодня хуже, чем вчера?",
+"Nein, gleich oder besser": "Нет, так же или лучше",
+"Ja, schlechter": "Да, хуже",
+"Was meldet sich?": "Что беспокоит?",
+"Die Stelle wird ab jetzt beim Check-in abgefragt, bis du sie wieder abwählst.": "Эта зона теперь будет в чек-ине, пока ты её не уберёшь.",
+"wird jetzt abgefragt": "теперь в чек-ине",
+"Nächste Einheit schont die Stelle": "Следующая тренировка щадит эту зону",
+"Danke, weiter wie geplant": "Спасибо, продолжаем по плану"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

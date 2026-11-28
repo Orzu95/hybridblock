@@ -5449,6 +5449,27 @@ I18N.en = {
 "kein Training geplant": "no training planned",
 "Studiendesign": "Study design",
 "Teilnehmende": "Participants",
-"Was die Studie nicht zeigt": "What the study does not show"
+"Was die Studie nicht zeigt": "What the study does not show",
+"ruhig": "calm",
+"spürbar, aber okay": "noticeable but okay",
+"deutlich": "clearly",
+"Meldet sich heute etwas?": "Something bothering you today?",
+"Seit 3 Einheiten ruhig.": "Calm for 3 sessions.",
+"Nicht mehr abfragen": "Stop asking",
+"Deine gemeldeten Stellen": "Your reported areas",
+"Wie fühlt es sich nach dem Aufwärmen an?": "How does it feel after the warm-up?",
+"deutlich spürbar": "clearly noticeable",
+"Diese Übungen belasten die Stelle, tausch sie heute gegen eine Variante:": "These exercises load this area, swap them for a variation today:",
+"Heute nichts erzwingen, Gewicht und Bewegungsumfang so wählen, dass es ruhig bleibt.": "Don't force anything today; pick load and range of motion so it stays calm.",
+"Bei starken oder anhaltenden Beschwerden pausieren und ärztlich abklären lassen.": "If it is severe or persists, pause and get it checked by a doctor.",
+"spürbar, aber okay. Trainieren ist in Ordnung, solange es nicht stärker wird. Morgen fragen wir kurz nach.": "noticeable but okay. Training is fine as long as it doesn't get worse. We'll check in tomorrow.",
+"war gestern im Training spürbar. Ist es heute schlechter als gestern?": "was noticeable in yesterday's training. Is it worse today than yesterday?",
+"Nein, gleich oder besser": "No, same or better",
+"Ja, schlechter": "Yes, worse",
+"Was meldet sich?": "What's bothering you?",
+"Die Stelle wird ab jetzt beim Check-in abgefragt, bis du sie wieder abwählst.": "This area will be part of your check-in until you remove it.",
+"wird jetzt abgefragt": "will be checked from now on",
+"Nächste Einheit schont die Stelle": "Next session will go easy on this area",
+"Danke, weiter wie geplant": "Thanks, carrying on as planned"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });
