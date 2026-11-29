@@ -1,5 +1,5 @@
 /* Hybridblock Service Worker: App offline, Schriften gecacht, Open Food Facts immer live */
-const VERSION = 'hb-v134';
+const VERSION = 'hb-v135';
 const SHELL = [
   './',
   './index.html',
@@ -39,6 +39,7 @@ const SHELL = [
   './exscan.js',
   './gaps1.js',
   './gaps2.js',
+  './gaps3.js',
   './wissen-de.json',
   './tour.js',
   './days.js',
