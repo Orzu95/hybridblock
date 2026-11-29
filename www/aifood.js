@@ -169,6 +169,8 @@ async function aiRun(mode, text, image) {
           ? $t('Diese Funktion ist noch in der Testphase.')
           : e.status === 503
             ? $t('Die KI-Erkennung ist noch nicht eingerichtet.')
+            : e.status === 402 || e.status === 504 || (e.status === 502 && /ai_unavailable/.test(String(e.message) + JSON.stringify(e.body || '')))
+              ? $t('KI-Erkennung ist gerade nicht verfügbar. Bitte später erneut versuchen.')
             : e.message === 'not_logged_in'
               ? $t('Für die KI-Erkennung musst du angemeldet sein.')
               : $t('Die Erkennung hat nicht geklappt. Bitte versuch es noch einmal.')

@@ -50,3 +50,9 @@ hbFilter('viewEssen', 'ev86', function (__v) {
   const add = '<div style="margin:4px 4px 12px">' + ev86Row(EV86.food, 'Studienlage zu Protein und Kohlenhydraten') + '</div>';
   return i < 0 ? h + add : h.slice(0, i) + add + h.slice(i);
 });
+/* Planende: Studienlage zu Periodisierung, Deload und Stillstand (N24) */
+hbFilter('viewPlanEnd', 'ev86', function (h) {
+  const i = h.indexOf('<!--pe-next-->');
+  const row = '<div class="card">' + ev86Row(['PER-101', 'PER-105', 'PER-112', 'PER-116'], 'Studienlage zu Periodisierung, Deload und Stillstand') + '</div>';
+  return i < 0 ? h + row : h.slice(0, i) + row + h.slice(i);
+});

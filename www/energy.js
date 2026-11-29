@@ -129,6 +129,21 @@ function energyCard() {
       eaE ? eaLvl(eaE.v) : ''
     ) +
     '</div>' +
+    (ffm
+      ? '<p class="small" style="margin-top:10px">' +
+        $tf('Grundumsatz aus fettfreier Masse (Cunningham): {c} kcal pro Tag', { c: fmt(Math.round(500 + 22 * ffm), 0) }) +
+        (num(S.settings.height) && num(S.settings.age)
+          ? ' · ' +
+            $tf('nach Körpergewicht (Mifflin-St Jeor): {m} kcal', {
+              m: fmt(Math.round(10 * w + 6.25 * num(S.settings.height) - 5 * num(S.settings.age) + (S.settings.sex === 'w' ? -161 : 5)), 0)
+            })
+          : '') +
+        '. ' +
+        $t('Bei Sportlern trifft die Rechnung über die fettfreie Masse den gemessenen Wert meist besser.') +
+        ' ' +
+        (typeof evBtn === 'function' ? evBtn('NRG-102') : '') +
+        '</p>'
+      : '') +
     '<p class="small muted" style="margin-top:10px">' +
     $tf('Ø Trainingsverbrauch {k} kcal pro Tag (Schätzung). Empfohlen sind mindestens {m} kcal pro kg fettfreie Masse.', { k: ex, m: eaMin() }) +
     ' ' +

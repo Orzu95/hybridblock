@@ -88,7 +88,7 @@ async function xsRun(aid, image) {
         ? $t('Tageslimit für die KI-Erkennung erreicht. Morgen geht es wieder.')
         : e.status === 403
           ? $t('Diese Funktion ist noch in der Testphase.')
-          : e.status === 502 && /ai_unavailable/.test(String(e.message))
+          : e.status === 402 || e.status === 504 || (e.status === 502 && /ai_unavailable/.test(String(e.message) + JSON.stringify(e.body || '')))
             ? $t('KI-Erkennung ist gerade nicht verfügbar. Bitte später erneut versuchen.')
             : e.message === 'not_logged_in'
               ? $t('Für die KI-Erkennung musst du angemeldet sein.')

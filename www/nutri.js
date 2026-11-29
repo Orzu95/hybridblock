@@ -6,14 +6,14 @@ function bigRing(val, goal, label, sub, over) {
     pct = goal ? Math.max(0, Math.min(1, val / goal)) : 0;
   return (
     '<div class="nr-ring"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="78" fill="none" stroke="var(--paper)" stroke-width="14"/><circle cx="90" cy="90" r="78" fill="none" stroke="' +
-    (over ? 'var(--signal)' : 'var(--ember)') +
+    'var(--ember)' +
     '" stroke-width="14" stroke-linecap="round" stroke-dasharray="' +
     (C * pct).toFixed(1) +
     ' ' +
     C.toFixed(1) +
     '" transform="rotate(-90 90 90)"/></svg>' +
     '<div class="nr-c"><b class="num' +
-    (over ? ' t-red' : '') +
+    '' +
     '">' +
     label +
     '</b><span>' +
@@ -32,7 +32,7 @@ function macroCard(lab, v, t, color) {
     '</div><div class="meter" style="background:var(--paper)"><i style="width:' +
     p +
     '%;background:' +
-    (over ? 'var(--signal)' : color) +
+    color +
     '"></i></div><div class="nr-mv num">' +
     fmt(v, 0) +
     ' / ' +

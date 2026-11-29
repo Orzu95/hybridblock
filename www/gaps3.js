@@ -10,7 +10,7 @@
       HMAC-SHA256-Signatur (Feld sig) an z. B. Home Assistant, n8n oder ntfy. */
 
 /* ---------- 1. Studios ---------- */
-const GYM_KEYS = ['missingEq', 'plates'];
+const GYM_KEYS = ['missingEq', 'plates', 'barKg', 'trapBarKg'];
 function gymList() {
   const st = S.settings;
   if (!Array.isArray(st.gyms) || !st.gyms.length) {
@@ -27,7 +27,7 @@ function gymSwitch(id, quiet) {
     to = gymList().find(g => g.id === id);
   if (!to || to.id === cur.id) return;
   GYM_KEYS.forEach(k => (cur[k] = st[k]));
-  GYM_KEYS.forEach(k => (st[k] = to[k] != null ? to[k] : k === 'missingEq' ? [] : undefined));
+  GYM_KEYS.forEach(k => (st[k] = to[k] != null ? to[k] : k === 'missingEq' ? [] : k === 'barKg' ? 20 : k === 'trapBarKg' ? 25 : undefined));
   st.gymId = to.id;
   ui.genPlan = null;
   save();
@@ -311,7 +311,7 @@ document.addEventListener('click', e => {
     reopen();
   } else if (a === 'g3GymNew') {
     const n = gymList().length + 1;
-    const g = { id: 'g' + uid(), name: $t('Studio') + ' ' + n, stacks: {}, missingEq: [], plates: S.settings.plates };
+    const g = { id: 'g' + uid(), name: $t('Studio') + ' ' + n, stacks: {}, missingEq: [], plates: S.settings.plates, barKg: S.settings.barKg, trapBarKg: S.settings.trapBarKg };
     gymList().push(g);
     gymSwitch(g.id);
     reopen();
