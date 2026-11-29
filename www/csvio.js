@@ -221,7 +221,7 @@ function csvSheet(res) {
               : '')
         : '<p class="small muted" style="margin-top:6px">' +
           $t(
-            'CSV-Export aus Strong, Hevy oder eine eigene Tabelle mit Datum, Übung, Gewicht und Wiederholungen. Jedes Training wird als freie Krafteinheit angelegt und zählt im Übungsverlauf. Aufwärmsätze werden übersprungen.'
+            'CSV-Export aus Strong, Hevy, FitNotes oder eine eigene Tabelle mit Datum, Übung, Gewicht und Wiederholungen. Jedes Training wird als freie Krafteinheit angelegt und zählt im Übungsverlauf. Aufwärmsätze werden übersprungen.'
           ) +
           '</p>') +
       '<label class="small" style="display:flex;gap:8px;margin:10px 0"><input type="checkbox" id="csv-lb"> ' +
@@ -240,7 +240,7 @@ hbFilter('viewMehr', 'csvio', function (__v) {
     '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn" data-act="csvExp" type="button">' +
     $t('Verlauf als CSV') +
     '</button><button class="btn" data-act="csvImp" type="button">' +
-    $t('Aus Strong/Hevy importieren') +
+    $t('Aus Strong/Hevy/FitNotes importieren') +
     '</button></div>' +
     h.slice(i)
   );

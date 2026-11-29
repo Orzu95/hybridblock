@@ -3,8 +3,8 @@
    Beim Sync gewinnt pro Eintrag die neuere Änderung; Löschungen werden als Stempel ohne Wert mitgeführt.
    Schlüssel: m:<sammlung>:<key> (Objekt-Sammlungen), a:<sammlung>:<id> (Listen mit id), w:<feld> (ganzes Feld), x:<meta-feld>. */
 'use strict';
-const SM_MAPS = ['sessions', 'days', 'health', 'body', 'exNotes', 'daily', 'swaps', 'foods', 'hrTraces'];
-const SM_ARR = { activities: 'id', checkins: 'date', workouts: 'id', mealTemplates: 'id' };
+const SM_MAPS = ['sessions', 'days', 'health', 'body', 'exNotes', 'daily', 'swaps', 'foods', 'hrTraces', 'backups'];
+const SM_ARR = { activities: 'id', checkins: 'date', workouts: 'id', mealTemplates: 'id', odSaved: 'id' };
 const SM_LOCAL = ['syncAt', 'syncMod', 'modAt', 'planAt', 'st', 'forcePush', 'owner'];
 let SMH = null;
 function smHash(v) {
