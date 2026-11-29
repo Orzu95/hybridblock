@@ -6042,6 +6042,17 @@ I18N.en = {
 "Dive Bomber Push-Up": "Dive Bomber Push-Up",
 "Z-Press (Kurzhanteln)": "Dumbbell Z-Press",
 "Einarmiger Z-Press (KH)": "Single-Arm Dumbbell Z-Press",
-"Z-Press (Kettlebells)": "Double Kettlebell Z-Press"
+"Z-Press (Kettlebells)": "Double Kettlebell Z-Press",
+"Gerät erkennen": "Recognise equipment",
+"Ich schaue mir das Gerät an …": "Looking at the equipment …",
+"Ich konnte kein Trainingsgerät erkennen. Fotografier das Gerät ganz, mit Griff oder Aufsatz, bei gutem Licht.": "I couldn't recognise any training equipment. Photograph the whole machine, including handle or attachment, in good light.",
+"Zur Suche": "Back to search",
+"Erkannt": "Recognised",
+"Nicht ganz sicher, bitte die passende Übung wählen.": "Not quite sure, please pick the matching exercise.",
+"Weitere Varianten": "More variations",
+"Neues Foto": "New photo",
+"Noch {n} KI-Erkennungen heute": "{n} AI recognitions left today",
+"KI-Erkennung ist gerade nicht verfügbar. Bitte später erneut versuchen.": "AI recognition is unavailable right now. Please try again later.",
+"Gerät fotografieren": "Photograph equipment"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

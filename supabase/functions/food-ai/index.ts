@@ -37,6 +37,26 @@ const SCHEMA = {
   required: ['items', 'meal', 'unclear']
 };
 
+const EX_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    seen: { type: 'STRING' },
+    unclear: { type: 'BOOLEAN' },
+    picks: {
+      type: 'ARRAY',
+      items: { type: 'OBJECT', properties: { id: { type: 'STRING' }, conf: { type: 'NUMBER' } }, required: ['id', 'conf'] }
+    }
+  },
+  required: ['seen', 'unclear', 'picks']
+};
+function exPrompt(lang: string, cat: string) {
+  return `You are an assistant in a strength training app. The photo shows gym equipment (a machine, cable station, bench, bar, rack, dumbbells, kettlebell, band or similar) or a person using it.
+1. "seen": name the equipment and attachment/grip you see, in ${LANG[lang]}, max 60 characters.
+2. "picks": choose up to 3 exercises from the CATALOG below that are performed with exactly this equipment, best match first. Use only ids that appear in the catalog. If a handle or attachment is visible (e.g. V-handle, rope, wide bar), prefer the matching variant. conf = 0..1.
+3. "unclear": true if the photo shows no training equipment.
+CATALOG (id:name; …):
+${cat}`;
+}
 function prompt(mode: string, lang: string, text: string) {
   return `You are a nutrition logging assistant for a fitness app. ${mode === 'photo' ? 'Identify every food and drink visible in the photo of a meal.' : "Parse the user's description of what they ate."}
 Return each component as a separate item with:
@@ -158,31 +178,34 @@ Deno.serve(async req => {
     const { data: pr } = await db.from('profiles').select('coach_id').eq('id', uid).maybeSingle();
     if (!pr || pr.coach_id !== OWNER) return json({ error: 'beta' }, 403);
   }
-  let b: { mode?: string; text?: string; image?: string; lang?: string };
+  let b: { mode?: string; text?: string; image?: string; lang?: string; cat?: string };
   try {
     b = await req.json();
   } catch {
     return json({ error: 'bad_request' }, 400);
   }
-  const mode = b.mode === 'photo' ? 'photo' : 'text';
+  const mode = b.mode === 'photo' ? 'photo' : b.mode === 'exercise' ? 'exercise' : 'text';
+  const cat = String(b.cat || '').slice(0, 60000);
+  const catIds = new Set(cat.split(';').map(x => x.split(':')[0].trim()).filter(Boolean));
   const lang = ['de', 'en', 'ru'].includes(String(b.lang)) ? String(b.lang) : 'de';
   const text = String(b.text || '').trim();
   const img = String(b.image || '');
   if (mode === 'text' && text.length < 2) return json({ error: 'empty' }, 400);
-  if (mode === 'photo' && (img.length < 100 || img.length > 2_000_000)) return json({ error: 'image' }, 400);
+  if (mode === 'exercise' && catIds.size < 5) return json({ error: 'catalog' }, 400);
+  if (mode !== 'text' && (img.length < 100 || img.length > 2_000_000)) return json({ error: 'image' }, 400);
   /* Tageslimit (atomar über RPC) */
   const { data: n, error: le } = await db.rpc('ai_usage_hit', { p_user: uid, p_limit: LIMIT });
   if (le) return json({ error: 'limit_check' }, 500);
   if (n === -1) return json({ error: 'limit', limit: LIMIT }, 429);
-  const parts: unknown[] = [{ text: prompt(mode, lang, text) }];
-  if (mode === 'photo') parts.push({ inline_data: { mime_type: 'image/jpeg', data: img } });
+  const parts: unknown[] = [{ text: mode === 'exercise' ? exPrompt(lang, cat) : prompt(mode, lang, text) }];
+  if (mode !== 'text') parts.push({ inline_data: { mime_type: 'image/jpeg', data: img } });
   const ac = new AbortController();
   const t = setTimeout(() => ac.abort(), 25000);
   try {
     const r = await callGemini(
       {
         contents: [{ role: 'user', parts }],
-        generationConfig: { temperature: 0.2, responseMimeType: 'application/json', responseSchema: SCHEMA, maxOutputTokens: 1500 }
+        generationConfig: { temperature: 0.2, responseMimeType: 'application/json', responseSchema: mode === 'exercise' ? EX_SCHEMA : SCHEMA, maxOutputTokens: 1500 }
       },
       ac.signal
     );
@@ -205,6 +228,13 @@ Deno.serve(async req => {
       return json({ error: 'ai_parse' }, 502);
     }
     const clamp = (v: unknown, lo: number, hi: number) => Math.min(hi, Math.max(lo, Number(v) || 0));
+    if (mode === 'exercise') {
+      const picks = (Array.isArray(res.picks) ? res.picks : [])
+        .filter((x: { id: string }) => catIds.has(String(x.id)))
+        .slice(0, 3)
+        .map((x: { id: string; conf: number }) => ({ id: String(x.id), conf: clamp(x.conf, 0, 1) }));
+      return json({ seen: String(res.seen || '').slice(0, 80), unclear: !!res.unclear || !picks.length, picks, used: n, limit: LIMIT, model: MODEL });
+    }
     res.items = (Array.isArray(res.items) ? res.items : [])
       .slice(0, 15)
       .map((x: Record<string, unknown>) => ({

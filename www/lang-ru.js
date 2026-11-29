@@ -6042,6 +6042,17 @@ I18N.ru = {
 "Dive Bomber Push-Up": "Отжимания «ныряющий бомбардировщик»",
 "Z-Press (Kurzhanteln)": "Жим Z-Press с гантелями",
 "Einarmiger Z-Press (KH)": "Жим Z-Press одной рукой с гантелью",
-"Z-Press (Kettlebells)": "Жим Z-Press с гирями"
+"Z-Press (Kettlebells)": "Жим Z-Press с гирями",
+"Gerät erkennen": "Распознать тренажёр",
+"Ich schaue mir das Gerät an …": "Смотрю на тренажёр …",
+"Ich konnte kein Trainingsgerät erkennen. Fotografier das Gerät ganz, mit Griff oder Aufsatz, bei gutem Licht.": "Не удалось распознать тренажёр. Сфотографируй его целиком, с рукоятью или насадкой, при хорошем освещении.",
+"Zur Suche": "К поиску",
+"Erkannt": "Распознано",
+"Nicht ganz sicher, bitte die passende Übung wählen.": "Не совсем уверен, выбери подходящее упражнение.",
+"Weitere Varianten": "Другие варианты",
+"Neues Foto": "Новое фото",
+"Noch {n} KI-Erkennungen heute": "Осталось распознаваний ИИ сегодня: {n}",
+"KI-Erkennung ist gerade nicht verfügbar. Bitte später erneut versuchen.": "Распознавание ИИ сейчас недоступно. Попробуй позже.",
+"Gerät fotografieren": "Сфотографировать тренажёр"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });
