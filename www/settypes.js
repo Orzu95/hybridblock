@@ -100,6 +100,10 @@ function stSheet(c, type) {
     f =
       '<p class="small muted">' +
       $t('Direkt nach dem Satz Gewicht reduzieren und ohne Pause weitermachen.') +
+      ' ' +
+      $t('Zählt im Wochenvolumen als 1,5 Sätze (1 Abwurf) bzw. 2 Sätze (ab 2 Abwürfen).') +
+      ' ' +
+      evBtn('HYP-113') +
       '</p>' +
       [0, 1, 2]
         .map(j => {
@@ -118,6 +122,10 @@ function stSheet(c, type) {
     f =
       '<p class="small muted">' +
       $t('Nach dem Aktivierungssatz kurze Mini-Sätze mit 3–5 Atemzügen Pause, gleiches Gewicht.') +
+      ' ' +
+      $t('Zählt im Wochenvolumen als 1 Satz plus 0,25 je Mini-Satz, höchstens 2 Sätze.') +
+      ' ' +
+      evBtn('HYP-113') +
       '</p><div class="row" style="gap:8px;margin-top:8px">' +
       [0, 1, 2, 3].map(j => inp('st-m' + j, (v.myo || [])[j], '+' + (j + 1), 'numeric')).join('') +
       '</div>';

@@ -741,6 +741,21 @@ function setSuggestion(w, k, spec, exId, i, base, rd, rawSets) {
 }
 
 /* ======================= VOLUMEN ======================= */
+/* Satz-Äquivalente: Drop-Set und Myo-Reps zählen mehr als ein normaler Satz, höchstens wie 2 Sätze
+   (HYP-113: 1 Drop-Set mit 1–2 Abwürfen bzw. 1 Rest-Pause-Satz ersetzt 2 normale Arbeitssätze). */
+function setEq(x) {
+  if (!x || !x.done) return 0;
+  if (x.st === 'drop') {
+    const n = (x.drops || []).filter(d => d && (d.w || d.r)).length;
+    return n ? Math.min(2, 1 + 0.5 * n) : 1;
+  }
+  if (x.st === 'myo') {
+    const n = (x.myo || []).filter(r => r !== '' && r != null).length;
+    return n ? Math.min(2, 1 + 0.25 * n) : 1;
+  }
+  return 1;
+}
+const setsEq = sets => (sets || []).reduce((t, x) => t + setEq(x), 0);
 function addVol(v, exId, n) {
   const ex = LIB[exId];
   if (!ex) return;
@@ -754,12 +769,12 @@ function weekVolume(w) {
     if (!s) return;
     for (const slot in s.logs) {
       const lg = s.logs[slot];
-      addVol(v, lg.ex, (lg.sets || []).filter(x => x && x.done).length);
+      addVol(v, lg.ex, setsEq(lg.sets));
     }
   });
   S.activities
     .filter(a => a.week === w && a.exercises && !a.coachFor)
-    .forEach(a => a.exercises.forEach(e => addVol(v, e.ex, (e.sets || []).filter(x => x && x.done).length)));
+    .forEach(a => a.exercises.forEach(e => addVol(v, e.ex, setsEq(e.sets))));
   return v;
 }
 function plannedVolume(w) {
