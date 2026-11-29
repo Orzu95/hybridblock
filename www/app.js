@@ -1026,9 +1026,9 @@ function render__base(scrollTop) {
   const tabName =
     route.name === 'frei'
       ? 'training'
-      : ['mehr', 'admin', 'plan', 'start', 'datenschutz', 'ops', 'wissen', 'chat', 'termine', 'chats'].includes(route.name)
+      : ['mehr', 'admin', 'plan', 'start', 'datenschutz', 'ops', 'wissen', 'chat', 'termine', 'chats', 'challenges'].includes(route.name)
         ? ''
-        : ['library', 'workout', 'track', 'planend'].includes(route.name)
+        : ['library', 'workout', 'track', 'planend', 'ondemand'].includes(route.name)
           ? 'training'
           : route.name;
   document.querySelectorAll('#tabbar a').forEach(a => a.classList.toggle('on', a.dataset.r === tabName));
@@ -1054,7 +1054,9 @@ function render__base(scrollTop) {
     lernen: () => (typeof viewLernen === 'function' ? viewLernen(route.arg) : ''),
     chat: () => (typeof viewChat === 'function' ? viewChat(route.arg) : ''),
     termine: () => (typeof viewTermine === 'function' ? viewTermine() : ''),
-    chats: () => (typeof viewChats === 'function' ? viewChats() : '')
+    chats: () => (typeof viewChats === 'function' ? viewChats() : ''),
+    ondemand: () => (typeof viewOnDemand === 'function' ? viewOnDemand(route.arg) : ''),
+    challenges: () => (typeof viewChallenges === 'function' ? viewChallenges(route.arg) : '')
   };
   const coachHome = typeof cMode === 'function' && isAdmin() && !VIEW && cMode() === 'coach' && (route.name === 'heute' || !map[route.name]);
   try {
