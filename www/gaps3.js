@@ -391,3 +391,69 @@ document.addEventListener('click', e => {
   st.textContent = '.g3gyms{margin:8px 0 12px}.g3st{display:block;margin:6px 0 0;color:var(--muted)}.g3hr{margin:6px 0 0}.g3here{border:2px solid var(--brand,#ff5a1f)}';
   document.head.appendChild(st);
 })();
+
+/* ---------- 5. Woche drucken / als PDF speichern ---------- */
+function g3PrintWeek(w) {
+  const rows = ORDER.filter(isGym)
+    .map(k => {
+      const list = planFor(w, k);
+      return (
+        '<section><h2>' +
+        esc(SESS[k].title) +
+        (SESS[k].sub ? ' <small>' + esc(SESS[k].sub) + '</small>' : '') +
+        '</h2><table><thead><tr><th>' +
+        $t('Übung') +
+        '</th><th>' +
+        $t('Sätze') +
+        '</th><th>' +
+        $t('Wdh.') +
+        '</th><th>RPE</th><th>kg</th><th>' +
+        $t('Notiz') +
+        '</th></tr></thead><tbody>' +
+        list
+          .map(sp => {
+            const ex = actualEx(w, k, sp);
+            let kg = '';
+            try {
+              const r = planSuggestion(w, k, sp, ex);
+              if (r && r.load != null) kg = fmt(r.load);
+            } catch (e) {}
+            return '<tr><td>' + esc(LIB[ex] ? LIB[ex].name : ex) + '</td><td>' + esc(String(sp.sets || '')) + '</td><td>' + esc(String(sp.reps || '')) + '</td><td>' + (sp.rpe != null ? esc(String(sp.rpe)) : '') + '</td><td>' + kg + '</td><td>' + esc($t(sp.note || '')) + '</td></tr>';
+          })
+          .join('') +
+        '</tbody></table></section>'
+      );
+    })
+    .join('');
+  let el = document.getElementById('g3print');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'g3print';
+    document.body.appendChild(el);
+  }
+  el.innerHTML = '<h1>' + esc((S.plan && S.plan.name) || 'Hybridblock') + ' · ' + $t('Woche') + ' ' + w + '</h1>' + rows;
+  document.body.classList.add('g3printing');
+  const done = () => {
+    document.body.classList.remove('g3printing');
+    window.removeEventListener('afterprint', done);
+  };
+  window.addEventListener('afterprint', done);
+  setTimeout(() => window.print(), 50);
+}
+hbFilter('viewTraining', 'gaps3', function (h) {
+  if (!ORDER.some(isGym)) return h;
+  const w = ui.week || curWeek();
+  const btn = '<div class="row" style="justify-content:center;margin:14px 0"><button class="lnk small" data-act="g3Print" data-w="' + w + '" type="button">🖨 ' + $t('Woche drucken oder als PDF speichern') + '</button></div>';
+  const i = h.lastIndexOf('</div>');
+  return i < 0 ? h + btn : h.slice(0, i) + btn + h.slice(i);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act="g3Print"]');
+  if (b) g3PrintWeek(+b.dataset.w || curWeek());
+});
+(function () {
+  const st = document.createElement('style');
+  st.textContent =
+    '#g3print{display:none}@media print{body.g3printing>*:not(#g3print){display:none!important}body.g3printing #g3print{display:block;color:#000;background:#fff;font:11pt/1.35 system-ui,sans-serif}#g3print h1{font-size:16pt;margin:0 0 10px}#g3print h2{font-size:12.5pt;margin:14px 0 4px}#g3print small{font-weight:400;color:#555}#g3print table{width:100%;border-collapse:collapse}#g3print th,#g3print td{border:1px solid #bbb;padding:3px 6px;text-align:left;vertical-align:top}#g3print th{background:#eee}#g3print section{break-inside:avoid}}';
+  document.head.appendChild(st);
+})();

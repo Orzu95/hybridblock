@@ -6134,6 +6134,7 @@ I18N.en = {
 "Start, Schritt und Anzahl eintragen": "Enter start, step and count",
 "Bitte eine https-Adresse eintragen": "Please enter an https URL",
 "Test gesendet": "Test sent",
-"In der Web-Version nur mit Konto.": "In the web version, only with an account."
+"In der Web-Version nur mit Konto.": "In the web version, only with an account.",
+"Woche drucken oder als PDF speichern": "Print week or save as PDF"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

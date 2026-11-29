@@ -6134,6 +6134,7 @@ I18N.ru = {
 "Start, Schritt und Anzahl eintragen": "Укажи начало, шаг и количество",
 "Bitte eine https-Adresse eintragen": "Укажи адрес https",
 "Test gesendet": "Тест отправлен",
-"In der Web-Version nur mit Konto.": "В веб-версии только с аккаунтом."
+"In der Web-Version nur mit Konto.": "В веб-версии только с аккаунтом.",
+"Woche drucken oder als PDF speichern": "Напечатать неделю или сохранить в PDF"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

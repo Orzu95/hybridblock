@@ -82,6 +82,13 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(b && b.event === 'test' && /^[0-9a-f]{64}$/.test(b.sig), 'Webhook mit HMAC-Signatur', hits[0]);
   await ev(() => toast($t('Neuer PR: e1RM ') + '100 kg')); await page.waitForTimeout(500);
   ok(hits.some(h => JSON.parse(h).event === 'record'), 'PR löst Webhook aus');
+  /* Drucken */
+  await go('#training'); await page.waitForTimeout(400);
+  await ev(() => { window.print = () => { window.__pr = 1; }; });
+  await page.click('[data-act="g3Print"]'); await page.waitForTimeout(300);
+  await page.emulateMedia({ media: 'print' });
+  ok(await ev(() => window.__pr === 1 && document.querySelectorAll('#g3print tbody tr').length > 3 && getComputedStyle(document.getElementById('g3print')).display === 'block' && getComputedStyle(document.getElementById('app') || document.querySelector('main')).display === 'none'), 'Druckansicht der Woche');
+  await page.emulateMedia({ media: 'screen' });
   ok(!errs.length, 'keine JS-Fehler', errs.slice(0, 3));
   console.log((fails.length ? 'FEHLER ' : 'OK ') + steps + ' Prüfungen' + (fails.length ? '\n - ' + fails.join('\n - ') : ''));
   await browser.close(); server.close(); process.exit(fails.length ? 1 : 0);
