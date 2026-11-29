@@ -35,6 +35,7 @@ const SHELL = [
   './wissen2.js',
   './symp.js',
   './ondemand.js',
+  './challenges.js',
   './wissen-de.json',
   './tour.js',
   './days.js',
