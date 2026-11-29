@@ -6207,6 +6207,10 @@ I18N.en = {
 "Stand wiederherstellen?": "Restore this version?",
 "Alle Daten auf diesem Gerät und in der Cloud werden durch diesen Stand ersetzt ({t} Trainings, {d} Tage). Dein jetziger Stand bleibt als früherer Stand gespeichert.": "All data on this device and in the cloud will be replaced by this version ({t} workouts, {d} days). Your current version stays saved as an earlier version.",
 "Stand wiederhergestellt": "Version restored",
-"Alle schneller als die Zielpace: Zeit für einen neuen Lauftest, damit deine Zonen wieder passen.": "All faster than target pace: time for a new running test so your zones fit again."
+"Alle schneller als die Zielpace: Zeit für einen neuen Lauftest, damit deine Zonen wieder passen.": "All faster than target pace: time for a new running test so your zones fit again.",
+"Dein Bericht zur Einheit": "Your workout report",
+"Tippe hier, um dir die Einheit anzusehen.": "Tap here to view the workout.",
+"Bericht nach der Einheit": "Report after the workout",
+"1 Minute nach dem Training gleicht die App mit Health Connect ab und schickt dir dein Fazit als Benachrichtigung.": "1 minute after your workout, the app syncs with Health Connect and sends you your summary as a notification."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

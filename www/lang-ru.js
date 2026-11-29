@@ -6207,6 +6207,10 @@ I18N.ru = {
 "Stand wiederherstellen?": "Восстановить эту версию?",
 "Alle Daten auf diesem Gerät und in der Cloud werden durch diesen Stand ersetzt ({t} Trainings, {d} Tage). Dein jetziger Stand bleibt als früherer Stand gespeichert.": "Все данные на этом устройстве и в облаке будут заменены этой версией (тренировок: {t}, дней: {d}). Текущая версия сохранится как прежняя.",
 "Stand wiederhergestellt": "Версия восстановлена",
-"Alle schneller als die Zielpace: Zeit für einen neuen Lauftest, damit deine Zonen wieder passen.": "Все быстрее целевого темпа: пора пройти новый беговой тест, чтобы зоны снова соответствовали."
+"Alle schneller als die Zielpace: Zeit für einen neuen Lauftest, damit deine Zonen wieder passen.": "Все быстрее целевого темпа: пора пройти новый беговой тест, чтобы зоны снова соответствовали.",
+"Dein Bericht zur Einheit": "Твой отчёт о тренировке",
+"Tippe hier, um dir die Einheit anzusehen.": "Нажми, чтобы посмотреть тренировку.",
+"Bericht nach der Einheit": "Отчёт после тренировки",
+"1 Minute nach dem Training gleicht die App mit Health Connect ab und schickt dir dein Fazit als Benachrichtigung.": "Через 1 минуту после тренировки приложение синхронизируется с Health Connect и присылает итог уведомлением."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });
