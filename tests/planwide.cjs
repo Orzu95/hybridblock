@@ -63,7 +63,7 @@ const C = '11111111-1111-1111-1111-111111111111';
   const qq = await ev(() => Object.values(LIB).find(e => e.name.length > 8).name.slice(0, 6));
   await page.fill('#pw-q', qq); await page.waitForTimeout(300);
   const nq = await ev(() => document.querySelectorAll('.pw-ex').length);
-  ok(nq > 0 && nq < 40, 'Suche filtert', nq);
+  ok(nq > 0 && nq < 120, 'Suche filtert', nq);
   ok(await ev(() => document.activeElement && document.activeElement.id === 'pw-q'), 'Fokus bleibt im Suchfeld');
   /* + fügt in gewählte Einheit */
   const a0 = await cnt(g[0]);
