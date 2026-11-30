@@ -5,7 +5,7 @@ const OPS = { is: null, stats: null, users: null, coaches: [], q: '', busy: fals
 (function () {
   const st = document.createElement('style');
   st.textContent =
-    '.ops-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ops-kpi div{background:var(--fog);border-radius:14px;padding:10px 8px;text-align:center}.ops-kpi b{display:block;font-size:22px}.ops-kpi span{font-size:12px;color:var(--muted)}.ops-row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line,#eee);padding:10px 2px;font:inherit;color:inherit;cursor:pointer}.ops-row:first-child{border-top:0}.ops-tag{font-size:11px;font-weight:800;border-radius:8px;padding:2px 6px;background:var(--fog);margin-left:4px;white-space:nowrap}.ops-tag.red{background:#ffe3e0;color:#b42318}.ops-tag.brand{background:var(--ember);color:#fff}';
+    '.ops-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ops-kpi div{background:var(--fog);border-radius:14px;padding:10px 8px;text-align:center}.ops-kpi b{display:block;font-size:22px}.ops-kpi span{font-size:12px;color:var(--muted)}.ops-row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line,#eee);padding:10px 2px;font:inherit;color:inherit;cursor:pointer}.ops-row:first-child{border-top:0}.ops-tag{font-size:11px;font-weight:800;border-radius:8px;padding:2px 6px;background:var(--fog);margin-left:4px;white-space:nowrap}.ops-tag.red{background:var(--signal-soft);color:var(--signal-ink)}.ops-tag.brand{background:var(--ember);color:var(--on-ember)}';
   document.head.appendChild(st);
 })();
 async function opsCall(body) {

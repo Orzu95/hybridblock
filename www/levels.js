@@ -44,9 +44,9 @@ const SEARCH_SVG =
   st.textContent =
     'body.lv1 .lv2,body.lv1 .lv3,body.lv2 .lv3{display:none!important}.top .iconbtn+.iconbtn{margin-left:8px}.top .tbtns{display:flex;gap:8px;align-items:flex-start}' +
     '.sheet.center .sheet-card{top:50%;bottom:auto;left:16px;right:16px;transform:translateY(-50%);border-radius:var(--r);max-width:520px;max-height:86vh;padding-bottom:22px;animation:popin .18s ease-out}.sheet.center .grab{display:none}@keyframes popin{from{opacity:0;transform:translateY(-46%) scale(.96)}}' +
-    '.lvopt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:2px solid transparent;background:var(--fog);border-radius:16px;padding:12px 14px;margin-top:8px;font:inherit;color:inherit;cursor:pointer}.lvopt.on{border-color:var(--ember);background:#fff4ee}.lvopt svg{flex:0 0 34px}' +
+    '.lvopt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:2px solid transparent;background:var(--fog);border-radius:16px;padding:12px 14px;margin-top:8px;font:inherit;color:inherit;cursor:pointer}.lvopt.on{border-color:var(--ember);background:var(--ember-soft)}.lvopt svg{flex:0 0 34px}' +
     '.swg{margin-top:14px}.swg h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 4px}.swr{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}.swr:first-of-type{border-top:0}.swr .grow{min-width:0}.swr b.v{font-size:18px}' +
-    '.pill{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}.pill.ok{background:#e3f6ea;color:#127a3a}.pill.mid{background:#fff1d6;color:#8a5a00}.pill.hi{background:#ffe1dc;color:#b42318}.pill.na{background:var(--fog);color:var(--muted)}';
+    '.pill{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}.pill.ok{background:var(--green-soft);color:var(--verdant-ink)}.pill.mid{background:var(--amber-soft);color:var(--amber)}.pill.hi{background:var(--signal-soft);color:var(--signal-ink)}.pill.na{background:var(--fog);color:var(--muted)}';
   document.head.appendChild(st);
 })();
 /* Zentrierte Fenster: openPop statt openSheet */

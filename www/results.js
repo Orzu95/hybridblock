@@ -418,9 +418,9 @@ const kpi = (v, l, u) => '<div class="rk"><b>' + v + (u ? '<small> ' + u + '</sm
 (function () {
   const st = document.createElement('style');
   st.textContent =
-    '.rhead{background:linear-gradient(135deg,var(--charcoal),#3a3a3a);color:#fff;border-radius:var(--r);padding:18px}.rhead .t{font-size:13px;opacity:.75}.rhead h1{color:#fff;margin:4px 0 2px;font-size:26px}.rhead .big{font-size:40px;font-weight:800;line-height:1;margin-top:12px}.rhead .big small{font-size:18px;font-weight:700;opacity:.8}' +
+    '.rhead{background:var(--bar);color:var(--on-bar);border-radius:var(--r);padding:18px}.rhead .t{font-size:13px;opacity:.75}.rhead h1{color:var(--on-bar);margin:4px 0 2px;font-size:26px}.rhead .big{font-size:40px;font-weight:800;line-height:1;margin-top:12px}.rhead .big small{font-size:18px;font-weight:700;opacity:.8}' +
     '.rk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rk{background:var(--fog);border-radius:14px;padding:12px}.rk b{display:block;font-size:20px;line-height:1.1}.rk b small{font-size:12px;color:var(--muted)}.rk span{display:block;font-size:12px;color:var(--muted);margin-top:4px}' +
-    '.rpec{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.rpec button{width:36px;height:36px;border-radius:50%;border:0;background:var(--fog);font:inherit;font-weight:800;cursor:pointer}.rpec button.on{background:var(--ember);color:#fff}' +
+    '.rpec{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.rpec button{width:36px;height:36px;border-radius:50%;border:0;background:var(--fog);font:inherit;font-weight:800;cursor:pointer}.rpec button.on{background:var(--ember);color:var(--on-ember)}' +
     '.rset{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rset span{background:var(--fog);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:700}';
   document.head.appendChild(st);
 })();

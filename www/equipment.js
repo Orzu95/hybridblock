@@ -394,7 +394,7 @@ const EQ_INFO = {
   const st = document.createElement('style');
   st.textContent =
     '.eqw{display:inline-flex;align-items:center;gap:2px}.eqq{width:22px;height:22px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--graphite);font:inherit;font-size:12px;font-weight:800;cursor:pointer;padding:0;line-height:22px;flex:0 0 22px}.on-white .eqq,#sheetCard .eqq{background:var(--fog)}' +
-    '.eqimg{display:block;width:100%;max-width:320px;margin:10px auto 6px;border-radius:16px;background:#fff}.eqsvg{display:block;width:100%;max-width:320px;margin:10px auto 6px;background:var(--fog);border-radius:16px;padding:10px}.eqsvg *{fill:none;stroke:var(--charcoal);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}' +
+    '.eqimg{display:block;width:100%;max-width:320px;margin:10px auto 6px;border-radius:16px;background:var(--media)}.eqsvg{display:block;width:100%;max-width:320px;margin:10px auto 6px;background:var(--fog);border-radius:16px;padding:10px}.eqsvg *{fill:none;stroke:var(--charcoal);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}' +
     '.eqsvg .a{stroke:var(--ember)}.eqsvg .a2{stroke:var(--ember);fill:var(--ember)}.eqsvg .a3{stroke:var(--ember);opacity:.45}.eqsvg .f{fill:var(--charcoal)}.eqsvg .f2{fill:var(--rule);stroke:var(--charcoal)}.eqsvg .p{fill:var(--rule)}.eqsvg .pad{fill:var(--paper)}.eqsvg .pad.a2{fill:var(--ember)}';
   document.head.appendChild(st);
 })();

@@ -566,14 +566,14 @@ const PH_SLUG = {
   b: ['upperBack', 'trapezius']
 };
 const PH_COL = v =>
-  v <= 0.05 ? null : v < RV('vol_other')[0] ? '#ffd2bb' : v < RV('vol_prio')[0] ? '#ff9a66' : v <= RV('vol_prio')[1] + 0.5 ? '#ff5406' : '#a83200';
+  v <= 0.05 ? null : v < RV('vol_other')[0] ? 'var(--heat-1)' : v < RV('vol_prio')[0] ? 'var(--heat-2)' : v <= RV('vol_prio')[1] + 0.5 ? 'var(--heat-3)' : 'var(--heat-4)';
 function planHeatmap(vol) {
   if (typeof BODY === 'undefined') return '';
   const vals = {};
   for (const m in PH_SLUG) PH_SLUG[m].forEach(s => (vals[s] = Math.max(vals[s] || 0, vol[m] || 0)));
   vals.deltoids = Math.max(vol.fd || 0, vol.sd || 0, vol.rd || 0);
-  const base = '#e3e3e3',
-    skin = '#efefef',
+  const base = 'var(--rule-strong)',
+    skin = 'var(--rule)',
     MS = new Set(Object.keys(vals));
   const side = key => {
     const s = BODY[key];
@@ -581,7 +581,7 @@ function planHeatmap(vol) {
     for (const slug in s.parts) {
       const fill = MS.has(slug) ? PH_COL(vals[slug]) || base : skin;
       s.parts[slug].forEach(d => {
-        g += '<path d="' + d + '" fill="' + fill + '" stroke="#ffffff" stroke-width="2"/>';
+        g += '<path d="' + d + '" fill="' + fill + '" stroke="var(--fog)" stroke-width="2"/>';
       });
     }
     return '<svg viewBox="' + s.vb + '" role="img" aria-label="' + esc($t('Muskelkarte')) + '">' + g + '</svg>';
@@ -589,17 +589,17 @@ function planHeatmap(vol) {
   const lo = RV('vol_other')[0],
     p = RV('vol_prio');
   const leg =
-    '<div class="clegend"><span><i style="background:#ffd2bb"></i>' +
+    '<div class="clegend"><span><i style="background:var(--heat-1)"></i>' +
     $tf('unter {n}', { n: lo }) +
-    '</span><span><i style="background:#ff9a66"></i>' +
+    '</span><span><i style="background:var(--heat-2)"></i>' +
     lo +
     '–' +
     p[0] +
-    '</span><span><i style="background:#ff5406"></i>' +
+    '</span><span><i style="background:var(--heat-3)"></i>' +
     p[0] +
     '–' +
     p[1] +
-    '</span><span><i style="background:#a83200"></i>' +
+    '</span><span><i style="background:var(--heat-4)"></i>' +
     $tf('über {n}', { n: p[1] }) +
     '</span></div>';
   const list = Object.keys(MUSCLES)
