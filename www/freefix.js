@@ -33,7 +33,7 @@ function noPlanFix() {
     if (!exercises.length) return;
     const ts = exercises.flatMap(e => e.sets.map(x => x.t).filter(Boolean));
     const date = s.date || (ts.length ? iso(new Date(Math.min(...ts))) : today());
-    const a = { id: uid(), type: 'kraft', date, week: +m[1], src: 'manual', exercises, title: sessTitleTr((t && t.title) || '') || undefined, fromSess: key };
+    const a = { id: uid(), type: 'kraft', date, week: +m[1], src: 'manual', exercises, fromSess: key };
     if (ts.length) {
       a.t0 = Math.min(...ts);
       a.start = new Date(a.t0).toTimeString().slice(0, 5);
@@ -47,7 +47,9 @@ function noPlanFix() {
   S.archive.push({ plan: JSON.parse(JSON.stringify(S.plan)), sessions: S.sessions, block: S.block, until: today(), reason: 'free' });
   acts.forEach(a => S.activities.push(a));
   S.plan.sessions = [];
+  S.plan.free = true;
   S.sessions = {};
+  S.block = { week: 1, startedOn: null };
   S.meta.modAt = Date.now();
   try {
     applyPlan();
@@ -58,11 +60,40 @@ function noPlanFix() {
   save();
   return acts.length;
 }
+/* Reparatur (hb-v141): nach der Umwandlung setzte loadState wegen leerer Einheiten den Standardplan „Ganzkörper 3×“ ein.
+   Zurück auf freies Training, solange in diesem Plan noch kein Satz abgehakt ist; Titel „Тренировка A“ der umgewandelten Trainings entfernen. */
+function noPlanRepair() {
+  if ((typeof VIEW !== 'undefined' && VIEW) || !S.plan) return false;
+  let ch = false;
+  S.activities.forEach(a => {
+    if (a.fromSess && a.title && /^(Einheit|Тренировка|Session|Workout|Training)\s+[A-Z]$/i.test(a.title)) {
+      delete a.title;
+      ch = true;
+    }
+  });
+  const ar = (S.archive || [])[S.archive.length - 1];
+  const anyDone = Object.values(S.sessions || {}).some(s => s && Object.values(s.logs || {}).some(lg => (lg.sets || []).some(x => x && x.done)));
+  if (ar && ar.reason === 'free' && !S.plan.noPlan && S.plan.tpl === 'gk3' && !anyDone && (!S.plan.v || S.plan.v <= 1)) {
+    S.plan = Object.assign(JSON.parse(JSON.stringify(ar.plan)), { sessions: [], free: true, noPlan: true });
+    S.sessions = {};
+    S.block = { week: 1, startedOn: null };
+    S.settings.dayMap = {};
+    applyPlan();
+    ui.week = null;
+    ch = true;
+  }
+  if (ch) {
+    S.meta.modAt = Date.now();
+    save();
+  }
+  return ch;
+}
 let NPF_DONE = false;
 hbWrap('render', 'freefix', function (__next) {
   if (!NPF_DONE) {
     NPF_DONE = true;
     try {
+      noPlanRepair();
       const n = noPlanFix();
       if (n) setTimeout(() => toast($tf('Freies Training: {n} Einheiten übernommen', { n })), 400);
     } catch (e) {

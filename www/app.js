@@ -65,7 +65,7 @@ function loadState(raw) {
   if (!s.meta || typeof s.meta !== 'object') s.meta = {};
   if (!s.meta.onboarded && s.settings.vo2Start === undefined && Object.keys(s.sessions).length) s.settings.vo2Start = '39';
   if (!s.meta.onboarded && (Object.keys(s.sessions).length || Object.keys(s.days).length || s.activities.length)) s.meta.onboarded = true;
-  if (!s.plan || !Array.isArray(s.plan.sessions) || (!s.plan.sessions.length && !s.plan.free && !s.plan.waiting)) s.plan = makePlan('gk3');
+  if (!s.plan || !Array.isArray(s.plan.sessions) || (!s.plan.sessions.length && !s.plan.free && !s.plan.waiting && !s.plan.noPlan)) s.plan = makePlan('gk3');
   if (!s.meta || typeof s.meta !== 'object') s.meta = {};
   s.plan.sessions.forEach(x => {
     if (!(x.k in s.settings.dayMap)) s.settings.dayMap[x.k] = s.plan.dayMap && s.plan.dayMap[x.k] != null ? s.plan.dayMap[x.k] : '';

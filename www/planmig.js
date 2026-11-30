@@ -8,7 +8,7 @@ function planMigrate() {
   if (!p || p.tpl !== 'hybrid' || libVisible('hybrid')) return false;
   const done = Object.keys(S.sessions || {}).length;
   if (done) S.archive.push({ plan: p, sessions: S.sessions, block: S.block, until: today(), reason: 'exclusive' });
-  S.plan = Object.assign(makePlan('blank'), { name: 'Noch kein Plan', noPlan: true, sessions: [] });
+  S.plan = Object.assign(makePlan('blank'), { name: 'Noch kein Plan', noPlan: true, free: true, sessions: [] });
   S.sessions = {};
   S.block = { week: 1, startedOn: null };
   S.meta.needPlan = true;

@@ -55,6 +55,12 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   const acts = await ev(() => S.activities.filter(a => a.fromSess).map(a => ({ d: a.date, n: a.exercises.length, s: a.exercises.reduce((t, e) => t + e.sets.length, 0), dur: a.dur, title: a.title })));
   ok(acts.length === 2 && acts.some(a => a.n === 2 && a.s === 3 && a.dur === 40), 'Sätze als freie Krafttrainings übernommen', acts);
   ok(await ev(() => S.archive.some(x => x.reason === 'free' && x.sessions['w01-A'])), 'Original im Archiv');
+  await ev(() => persist()); await page.waitForTimeout(300); await page.reload(); await page.waitForTimeout(1200);
+  ok(await ev(() => S.plan.noPlan && S.plan.free && !ORDER.length && S.activities.filter(a => a.fromSess).length === 2 && !S.activities.some(a => a.fromSess && a.title)), 'bleibt nach Neustart freies Training (kein Standardplan)');
+  /* Reparatur: Zustand wie bei der Testnutzerin nach hb-v141 (Standardplan eingesetzt) */
+  await ev(() => { S.plan = makePlan('gk3'); applyPlan(); S.block = { week: 1, startedOn: addDays(today(), -2) }; S.activities.filter(a => a.fromSess).forEach(a => (a.title = 'Тренировка A')); const w = curWeek(); sess(1, 'C').date = today(); save(); persist(); });
+  await page.waitForTimeout(300); await page.reload(); await page.waitForTimeout(1200);
+  ok(await ev(() => S.plan.noPlan && S.plan.free && !ORDER.length && !S.block.startedOn && !S.activities.some(a => a.fromSess && a.title)), 'Reparatur: zurück auf freies Training, russische Titel entfernt');
   await go('#training'); await page.waitForTimeout(300);
   const tv = await ev(() => document.getElementById('view').innerText);
   ok(!/Woche 1|Неделя 1|Einführung|Вводная/.test(tv) && await ev(() => !!document.querySelector('[data-act="gymFree"]')), 'Training ohne Blöcke, mit Start-Knopf', tv.slice(0, 200));
