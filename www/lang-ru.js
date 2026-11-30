@@ -6235,6 +6235,11 @@ I18N.ru = {
 "Community-Pläne": "Планы сообщества",
 "Pläne anderer Nutzer ansehen und eigene veröffentlichen": "Смотреть планы других пользователей и публиковать свои",
 "Intervallfasten als zeitliche Struktur": "Интервальное голодание как структура по времени",
-"Für Smart Home und Automatisierung": "Для умного дома и автоматизации"
+"Für Smart Home und Automatisierung": "Для умного дома и автоматизации",
+"Lebensmittel per Kamera": "Продукты по камере",
+"Lebensmittel": "Продукты",
+"Suche, Meal-Prep, Zuletzt": "Поиск, Meal Prep, недавние",
+"Heutiges Gewicht eintragen": "Записать вес за сегодня",
+"Gestaltung nach dem sandow UI Kit von strangehelix.bio (Figma Community, CC BY 4.0), angepasst. Schrift: Golos Text (SIL Open Font License).": "Дизайн на основе sandow UI Kit от strangehelix.bio (Figma Community, CC BY 4.0), адаптирован. Шрифт: Golos Text (SIL Open Font License)."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

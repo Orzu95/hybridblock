@@ -8,7 +8,7 @@
 :root{
   --bg:#ffffff; --float:#ffffff; --paper:#ffffff; --fog:#f3f3f4; --rule:#e5e6e7; --rule-strong:#d7d8d9;
   --graphite:#111214; --charcoal:#111214; --muted:#5e636c; --faint:#9ea0a5; --on-strong:#ffffff; --bar:#111214; --on-bar:#ffffff; --media:#ffffff;
-  --ember:#f97316; --on-ember:#ffffff; --ember-ink:#c2410c; --ember-text:#ea580c; --ember-soft:#ffedd5;
+  --ember:#f97316; --on-ember:#111214; --ember-ink:#c2410c; --ember-text:#ea580c; --ember-soft:#ffedd5;
   --signal:#dc2626; --on-signal:#ffffff; --signal-ink:#b91c1c; --signal-soft:#fee2e2;
   --sunset:#eab308; --on-sunset:#422006; --amber:#854d0e; --amber-soft:#fef9c3;
   --verdant:#84cc16; --on-verdant:#1a2e05; --verdant-ink:#3f6212; --green-soft:#ecfccb;
@@ -634,6 +634,14 @@ body:has(#tabbar a.on[data-r=lernen]) #view>.top:first-child{--hero:url(img/hero
   :is(:is(body:has(#tabbar a.on[data-r=heute]),body:has(#tabbar a.on[data-r=training]),body:has(#tabbar a.on[data-r=essen]),body:has(#tabbar a.on[data-r=verlauf]),body:has(#tabbar a.on[data-r=lernen])) #view>.top:first-child,#view:has(.ex)>.back+.top) h1.long{font-size:27px;line-height:32px} :is(:is(body:has(#tabbar a.on[data-r=heute]),body:has(#tabbar a.on[data-r=training]),body:has(#tabbar a.on[data-r=essen]),body:has(#tabbar a.on[data-r=verlauf]),body:has(#tabbar a.on[data-r=lernen])) #view>.top:first-child,#view:has(.ex)>.back+.top) h1.xlong{font-size:23px;line-height:28px}
   :is(:is(body:has(#tabbar a.on[data-r=heute]),body:has(#tabbar a.on[data-r=training]),body:has(#tabbar a.on[data-r=essen]),body:has(#tabbar a.on[data-r=verlauf]),body:has(#tabbar a.on[data-r=lernen])) #view>.top:first-child,#view:has(.ex)>.back+.top) .sub{color:rgba(255,255,255,.78);margin-top:6px}
   :is(:is(body:has(#tabbar a.on[data-r=heute]),body:has(#tabbar a.on[data-r=training]),body:has(#tabbar a.on[data-r=essen]),body:has(#tabbar a.on[data-r=verlauf]),body:has(#tabbar a.on[data-r=lernen])) #view>.top:first-child,#view:has(.ex)>.back+.top) .iconbtn{align-self:flex-start;background:rgba(255,255,255,.16);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+}
+@media (max-width:1199px){
+  /* Kopfbild: Knöpfe oben rechts, Titel darunter in voller Breite – sonst wird „Понедельник“ getrennt */
+  :is(:is(body:has(#tabbar a.on[data-r=heute]),body:has(#tabbar a.on[data-r=training]),body:has(#tabbar a.on[data-r=essen]),body:has(#tabbar a.on[data-r=verlauf]),body:has(#tabbar a.on[data-r=lernen])) #view>.top:first-child,#view:has(.ex)>.back+.top){flex-wrap:wrap;align-content:space-between}
+  :is(:is(body:has(#tabbar a.on[data-r=heute]),body:has(#tabbar a.on[data-r=training]),body:has(#tabbar a.on[data-r=essen]),body:has(#tabbar a.on[data-r=verlauf]),body:has(#tabbar a.on[data-r=lernen])) #view>.top:first-child,#view:has(.ex)>.back+.top)>.grow{order:2;flex:1 0 100%;margin-top:auto}
+  :is(:is(body:has(#tabbar a.on[data-r=heute]),body:has(#tabbar a.on[data-r=training]),body:has(#tabbar a.on[data-r=essen]),body:has(#tabbar a.on[data-r=verlauf]),body:has(#tabbar a.on[data-r=lernen])) #view>.top:first-child,#view:has(.ex)>.back+.top)>:not(.grow){order:1}
+  :is(:is(body:has(#tabbar a.on[data-r=heute]),body:has(#tabbar a.on[data-r=training]),body:has(#tabbar a.on[data-r=essen]),body:has(#tabbar a.on[data-r=verlauf]),body:has(#tabbar a.on[data-r=lernen])) #view>.top:first-child,#view:has(.ex)>.back+.top)>.grow+*{margin-left:auto}
+  :is(:is(body:has(#tabbar a.on[data-r=heute]),body:has(#tabbar a.on[data-r=training]),body:has(#tabbar a.on[data-r=essen]),body:has(#tabbar a.on[data-r=verlauf]),body:has(#tabbar a.on[data-r=lernen])) #view>.top:first-child,#view:has(.ex)>.back+.top) h1{hyphens:manual;-webkit-hyphens:manual}
 }
 @media (max-width:767px){
   #view{position:relative}
