@@ -6211,6 +6211,16 @@ I18N.en = {
 "Dein Bericht zur Einheit": "Your workout report",
 "Tippe hier, um dir die Einheit anzusehen.": "Tap here to view the workout.",
 "Bericht nach der Einheit": "Report after the workout",
-"1 Minute nach dem Training gleicht die App mit Health Connect ab und schickt dir dein Fazit als Benachrichtigung.": "1 minute after your workout, the app syncs with Health Connect and sends you your summary as a notification."
+"1 Minute nach dem Training gleicht die App mit Health Connect ab und schickt dir dein Fazit als Benachrichtigung.": "1 minute after your workout, the app syncs with Health Connect and sends you your summary as a notification.",
+"Freies Training: {n} Einheiten übernommen": "Free training: {n} sessions carried over",
+"Krafttraining starten": "Start strength workout",
+"Eigene Übung anlegen": "Create your own exercise",
+"Hauptmuskel": "Main muscle",
+"Zweiter Muskel (optional)": "Second muscle (optional)",
+"Der Hauptmuskel zählt voll, der zweite halb ins Wochenvolumen.": "The main muscle counts fully, the second one half toward weekly volume.",
+"Anlegen und hinzufügen": "Create and add",
+"Bitte den Hauptmuskel wählen.": "Please choose the main muscle.",
+"„{n}“ angelegt": "“{n}” created",
+"Nicht dabei? Eigene Übung anlegen": "Not listed? Create your own exercise"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

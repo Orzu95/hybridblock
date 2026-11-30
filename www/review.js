@@ -695,15 +695,20 @@ hbFilter('makeSummary', 'review', function (__v) {
   try {
     const key = ensureReview();
     const r = key && reviews()[key];
-    if (r) s.review = { key, w: r.w, facts: r.facts, sugs: r.sugs };
+    if (r) s.review = { key, w: r.w, facts: r.facts, sugs: r.sugs, lang: LANG };
   } catch (e) {}
   return s;
 });
 hbFilter('viewClient', 'review', function (__v, uid) {
   const html = __v;
   const c = (ADMIN.clients || []).find(x => x.id === uid);
-  const rv = c && c.summary && c.summary.review;
+  let rv = c && c.summary && c.summary.review;
   if (!rv) return html;
+  /* Texte stammen vom Gerät des Athleten (seine Sprache): für den Coach in dessen Sprache neu berechnen */
+  if ((rv.lang || 'x') !== LANG) {
+    const tr = typeof revInLang === 'function' ? revInLang(uid, rv) : null;
+    if (tr) rv = tr;
+  }
   const dec = (ADMIN.decided || {})[uid] || {};
   rv.sugs.forEach(s => {
     if (dec[rv.key + ':' + s.id]) {

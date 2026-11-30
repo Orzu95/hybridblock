@@ -69,6 +69,13 @@ async function xsRun(aid, image) {
         exItems(picks.map(p => LIB[p.id]), aid) +
         '</div>' +
         (vars.length ? '<p class="small muted" style="margin:14px 0 6px">' + $t('Weitere Varianten') + '</p><div class="plist">' + exItems(vars.map(id => LIB[id]), aid) + '</div>' : '') +
+        '<button class="btn fog block" data-act="cxNew" data-aid="' +
+        esc(aid) +
+        '" data-name="' +
+        esc(r.seen || '') +
+        '" type="button" style="margin-top:10px">+ ' +
+        $t('Nicht dabei? Eigene Übung anlegen') +
+        '</button>' +
         '<div class="row" style="margin-top:12px;gap:8px"><button class="btn fog" data-act="freeAddEx" data-aid="' +
         esc(aid) +
         '" type="button">' +

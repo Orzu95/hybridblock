@@ -6211,6 +6211,16 @@ I18N.ru = {
 "Dein Bericht zur Einheit": "Твой отчёт о тренировке",
 "Tippe hier, um dir die Einheit anzusehen.": "Нажми, чтобы посмотреть тренировку.",
 "Bericht nach der Einheit": "Отчёт после тренировки",
-"1 Minute nach dem Training gleicht die App mit Health Connect ab und schickt dir dein Fazit als Benachrichtigung.": "Через 1 минуту после тренировки приложение синхронизируется с Health Connect и присылает итог уведомлением."
+"1 Minute nach dem Training gleicht die App mit Health Connect ab und schickt dir dein Fazit als Benachrichtigung.": "Через 1 минуту после тренировки приложение синхронизируется с Health Connect и присылает итог уведомлением.",
+"Freies Training: {n} Einheiten übernommen": "Свободные тренировки: перенесено тренировок — {n}",
+"Krafttraining starten": "Начать силовую тренировку",
+"Eigene Übung anlegen": "Создать своё упражнение",
+"Hauptmuskel": "Основная мышца",
+"Zweiter Muskel (optional)": "Вторая мышца (необязательно)",
+"Der Hauptmuskel zählt voll, der zweite halb ins Wochenvolumen.": "Основная мышца засчитывается в недельный объём полностью, вторая — наполовину.",
+"Anlegen und hinzufügen": "Создать и добавить",
+"Bitte den Hauptmuskel wählen.": "Выбери основную мышцу.",
+"„{n}“ angelegt": "«{n}» создано",
+"Nicht dabei? Eigene Übung anlegen": "Нет в списке? Создай своё упражнение"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

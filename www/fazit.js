@@ -133,7 +133,7 @@ hbFilter('viewClient', 'fazit', function (h, uid2) {
     '<div class="card"><h2>' +
     $t('Letzte Krafteinheiten') +
     '</h2>' +
-    L.map(z => fzHTML(z, $t(z.t || '') + ' · ' + $t('Woche ') + z.w + (z.d ? ' · ' + fmtDay(z.d) : ''))).join('') +
+    L.map(z => fzHTML(z, (typeof sessTitleTr === 'function' ? sessTitleTr(z.t) : $t(z.t || '')) + ' · ' + $t('Woche ') + z.w + (z.d ? ' · ' + fmtDay(z.d) : ''))).join('') +
     '</div>';
   const i = hbAt(h, '<div class="stats">', 'fazit', true);
   return i < 0 ? h + card : h.slice(0, i) + card + h.slice(i);
