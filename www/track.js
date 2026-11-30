@@ -876,8 +876,8 @@ function trMapInit() {
     TR.pts.length ? 16 : 5
   );
   baseLayer(TR.map);
-  TR.line = L.polyline([], { color: '#ff5406', weight: 5 }).addTo(TR.map);
-  TR.dot = L.circleMarker([0, 0], { radius: 7, color: '#fff', weight: 3, fillColor: '#ff5406', fillOpacity: 1 }).addTo(TR.map);
+  TR.line = L.polyline([], { color: '#f97316', weight: 5 }).addTo(TR.map);
+  TR.dot = L.circleMarker([0, 0], { radius: 7, color: '#fff', weight: 3, fillColor: '#f97316', fillOpacity: 1 }).addTo(TR.map);
   TR.map.on('dragstart', () => {
     TR.userPanned = true;
   });
@@ -1336,9 +1336,9 @@ function routeMapsInit() {
     if (ll.length < 2) return;
     const m = L.map(el, { zoomControl: false, dragging: true, scrollWheelZoom: false });
     baseLayer(m);
-    const line = L.polyline(ll, { color: '#ff5406', weight: 4 }).addTo(m);
-    L.circleMarker(ll[0], { radius: 6, color: '#fff', weight: 2, fillColor: '#00b33f', fillOpacity: 1 }).addTo(m);
-    L.circleMarker(ll[ll.length - 1], { radius: 6, color: '#fff', weight: 2, fillColor: '#ff3400', fillOpacity: 1 }).addTo(m);
+    const line = L.polyline(ll, { color: '#f97316', weight: 4 }).addTo(m);
+    L.circleMarker(ll[0], { radius: 6, color: '#fff', weight: 2, fillColor: '#84cc16', fillOpacity: 1 }).addTo(m);
+    L.circleMarker(ll[ll.length - 1], { radius: 6, color: '#fff', weight: 2, fillColor: '#dc2626', fillOpacity: 1 }).addTo(m);
     m.fitBounds(line.getBounds(), { padding: [20, 20] });
     el._map = m;
   });

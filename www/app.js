@@ -6552,11 +6552,11 @@ function slugValues(mode, w) {
   if (dl.length) out.deltoids = Math.max(...dl);
   return { vals: out, days: byM };
 }
-const FRESH_COL = ['#e3e3e3', 'var(--verdant)', 'var(--sunset)', 'var(--signal)'];
+const FRESH_COL = ['var(--rule-strong)', 'var(--verdant)', 'var(--sunset)', 'var(--signal)'];
 function bodyMapHTML(mode, w) {
   const { vals } = slugValues(mode, w);
-  const base = '#e3e3e3',
-    skin = '#efefef';
+  const base = 'var(--rule-strong)',
+    skin = 'var(--rule)';
   const MUSCLE_SLUGS = new Set([
     'calves',
     'hamstring',
@@ -6578,9 +6578,9 @@ function bodyMapHTML(mode, w) {
       const isM = MUSCLE_SLUGS.has(slug);
       let fill = isM ? base : skin;
       if (isM && vals[slug] != null)
-        fill = mode === 'vol' ? (vals[slug] > 0 ? mix(base, '#ff5406', 0.18 + 0.82 * vals[slug]) : base) : vals[slug] >= 0 ? FRESH_COL[vals[slug]] : base;
+        fill = mode === 'vol' ? (vals[slug] > 0 ? 'color-mix(in srgb,var(--ember) ' + Math.round((0.18 + 0.82 * vals[slug]) * 100) + '%,var(--rule-strong))' : base) : vals[slug] >= 0 ? FRESH_COL[vals[slug]] : base;
       s.parts[slug].forEach(d => {
-        g += '<path d="' + d + '" fill="' + fill + '" stroke="#ffffff" stroke-width="2"/>';
+        g += '<path d="' + d + '" fill="' + fill + '" stroke="var(--fog)" stroke-width="2"/>';
       });
     }
     return '<svg viewBox="' + s.vb + '" role="img" aria-label="Körperkarte ' + (key === 'front' ? 'vorne' : 'hinten') + '">' + g + '</svg>';
@@ -6588,12 +6588,12 @@ function bodyMapHTML(mode, w) {
   const legend =
     mode === 'vol'
       ? '<div class="clegend"><span><i style="background:' +
-        mix(base, '#ff5406', 0.25) +
+        'color-mix(in srgb,var(--ember) ' + Math.round((0.25) * 100) + '%,var(--rule-strong))' +
         $t('"></i>wenig</span><span><i style="background:') +
-        mix(base, '#ff5406', 0.6) +
-        $t('"></i>mittel</span><span><i style="background:#ff5406"></i>Ziel erreicht</span></div>')
+        'color-mix(in srgb,var(--ember) ' + Math.round((0.6) * 100) + '%,var(--rule-strong))' +
+        $t('"></i>mittel</span><span><i style="background:var(--ember)"></i>Ziel erreicht</span></div>')
       : $t(
-          '<div class="clegend"><span><i style="background:var(--signal)"></i>0–1 Tage</span><span><i style="background:var(--sunset)"></i>2–3 Tage</span><span><i style="background:var(--verdant)"></i>4–7 Tage</span><span><i style="background:#e3e3e3"></i>länger oder nie</span></div>'
+          '<div class="clegend"><span><i style="background:var(--signal)"></i>0–1 Tage</span><span><i style="background:var(--sunset)"></i>2–3 Tage</span><span><i style="background:var(--verdant)"></i>4–7 Tage</span><span><i style="background:var(--rule-strong)"></i>länger oder nie</span></div>'
         );
   return '<div class="bodymap">' + side('front') + side('back') + '</div>' + legend;
 }

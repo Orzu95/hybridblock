@@ -138,7 +138,7 @@ function heatmapCard() {
     row.forEach((c, i) => {
       const x = lw + i * (cs + gap);
       const isT = c.d === end;
-      const fill = c.future ? 'transparent' : c.n ? mix('#e9e9e9', '#ff5406', 0.3 + 0.7 * Math.min(1, c.v / max)) : '#ececec';
+      const fill = c.future ? 'transparent' : c.n ? 'color-mix(in srgb,var(--ember) ' + Math.round((0.3 + 0.7 * Math.min(1, c.v / max)) * 100) + '%,var(--rule))' : 'var(--rule)';
       g +=
         '<g' +
         (c.n ? ' data-act="dayOpen" data-d="' + c.d + '" style="cursor:pointer"' : '') +
@@ -165,7 +165,7 @@ function heatmapCard() {
             '" y="' +
             (y + cs / 2 + 4) +
             '" text-anchor="middle" font-size="11" font-weight="700" fill="' +
-            (c.n && c.v / max > 0.45 ? '#fff' : 'var(--muted)') +
+            (c.n && c.v / max > 0.45 ? 'var(--on-ember)' : 'var(--muted)') +
             '" pointer-events="none">' +
             parseISO(c.d).getDate() +
             '</text>') +

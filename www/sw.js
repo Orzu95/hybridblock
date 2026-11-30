@@ -1,5 +1,5 @@
 /* Hybridblock Service Worker: App offline, Schriften gecacht, Open Food Facts immer live */
-const VERSION = 'hb-v145';
+const VERSION = 'hb-v146';
 const SHELL = [
   './',
   './index.html',
@@ -126,7 +126,18 @@ const SHELL = [
   './vendor/zxing.min.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './fonts/golos-text-latin.woff2',
+  './fonts/golos-text-latin-ext.woff2',
+  './fonts/golos-text-cyrillic.woff2',
+  './img/start-hero.webp',
+  './img/hero-today.webp',
+  './img/hero-training.webp',
+  './img/hero-food.webp',
+  './img/hero-history.webp',
+  './img/hero-learn.webp',
+  './img/hero-session.webp',
+  './img/hero-auth.webp'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(

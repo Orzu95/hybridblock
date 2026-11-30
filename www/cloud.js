@@ -509,7 +509,7 @@ function viewStart__base(arg) {
     (extra || '') +
     '></div>';
   const head = (a, b, sub) =>
-    '<div class="onb-top"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg></div><h1><span class="t-ember">' +
+    '<div class="onb-top"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--on-ember)" stroke-width="2.4" stroke-linecap="round"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg></div><h1><span class="t-ember">' +
     a +
     '</span> ' +
     b +
@@ -812,14 +812,14 @@ function painMapHTML(pain, editable) {
     for (const slug in s.parts) {
       const reg = SLUG_REGION[slug];
       const on = reg && sel.has(reg);
-      const fill = !reg ? '#efefef' : on ? $t('var(--signal)') : '#e3e3e3';
+      const fill = !reg ? 'var(--rule)' : on ? $t('var(--signal)') : 'var(--rule-strong)';
       s.parts[slug].forEach(d => {
         g +=
           '<path d="' +
           d +
           '" fill="' +
           fill +
-          '" stroke="#ffffff" stroke-width="2"' +
+          '" stroke="var(--fog)" stroke-width="2"' +
           (reg && editable ? ' data-act="painToggle" data-r="' + reg + '" style="cursor:pointer"' : '') +
           '/>';
       });

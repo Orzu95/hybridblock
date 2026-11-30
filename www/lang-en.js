@@ -6235,6 +6235,11 @@ I18N.en = {
 "Community-Pläne": "Community plans",
 "Pläne anderer Nutzer ansehen und eigene veröffentlichen": "Browse other users' plans and publish your own",
 "Intervallfasten als zeitliche Struktur": "Intermittent fasting as a timing structure",
-"Für Smart Home und Automatisierung": "For smart home and automation"
+"Für Smart Home und Automatisierung": "For smart home and automation",
+"Lebensmittel per Kamera": "Scan food with the camera",
+"Lebensmittel": "Food",
+"Suche, Meal-Prep, Zuletzt": "Search, meal prep, recent",
+"Heutiges Gewicht eintragen": "Log today's weight",
+"Gestaltung nach dem sandow UI Kit von strangehelix.bio (Figma Community, CC BY 4.0), angepasst. Schrift: Golos Text (SIL Open Font License).": "Design based on the sandow UI Kit by strangehelix.bio (Figma Community, CC BY 4.0), adapted. Font: Golos Text (SIL Open Font License)."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

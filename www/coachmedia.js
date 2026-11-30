@@ -517,7 +517,7 @@ document.addEventListener('click', e => {
 });
 (function () {
   const st = document.createElement('style');
-  st.textContent = '.fchip.f-form{background:var(--iris);color:#fff}';
+  st.textContent = '.fchip.f-form{background:var(--iris);color:var(--on-iris)}';
   document.head.appendChild(st);
 })();
 /* ---------- Kamera mit halbtransparenter Vorlage des letzten Fotos (gleiche Position, vergleichbare Fotos) ---------- */

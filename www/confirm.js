@@ -7,7 +7,7 @@
   st.textContent =
     '#doneov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;pointer-events:none;background:rgba(0,0,0,.18);animation:dovf .18s ease-out}' +
     '#doneov .in{background:var(--paper);border-radius:24px;padding:24px 28px;min-width:200px;max-width:80vw;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.22);animation:dovp .28s cubic-bezier(.2,1.4,.4,1)}' +
-    '#doneov .ck{width:64px;height:64px;border-radius:50%;background:var(--verdant);display:grid;place-items:center;margin:0 auto 12px}#doneov .ck svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:dovc .35s .12s forwards}' +
+    '#doneov .ck{width:64px;height:64px;border-radius:50%;background:var(--verdant);display:grid;place-items:center;margin:0 auto 12px}#doneov .ck svg{width:34px;height:34px;stroke:var(--on-verdant);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:dovc .35s .12s forwards}' +
     '#doneov b{display:block;font-size:19px}#doneov span{display:block;color:var(--muted);font-size:14px;margin-top:4px}' +
     '@keyframes dovf{from{opacity:0}}@keyframes dovp{from{transform:scale(.7);opacity:0}}@keyframes dovc{to{stroke-dashoffset:0}}';
   document.head.appendChild(st);

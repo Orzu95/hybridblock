@@ -274,7 +274,10 @@ const LIC_MORE = () =>
     '<li>' + $t('Karten: Leaflet (BSD-2), MapLibre GL JS (BSD-3), Kartenkacheln von OpenFreeMap, Kartendaten © OpenStreetMap-Mitwirkende (ODbL).') + '</li>',
     '<li>' + $t('QR-Codes: qrcode-generator von Kazuhiko Arase (MIT) · App-Gerüst: Capacitor (MIT).') + '</li>',
     '<li>' + $t('Übungsbilder: exercise-dataset.com, zur Laufzeit geladen.') + '</li>',
-    '<li>' + $t('Laufzonen: Formeln nach Daniels und Gilbert (1979). Mahlzeiten-Erkennung: Google Gemini API.') + '</li>'
+    '<li>' + $t('Laufzonen: Formeln nach Daniels und Gilbert (1979). Mahlzeiten-Erkennung: Google Gemini API.') + '</li>',
+    '<li>' +
+      $t('Gestaltung nach dem sandow UI Kit von strangehelix.bio (Figma Community, CC BY 4.0), angepasst. Schrift: Golos Text (SIL Open Font License).') +
+      ' <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>'
   ].join('');
 hbFilter('viewMehr', 'storage', function (__v) {
   const h = __v;
