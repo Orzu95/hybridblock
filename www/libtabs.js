@@ -19,7 +19,8 @@ const LIB_TABS = [
 ];
 const myUid = () => (AUTH && AUTH.uid) || null;
 function libTab() {
-  return ui.libTab || 'cur';
+  const t = ui.libTab || 'cur';
+  return t === 'com' && typeof modOn === 'function' && !modOn('community') ? 'cur' : t;
 }
 function spNeed() {
   const u = myUid();
@@ -128,7 +129,7 @@ function spCard() {
 function libTabsHTML(tab) {
   return (
     '<div class="seg libtabs" style="margin-top:0">' +
-    LIB_TABS.map(
+    LIB_TABS.filter(([k]) => k !== 'com' || typeof modOn !== 'function' || modOn('community')).map(
       ([k, l]) => '<button class="' + (tab === k ? 'on' : '') + '" data-act="libTab" data-v="' + k + '" type="button">' + esc($t(l)) + '</button>'
     ).join('') +
     '</div>'

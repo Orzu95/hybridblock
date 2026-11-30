@@ -276,6 +276,7 @@ function faSheet() {
 hbFilter('viewEssen', 'fasting', function (__v) {
   const h = __v;
   if (typeof VIEW !== 'undefined' && VIEW) return h;
+  if (typeof modOn === 'function' && !modOn('fasten')) return h;
   const c = faCard();
   if (!c) return h;
   const m = hbAt(h, '<div class="nr-search">', 'fasting');
@@ -283,7 +284,7 @@ hbFilter('viewEssen', 'fasting', function (__v) {
 });
 hbFilter('heuteExtras', 'fasting', function (__v) {
   const h = __v;
-  if (VIEW || !FA().on || faHardLock() || faSick()) return h;
+  if (VIEW || !FA().on || faHardLock() || faSick() || (typeof modOn === 'function' && !modOn('fasten'))) return h;
   const s = faState();
   return (
     note(

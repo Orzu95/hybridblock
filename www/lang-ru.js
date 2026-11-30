@@ -987,7 +987,7 @@ I18N.ru = {
 "Daten auf diesem Gerät löschen": "Удалить данные на этом устройстве",
 "Daten aus dem Konto laden": "Загрузить данные из аккаунта",
 "Daten eines anderen Kontos": "Данные другого аккаунта",
-"Daten exportieren": "Экспортировать данные",
+"Daten exportieren": "Экспорт данных",
 "Daten löschen": "Удалить данные",
 "Daten von Open Food Facts, Werte pro 100 g.": "Данные Open Food Facts, значения на 100 г.",
 "Daten von diesem Gerät hochladen": "Загрузить данные с этого устройства",
@@ -6222,6 +6222,19 @@ I18N.ru = {
 "Bitte den Hauptmuskel wählen.": "Выбери основную мышцу.",
 "„{n}“ angelegt": "«{n}» создано",
 "Nicht dabei? Eigene Übung anlegen": "Нет в списке? Создай своё упражнение",
-"Aus Sicherheitsgründen kann nur dein Athlet sein Passwort ändern. Auf dem Anmeldebildschirm unter „Passwort vergessen?“ geht das mit seinem Wiederherstellungscode oder – falls hinterlegt – per E-Mail-Link.": "В целях безопасности пароль может сменить только сам спортсмен. На экране входа в разделе «Не помнишь пароль?» это делается с помощью кода восстановления или – если указан e-mail – по ссылке из письма."
+"Aus Sicherheitsgründen kann nur dein Athlet sein Passwort ändern. Auf dem Anmeldebildschirm unter „Passwort vergessen?“ geht das mit seinem Wiederherstellungscode oder – falls hinterlegt – per E-Mail-Link.": "В целях безопасности пароль может сменить только сам спортсмен. На экране входа в разделе «Не помнишь пароль?» это делается с помощью кода восстановления или – если указан e-mail – по ссылке из письма.",
+"Export nicht verfügbar": "Экспорт недоступен",
+"Hybridblock – Export aller Athletendaten": "Hybridblock – экспорт данных всех спортсменов",
+"stand.json enthält den vollständigen Stand jedes Athleten (Training, Ernährung, Körperdaten, Einstellungen). training.csv und koerper-ernaehrung.csv lassen sich in Excel oder Google Sheets öffnen (Trennzeichen Semikolon).": "stand.json содержит полные данные каждого спортсмена (тренировки, питание, показатели тела, настройки). training.csv и koerper-ernaehrung.csv открываются в Excel или Google Таблицах (разделитель – точка с запятой).",
+"Diese Datei enthält Gesundheitsdaten. Bewahre sie sicher auf und gib sie nicht weiter.": "Этот файл содержит данные о здоровье. Храни его в надёжном месте и никому не передавай.",
+"{n} Athleten exportiert": "Экспортировано спортсменов: {n}",
+"Export fehlgeschlagen: ": "Не удалось экспортировать: ",
+"Alle Athleten als ZIP: vollständiger Stand (JSON) sowie Training und Körper/Ernährung als Tabellen. Enthält Gesundheitsdaten, sicher aufbewahren.": "Все спортсмены в ZIP-архиве: полные данные (JSON), а также тренировки и тело/питание в виде таблиц. Содержит данные о здоровье – храни надёжно.",
+"Exportiere …": "Экспорт …",
+"Alle Athleten exportieren": "Экспортировать всех спортсменов",
+"Community-Pläne": "Планы сообщества",
+"Pläne anderer Nutzer ansehen und eigene veröffentlichen": "Смотреть планы других пользователей и публиковать свои",
+"Intervallfasten als zeitliche Struktur": "Интервальное голодание как структура по времени",
+"Für Smart Home und Automatisierung": "Для умного дома и автоматизации"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

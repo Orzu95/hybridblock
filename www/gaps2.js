@@ -111,16 +111,37 @@ const MODS = () => [
   ['essen', $t('Essen'), $t('Ernährung, Kalorien, Makros')],
   ['lernen', $t('Lernen'), $t('Wissensbank, Quiz, Fakt des Tages')],
   ['ondemand', $t('Workouts on Demand'), $t('Schnelle geführte Workouts')],
-  ['challenges', $t('Challenges und Bestenliste'), $t('Mit Freunden und Team')]
+  ['challenges', $t('Challenges und Bestenliste'), $t('Mit Freunden und Team')],
+  ['community', $t('Community-Pläne'), $t('Pläne anderer Nutzer ansehen und eigene veröffentlichen')],
+  ['fasten', $t('Essenspausen-Timer'), $t('Intervallfasten als zeitliche Struktur')],
+  ['webhook', $t('Webhook'), $t('Für Smart Home und Automatisierung')]
 ];
-const modOn = m => !((S.settings.mods || {})[m] === false);
+/* Startausstattung (Business-Analyse 01.12.): diese Module sind aus, solange der Nutzer nichts gewählt hat.
+   Wer eine Funktion schon nutzt, behält sie. */
+const MOD_OFF = {
+  ondemand: () => (S.odSaved || []).length > 0 || (S.activities || []).some(a => a && a.src === 'ondemand'),
+  challenges: () => !!(S.settings.lb && S.settings.lb.on),
+  community: () => false,
+  fasten: () => !!(S.settings.fast && S.settings.fast.on),
+  webhook: () => !!(S.settings.hook && S.settings.hook.url)
+};
+const modOn = m => {
+  const v = (S.settings.mods || {})[m];
+  if (v !== undefined) return v !== false;
+  if (!MOD_OFF[m]) return true;
+  try {
+    return !!MOD_OFF[m]();
+  } catch (e) {
+    return false;
+  }
+};
 function modApply() {
   const b = document.body;
   if (!b) return;
   MODS().forEach(([m]) => b.classList.toggle('nomod-' + m, !modOn(m)));
 }
 function modStrip(h) {
-  if (modOn('essen') && modOn('lernen') && modOn('ondemand') && modOn('challenges')) return h;
+  if (modOn('essen') && modOn('lernen') && modOn('ondemand') && modOn('challenges') && modOn('fasten')) return h;
   const t = document.createElement('template');
   t.innerHTML = h;
   const kill = el => el && el.remove();
@@ -132,6 +153,7 @@ function modStrip(h) {
     });
   if (!modOn('ondemand')) t.content.querySelectorAll('a[href="#ondemand"]').forEach(kill);
   if (!modOn('challenges')) t.content.querySelectorAll('a[href="#challenges"]').forEach(kill);
+  if (!modOn('fasten')) t.content.querySelectorAll('#facard').forEach(kill);
   return t.innerHTML;
 }
 ['viewHeute', 'viewTraining', 'viewMehr'].forEach(v =>

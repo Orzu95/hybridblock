@@ -37,6 +37,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   const ev = (f, a) => page.evaluate(f, a);
   const boot = async () => { await page.goto(base); await page.waitForTimeout(700); };
   await boot();
+  await page.evaluate(() => { S.settings.mods = Object.fromEntries(MODS().map(([m]) => [m, true])); save(); persist(); }); /* Zusatzmodule sind seit hb-v145 standardmäßig aus */
   await ev(() => { S.meta.onboarded = true; S.meta.consent = { v: 1, at: 1 }; Object.assign(S.settings, { sex: 'm', age: 31, height: 180, startWeight: 82, view: 1, spowi: false }); S.plan = makePlan('gk3'); applyPlan(); S.block.startedOn = today(); S.block.startAt = today(); save(); });
   await go('#heute'); await page.waitForTimeout(1500); await ev(() => render()); await page.waitForTimeout(400);
   await ev(() => {

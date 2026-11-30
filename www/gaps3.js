@@ -293,6 +293,7 @@ function g3HookCard() {
 }
 hbFilter('viewMehr', 'gaps3', function (h) {
   const i = h.indexOf('<div class="card" id="modcard">');
+  if (typeof modOn === 'function' && !modOn('webhook')) return h;
   return i < 0 ? h : h.slice(0, i) + g3HookCard() + h.slice(i);
 });
 

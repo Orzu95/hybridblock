@@ -188,7 +188,8 @@ hbFilter('viewMehr', 'lockctl', function (h) {
     '" data-act="lcToggle" type="button">' +
     (LKS.on() ? $t('An') : $t('Aus')) +
     '</button></div></div>';
-  const i = h.indexOf('<div class="card" id="g3hook">');
+  let i = h.indexOf('<div class="card" id="g3hook">');
+  if (i < 0) i = h.indexOf('<div class="card" id="modcard">');
   return i < 0 ? h + card : h.slice(0, i) + card + h.slice(i);
 });
 document.addEventListener('click', async e => {

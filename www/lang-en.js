@@ -6222,6 +6222,19 @@ I18N.en = {
 "Bitte den Hauptmuskel wählen.": "Please choose the main muscle.",
 "„{n}“ angelegt": "“{n}” created",
 "Nicht dabei? Eigene Übung anlegen": "Not listed? Create your own exercise",
-"Aus Sicherheitsgründen kann nur dein Athlet sein Passwort ändern. Auf dem Anmeldebildschirm unter „Passwort vergessen?“ geht das mit seinem Wiederherstellungscode oder – falls hinterlegt – per E-Mail-Link.": "For security reasons, only your athlete can change their password. On the sign-in screen, under \"Forgot password?\", they can do it with their recovery code or – if one is saved – via an email link."
+"Aus Sicherheitsgründen kann nur dein Athlet sein Passwort ändern. Auf dem Anmeldebildschirm unter „Passwort vergessen?“ geht das mit seinem Wiederherstellungscode oder – falls hinterlegt – per E-Mail-Link.": "For security reasons, only your athlete can change their password. On the sign-in screen, under \"Forgot password?\", they can do it with their recovery code or – if one is saved – via an email link.",
+"Export nicht verfügbar": "Export not available",
+"Hybridblock – Export aller Athletendaten": "Hybridblock – export of all athlete data",
+"stand.json enthält den vollständigen Stand jedes Athleten (Training, Ernährung, Körperdaten, Einstellungen). training.csv und koerper-ernaehrung.csv lassen sich in Excel oder Google Sheets öffnen (Trennzeichen Semikolon).": "stand.json contains each athlete's complete data (training, nutrition, body data, settings). training.csv and koerper-ernaehrung.csv open in Excel or Google Sheets (semicolon-separated).",
+"Diese Datei enthält Gesundheitsdaten. Bewahre sie sicher auf und gib sie nicht weiter.": "This file contains health data. Store it securely and don't share it.",
+"{n} Athleten exportiert": "{n} athletes exported",
+"Export fehlgeschlagen: ": "Export failed: ",
+"Alle Athleten als ZIP: vollständiger Stand (JSON) sowie Training und Körper/Ernährung als Tabellen. Enthält Gesundheitsdaten, sicher aufbewahren.": "All athletes as a ZIP: complete data (JSON) plus training and body/nutrition as spreadsheets. Contains health data – store it securely.",
+"Exportiere …": "Exporting …",
+"Alle Athleten exportieren": "Export all athletes",
+"Community-Pläne": "Community plans",
+"Pläne anderer Nutzer ansehen und eigene veröffentlichen": "Browse other users' plans and publish your own",
+"Intervallfasten als zeitliche Struktur": "Intermittent fasting as a timing structure",
+"Für Smart Home und Automatisierung": "For smart home and automation"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });
