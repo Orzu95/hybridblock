@@ -197,7 +197,7 @@ function chDetail(id) {
           '<div class="' +
           (i <= t ? 'on' : '') +
           '"><span class="chmed" style="background:' +
-          (i <= t ? col : '#e6e6e6') +
+          (i <= t ? col : 'var(--rule-strong)') +
           '">' +
           (i + 1) +
           '</span><b>' +
@@ -484,6 +484,6 @@ document.addEventListener('click', async e => {
     '.chmed{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-weight:800;font-size:12px;flex:0 0 auto}' +
     '.chtiers{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center}.chtiers .chmed{width:34px;height:34px;margin:0 auto 4px}.chtiers b{display:block;font-size:12px}.chtiers small{color:var(--muted);font-size:11px}.chtiers div:not(.on){opacity:.6}' +
     '.chbig{margin:14px 0 6px;font-size:16px}.chbig b{font-size:30px}' +
-    '.lbrow{display:flex;align-items:center;gap:10px;padding:8px 6px;border-top:1px solid var(--line,#eee)}.lbrow:first-child{border-top:0}.lbrow>b{width:24px;text-align:right;color:var(--muted)}.lbrow small{display:block;color:var(--muted);font-size:12px}.lbrow.me{background:rgba(255,90,31,.08);border-radius:10px}';
+    '.lbrow{display:flex;align-items:center;gap:10px;padding:8px 6px;border-top:1px solid var(--line,#eee)}.lbrow:first-child{border-top:0}.lbrow>b{width:24px;text-align:right;color:var(--muted)}.lbrow small{display:block;color:var(--muted);font-size:12px}.lbrow.me{background:var(--ember-soft);border-radius:10px}';
   document.head.appendChild(st);
 })();
