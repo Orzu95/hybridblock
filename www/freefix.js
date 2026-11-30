@@ -33,7 +33,8 @@ function noPlanFix() {
     if (!exercises.length) return;
     const ts = exercises.flatMap(e => e.sets.map(x => x.t).filter(Boolean));
     const date = s.date || (ts.length ? iso(new Date(Math.min(...ts))) : today());
-    const a = { id: uid(), type: 'kraft', date, week: +m[1], src: 'manual', exercises, fromSess: key };
+    /* Review Befund 10: feste id aus der Einheit, damit zwei Geräte dieselbe Aktivität erzeugen (Sync führt sie zusammen) */
+    const a = { id: 'np-' + key, type: 'kraft', date, week: +m[1], src: 'manual', exercises, fromSess: key };
     if (ts.length) {
       a.t0 = Math.min(...ts);
       a.start = new Date(a.t0).toTimeString().slice(0, 5);
@@ -45,7 +46,9 @@ function noPlanFix() {
   });
   S.archive = S.archive || [];
   S.archive.push({ plan: JSON.parse(JSON.stringify(S.plan)), sessions: S.sessions, block: S.block, until: today(), reason: 'free' });
-  acts.forEach(a => S.activities.push(a));
+  acts.forEach(a => {
+    if (!S.activities.some(x => x.id === a.id || x.fromSess === a.fromSess)) S.activities.push(a);
+  });
   S.plan.sessions = [];
   S.plan.free = true;
   S.sessions = {};
@@ -93,6 +96,7 @@ hbWrap('render', 'freefix', function (__next) {
   if (!NPF_DONE) {
     NPF_DONE = true;
     try {
+      cxReg(); /* eigene Übungen zuerst registrieren (Befund 10), sonst fehlen ihre Sätze in der Umwandlung */
       noPlanRepair();
       const n = noPlanFix();
       if (n) setTimeout(() => toast($tf('Freies Training: {n} Einheiten übernommen', { n })), 400);

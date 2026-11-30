@@ -1,5 +1,5 @@
 /* Hybridblock Service Worker: App offline, Schriften gecacht, Open Food Facts immer live */
-const VERSION = 'hb-v143';
+const VERSION = 'hb-v144';
 const SHELL = [
   './',
   './index.html',
@@ -114,6 +114,7 @@ const SHELL = [
   './queue.js',
   './macro.js',
   './planwide.js',
+  './secfix.js',
   './boot.js',
   './syncmerge.js',
   './hcauto.js',
@@ -168,8 +169,11 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       fetch(e.request)
         .then(r => {
-          const copy = r.clone();
-          caches.open(VERSION).then(c => c.put(e.request, copy));
+          /* Review Befund 21: nur erfolgreiche Antworten cachen */
+          if (r && r.ok && r.status === 200) {
+            const copy = r.clone();
+            caches.open(VERSION).then(c => c.put(e.request, copy));
+          }
           return r;
         })
         .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('./index.html')))

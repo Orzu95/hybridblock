@@ -124,12 +124,15 @@ function smMergeIn(remoteState) {
   smEach(R, k => keys.add(k));
   let changed = false,
     localNewer = false;
+  /* Gerät hat noch nie mit diesem Konto synchronisiert: Cloud-Stand gewinnt bei allem, was die Cloud hat (Standardwerte/Onboarding des Geräts
+     dürfen Plan und Einstellungen des Kontos nicht überschreiben). Einträge, die nur lokal existieren, bleiben erhalten. */
+  const fresh = !S.meta.syncAt;
   keys.forEach(k => {
     const tl = sl[k] || 0,
       tr = sr[k] || 0;
     const vl = smGet(S, k),
       vr = smGet(R, k);
-    if (tr > tl || (tr === tl && vl === undefined && vr !== undefined)) {
+    if (tr > tl || (tr === tl && vr !== undefined && (vl === undefined || (fresh && !tl)))) {
       if (smHash(vl) !== smHash(vr)) {
         smSet(S, k, vr);
         changed = true;

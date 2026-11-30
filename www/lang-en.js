@@ -6221,6 +6221,7 @@ I18N.en = {
 "Anlegen und hinzufügen": "Create and add",
 "Bitte den Hauptmuskel wählen.": "Please choose the main muscle.",
 "„{n}“ angelegt": "“{n}” created",
-"Nicht dabei? Eigene Übung anlegen": "Not listed? Create your own exercise"
+"Nicht dabei? Eigene Übung anlegen": "Not listed? Create your own exercise",
+"Aus Sicherheitsgründen kann nur dein Athlet sein Passwort ändern. Auf dem Anmeldebildschirm unter „Passwort vergessen?“ geht das mit seinem Wiederherstellungscode oder – falls hinterlegt – per E-Mail-Link.": "For security reasons, only your athlete can change their password. On the sign-in screen, under \"Forgot password?\", they can do it with their recovery code or – if one is saved – via an email link."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

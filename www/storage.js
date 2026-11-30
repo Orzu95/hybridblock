@@ -49,7 +49,13 @@ const ST_FLAG = 'hb_state_in_idb';
 let ST_WARNED = false;
 hbWrap('persist', 'storage', function (__next) {
   if (typeof VIEW !== 'undefined' && VIEW) return;
-  if (S.archive && S.archive.length > 6) S.archive = S.archive.slice(-6);
+  /* Änderungszeit stempeln (syncmerge): dieser Wrapper ruft __next im Normalfall nicht auf, deshalb hier (Review 01.12., Befund 1) */
+  try {
+    if (typeof smStamp === 'function') smStamp();
+  } catch (e) {
+    logErr('storage:stamp', e, 1);
+  }
+  /* Archiv nicht mehr kürzen (Befund 7): alte Blöcke enthalten Sätze, Verlauf und Vorschläge lesen sie */
   if (AUTH && AUTH.uid && !S.meta.owner) S.meta.owner = AUTH.uid;
   let json;
   try {

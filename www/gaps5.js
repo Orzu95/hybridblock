@@ -177,7 +177,18 @@ document.addEventListener('click', async e => {
     HIST.busy = true;
     try {
       const keep = { planAt: S.meta.planAt };
+      const prevH = typeof smHashes === 'function' ? smHashes(S) : null;
       S = loadState(JSON.stringify(x.state));
+      /* Review Befund 9: alle Einträge des wiederhergestellten Stands neu stempeln (und Fehlendes als gelöscht), sonst holen
+         andere Geräte mit neueren Stempeln den überschriebenen Stand beim nächsten Sync zurück */
+      if (prevH) {
+        const now = Date.now(),
+          cur = smHashes(S),
+          st = (S.meta.st = {});
+        for (const k in cur) st[k] = now;
+        for (const k in prevH) if (!(k in cur)) st[k] = now;
+        SMH = cur;
+      }
       S.meta.onboarded = true;
       if (keep.planAt) S.meta.planAt = keep.planAt;
       S.meta.restoredAt = new Date().toISOString();

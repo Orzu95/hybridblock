@@ -15,35 +15,77 @@ const rnd = (n: number, a = ALPHA) => {
 
 /* Daten ohne Fremdschlüssel-Kaskade und Dateien in den Buckets „chat“ und „media“ löschen (wie in hb-auth) */
 async function purgeUser(admin: any, uid: string) {
-  /* Chat-Fotos (Bucket „chat“, Pfad coach/athlet/datei) einsammeln, bevor die Nachrichten gelöscht werden */
-  try {
-    const { data: ph } = await admin
-      .from('messages')
-      .select('photo')
-      .or('athlete_id.eq.' + uid + ',coach_id.eq.' + uid)
-      .not('photo', 'is', null)
-      .limit(5000);
-    const paths = (ph || []).map((r: any) => r.photo).filter(Boolean);
-    for (let i = 0; i < paths.length; i += 100) await admin.storage.from('chat').remove(paths.slice(i, i + 100));
-  } catch {
-    /* weiter */
-  }
-  try {
-    await admin.rpc('delete_user_data', { p_uid: uid });
-  } catch {
-    /* Funktion fehlt noch */
-  }
-  try {
-    for (const dir of [uid + '/coach/form', uid + '/coach/checkin', uid + '/coach', uid]) {
-      const { data } = await admin.storage.from('media').list(dir, { limit: 1000 });
-      const files = (data || []).filter((f: any) => f.id).map((f: any) => dir + '/' + f.name);
-      if (files.length) await admin.storage.from('media').remove(files);
+  /* Review 01.12.2026, Befund 4: auch Sprachnachrichten (audio) und Übungsvideos (/demo) löschen, Ordner vollständig und seitenweise,
+     Fehler werden protokolliert und an den Aufrufer zurückgegeben. */
+  const errs: string[] = [];
+  const note = (where: string, e: any) => {
+    const m = where + ': ' + String((e && e.message) || e);
+    errs.push(m);
+    console.error('purgeUser', uid, m);
+  };
+  const rmPaths = async (bucket: string, paths: string[]) => {
+    for (let i = 0; i < paths.length; i += 100) {
+      const { error } = await admin.storage.from(bucket).remove(paths.slice(i, i + 100));
+      if (error) note(bucket + ':remove', error);
     }
-  } catch {
-    /* kein Bucket */
+  };
+  /* Ordner rekursiv leeren (Einträge ohne id sind Unterordner) */
+  const rmDir = async (bucket: string, dir: string, depth = 0) => {
+    if (depth > 4) return;
+    const files: string[] = [];
+    for (let off = 0; off < 100000; off += 1000) {
+      const { data, error } = await admin.storage.from(bucket).list(dir, { limit: 1000, offset: off });
+      if (error) {
+        note(bucket + ':list ' + dir, error);
+        break;
+      }
+      for (const f of data || []) {
+        if (f.id) files.push(dir + '/' + f.name);
+        else await rmDir(bucket, dir + '/' + f.name, depth + 1);
+      }
+      if (!data || data.length < 1000) break;
+    }
+    await rmPaths(bucket, files);
+  };
+  /* Chat-Dateien (Bucket „chat“, Pfad coach/athlet/datei): Fotos und Sprachnachrichten aus den Nachrichten, dazu der eigene Coach-Ordner */
+  try {
+    const paths: string[] = [];
+    for (let off = 0; off < 50000; off += 1000) {
+      const { data, error } = await admin
+        .from('messages')
+        .select('photo,audio')
+        .or('athlete_id.eq.' + uid + ',coach_id.eq.' + uid)
+        .or('photo.not.is.null,audio.not.is.null')
+        .range(off, off + 999);
+      if (error) {
+        note('messages:select', error);
+        break;
+      }
+      for (const r of data || []) {
+        if (r.photo) paths.push(r.photo);
+        if (r.audio) paths.push(r.audio);
+      }
+      if (!data || data.length < 1000) break;
+    }
+    await rmPaths('chat', paths);
+    await rmDir('chat', uid);
+  } catch (e) {
+    note('chat', e);
   }
+  try {
+    const { error } = await admin.rpc('delete_user_data', { p_uid: uid });
+    if (error) note('delete_user_data', error);
+  } catch (e) {
+    note('delete_user_data', e);
+  }
+  /* Bucket „media“: alles unter uid/ (coach/form, coach/checkin, demo, …) */
+  try {
+    await rmDir('media', uid);
+  } catch (e) {
+    note('media', e);
+  }
+  return errs;
 }
-
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
@@ -188,7 +230,7 @@ Deno.serve(async req => {
         .toLowerCase() !== p.username
     )
       return json({ error: 'confirm_mismatch' }, 400);
-    await purgeUser(admin, target);
+    const perr = await purgeUser(admin, target);
     await admin.from('profiles').update({ coach_id: null }).eq('coach_id', target);
     await admin.from('plan_requests').delete().eq('user_id', target);
     await admin.from('plans').delete().eq('user_id', target);
@@ -200,7 +242,7 @@ Deno.serve(async req => {
     if (de) return json({ error: 'delete_failed', detail: de.message }, 400);
     const { error } = await admin.auth.admin.deleteUser(target);
     if (error) return json({ error: 'delete_failed', detail: error.message }, 400);
-    return json({ ok: true });
+    return json({ ok: true, purge_warn: perr.length || undefined });
   }
   return json({ error: 'unknown_action' }, 400);
 });

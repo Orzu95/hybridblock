@@ -6221,6 +6221,7 @@ I18N.ru = {
 "Anlegen und hinzufügen": "Создать и добавить",
 "Bitte den Hauptmuskel wählen.": "Выбери основную мышцу.",
 "„{n}“ angelegt": "«{n}» создано",
-"Nicht dabei? Eigene Übung anlegen": "Нет в списке? Создай своё упражнение"
+"Nicht dabei? Eigene Übung anlegen": "Нет в списке? Создай своё упражнение",
+"Aus Sicherheitsgründen kann nur dein Athlet sein Passwort ändern. Auf dem Anmeldebildschirm unter „Passwort vergessen?“ geht das mit seinem Wiederherstellungscode oder – falls hinterlegt – per E-Mail-Link.": "В целях безопасности пароль может сменить только сам спортсмен. На экране входа в разделе «Не помнишь пароль?» это делается с помощью кода восстановления или – если указан e-mail – по ссылке из письма."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

@@ -27,18 +27,18 @@ function ttFlags(c) {
 const TT_URG = f => (f.plan ? 5 : 0) + (f.warn ? 4 : 0) + (f.checkin ? 3 : 0) + (f.form ? 3 : 0) + (f.msg ? 2 : 0) + (f.inactive ? 1 : 0);
 
 function ttCellTrain(s) {
-  const dots = (s.dots || []).map(d => '<i class="sd sd-' + d + '"></i>').join('');
+  const dots = (s.dots || []).map(d => '<i class="sd sd-' + esc(d) + '"></i>').join('');
   const q = quotaOf(s);
   return (dots ? '<div class="sdots" style="margin:0">' + dots + '</div>' : '<span class="muted">–</span>') + (q != null ? '<small>' + q + ' %</small>' : '');
 }
 function ttCellFood(s) {
   if (s.logged7 == null) return '<span class="muted">–</span>';
   const p = s.kcal7 && s.kcalT ? Math.round((s.kcal7 / s.kcalT) * 100) : null;
-  return '<b>' + s.logged7 + '/7</b><small>' + (p != null ? $tf('{p} % kcal', { p }) : $t('Tage erfasst')) + '</small>';
+  return '<b>' + esc(s.logged7) + '/7</b><small>' + (p != null ? $tf('{p} % kcal', { p }) : $t('Tage erfasst')) + '</small>';
 }
 function ttCellHab(s) {
   if (!s.hab || s.hab.p == null) return '<span class="muted">–</span>';
-  return '<b class="' + (s.hab.p < 50 ? 'tt-bad' : s.hab.p >= 80 ? 'tt-good' : '') + '">' + s.hab.p + ' %</b>';
+  return '<b class="' + (s.hab.p < 50 ? 'tt-bad' : s.hab.p >= 80 ? 'tt-good' : '') + '">' + esc(s.hab.p) + ' %</b>';
 }
 function ttCellCf(s) {
   if (!s.cf) return '<span class="muted">–</span>';
@@ -141,7 +141,7 @@ function ttPanel(all) {
   if (!c) return '';
   const s = c.summary || {};
   const kv = (lab, v) => (v == null || v === '' ? '' : '<div class="tt-kv"><span>' + esc(lab) + '</span><b>' + v + '</b></div>');
-  const hab = s.hab && s.hab.list && s.hab.list.length ? s.hab.list.map(h => esc(h.t || (HB_KINDS().find(x => x[0] === h.k) || [])[1] || h.k) + ' ' + h.d + '/' + h.of).join(' · ') : '';
+  const hab = s.hab && s.hab.list && s.hab.list.length ? s.hab.list.map(h => esc(h.t || (HB_KINDS().find(x => x[0] === h.k) || [])[1] || h.k) + ' ' + esc(h.d) + '/' + esc(h.of)).join(' · ') : '';
   return (
     '<aside class="tt-side"><div class="card"><div class="row" style="align-items:center"><h2 class="grow" style="margin:0">' +
     esc(cname(c)) +

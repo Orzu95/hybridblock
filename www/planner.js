@@ -276,7 +276,7 @@ function viewWorkout(id) {
         '<div class="pe-row' +
         (sg ? ' ss-m ss-' + sg.mode : '') +
         '"><div class="pe-h"><button class="nm exlink" type="button" data-act="exInfo" data-ex="' +
-        it.ex +
+        esc(it.ex) +
         '">' +
         (sg ? '<span class="sup">' + sg.label + '</span>' : '') +
         esc(ex.name) +

@@ -531,7 +531,7 @@ async function coToPlan(a) {
       type: 'dp'
     };
   });
-  plan.sessions.push({ k, kind: 'gym', title: a.title || $tf('Einheit {k}', { k }), add });
+  plan.sessions.push({ k, kind: 'gym', title: a.title || 'Einheit ' + k, add });
   PE.uid = uid2;
   PE.draft = plan;
   PE.name = a.coachName || '';

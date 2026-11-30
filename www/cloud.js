@@ -155,7 +155,8 @@ function cloudDirty() {
   clearTimeout(SYNC.t);
   SYNC.t = setTimeout(pushState, 12000);
 }
-const hasLocalData = st => !!(st && (Object.keys(st.sessions || {}).length || Object.keys(st.days || {}).length || (st.activities || []).length));
+/* Review Befund 1: auch ein abgeschlossenes Onboarding zählt als lokale Daten, damit die Konfliktfrage erscheint */
+const hasLocalData = st => !!(st && (Object.keys(st.sessions || {}).length || Object.keys(st.days || {}).length || (st.activities || []).length || (st.meta && st.meta.onboarded)));
 function cloudCopy__base() {
   const c = JSON.parse(JSON.stringify(S));
   return c;
@@ -2303,26 +2304,13 @@ document.addEventListener('click', async e => {
       }
       break;
     case 'resetPw':
+      /* Coach setzt keine Passwörter mehr (Review Befund 3); der Athlet macht das selbst */
       openSheet(
         sheetHead($t('Passwort zurücksetzen')) +
-          $t(
-            '<p class="muted">Neues Passwort für deinen Athleten. Gib es ihm danach weiter.</p><div class="on-white" style="margin-top:12px"><input id="rp-pw" type="text" value="'
-          ) +
-          genCode().slice(3).toLowerCase() +
-          genCode().slice(3, 6).toLowerCase() +
-          '" style="width:100%"></div><div class="row" style="margin-top:14px"><div class="grow"></div><button class="btn brand" data-act="resetPwGo" data-uid="' +
-          b.dataset.uid +
-          $t('" type="button">Setzen</button></div>')
+          '<p class="muted">' +
+          esc($t('Aus Sicherheitsgründen kann nur dein Athlet sein Passwort ändern. Auf dem Anmeldebildschirm unter „Passwort vergessen?“ geht das mit seinem Wiederherstellungscode oder – falls hinterlegt – per E-Mail-Link.')) +
+          '</p>'
       );
-      break;
-    case 'resetPwGo':
-      try {
-        await fnCall({ action: 'reset', user_id: b.dataset.uid, password: $('#rp-pw').value }, true);
-        closeSheet();
-        toast($t('Passwort geändert'));
-      } catch (err) {
-        toast(errTxt(err));
-      }
       break;
     case 'removeClient':
       if (ui.confirmRemove !== b.dataset.uid) {
@@ -2407,7 +2395,7 @@ document.addEventListener('click', async e => {
       const k = nextKey(PE.draft);
       if (!k) break;
       const kind = b.dataset.v;
-      PE.draft.sessions.push(kind === 'gym' ? { k, kind, title: $t('Einheit ') + k, sub: '', add: [] } : { k, kind });
+      PE.draft.sessions.push(kind === 'gym' ? { k, kind, title: 'Einheit ' + k, sub: '', add: [] } : { k, kind });
       PE.dirty = true;
       render();
       break;

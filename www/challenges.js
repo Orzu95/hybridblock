@@ -310,7 +310,10 @@ async function lbLoad() {
   CH.busy = true;
   try {
     await lbSync();
-    CH.board = (await api('/rest/v1/lift_board?lift=eq.' + CH.lift + '&select=user_id,e1rm,bw,sex,age_group,alias&order=e1rm.desc&limit=500')) || [];
+    /* Review Befund 14: Ansicht ohne Konto-ID; „me“ markiert die eigene Zeile */
+    CH.board = ((await api('/rest/v1/lift_board_pub?lift=eq.' + CH.lift + '&select=me,e1rm,bw,sex,age_group,alias&order=e1rm.desc&limit=500')) || []).map(r =>
+      Object.assign({}, r, { user_id: r.me ? AUTH.uid : 'x' + Math.random() })
+    );
     CH.err = '';
   } catch (e) {
     CH.board = [];

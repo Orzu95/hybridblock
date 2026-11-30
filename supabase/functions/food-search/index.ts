@@ -53,7 +53,7 @@ Deno.serve(async req => {
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
   /* Rate-Limit: angemeldete Nutzer 60 Suchen pro Minute (nach Nutzer), ohne Konto 40 (nach IP); insgesamt 600 pro Minute. Fehlt die Zählfunktion, wird nicht blockiert. */
   let who = 'ip:' + ((req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown'),
-    max = 40;
+    max = 20;
   const auth = req.headers.get('authorization') || '';
   if (/^Bearer\s+ey/.test(auth)) {
     try {
@@ -105,6 +105,22 @@ Deno.serve(async req => {
     if (c) return json({ hits: c.data, source: 'stale' });
     return json({ error: 'unreachable', detail: errs }, 502);
   }
-  await db.from('food_search_cache').upsert({ key, data: hits, at: new Date().toISOString() });
-  return json({ hits, source });
+  /* Review 01.12.2026, Befund 8: nur benötigte Felder (Nährwerte je 100 g) speichern und zurückgeben; ohne Anmeldung nichts in den Cache schreiben */
+  const slim = (hits || []).slice(0, size).map((h: any) => {
+    const n: Record<string, unknown> = {};
+    const src = (h && h.nutriments) || {};
+    for (const k in src) if (k.endsWith('_100g') && (typeof src[k] === 'number' || typeof src[k] === 'string')) n[k] = src[k];
+    return {
+      code: h.code,
+      product_name: h.product_name,
+      product_name_de: h.product_name_de,
+      product_name_en: h.product_name_en,
+      product_name_ru: h.product_name_ru,
+      brands: h.brands,
+      serving_quantity: h.serving_quantity,
+      nutriments: n
+    };
+  });
+  if (!who.startsWith('ip:')) await db.from('food_search_cache').upsert({ key, data: slim, at: new Date().toISOString() });
+  return json({ hits: slim, source });
 });

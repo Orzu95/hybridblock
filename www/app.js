@@ -65,7 +65,16 @@ function loadState(raw) {
   if (!s.meta || typeof s.meta !== 'object') s.meta = {};
   if (!s.meta.onboarded && s.settings.vo2Start === undefined && Object.keys(s.sessions).length) s.settings.vo2Start = '39';
   if (!s.meta.onboarded && (Object.keys(s.sessions).length || Object.keys(s.days).length || s.activities.length)) s.meta.onboarded = true;
-  if (!s.plan || !Array.isArray(s.plan.sessions) || (!s.plan.sessions.length && !s.plan.free && !s.plan.waiting && !s.plan.noPlan)) s.plan = makePlan('gk3');
+  /* Review Befund 17: ein vorhandener, aber beschädigter oder leerer Plan wird nicht mehr still durch gk3 ersetzt, sondern als freies Training geführt */
+  if (!s.plan || typeof s.plan !== 'object') s.plan = makePlan('gk3');
+  else if (!Array.isArray(s.plan.sessions) || (!s.plan.sessions.length && !s.plan.free && !s.plan.waiting && !s.plan.noPlan)) {
+    try {
+      if (typeof logErr === 'function') logErr('loadState:plan', new Error('Plan ohne Einheiten: ' + String(s.plan.name || '').slice(0, 40)), 1);
+    } catch (e) {}
+    if (!Array.isArray(s.plan.sessions)) s.plan.sessions = [];
+    s.plan.free = true;
+    s.plan.noPlan = true;
+  }
   if (!s.meta || typeof s.meta !== 'object') s.meta = {};
   s.plan.sessions.forEach(x => {
     if (!(x.k in s.settings.dayMap)) s.settings.dayMap[x.k] = s.plan.dayMap && s.plan.dayMap[x.k] != null ? s.plan.dayMap[x.k] : '';
@@ -130,7 +139,10 @@ const esc = s =>
     .replace(/'/g, '&#39;');
 const num = v => {
   if (v === null || v === undefined || v === '') return null;
-  const n = parseFloat(String(v).replace(',', '.'));
+  let t = String(v).trim();
+  /* Review Befund 20: eindeutige Tausenderpunkte entfernen („1.234,5“, „1.234.567“); „2.400“ bleibt mehrdeutig und gilt weiter als 2,4 */
+  if (/^-?\d{1,3}(\.\d{3})+,\d*$/.test(t) || /^-?\d{1,3}(\.\d{3}){2,}$/.test(t)) t = t.replace(/\./g, '');
+  const n = parseFloat(t.replace(',', '.'));
   return isNaN(n) ? null : n;
 };
 const fmt = (n, d = 1) => (n == null || isNaN(n) ? '–' : (Math.round(n * 10 ** d) / 10 ** d).toLocaleString(LOCALE));
@@ -220,7 +232,7 @@ function resolveSessions(plan) {
       const d = sessDef(x) || {};
       return [
         x.k,
-        Object.assign({}, x, { title: hbClean($t(x.title || d.title)), sub: hbClean($t(x.sub != null && x.sub !== '' ? x.sub : x.cardio ? '' : d.sub || '')) })
+        Object.assign({}, x, { title: hbClean(typeof sessTitleTr === 'function' ? sessTitleTr(x.title || d.title) : $t(x.title || d.title)), sub: hbClean($t(x.sub != null && x.sub !== '' ? x.sub : x.cardio ? '' : d.sub || '')) })
       ];
     })
   );
@@ -604,7 +616,9 @@ function bestE1rm(h) {
   return best;
 }
 function incFor(exId) {
-  return /fs|pend|hack|legpress|trap|ht|glute|row|bss|rev_lunge|rdl|hyper|calf|tbar|goblet|stepup/.test(exId) ? 5 : 2.5;
+  /* Review Befund 6: nur ganze Namensteile (zwischen Unterstrichen) zählen, sonst trifft „row“ auch scarecrow oder narrow */
+  if (/^(lat_|upright_row)/.test(exId)) return 2.5;
+  return /(^|_)(fs|pend|hack|legpress|trap|trapbar|ht|glute|row|rows|bss|rev_lunge|rdl|hyper|hyper45|calf|tbar|goblet|stepup)(_|$)/.test(exId) ? 5 : 2.5;
 }
 const isPrio = exId => {
   const m = LIB[exId] && LIB[exId].muscles;
@@ -840,7 +854,15 @@ function intakeFor(d) {
   if (S.settings.trackMode === 'p') return null;
   const o = S.days[d];
   if (!o || !o.entries || !o.entries.length || o.complete === false) return null;
-  return dayTotals(d).kcal;
+  const k = dayTotals(d).kcal;
+  /* Review Befund 5: offensichtlich unvollständige Tage (unter 50 % des Kalorienziels) zählen nicht für die Bedarfsschätzung */
+  let g = null;
+  (S.checkins || []).forEach(c => {
+    if (c.date <= d && (!g || c.date > g.date)) g = c;
+  });
+  const goal = num(g && g.kcal) || num(S.settings.startKcal);
+  if (goal && k < goal * 0.5) return null;
+  return k;
 }
 function addEntry(d, foodId, meal, qty, unit) {
   const f = getFood(foodId);
@@ -860,10 +882,16 @@ function series() {
   const out = [];
   let trend = null,
     est = num(S.settings.tdee0) || 3200;
+  let lastW = null;
   const end = today() > wDates[wDates.length - 1] ? today() : wDates[wDates.length - 1];
   for (let d = wDates[0]; d <= end; d = addDays(d, 1)) {
     const wt = num(S.days[d] && S.days[d].weight);
-    if (wt != null) trend = trend == null ? wt : trend + 0.1 * (wt - trend);
+    /* Review Befund 5: Glättung nach Abstand zur letzten Wägung, sonst hinkt der Trend bei seltenem Wiegen hinterher */
+    if (wt != null) {
+      const gap = lastW == null ? 1 : Math.max(1, daysBetween(lastW, d));
+      trend = trend == null ? wt : trend + (1 - Math.pow(0.9, gap)) * (wt - trend);
+      lastW = d;
+    }
     const i = out.length;
     const intake = intakeFor(d);
     const TA = RV('tdee_adapt'),
@@ -1170,7 +1198,7 @@ const pageTop = (accent, rest, sub, extra) =>
 const note = (dot, html, btn) => '<div class="note-card"><span class="dot ' + dot + '"></span><div class="grow">' + html + '</div>' + (btn || '') + '</div>';
 const badge = k => {
   const s = SESS[k];
-  return '<span class="badge ' + s.kind + '">' + (s.kind === 'z2' ? 'Z2' : s.kind === 'hiit' ? 'H' : k) + '</span>';
+  return '<span class="badge ' + esc(s.kind) + '">' + (s.kind === 'z2' ? 'Z2' : s.kind === 'hiit' ? 'H' : esc(k)) + '</span>';
 };
 
 /* ======================= HEUTE ======================= */
