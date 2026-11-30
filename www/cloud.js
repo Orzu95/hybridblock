@@ -1837,15 +1837,7 @@ function heuteExtras__base() {
       );
   }
   if (S.plan.note && hasCoach()) h += note('sky', $t('<b>Von deinem Coach:</b> ') + esc(S.plan.note));
-  if (isAdmin()) {
-    const n = ADMIN.clients ? ADMIN.clients.length : null;
-    h +=
-      $t(
-        '<a class="card" href="#admin" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:14px"><span class="badge gym"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.2 2.4 3.5 5.2"/></svg></span><div class="grow"><b>Team</b><div class="small muted">'
-      ) +
-      (n == null ? $t('Athleten, Pläne, Einladungen') : n + (n === 1 ? $t(' Athlet') : $t(' Athleten'))) +
-      '</div></div><span class="chev">›</span></a>';
-  }
+  /* Team-Karte entfernt (Orzu 01.12.): gehört in die Coaching-Ansicht (Umschalter „Mein Training / Coaching“) */
   if (SYNC.err && AUTH)
     h += note(
       'amber',
