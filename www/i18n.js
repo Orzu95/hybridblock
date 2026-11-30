@@ -71,8 +71,38 @@ function $tf(s, v) {
   for (const k in v) o = o.split('{' + k + '}').join(v[k]);
   return o;
 }
-function setLang(l) {
+/* Hinweis vor dem Neustart, in der Zielsprache und der aktuellen (das Wörterbuch der Zielsprache ist noch nicht geladen) */
+const LANG_SWITCH = {
+  de: { t: 'Sprache wechseln?', b: 'Die App startet dafür kurz neu. Deine Daten bleiben erhalten.', ok: 'Neu starten', no: 'Abbrechen', busy: 'Sprache wird gewechselt …' },
+  en: { t: 'Change language?', b: 'The app will restart briefly. Your data stays as it is.', ok: 'Restart', no: 'Cancel', busy: 'Changing language …' },
+  ru: { t: 'Сменить язык?', b: 'Для этого приложение быстро перезапустится. Твои данные сохранятся.', ok: 'Перезапустить', no: 'Отмена', busy: 'Меняем язык …' }
+};
+function setLang(l, sure) {
   if (!LANGS.includes(l) || l === LANG) return;
+  const onb = typeof S !== 'undefined' && S && S.meta && S.meta.onboarded;
+  if (!sure && onb && typeof openSheet === 'function') {
+    const T = LANG_SWITCH[l],
+      C = LANG_SWITCH[LANG] || LANG_SWITCH.de;
+    const e = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    openSheet(
+      '<div style="padding:6px 2px"><h2 style="margin:0 0 8px">' +
+        e(T.t) +
+        '</h2><p style="margin:0 0 6px">' +
+        e(T.b) +
+        '</p>' +
+        (C !== T ? '<p class="small muted" style="margin:0">' + e(C.t) + ' ' + e(C.b) + '</p>' : '') +
+        '<div class="row" style="gap:8px;margin-top:14px"><button class="btn fog" data-act="langNo" type="button">' +
+        e(T.no) +
+        '</button><div class="grow"></div><button class="btn brand" data-act="langGo" data-v="' +
+        l +
+        '" type="button">' +
+        e(T.ok) +
+        '</button></div></div>'
+    );
+    return;
+  }
+  if (typeof openSheet === 'function' && onb)
+    openSheet('<div style="padding:18px 4px;text-align:center"><p style="margin:0">' + (LANG_SWITCH[l] || LANG_SWITCH.de).busy + '</p></div>');
   try {
     localStorage.setItem('hb_lang', l);
   } catch (e) {}
@@ -202,3 +232,10 @@ if (LANG === 'ru') {
   if (document.body) go();
   else document.addEventListener('DOMContentLoaded', go);
 }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act="langGo"],[data-act="langNo"]');
+  if (!b) return;
+  if (b.dataset.act === 'langGo') setLang(b.dataset.v, true);
+  else if (typeof closeSheet === 'function') closeSheet();
+});
