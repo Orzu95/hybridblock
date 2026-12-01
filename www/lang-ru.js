@@ -6262,6 +6262,7 @@ I18N.ru = {
 "System": "Как в системе",
 "Hell": "Светлая",
 "Dunkel": "Тёмная",
-"Weitere": "Прочее"
+"Weitere": "Прочее",
+"Schlaf, Schritte und Puls von deiner Uhr gibt es in der App (bald im Play Store und App Store). In der Web-Version zählt dein Gefühl.": "Сон, шаги и пульс с часов доступны в приложении (скоро в Play Store и App Store). В веб-версии учитывается твоё самочувствие."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

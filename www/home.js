@@ -25,6 +25,15 @@ function homeCfg() {
 }
 const homeName = id => (HOME_W().find(w => w[0] === id) || [id, id])[1];
 
+/* Web-Version ohne Uhr-Daten: Schlaf, Schritte, Ruhepuls fehlen (Health Connect / Apple Health nur in der App) */
+function homeNoWatch() {
+  if (typeof HEALTH === 'undefined' || HEALTH.native) return false;
+  const from = addDays(today(), -14);
+  return !Object.keys(S.health || {}).some(d => d >= from && S.health[d] && (S.health[d].steps != null || S.health[d].sleepMin != null || S.health[d].rhr != null));
+}
+const HOME_APP_HINT = () =>
+  $t('Schlaf, Schritte und Puls von deiner Uhr gibt es in der App (bald im Play Store und App Store). In der Web-Version zählt dein Gefühl.');
+
 /* ---------- Bausteine der alten Ansicht erkennen ---------- */
 function homeSplit(html) {
   const t = document.createElement('template');
@@ -139,14 +148,15 @@ function homeRings() {
     (sc != null
       ? '<circle cx="' + cx + '" cy="' + cy + '" r="70" stroke="' + col + '" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="' + ((C * sc) / 100).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>'
       : '');
-  const svg = '<svg viewBox="0 0 220 200" class="hm-svg" aria-hidden="true">' + leftTrack + leftFill + rightTrack + rightFill + ring + '</svg>';
+  const nw = homeNoWatch();
+  const svg = '<svg viewBox="0 0 220 200" class="hm-svg" aria-hidden="true">' + (nw ? '' : leftTrack + leftFill + rightTrack + rightFill) + ring + '</svg>';
   const rhr = typeof rhrOf === 'function' ? rhrOf(d) : h.rhr;
   const sub = [rhr != null ? $t('Ruhepuls') + ' ' + fmt(rhr, 0) : '', h.hrv != null ? 'HRV ' + fmt(h.hrv, 0) : ''].filter(Boolean).join(' · ');
   const lvlTxt = r ? { green: $t('Bereit'), amber: $t('Eingeschränkt'), red: $t('Erholung zuerst') }[r.level] : $t('Wie fühlst du dich?');
   return (
     '<button class="card hm-rings" data-act="homeReady" type="button" aria-label="' +
     $t('Bereitschaft heute') +
-    '"><span class="hm-grid">' +
+    '"><span class="hm-grid' + (nw ? ' hm-nw' : '') + '">' +
     '<span class="hm-l"><b style="color:#6b8cff">' +
     (h.sleepMin != null ? fmtMin(h.sleepMin) : '– –') +
     '</b><small style="color:#6b8cff">' +
@@ -169,7 +179,9 @@ function homeRings() {
     esc(lvlTxt) +
     '</b>' +
     (sub ? ' · ' + esc(sub) : r ? '' : ' · ' + esc($t('Energie und Muskelkater eintragen'))) +
-    '</span></button>'
+    '</span>' +
+    (nw ? '<span class="hm-hint">' + esc(HOME_APP_HINT()) + '</span>' : '') +
+    '</button>'
   );
 }
 
@@ -202,7 +214,7 @@ hbWrap('viewHeute', 'home', function (__next) {
     food: () => p.food,
     week: () => p.week,
     advice: () => p.advice,
-    health: () => p.health,
+    health: () => (homeNoWatch() ? '' : p.health),
     weight: () => p.weight,
     pause: () => p.pause
   };
@@ -230,7 +242,7 @@ function homeReadySheet() {
     sheetHead($t('Bereitschaft heute')) +
       '<div class="stack" style="margin-top:10px">' +
       (p.ready || readinessCard(d)) +
-      (p.health || '') +
+      (homeNoWatch() ? '<p class="small muted">' + esc(HOME_APP_HINT()) + '</p>' : p.health || '') +
       '<button class="btn block fog" data-act="pauseOpen" type="button">' +
       $t('Krank, verletzt oder im Urlaub?') +
       '</button></div>'
@@ -354,6 +366,7 @@ document.addEventListener('change', e => {
     '.hm-rings .hm-l,.hm-rings .hm-r{display:flex;flex-direction:column;line-height:1.15;min-width:0}.hm-rings .hm-l{align-items:flex-end;text-align:right}.hm-rings .hm-r{align-items:flex-start;text-align:left}' +
     '.hm-rings b{font-size:20px;font-weight:800;white-space:nowrap}.hm-rings .hm-c b{font-size:34px}.hm-rings small{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}' +
     '.hm-rings .hm-foot{display:block;margin-top:6px;font-size:14px;color:var(--muted)}.hm-rings .hm-foot b{color:var(--graphite)}' +
+    '.hm-nw .hm-l,.hm-nw .hm-r{visibility:hidden}.hm-rings .hm-hint{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.4}' +
     '.hm-ed .hm-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--rule)}.hm-ed label{display:flex;align-items:center;gap:10px;font-weight:600}.hm-ed input{width:22px;height:22px}' +
     '.hm-ed .iconbtn{width:40px;height:40px;flex:0 0 40px}.hm-ed .iconbtn:disabled{opacity:.3}' +
     /* Kopfbilder (alle Hauptseiten): kein Block, sondern Hintergrund mit Transparenz, weich ausgeblendet */

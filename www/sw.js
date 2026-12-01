@@ -1,5 +1,5 @@
 /* Hybridblock Service Worker: App offline, Schriften gecacht, Open Food Facts immer live */
-const VERSION = 'hb-v155';
+const VERSION = 'hb-v156';
 const SHELL = [
   './',
   './index.html',
