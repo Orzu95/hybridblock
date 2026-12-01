@@ -71,7 +71,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   await boot();
   ok(await ev(key => sessProgress(1, key).done, k), 'nach Neuladen: Einheit weiter erledigt');
   await go('#heute');
-  ok(await ev(() => !!document.getElementById('tscard')), 'Startseite zeigt den Tagesvorschlag');
+  ok(await ev(() => { S.settings.home = [['advice', true]]; render(); const r = !!document.getElementById('tscard'); S.settings.home = undefined; render(); return r; }), 'Startseite zeigt den Tagesvorschlag (Widget eingeschaltet)');
 
   /* 3. Essen: Schnell-Eintrag, Wasser, Gewicht */
   await go('#essen');
@@ -168,7 +168,10 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
 
   /* Krankmeldung rückwirkend und Zeitraum ändern */
   await go('#heute');
-  await ev(() => document.querySelector('[data-act=pauseOpen]').click());
+  /* seit hb-v148 steckt „Krank, verletzt …“ im Fenster der Erholungs-Karte */
+  await ev(() => document.querySelector('[data-act=homeReady]').click());
+  await page.waitForTimeout(150);
+  await ev(() => document.querySelector('#sheet [data-act=pauseOpen]').click());
   await page.waitForTimeout(150);
   await ev(() => { document.getElementById('pz-from').value = addDays(today(), -4); });
   await ev(() => document.querySelector('[data-act=pauseGo][data-v=sick]').click());

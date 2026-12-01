@@ -204,6 +204,25 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(cx && ['LIESMICH.txt', 'anna/koerper-ernaehrung.csv', 'anna/plan.json', 'anna/stand.json', 'anna/training.csv', 'ben/stand.json', 'uebersicht.csv'].every(n => cx.names.includes(n)), 'Export: alle Dateien je Athlet', cx && cx.names);
   ok(cx && /"60";"8";"8"/.test(cx.tr) && /"70";"500";"30"/.test(cx.body) && cx.kg === 70, 'Export: Training, Körper/Ernährung und Stand vollständig', cx);
 
+  /* ---------- Startseite mit Widgets ---------- */
+  const hm = await ev(() => {
+    S.meta.onboarded = true;
+    S.settings.home = undefined;
+    location.hash = '#heute';
+    route = { name: 'heute' };
+    const h = viewHeute();
+    const r = { next: h.includes('hm-next'), rings: h.includes('hm-rings'), weight: h.includes('id="wToday"'), fact: h.includes('class="card fct"'), edit: h.includes('homeEdit'), bulb: h.includes('homeFact') };
+    S.settings.home = [['weight', true], ['rings', false]];
+    const h2 = viewHeute();
+    r.weight2 = h2.includes('id="wToday"');
+    r.rings2 = h2.includes('hm-rings');
+    r.order = h2.indexOf('id="wToday"') < h2.indexOf('hm-next');
+    S.settings.home = undefined;
+    return r;
+  });
+  ok(hm.next && hm.rings && !hm.weight && !hm.fact && hm.edit && hm.bulb, 'Startseite: Standard-Widgets, Fakt nur als Knopf', hm);
+  ok(hm.weight2 && !hm.rings2 && hm.order, 'Startseite: Widgets ein/aus und Reihenfolge', hm);
+
   ok(!errs.length, 'keine Seitenfehler', errs);
   await browser.close();
   server.close();

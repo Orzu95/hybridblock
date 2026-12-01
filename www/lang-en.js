@@ -3855,7 +3855,7 @@ I18N.en = {
 "Squat-Rack": "Squat rack",
 "Stabile Kiste zum Draufspringen oder als Stufe. Für Box Jumps, Step-ups und Bulgarian Split Squats.": "A sturdy box to jump onto or use as a step. For box jumps, step-ups and Bulgarian split squats.",
 "Stand:": "As of:",
-"Standard": "Standard",
+"Standard": "Default",
 "Standardfragen einfügen": "Add default questions",
 "Standort nicht erlaubt.": "Location not allowed.",
 "Standort nicht erlaubt. Bitte in den Einstellungen freigeben.": "Location not allowed. Please allow it in the settings.",
@@ -6116,7 +6116,7 @@ I18N.en = {
 "Standort nicht freigegeben.": "Location access not granted.",
 "Du bist im Studio „{g}“.": "You're at your gym “{g}”.",
 "Als Nächstes: {s}.": "Up next: {s}.",
-"Training starten": "Start workout",
+"Training starten": "Start training",
 "Heute nicht": "Not today",
 "Gewichtsstapel: {a}–{b} kg ({n} Stufen)": "Weight stack: {a}–{b} kg ({n} steps)",
 "Gewichtsstapel eintragen": "Enter weight stack",
@@ -6240,6 +6240,18 @@ I18N.en = {
 "Lebensmittel": "Food",
 "Suche, Meal-Prep, Zuletzt": "Search, meal prep, recent",
 "Heutiges Gewicht eintragen": "Log today's weight",
-"Gestaltung nach dem sandow UI Kit von strangehelix.bio (Figma Community, CC BY 4.0), angepasst. Schrift: Golos Text (SIL Open Font License).": "Design based on the sandow UI Kit by strangehelix.bio (Figma Community, CC BY 4.0), adapted. Font: Golos Text (SIL Open Font License)."
+"Gestaltung nach dem sandow UI Kit von strangehelix.bio (Figma Community, CC BY 4.0), angepasst. Schrift: Golos Text (SIL Open Font License).": "Design based on the sandow UI Kit by strangehelix.bio (Figma Community, CC BY 4.0), adapted. Font: Golos Text (SIL Open Font License).",
+"Erholung: Schlaf, Bereitschaft, Schritte": "Recovery: sleep, readiness, steps",
+"Trainingswoche": "Training week",
+"Gesundheit im Detail": "Health details",
+"Training erledigt": "Training done",
+"Woche {w} ist komplett.": "Week {w} is complete.",
+"Noch offen diese Woche: {n}": "Still open this week: {n}",
+"Erholung zählt auch.": "Recovery counts too.",
+"Energie und Muskelkater eintragen": "Log energy and soreness",
+"Startseite anpassen": "Customize home",
+"Wähle, was du auf Heute sehen willst, und ordne es mit den Pfeilen. Hinweise wie ein fälliger Check-in erscheinen immer oben.": "Choose what you want to see on Today and reorder it with the arrows. Notices such as a due check-in always appear at the top.",
+"Jeden Tag eine kurze, geprüfte Aussage aus der Wissensbasis, passend zu deinem Ziel. Öffnen über die Glühbirne oben auf Heute.": "A short, verified statement from the knowledge base every day, matched to your goal. Open it via the light bulb at the top of Today.",
+"Wie fühlst du dich?": "How do you feel?"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

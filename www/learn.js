@@ -13,7 +13,8 @@ const LRN = () => {
 };
 const factMode = () => {
   const m = S.settings.fact;
-  return m || 'card';
+  /* seit hb-v148: nur noch an/aus; „Pop-up“ von früher zählt als an (Knopf auf Heute) */
+  return m === 'off' ? 'off' : 'card';
 };
 const GOAL_CATS = {
   fat: ['FAT', 'ERN', 'NRG', 'REC'],
@@ -677,11 +678,10 @@ hbFilter('viewMehr', 'learn', function (__v) {
     '<div class="card"><h2>' +
     $t('Fakt des Tages') +
     '</h2><p class="small muted">' +
-    $t('Jeden Tag eine kurze, geprüfte Aussage aus der Wissensbasis, passend zu deinem Ziel.') +
+    $t('Jeden Tag eine kurze, geprüfte Aussage aus der Wissensbasis, passend zu deinem Ziel. Öffnen über die Glühbirne oben auf Heute.') +
     '</p><div class="seg" style="margin-top:10px">' +
     [
-      ['card', $t('Karte auf Heute')],
-      ['popup', $t('Pop-up')],
+      ['card', $t('An')],
       ['off', $t('Aus')]
     ]
       .map(o => '<button class="' + (m === o[0] ? 'on' : '') + '" data-act="factMode" data-v="' + o[0] + '" type="button">' + o[1] + '</button>')

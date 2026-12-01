@@ -43,7 +43,8 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(await ev(() => !!EVID && EVID.items.length === 546), 'Wissensbasis geladen');
   const nW = await ev(() => EVID.items.filter(x => x.w).length);
   if (de) ok(nW === 546, 'alle 546 mit neuer Karte', nW); else ok(nW === 0 || nW === 546, 'RU: alt oder komplett', nW);
-  ok(await ev(() => !!document.querySelector('.fct')), 'Fakt des Tages sichtbar');
+  await ev(() => document.querySelector('[data-act=homeFact]').click()); await page.waitForTimeout(600);
+  ok(await ev(() => !!document.querySelector('#sheet .fct')), 'Fakt des Tages sichtbar (Fenster über die Glühbirne)');
   if (de) {
     ok(await ev(() => !!document.querySelector('.fct .w2 .w2t')), 'Fakt im neuen Kartenformat');
     ok(await ev(() => !document.querySelector('.fct .w2kern')), 'Fakt kurz (ohne Kernaussagen)');
@@ -77,8 +78,9 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(await ev(() => QZ.items.every(q => !EVID.by[q.id].w || !EVID.by[q.id].w.h)), 'keine Prüf-Einträge im Quiz');
   await go('#heute'); await page.waitForTimeout(300);
   if (de) {
-    await ev(() => document.querySelector('.fct').scrollIntoView()); await page.waitForTimeout(200);
+    await ev(() => document.querySelector('[data-act=homeFact]').click()); await page.waitForTimeout(600);
     await (await page.$('.fct')).screenshot({ path: '/tmp/w2-fct.png' });
+    await ev(() => closeSheet());
     await ev(() => { S.settings.view = 3; S.settings.spowi = true; evSheet(['NRG-109']); }); await page.waitForTimeout(400);
     await (await page.$('#sheet')).screenshot({ path: '/tmp/w2-sheet.png' });
     await ev(() => closeSheet());
