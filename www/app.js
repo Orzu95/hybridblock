@@ -5242,10 +5242,17 @@ document.addEventListener('click', async e => {
     case 'plates':
       plateSheet(num(b.dataset.load), !!b.dataset.main, b.dataset.ex);
       break;
-    case 'showReport':
-      ui.week = +b.dataset.w;
-      location.hash = '#training';
+    case 'showReport': {
+      const rw = +b.dataset.w,
+        rh = weekReport(rw);
+      if (!rh) {
+        ui.week = rw;
+        location.hash = '#training';
+        break;
+      }
+      openSheet(rh.replace('<div class="card">', '<div>') + '<button class="btn" style="width:100%;margin-top:12px" data-act="closeSheet" type="button">' + $t('Schließen') + '</button>');
       break;
+    }
     case 'loadTrace': {
       toast($t('Lade Pulskurve …'));
       let ok2 = false;
