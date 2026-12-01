@@ -257,7 +257,8 @@ function homeFactSheet() {
     return;
   }
   c = c.replace(/<button class="iconbtn"[^>]*data-act="factHide"[^>]*>✕<\/button>/, '');
-  openSheet(sheetHead($t('Fakt des Tages')) + '<div style="margin-top:10px">' + c + '</div>');
+  /* direkt als zentriertes Fenster öffnen (sonst springt es von unten in die Mitte) */
+  (typeof openPop === 'function' ? openPop : openSheet)(sheetHead($t('Fakt des Tages')) + '<div style="margin-top:10px">' + c + '</div>');
 }
 function homeEditSheet() {
   const cfg = homeCfg();
