@@ -444,6 +444,8 @@ function g3PrintWeek(w) {
 hbFilter('viewTraining', 'gaps3', function (h) {
   if (!ORDER.some(isGym)) return h;
   const w = ui.week || curWeek();
+  /* In der Android-App kann die WebView nicht drucken → Knopf nur in der Web-Version */
+  if (window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()) return h;
   const btn = '<div class="row" style="justify-content:center;margin:14px 0"><button class="lnk small" data-act="g3Print" data-w="' + w + '" type="button">🖨 ' + $t('Woche drucken oder als PDF speichern') + '</button></div>';
   const i = h.lastIndexOf('</div>');
   return i < 0 ? h + btn : h.slice(0, i) + btn + h.slice(i);

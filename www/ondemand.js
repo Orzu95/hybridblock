@@ -450,6 +450,10 @@ hbWrap('viewTraining', 'ondemand', function (__next) {
     '</b><small>' +
     $t('Schnell zuhause oder im Hotel, komplett geleitet') +
     '</small></span>›</a>';
+  /* weiter oben: direkt als erste Karte (Wunsch Orzu 01.12.) */
+  const lg = h.indexOf('class="legend"');
+  const j = lg >= 0 ? h.indexOf('<div class="card', lg) : -1;
+  if (j >= 0) return h.slice(0, j) + card + h.slice(j);
   const i = h.lastIndexOf('</div>');
   return i < 0 ? h + card : h.slice(0, i) + card + h.slice(i);
 });

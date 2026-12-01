@@ -54,7 +54,8 @@ function daysFitHint() {
         '</div>'
     );
   }
-  if (have > want)
+  /* schon auf „Der Reihe nach“ umgestellt → Hinweis erledigt */
+  if (have > want && S.settings.mode !== 'rotation')
     return note(
       'amber',
       '<b>' +
