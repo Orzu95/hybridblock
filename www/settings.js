@@ -52,7 +52,8 @@ hbWrap('viewMehr', 'settings', function (__next) {
   try {
     const tp = document.createElement('template');
     tp.innerHTML = html;
-    const stack = tp.content.querySelector('.stack');
+    /* die Haupt-Liste ist die .stack mit den meisten direkten Karten (Konto-Karten enthalten eigene kleine .stack) */
+    const stack = [...tp.content.querySelectorAll('.stack')].sort((x, y) => y.children.length - x.children.length)[0];
     if (!stack) return html;
     const G = SET_GROUPS();
     const out = {};
