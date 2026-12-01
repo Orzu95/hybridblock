@@ -37,6 +37,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   const ev = (f, a) => page.evaluate(f, a);
   const boot = async () => { await page.goto(base); await page.waitForTimeout(700); };
   await boot();
+  await page.evaluate(() => { localStorage.setItem('hb_setall', '1'); }); /* Einstellungen: alle Bereiche aufgeklappt (seit hb-v151) */
   await ev(() => { S.meta.onboarded = true; S.meta.consent = { v: 1, at: 1 }; Object.assign(S.settings, { sex: 'm', age: 31, height: 180, startWeight: 82, view: 1, spowi: false }); S.plan = makePlan('gk3'); applyPlan(); S.block.startedOn = today(); S.block.startAt = today(); save(); });
   /* N3 */
   ok(await ev(() => setsEq([{ done: true }, { done: true, st: 'drop', drops: [{ w: 20, r: 8 }] }, { done: true, st: 'drop', drops: [{ w: 20, r: 8 }, { w: 15, r: 6 }, { w: 10, r: 6 }] }, { done: true, st: 'myo', myo: [3, 3, 3] }, { done: false }]) === 1 + 1.5 + 2 + 1.75), 'Drop-Set und Myo-Reps zählen als Satz-Äquivalente');

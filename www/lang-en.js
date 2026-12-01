@@ -6252,6 +6252,16 @@ I18N.en = {
 "Startseite anpassen": "Customize home",
 "Wähle, was du auf Heute sehen willst, und ordne es mit den Pfeilen. Hinweise wie ein fälliger Check-in erscheinen immer oben.": "Choose what you want to see on Today and reorder it with the arrows. Notices such as a due check-in always appear at the top.",
 "Jeden Tag eine kurze, geprüfte Aussage aus der Wissensbasis, passend zu deinem Ziel. Öffnen über die Glühbirne oben auf Heute.": "A short, verified statement from the knowledge base every day, matched to your goal. Open it via the light bulb at the top of Today.",
-"Wie fühlst du dich?": "How do you feel?"
+"Wie fühlst du dich?": "How do you feel?",
+"Darstellung": "Appearance",
+"Konto und Daten": "Account and data",
+"Ernährung und Körper": "Nutrition and body",
+"Geräte und Verbindungen": "Devices and connections",
+"Hilfe und Info": "Help and info",
+"Erscheinungsbild": "Theme",
+"System": "System",
+"Hell": "Light",
+"Dunkel": "Dark",
+"Weitere": "More"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

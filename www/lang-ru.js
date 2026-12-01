@@ -6252,6 +6252,16 @@ I18N.ru = {
 "Startseite anpassen": "Настроить главный экран",
 "Wähle, was du auf Heute sehen willst, und ordne es mit den Pfeilen. Hinweise wie ein fälliger Check-in erscheinen immer oben.": "Выбери, что показывать на экране «Сегодня», и упорядочь стрелками. Уведомления, например о чек-ине, всегда показываются сверху.",
 "Jeden Tag eine kurze, geprüfte Aussage aus der Wissensbasis, passend zu deinem Ziel. Öffnen über die Glühbirne oben auf Heute.": "Каждый день — короткий проверенный факт из базы знаний под твою цель. Открывается лампочкой вверху экрана «Сегодня».",
-"Wie fühlst du dich?": "Как ты себя чувствуешь?"
+"Wie fühlst du dich?": "Как ты себя чувствуешь?",
+"Darstellung": "Оформление",
+"Konto und Daten": "Аккаунт и данные",
+"Ernährung und Körper": "Питание и тело",
+"Geräte und Verbindungen": "Устройства и подключения",
+"Hilfe und Info": "Помощь и информация",
+"Erscheinungsbild": "Тема",
+"System": "Как в системе",
+"Hell": "Светлая",
+"Dunkel": "Тёмная",
+"Weitere": "Прочее"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

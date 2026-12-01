@@ -37,6 +37,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   const ev = (f, a) => page.evaluate(f, a);
   const boot = async () => { await page.goto(base); await page.waitForTimeout(700); };
   await boot();
+  await page.evaluate(() => { localStorage.setItem('hb_setall', '1'); }); /* Einstellungen: alle Bereiche aufgeklappt (seit hb-v151) */
   /* Attrappen: Supabase-Passkey-Endpunkte, WebAuthn im Browser, afterAuth */
   await ev(() => {
     window.__pk = [];
