@@ -354,6 +354,16 @@ document.addEventListener('change', e => {
     '.hm-rings b{font-size:20px;font-weight:800;white-space:nowrap}.hm-rings .hm-c b{font-size:34px}.hm-rings small{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}' +
     '.hm-rings .hm-foot{display:block;margin-top:6px;font-size:14px;color:var(--muted)}.hm-rings .hm-foot b{color:var(--graphite)}' +
     '.hm-ed .hm-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--rule)}.hm-ed label{display:flex;align-items:center;gap:10px;font-weight:600}.hm-ed input{width:22px;height:22px}' +
-    '.hm-ed .iconbtn{width:40px;height:40px;flex:0 0 40px}.hm-ed .iconbtn:disabled{opacity:.3}';
+    '.hm-ed .iconbtn{width:40px;height:40px;flex:0 0 40px}.hm-ed .iconbtn:disabled{opacity:.3}' +
+    /* Kopfbild auf Heute: kein Block mehr, sondern Hintergrund mit Transparenz, weich ausgeblendet */
+    'body:has(#tabbar a.on[data-r=heute]) #view{position:relative;isolation:isolate;--hm-ink:var(--graphite);--hm-mut:var(--muted)}' +
+    'body:has(#tabbar a.on[data-r=heute]) #view>.top:first-child :is(h1,.sub){color:var(--hm-ink)!important}body:has(#tabbar a.on[data-r=heute]) #view>.top:first-child .sub{color:var(--hm-mut)!important}' +
+    'body:has(#tabbar a.on[data-r=heute]) #view::before{content:"";position:absolute;left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));top:calc(-20px - env(safe-area-inset-top,0px));height:420px;z-index:-1;pointer-events:none;' +
+    'background:url(img/hero-today.webp) 50% 30%/cover no-repeat;opacity:.38;' +
+    '-webkit-mask-image:linear-gradient(180deg,#000 0,#000 35%,transparent 100%),linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 0,#000 35%,transparent 100%),linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-composite:intersect}' +
+    'body:has(#tabbar a.on[data-r=heute]) #view>.top:first-child{background:none!important;min-height:0!important;border-radius:0!important;margin:0 0 16px!important;padding:8px 0 0!important;--graphite:inherit!important;--muted:inherit!important;--fog:inherit!important;color:var(--graphite)!important;color-scheme:inherit!important;overflow:visible!important}' +
+    'body:has(#tabbar a.on[data-r=heute]) #view>.top:first-child::before{display:none!important}' +
+    'body:has(#tabbar a.on[data-r=heute]) #view>.top:first-child h1{text-shadow:0 1px 12px var(--bg)}' +
+    '@media (min-width:1200px){body:has(#tabbar a.on[data-r=heute]) #view::before{display:none}}';
   document.head.appendChild(st);
 })();
