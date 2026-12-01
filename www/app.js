@@ -2688,7 +2688,13 @@ async function offSearch(q) {
       mine.push(f);
     }
   });
-  const mineHtml = mine.length ? $t('<div class="lbl" style="margin:10px 0 2px">Deine Lebensmittel</div>') + mine.map(foodRow).join('') : '';
+  const nrm = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/ё/g, 'е');
+  const qn = nrm(q);
+  const base = typeof FOODBASE === 'undefined' ? [] : FOODBASE.filter(f => !seen.has(f.id) && !S.foods[f.id] && Object.values(f.names).some(n => nrm(n).includes(qn)));
+  base.sort((a, b) => nrm(foodName(a)).indexOf(qn) - nrm(foodName(b)).indexOf(qn) || foodName(a).length - foodName(b).length);
+  const mineHtml =
+    (mine.length ? $t('<div class="lbl" style="margin:10px 0 2px">Deine Lebensmittel</div>') + mine.map(foodRow).join('') : '') +
+    (base.length ? $t('<div class="lbl" style="margin:10px 0 2px">Grundnahrungsmittel</div>') + base.slice(0, 12).map(foodRow).join('') : '');
   res.innerHTML = mineHtml + $t('<p class="small muted">Suche in Open Food Facts …</p>');
   const rq = await offQuery(q, 40);
   const errs = rq.errs;

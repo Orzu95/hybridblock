@@ -6263,6 +6263,11 @@ I18N.en = {
 "Hell": "Light",
 "Dunkel": "Dark",
 "Weitere": "More",
-"Schlaf, Schritte und Puls von deiner Uhr gibt es in der App (bald im Play Store und App Store). In der Web-Version zählt dein Gefühl.": "Sleep, steps and heart rate from your watch are available in the app (coming soon to the Play Store and App Store). In the web version, how you feel is what counts."
+"Schlaf, Schritte und Puls von deiner Uhr gibt es in der App (bald im Play Store und App Store). In der Web-Version zählt dein Gefühl.": "Sleep, steps and heart rate from your watch are available in the app (coming soon to the Play Store and App Store). In the web version, how you feel is what counts.",
+"Grundnahrungsmittel": "Basic foods",
+"wie gestern": "same as yesterday",
+"wie am {d}": "same as last {d}",
+"{m} übernommen": "{m} copied",
+"Grundnahrungsmittel: Nährwerte aus USDA FoodData Central, SR Legacy (gemeinfrei), teils gerundet.": "Basic foods: nutrition data from USDA FoodData Central, SR Legacy (public domain), partly rounded."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });
