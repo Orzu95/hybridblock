@@ -6268,6 +6268,13 @@ I18N.ru = {
 "wie gestern": "как вчера",
 "wie am {d}": "как в прошлый раз ({d})",
 "{m} übernommen": "{m}: перенесено",
-"Grundnahrungsmittel: Nährwerte aus USDA FoodData Central, SR Legacy (gemeinfrei), teils gerundet.": "Базовые продукты: пищевая ценность из USDA FoodData Central, SR Legacy (общественное достояние), частично округлено."
+"Grundnahrungsmittel: Nährwerte aus USDA FoodData Central, SR Legacy (gemeinfrei), teils gerundet.": "Базовые продукты: пищевая ценность из USDA FoodData Central, SR Legacy (общественное достояние), частично округлено.",
+"Wöchentlicher Check-in": "Еженедельный чек-ин",
+"Die App vergleicht deinen Gewichtstrend mit dem, was du gegessen hast, und schätzt daraus deinen echten Verbrauch. Danach wird dein Kalorienziel für die nächste Woche angepasst (höchstens ±300 kcal pro Woche).": "Приложение сравнивает тренд твоего веса с твоим питанием и по этому оценивает твой реальный расход. Затем цель по калориям на следующую неделю корректируется (не больше чем на ±300 ккал в неделю).",
+"Geschätzter Verbrauch": "Оценка расхода",
+"Kalorienziel": "Цель по калориям",
+"Protein / Fett / KH": "Белки / жиры / углеводы",
+"Verstanden": "Понятно",
+" kg/Woche": " кг/нед."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

@@ -6268,6 +6268,13 @@ I18N.en = {
 "wie gestern": "same as yesterday",
 "wie am {d}": "same as last {d}",
 "{m} übernommen": "{m} copied",
-"Grundnahrungsmittel: Nährwerte aus USDA FoodData Central, SR Legacy (gemeinfrei), teils gerundet.": "Basic foods: nutrition data from USDA FoodData Central, SR Legacy (public domain), partly rounded."
+"Grundnahrungsmittel: Nährwerte aus USDA FoodData Central, SR Legacy (gemeinfrei), teils gerundet.": "Basic foods: nutrition data from USDA FoodData Central, SR Legacy (public domain), partly rounded.",
+"Wöchentlicher Check-in": "Weekly check-in",
+"Die App vergleicht deinen Gewichtstrend mit dem, was du gegessen hast, und schätzt daraus deinen echten Verbrauch. Danach wird dein Kalorienziel für die nächste Woche angepasst (höchstens ±300 kcal pro Woche).": "The app compares your weight trend with what you ate and estimates your real expenditure from it. Your calorie target for next week is then adjusted (by at most ±300 kcal per week).",
+"Geschätzter Verbrauch": "Estimated expenditure",
+"Kalorienziel": "Calorie target",
+"Protein / Fett / KH": "Protein / fat / carbs",
+"Verstanden": "Got it",
+" kg/Woche": " kg/week"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

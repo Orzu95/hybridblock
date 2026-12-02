@@ -4883,9 +4883,25 @@ document.addEventListener('click', async e => {
     }
     case 'checkin': {
       if (!checkinDue()) break;
+      const prevT = currentTargets();
       const c = doCheckin();
-      toast($t('Neues Ziel: ') + fmt(c.kcal, 0) + $t(' kcal'));
       render();
+      const dk = c.kcal - prevT.kcal;
+      const row = (k, v) => '<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule)"><span class="muted">' + k + '</span><b>' + v + '</b></div>';
+      openSheet(
+        sheetHead($t('Wöchentlicher Check-in')) +
+          '<p class="muted" style="margin:10px 0 6px">' +
+          $t('Die App vergleicht deinen Gewichtstrend mit dem, was du gegessen hast, und schätzt daraus deinen echten Verbrauch. Danach wird dein Kalorienziel für die nächste Woche angepasst (höchstens ±300 kcal pro Woche).') +
+          '</p>' +
+          row($t('Gewicht (Trend)'), fmt(c.trend, 1) + ' kg') +
+          row($t('Tempo'), (c.rate > 0 ? '+' : '') + fmt(c.rate, 2) + $t(' kg/Woche')) +
+          row($t('Geschätzter Verbrauch'), fmt(c.tdee, 0) + ' kcal') +
+          row($t('Kalorienziel'), fmt(prevT.kcal, 0) + ' → ' + fmt(c.kcal, 0) + ' kcal' + (dk ? ' (' + (dk > 0 ? '+' : '') + dk + ')' : '')) +
+          row($t('Protein / Fett / KH'), c.p + ' / ' + c.f + ' / ' + c.c + ' g') +
+          '<button class="btn brand block" data-act="closeSheet" type="button" style="margin-top:14px">' +
+          $t('Verstanden') +
+          '</button>'
+      );
       break;
     }
     case 'dprev':
@@ -5379,14 +5395,34 @@ document.addEventListener('click', async e => {
       toast($t('Gelöscht'));
       break;
     }
-    case 'weighIn':
-      closeSheet();
-      location.hash = '#heute';
+    case 'weighIn': {
+      const td = today(),
+        cur = (S.days[td] || {}).weight || '';
+      openSheet(
+        sheetHead($t('Gewicht')) +
+          '<div class="field" style="margin-top:12px"><label for="wSheet">' +
+          $t('Gewicht heute') +
+          ' (kg)</label><input id="wSheet" type="number" inputmode="decimal" step="0.1" data-day="' +
+          td +
+          '" data-f="weight" value="' +
+          esc(cur) +
+          '"></div><button class="btn brand block" data-act="weighDone" type="button" style="margin-top:14px">' +
+          $t('Speichern') +
+          '</button>'
+      );
       setTimeout(() => {
-        const i = $('#wToday');
+        const i = $('#wSheet');
         if (i) i.focus();
       }, 150);
       break;
+    }
+    case 'weighDone': {
+      const v = num(($('#wSheet') || {}).value);
+      closeSheet();
+      if (v) toast($t('Gewicht gespeichert'));
+      render();
+      break;
+    }
     case 'hcConnect':
       hcConnect();
       break;
