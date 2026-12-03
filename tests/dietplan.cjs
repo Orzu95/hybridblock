@@ -48,7 +48,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(await ev(() => S.dietPlan && S.dietPlan.pl === 'LOW' && Object.keys(S.dietPlan.w).length === 7), 'Plan LOW mit 7 Tagen erstellt');
   ok(await ev(() => document.querySelectorAll('.dp-mc').length === 4), '4 Mahlzeiten-Karten');
   const dev = await ev(() => { const t = dpDayTarget(today()); let k = 0; dpSlots().forEach(s => (k += dpScale(DP_R[S.dietPlan.w[today()][s]], dpSlotTarget('LOW', today(), s)).tot.kcal)); return Math.round((k / t.kcal) * 100); });
-  ok(dev > 85 && dev < 115, 'Tagessumme nahe am Kalorienziel', dev);
+  ok(dev > 95 && dev < 105, 'Tagessumme nahe am Kalorienziel', dev);
   await page.screenshot({ path: '/tmp/dp-plan-' + LANG + '.png', fullPage: true });
   await page.click('.dp-mc [data-act="dpEat"][data-s="FR"]'); await page.waitForTimeout(300);
   ok(await ev(() => (S.days[today()].entries || []).filter(e => e.meal === 'Frühstück').length >= 2), 'Gegessen trägt Zutaten ins Frühstück ein');

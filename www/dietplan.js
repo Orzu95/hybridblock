@@ -135,7 +135,7 @@ function dpSlots() {
   const hid = (S.settings && S.settings.hiddenMeals) || [];
   return DP_SLOTS.filter(s => !hid.includes(DP_MEAL[s]));
 }
-function dpSlotTarget(pl, d, slot) {
+function dpSlotTarget0(pl, d, slot) {
   const t = dpDayTarget(d);
   const sp = DP_SPLIT[pl] || DP_SPLIT.def;
   const sl = dpSlots();
@@ -155,6 +155,32 @@ function dpSlotTarget(pl, d, slot) {
   }
   return { kcal: kc, p, f: (t.f * sp[slot][0]) / sk, kUp };
 }
+/* Review REV-007: Tagesausgleich – das Abendessen (sonst die letzte Hauptmahlzeit) bekommt, was die anderen Mahlzeiten
+   des Tages nach dem Skalieren übrig lassen (begrenzt auf 50–180 % seines Anteils). So trifft der Tag das Ziel auch an den Rändern. */
+function dpFlexSlot() {
+  const sl = dpSlots();
+  return sl.includes('AB') ? 'AB' : sl.includes('MI') ? 'MI' : null;
+}
+function dpSlotTarget(pl, d, slot) {
+  const t = dpSlotTarget0(pl, d, slot);
+  const st = dpState();
+  const w = st && st.w && st.w[d];
+  if (!w || slot !== dpFlexSlot() || DP_BAL) return t;
+  DP_BAL = true;
+  try {
+    let rest = dpDayTarget(d).kcal;
+    dpSlots().forEach(s => {
+      if (s === slot) return;
+      const r = DP_R[w[s]];
+      rest -= r ? dpScale(r, dpSlotTarget0(pl, d, s)).tot.kcal : dpSlotTarget0(pl, d, s).kcal;
+    });
+    const k = Math.max(t.kcal * 0.5, Math.min(t.kcal * 1.8, rest));
+    return Object.assign({}, t, { kcal: k, f: (t.f * k) / t.kcal });
+  } finally {
+    DP_BAL = false;
+  }
+}
+let DP_BAL = false;
 /* Zufall mit festem Startwert: gleicher Tag + gleiche Mahlzeit → gleiches Ergebnis */
 function dpRnd(s) {
   let h = 2166136261;
@@ -200,6 +226,7 @@ function dpPick(st, d, slot, seed) {
   if (free.length >= 2) pool = free;
   const main = slot === 'MI' || slot === 'AB';
   const tr = dpTrain(d);
+  const tgt = dpSlotTarget0(pl, d, slot);
   const idx = Object.keys(st.w).filter(x => x < d && x >= addDays(d, -6)).length;
   const sc = r => {
     let s = dpRnd(seed + r.id);
@@ -209,6 +236,9 @@ function dpPick(st, d, slot, seed) {
     if (main && dpIsFish(r) && fish < (pl === 'MED' ? 2 : 1) && idx >= 2) s += 0.8;
     if (tr && (slot === 'FR' || slot === 'SN') && r.tags.some(t => /workout/.test(t))) s += 0.3;
     if (slot === 'SN' && st.late && r.z.some(z => DP_LATE.has(z[0]))) s += 1.5;
+    /* Review REV-007: Rezepte bevorzugen, die sich gut auf das Mahlzeitenziel skalieren lassen */
+    const fit = Math.abs(dpScale(r, tgt).tot.kcal - tgt.kcal) / (tgt.kcal || 1);
+    s -= fit * 8;
     return s;
   };
   return pool.slice().sort((p, q) => sc(q) - sc(p))[0];
@@ -509,7 +539,13 @@ function viewDietPlan() {
     $t('Ziel') +
     ': <span class="num">' +
     dpMacTxt(t) +
-    '</span></div></div>' +
+    '</span>' +
+    (t.kcal && Math.abs(sum.kcal / t.kcal - 1) > 0.05
+      ? '<br><span class="muted">' +
+        $t(sum.kcal > t.kcal ? 'Die Rezepte lassen sich heute nicht ganz auf dein Ziel verkleinern. Lass bei einer Mahlzeit etwas Beilage weg.' : 'Die Rezepte lassen sich heute nicht ganz auf dein Ziel vergrößern. Ergänze einen Snack, z. B. Skyr mit Nüssen.') +
+        '</span>'
+      : '') +
+    '</div></div>' +
     (st.late ? dpSlots().filter(s => s !== 'SN').concat(dpSlots().includes('SN') ? ['SN'] : []) : dpSlots())
       .map(s => dpMealCard(d, s))
       .join('') +

@@ -6653,6 +6653,8 @@ I18N.en = {
 "Erwachsene Allgemeinbevölkerung": "General adult population",
 "Sportler und gesundheitsbewusste Erwachsene": "Athletes and health-conscious adults",
 "Kraft- und Hybrid-Sportler": "Strength and hybrid athletes",
-"/Woche": "/week"
+"/Woche": "/week",
+"Die Rezepte lassen sich heute nicht ganz auf dein Ziel verkleinern. Lass bei einer Mahlzeit etwas Beilage weg.": "The recipes can't quite be scaled down to your target today. Leave out some of the side at one meal.",
+"Die Rezepte lassen sich heute nicht ganz auf dein Ziel vergrößern. Ergänze einen Snack, z. B. Skyr mit Nüssen.": "The recipes can't quite be scaled up to your target today. Add a snack, e.g. skyr with nuts."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

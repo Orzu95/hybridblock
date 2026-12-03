@@ -6653,6 +6653,8 @@ I18N.ru = {
 "Erwachsene Allgemeinbevölkerung": "Взрослое население в целом",
 "Sportler und gesundheitsbewusste Erwachsene": "Спортсмены и взрослые, следящие за здоровьем",
 "Kraft- und Hybrid-Sportler": "Силовые и гибридные атлеты",
-"/Woche": "/нед."
+"/Woche": "/нед.",
+"Die Rezepte lassen sich heute nicht ganz auf dein Ziel verkleinern. Lass bei einer Mahlzeit etwas Beilage weg.": "Сегодня рецепты не получается полностью уменьшить под твою цель. Убери немного гарнира в одном из приёмов пищи.",
+"Die Rezepte lassen sich heute nicht ganz auf dein Ziel vergrößern. Ergänze einen Snack, z. B. Skyr mit Nüssen.": "Сегодня рецепты не получается полностью увеличить под твою цель. Добавь перекус, например скир с орехами."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });
