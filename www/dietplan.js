@@ -465,7 +465,9 @@ function viewDietPlan() {
       .join('') +
     '<div class="row dp-foot"><button class="btn sm" style="background:var(--fog)" data-act="dpShop" type="button">' +
     $t('Einkaufsliste') +
-    '</button><button class="btn sm" style="background:var(--fog)" data-act="dpReroll" type="button">' +
+    '</button><a class="btn sm" style="background:var(--fog)" href="#essen/rezepte">' +
+    $t('Alle Rezepte') +
+    '</a><button class="btn sm" style="background:var(--fog)" data-act="dpReroll" type="button">' +
     $t('Neu zusammenstellen') +
     '</button><button class="btn sm" style="background:var(--fog)" data-act="dpPickOpen" type="button">' +
     $t('Plan wechseln') +
@@ -477,12 +479,18 @@ function viewDietPlan() {
   );
 }
 function dpRecipeSheet(d, slot) {
-  const st = dpState(),
-    w = dpEnsure(d);
-  const r = DP_R[w[slot]];
+  const w = dpEnsure(d);
+  if (w && w[slot]) dpRecSheet(w[slot], d, slot, 'plan');
+}
+/* Rezept-Fenster: ctx 'plan' (Mahlzeit aus dem Plan) oder 'browse' (frei ausgesucht, Mahlzeit wählbar) */
+function dpRecSheet(id, d, slot, ctx) {
+  const r = DP_R[id];
   if (!r) return;
-  const sc = dpScale(r, dpSlotTarget(st.pl, d, slot));
+  const st = dpState();
+  const sc = dpScale(r, dpSlotTarget(r.pl, d, slot));
   const steps = (r.s[LANG] && r.s[LANG].length ? r.s[LANG] : r.s.de) || [];
+  const eaten = ctx === 'plan' && st && st.eat[d + '|' + slot];
+  const da = ' data-id="' + r.id + '" data-d="' + d + '" data-s="' + slot + '"';
   openSheet(
     sheetHead(esc(dpTxt(r.n))) +
       '<div class="small muted num" style="margin-top:4px">' +
@@ -502,7 +510,19 @@ function dpRecipeSheet(d, slot) {
       '€'.repeat(r.k) +
       '</span>' +
       (r.mp ? '<span>' + $t('Meal-Prep geeignet') + '</span>' : '') +
-      '</div><h3 class="dp-h3">' +
+      '</div>' +
+      (ctx === 'browse'
+        ? '<div class="dp-slots"><small class="muted">' +
+          esc(d === today() ? $t('Heute') : fmtDay(d)) +
+          ' · ' +
+          $t('Menge passend für') +
+          '</small><div>' +
+          dpSlots()
+            .map(s => '<button class="chip-btn' + (s === slot ? ' on' : '') + '" data-act="rbSlot" data-id="' + r.id + '" data-d="' + d + '" data-s="' + s + '" type="button">' + esc($t(DP_MEAL[s])) + '</button>')
+            .join('') +
+          '</div></div>'
+        : '') +
+      '<h3 class="dp-h3">' +
       $t('Zutaten') +
       '</h3><div class="dp-ing">' +
       sc.z.map(x => '<div><span class="num">' + esc(dpQtyTxt(r.pl, x.k, x.g)) + '</span><span>' + esc(foodName(DP_FB[x.k])) + '</span></div>').join('') +
@@ -513,42 +533,16 @@ function dpRecipeSheet(d, slot) {
       steps.map(s => '<li>' + esc(s) + '</li>').join('') +
       '</ol>' +
       (r.al.length ? '<p class="small muted">' + $t('Allergene') + ': ' + esc(r.al.map(a => $t(a)).join(', ')) + '</p>' : '') +
-      (st.eat[d + '|' + slot]
+      '<div class="dp-sbtn">' +
+      (eaten
         ? ''
-        : '<button class="btn brand block" data-act="dpEat" data-d="' + d + '" data-s="' + slot + '" data-close="1" type="button" style="margin-top:12px">' + $t('Gegessen') + '</button>')
-  );
-}
-function dpShopSheet() {
-  const st = dpState();
-  const days = Array.from({ length: 7 }, (_, i) => addDays(today(), i));
-  const tot = {};
-  days.forEach(d => {
-    const w = dpEnsure(d) || {};
-    dpSlots().forEach(s => {
-      const r = DP_R[w[s]];
-      if (!r || w.rest === s || st.eat[d + '|' + s]) return;
-      const mult = st.pl === 'PREP' && ((st.w[addDays(d, 1)] || {}).rest === 'MI') && s === 'AB' ? 2 : 1;
-      dpScale(r, dpSlotTarget(st.pl, d, s)).z.forEach(x => (tot[x.k] = (tot[x.k] || 0) + x.g * mult));
-    });
-  });
-  const rows = Object.keys(tot)
-    .map(k => [foodName(DP_FB[k]), tot[k], k])
-    .sort((a, b) => a[0].localeCompare(b[0]));
-  openSheet(
-    sheetHead(esc($t('Einkaufsliste'))) +
-      '<p class="small muted">' +
-      $t('Für die nächsten 7 Tage, ohne bereits gegessene Mahlzeiten. Gewürze nicht enthalten.') +
-      '</p><div class="dp-ing">' +
-      rows
-        .map(
-          ([n, g, k]) =>
-            '<label class="dp-shop"><input type="checkbox"><span class="num">' +
-            esc(g >= 1000 ? fmt(g / 1000, 1) + (/milch|kefir|drink/.test(k) ? ' l' : ' kg') : fmt(Math.ceil(g / 5) * 5, 0) + (/milch|kefir|drink/.test(k) ? ' ml' : ' g')) +
-            '</span><span>' +
-            esc(n) +
-            '</span></label>'
-        )
-        .join('') +
+        : ctx === 'plan'
+          ? '<button class="btn brand block" data-act="dpEat" data-d="' + d + '" data-s="' + slot + '" data-close="1" type="button">' + $t('Gegessen') + '</button>'
+          : '<button class="btn brand block" data-act="rbEat"' + da + ' type="button">' + esc($tf('Gegessen ({m})', { m: $t(DP_MEAL[slot]) })) + '</button>') +
+      '<button class="btn block" style="background:var(--fog)" data-act="shAddRec"' + da + ' type="button">' + $t('Auf die Einkaufsliste') + '</button>' +
+      (ctx === 'browse' && st && d >= today()
+        ? '<button class="btn block" style="background:var(--fog)" data-act="rbToPlan"' + da + ' type="button">' + esc($tf('Im Plan als {m} einsetzen', { m: $t(DP_MEAL[slot]) })) + '</button>'
+        : '') +
       '</div>'
   );
 }
@@ -671,7 +665,7 @@ document.addEventListener('click', e => {
   } else if (a === 'dpRecipe') {
     dpRecipeSheet(d, s);
   } else if (a === 'dpShop') {
-    dpShopSheet();
+    shScopeSheet(ui.dpDay && ui.dpDay >= today() ? ui.dpDay : today());
   } else if (a === 'dpReroll') {
     dpReroll();
     render();
