@@ -1,21 +1,21 @@
 'use strict';
 /* ======================= EINSTELLUNGEN AUFGERÄUMT + HELL/DUNKEL (Wunsch Orzu 01.12.2026) =======================
    Die Seite „Mehr“ wird nach dem Bauen in Bereiche sortiert (aufklappbar). Ganz oben: Darstellung mit Hell / Dunkel / System.
-   Thema: S.settings.theme = 'system' | 'light' | 'dark' → html[data-theme]; zusätzlich in localStorage, damit es vor dem Laden greift. */
+   Standard seit hb-v167: dunkel. Thema: S.settings.theme = 'system' | 'light' | 'dark' → html[data-theme]; zusätzlich in localStorage, damit es vor dem Laden greift. */
 function themeApply() {
   let t = (typeof S !== 'undefined' && S && S.settings && S.settings.theme) || null;
   try {
     if (t) localStorage.setItem('hb_theme', t);
-    else t = localStorage.getItem('hb_theme') || 'system';
+    else t = localStorage.getItem('hb_theme') || 'dark';
   } catch (e) {
-    t = t || 'system';
+    t = t || 'dark';
   }
   const root = document.documentElement;
   if (t === 'light' || t === 'dark') root.dataset.theme = t;
   else delete root.dataset.theme;
   const dark = t === 'dark' || (t !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
-    m.setAttribute('content', dark ? '#111214' : '#ffffff');
+    m.setAttribute('content', dark ? '#0b0b0d' : '#ffffff');
     m.removeAttribute('media');
   });
 }
@@ -31,7 +31,7 @@ const SET_GROUPS = () => [
   ['info', $t('Hilfe und Info'), ['Einführung', 'Wissen', 'App-Version', 'Fehlerprotokoll', 'Speicher auf diesem Gerät', 'Quellen und Lizenzen'], ['errcard', 'cxexp']]
 ];
 function themeCard() {
-  const t = S.settings.theme || 'system';
+  const t = S.settings.theme || 'dark';
   return (
     '<div class="card" id="themecard"><h2>' +
     $t('Erscheinungsbild') +

@@ -1,0 +1,27 @@
+/* Hybridblock – Premium-Look (Konzeptbild Dez. 2026): tiefere Flächen, große Radien, Pills, schwebende Tab-Bar. Wird nach app.css geladen. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0b0d;--fog:#1a1b1f;--float:#1a1b1f;--paper:#2a2b31;--rule:#26272c;--sel-strong:#2a2b31}}
+:root[data-theme=dark]{--bg:#0b0b0d;--fog:#1a1b1f;--float:#1a1b1f;--paper:#2a2b31;--rule:#26272c;--sel-strong:#2a2b31}
+:root{--r:22px}
+.card{border-radius:var(--r);padding:20px}
+h1{font-size:34px;line-height:40px;font-weight:800;letter-spacing:-.025em}
+h2{font-weight:750;letter-spacing:-.015em}
+.lbl{letter-spacing:.07em}
+/* Pills statt Segment-Leiste */
+.seg{background:transparent!important;padding:0;gap:8px}
+.seg button{background:var(--fog);border-radius:999px;padding:8px 18px}
+.seg button.on,.chip-btn.on{background:var(--ember)!important;color:#fff!important;box-shadow:none!important}
+.chip-btn{border-radius:999px}
+/* Buttons */
+.btn.brand,.btn.dark,.btn.block{border-radius:999px}
+.btn.brand,.btn.block.brand{font-weight:700}
+.fab{border-radius:50%!important;box-shadow:0 6px 18px rgba(255,106,43,.35)!important}
+/* Tab-Bar: aktiv orange, kein Unterstrich */
+.tabbar a.on{color:var(--ember)!important;background:transparent!important}
+.tabbar a.on::after{display:none}
+@media (max-width:1023px){
+  .tabbar{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;border-radius:30px!important;background:var(--float)!important;border:0!important;box-shadow:0 12px 32px rgba(0,0,0,.28)!important;padding:6px 8px 6px 6px!important}
+  .tabbar a{padding:8px 2px 8px}
+}
+.tabbar a.on::before{display:none!important}
+:root[data-theme=light]{--fog:#f0f0f2}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]):not([data-theme]){--fog:#f0f0f2}}
