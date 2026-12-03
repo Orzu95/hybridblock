@@ -209,6 +209,28 @@ async function pushState__base() {
 function pushState() {
   return hbRun('pushState', this, arguments, pushState__base);
 }
+/* Review REV-009: fehlgeschlagenen Plan-Upload merken und beim nächsten Abgleich wiederholen; solange er aussteht, gewinnt der lokale Plan */
+function planRetryGet() {
+  try {
+    return JSON.parse(localStorage.getItem('hb_planretry') || 'null');
+  } catch (e) {
+    return null;
+  }
+}
+function planRetrySet(v) {
+  try {
+    v ? localStorage.setItem('hb_planretry', JSON.stringify(v)) : localStorage.removeItem('hb_planretry');
+  } catch (e) {}
+}
+async function planRetryRun() {
+  const r = planRetryGet();
+  if (!r || !AUTH || !AUTH.uid || r.uid !== AUTH.uid) return;
+  try {
+    S.meta.planAt = await pushPlan__base(r.uid, S.plan);
+    planRetrySet(null);
+    persist();
+  } catch (e) {}
+}
 async function pushPlan__base(uid, plan) {
   const now = new Date().toISOString();
   await api('/rest/v1/plans?on_conflict=user_id', {
@@ -218,9 +240,20 @@ async function pushPlan__base(uid, plan) {
   });
   return now;
 }
-function pushPlan() {
-  return hbRun('pushPlan', this, arguments, pushPlan__base);
+function pushPlan(uid, plan) {
+  const own = typeof AUTH !== 'undefined' && AUTH && uid === AUTH.uid;
+  return Promise.resolve(hbRun('pushPlan', this, arguments, pushPlan__base)).then(
+    at => {
+      if (own) planRetrySet(null);
+      return at;
+    },
+    e => {
+      if (own) planRetrySet({ uid, at: Date.now() });
+      throw e;
+    }
+  );
 }
+window.addEventListener('online', () => planRetryRun());
 /* Plan übernehmen: Wochentage für neue Einheiten aus dem Plan, Ernährungsziele vom Coach als Check-in */
 function setPlan__base(plan, fromCoach) {
   if (fromCoach && plan.assign && plan.assign.at && plan.assign.at !== S.meta.assignAt) {
@@ -287,8 +320,10 @@ async function pullAll__base(opts) {
       }
     }
     const p = pl && pl[0];
+    if (planRetryGet()) await planRetryRun();
     if (
       p &&
+      !planRetryGet() &&
       (!S.meta.planAt || Date.parse(p.updated_at) > Date.parse(S.meta.planAt)) &&
       !(p.updated_by && p.updated_by !== AUTH.uid && route.name === 'training' && route.arg)
     ) {

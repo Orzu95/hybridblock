@@ -110,7 +110,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   const cv = await ev(() => document.getElementById('view').innerText);
   const other = (await ev(() => LANG)) === 'ru' ? /Ermüdung|Einheit C/ : /Усталость|Тренировка C|Продолжать/;
   ok(!other.test(cv), 'Coach-Ansicht ohne Sprachgemisch', cv.slice(0, 600));
-  ok(await ev(() => /Wochen-Check-in|Еженедельный|чек-ин/i.test(document.getElementById('view').innerText)), 'Check-in neu berechnet angezeigt');
+  ok(await ev(() => /Wochen-Check-in|Weekly check-in|Еженедельный|чек-ин/i.test(document.getElementById('view').innerText)), 'Check-in neu berechnet angezeigt');
   ok(!errs.length, 'keine JS-Fehler', errs.slice(0, 3));
   console.log((fails.length ? 'FEHLER ' : 'OK ') + steps + ' Prüfungen' + (fails.length ? '\n - ' + fails.join('\n - ') : ''));
   await browser.close(); server.close(); process.exit(fails.length ? 1 : 0);

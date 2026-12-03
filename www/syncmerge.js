@@ -3,7 +3,8 @@
    Beim Sync gewinnt pro Eintrag die neuere Änderung; Löschungen werden als Stempel ohne Wert mitgeführt.
    Schlüssel: m:<sammlung>:<key> (Objekt-Sammlungen), a:<sammlung>:<id> (Listen mit id), w:<feld> (ganzes Feld), x:<meta-feld>. */
 'use strict';
-const SM_MAPS = ['sessions', 'days', 'health', 'body', 'exNotes', 'daily', 'swaps', 'foods', 'hrTraces', 'backups'];
+/* settings seit hb-v170 schlüsselweise (Review REV-008): ein Gerät mit altem Stand überschreibt nicht mehr alle Einstellungen */
+const SM_MAPS = ['settings', 'sessions', 'days', 'health', 'body', 'exNotes', 'daily', 'swaps', 'foods', 'hrTraces', 'backups'];
 const SM_ARR = { activities: 'id', checkins: 'date', workouts: 'id', mealTemplates: 'id', odSaved: 'id' };
 const SM_LOCAL = ['syncAt', 'syncMod', 'modAt', 'planAt', 'st', 'forcePush', 'owner'];
 let SMH = null;
@@ -168,6 +169,11 @@ hbWrap('adoptRemote', 'syncmerge', function (__next) {
 smSnap();
 /* Beim Verlassen der App ausstehenden Upload sofort senden (der Upload wartet sonst 12 s) */
 document.addEventListener('visibilitychange', () => {
+  /* Review REV-033: ausstehende Eingabe vor dem Verlassen sofort speichern */
+  if (document.hidden && !(typeof VIEW !== 'undefined' && VIEW))
+    try {
+      persist();
+    } catch (e) {}
   if (document.hidden && typeof SYNC !== 'undefined' && SYNC.t && AUTH && !VIEW) {
     clearTimeout(SYNC.t);
     SYNC.t = null;

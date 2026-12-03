@@ -53,7 +53,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   await ev(() => rpRun()); await page.waitForTimeout(300);
   const n2 = await ev(() => window.__n[window.__n.length - 1]);
   ok(await ev(() => window.__hc >= 1 && S.meta.rpPending.done), 'Health Connect abgeglichen', await ev(() => [window.__hc, JSON.stringify(S.meta.rpPending)]));
-  ok(n2 && /412 kcal/.test(n2.body) && /128 bpm/.test(n2.body) && +new Date(n2.schedule.at) - Date.now() < 5000, 'Bericht mit Uhr-Daten sofort', n2 && n2.body);
+  ok(n2 && /412 (kcal|ккал)/.test(n2.body) && /128 (bpm|уд\/мин)/.test(n2.body) && +new Date(n2.schedule.at) - Date.now() < 5000, 'Bericht mit Uhr-Daten sofort', n2 && n2.body);
   /* GPS-Lauf */
   await ev(() => { S.activities.push({ id: 'r9', type: 'joggen', date: addDays(today(), -5), dur: 50, dist: 10, avgHr: 150, moving: 3000 }, { id: 'r10', type: 'joggen', date: today(), dur: 48, dist: 10, avgHr: 145, moving: 2880 }); rpSchedule({ kind: 'act', id: 'r10' }); });
   await ev(() => rpRun()); await page.waitForTimeout(200);

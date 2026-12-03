@@ -69,7 +69,11 @@ hbWrap('viewMehr', 'settings', function (__next) {
       else rest.push(el.outerHTML);
     });
     out.look.unshift(themeCard());
-    let open = S.settings.setOpen ?? 'look';
+    let open = 'look';
+    try {
+      const v = localStorage.getItem('hb_setopen');
+      if (v != null) open = v;
+    } catch (e) {}
     try {
       if (localStorage.getItem('hb_setall') === '1') open = 'all';
     } catch (e) {}
@@ -105,9 +109,9 @@ document.addEventListener('click', e => {
   const d = sm.parentElement;
   const opening = !d.open;
   if (opening) document.querySelectorAll('details.set-g[open]').forEach(x => x !== d && (x.open = false));
-  S.settings.setOpen = opening ? d.dataset.g : '';
+  /* Review REV-008: reiner Oberflächenzustand, nur auf diesem Gerät (nicht im Sync) */
   try {
-    persist();
+    localStorage.setItem('hb_setopen', opening ? d.dataset.g : '');
   } catch (er) {}
 });
 (function () {

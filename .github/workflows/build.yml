@@ -39,24 +39,19 @@ jobs:
       - name: Globale Skripte prüfen (Syntax, doppelte Funktionen, Wrapper-Reihenfolge)
         run: node tests/globals_check.mjs
       - name: Smoke-Test (alle Ansichten in DE, EN, RU) und Ablauf-Test (Klick-Abläufe)
-        timeout-minutes: 20
+        timeout-minutes: 45
         run: |
           npm i --no-save playwright@1
           npx playwright install --with-deps chromium
           node tests/smoke.cjs
-          node tests/flows.cjs
-          node tests/coach.cjs de
-          node tests/coach.cjs ru
-          node tests/teamtab.cjs de && node tests/teamtab.cjs ru
-          node tests/core.cjs de && node tests/core.cjs ru && node tests/quick.cjs de && node tests/quick.cjs ru && node tests/dietplan.cjs de && node tests/dietplan.cjs ru && node tests/review1.cjs de && node tests/review1.cjs ru && node tests/icons.cjs de && node tests/wissen2.cjs de && node tests/covers.cjs de && node tests/covers.cjs ru
-          node tests/review.cjs de && node tests/review.cjs ru
-          node tests/cockpit.cjs de && node tests/cockpit.cjs ru
-          node tests/msgs.cjs de && node tests/msgs.cjs ru
-          node tests/d7.cjs de && node tests/d7.cjs ru
-          node tests/queue.cjs de && node tests/queue.cjs ru
-          node tests/macro.cjs de && node tests/macro.cjs ru
-          node tests/planwide.cjs de && node tests/planwide.cjs ru
-          node tests/libfor.cjs de && node tests/libfor.cjs ru
+          # Review REV-020: alle Ablauf-Tests in DE, EN und RU (dpsim ist nur eine Auswertung, smoke prüft selbst alle Sprachen)
+          fail=0
+          for f in tests/*.cjs; do
+            b=$(basename "$f" .cjs)
+            [ "$b" = dpsim ] || [ "$b" = smoke ] && continue
+            for l in de en ru; do node "$f" $l > /tmp/t.log 2>&1 || { echo "::error::$b $l"; tail -20 /tmp/t.log; fail=1; }; done
+          done
+          exit $fail
       - run: npx cap sync android
       - name: Signaturschlüssel entschlüsseln
         env:
