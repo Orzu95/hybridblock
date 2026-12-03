@@ -1,5 +1,5 @@
 /* Hybridblock Service Worker: App offline, Schriften gecacht, Open Food Facts immer live */
-const VERSION = 'hb-v160';
+const VERSION = 'hb-v161';
 const SHELL = [
   './',
   './index.html',
@@ -17,6 +17,8 @@ const SHELL = [
   './pace.js',
   './data.js',
   './foodbase.js',
+  './recipes.js',
+  './dietplan.js',
   './connect.js',
   './track.js',
   './privacy.js',
@@ -138,6 +140,15 @@ const SHELL = [
   './img/hero-today.webp',
   './img/hero-training.webp',
   './img/hero-food.webp',
+  './img/diet-mix.webp',
+  './img/diet-veg.webp',
+  './img/diet-vgn.webp',
+  './img/diet-med.webp',
+  './img/diet-low.webp',
+  './img/diet-bud.webp',
+  './img/diet-prep.webp',
+  './img/diet-ost.webp',
+  './img/diet-fast.webp',
   './img/hero-history.webp',
   './img/hero-learn.webp',
   './img/hero-session.webp',
