@@ -301,7 +301,7 @@ function actKey(a) {
   if (k === 'p100') return { l: $t('Ø pro 100 m'), v: fmtPc((d * 60) / (km * 10)), u: '' };
   return null;
 }
-const fmtDist = (a, km) => (km == null ? '–' : atOf(a).d === 'm' ? fmt(Math.round(km * 1000), 0) + ' m' : fmt(km, 2) + ' km');
+const fmtDist = (a, km) => (km == null ? '–' : atOf(a).d === 'm' ? fmt(Math.round(km * 1000), 0) + ' m' : fmt(km, 2) + ' ' + $t('km'));
 
 /* ---------- Bearbeiten-Formular: Felder je Sportart ---------- */
 function afField(a, key) {
@@ -845,7 +845,7 @@ function watchInbox() {
           ' · ' +
           fmtDur(num(a.dur)) +
           (km ? ' · ' + fmtDist(a, km) : '') +
-          (num(a.avgHr) ? ' · Ø ' + fmt(num(a.avgHr), 0) + ' bpm' : '') +
+          (num(a.avgHr) ? ' · Ø ' + fmt(num(a.avgHr), 0) + ' ' + $t('bpm') : '') +
           '</span></a>' +
           '<p class="small" style="margin:8px 0 0">' +
           $t('Wie anstrengend war es?') +

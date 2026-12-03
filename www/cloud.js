@@ -1015,8 +1015,18 @@ async function loadClients() {
     ADMIN.err = null;
   } catch (e) {
     ADMIN.err = errTxt(e);
+    ADMIN.failAt = Date.now();
   }
   ADMIN.loading = false;
+}
+/* Review REV-012: nach Fehler nicht endlos neu laden, statt „Lade …“ Fehler mit „Neu laden“ zeigen */
+function admNeed() {
+  return ADMIN.clients == null && !ADMIN.loading && !(ADMIN.failAt && Date.now() - ADMIN.failAt < 30e3);
+}
+function admWait() {
+  return ADMIN.clients == null && ADMIN.err && !ADMIN.loading
+    ? '<p class="muted">' + esc(ADMIN.err) + '</p><button class="btn sm" data-act="adminReload" type="button">' + $t('Neu laden') + '</button>'
+    : $t('Lade …');
 }
 async function loadClientState(uid) {
   const r = await api('/rest/v1/user_state?user_id=eq.' + uid + '&select=state,summary,updated_at');
@@ -1084,7 +1094,7 @@ function clientRow(c) {
 }
 function viewAdmin__base(arg) {
   if (!isAdmin()) return '<a href="#mehr" class="back">' + ICON.back + $t('Einstellungen</a><p>Nur für Coach-Konten.</p>');
-  if (ADMIN.clients == null && !ADMIN.loading)
+  if (admNeed())
     loadClients().then(() => {
       if (route.name === 'admin') render();
     });
@@ -1109,7 +1119,7 @@ function viewAdmin__base(arg) {
     ICON.sync +
     '</button></div>' +
     (ADMIN.clients == null
-      ? $t('<p class="muted">Lade …</p>')
+      ? ADMIN.err ? '' : $t('<p class="muted">Lade …</p>')
       : list.length
         ? '<div class="card flush"><div class="list">' + list.map(clientRow).join('') + '</div></div>'
         : $t(
@@ -1149,7 +1159,7 @@ function viewClient__base(uid) {
       '<a href="#admin" class="back">' +
       ICON.back +
       $t('Team</a><p class="muted">') +
-      (ADMIN.loading || ADMIN.clients == null ? $t('Lade …') : $t('Athlet nicht gefunden.')) +
+      (ADMIN.loading || ADMIN.clients == null ? admWait() : $t('Athlet nicht gefunden.')) +
       '</p>'
     );
   const s = c.summary || {};
@@ -1306,7 +1316,7 @@ function inviteSheet() {
             '<div class="fields on-white" style="margin-top:12px"><div class="field" style="flex:1 1 100%"><label for="iv-tpl">Plan bis deiner fertig ist (optional)</label><select id="iv-tpl" style="width:100%"><option value="">Keiner, nur freies Training</option>'
           ) +
           Object.keys(PLAN_TPL)
-            .filter(k => k !== 'blank')
+            .filter(k => k !== 'blank' && libVisible(k))
             .map(k => '<option value="' + k + '">' + esc($t(PLAN_TPL[k].name)) + '</option>')
             .join('') +
           $t('<option value="mine">Kopie meines Plans</option></select></div></div>')
@@ -1602,7 +1612,8 @@ function viewPlan__base(arg) {
     '" style="width:100%"></div>' +
     $t('<div class="field" style="flex:1 1 100%"><label for="pe-tpl">Vorlage</label><div class="row"><select id="pe-tpl" class="grow">') +
     Object.keys(PLAN_TPL)
-      .map(k => '<option value="' + k + '"' + (p.tpl === k ? $t(' selected') : '') + '>' + esc($t(PLAN_TPL[k].name)) + '</option>')
+      .filter(k => libVisible(k) || p.tpl === k)
+      .map(k => '<option value="' + k + '"' + (p.tpl === k ? ' selected' : '') + '>' + esc($t(PLAN_TPL[k].name)) + '</option>')
       .join('') +
     '<option value="gen"' +
     (p.tpl === 'gen' ? $t(' selected') : '') +
@@ -2249,6 +2260,7 @@ document.addEventListener('click', async e => {
       const name = ($('#iv-name').value || '').trim();
       const mode = ui.invMode || 'free';
       const tpl = mode === 'coach' ? ($('#iv-tpl') || {}).value || '' : '';
+      if (tpl && tpl !== 'mine' && !libVisible(tpl)) break;
       const plan = !tpl ? null : tpl === 'mine' ? JSON.parse(JSON.stringify(S.plan)) : makePlan(tpl);
       if (tpl === 'mine') {
         plan.note = '';
@@ -2402,6 +2414,11 @@ document.addEventListener('click', async e => {
       break;
     case 'peTplYes': {
       const tpl = $('#pe-tpl').value;
+      if (tpl !== 'gen' && !libVisible(tpl)) {
+        PE.confirm = null;
+        render();
+        break;
+      }
       const np = tpl === 'gen' ? generatePlan(PE.uid === 'me' ? libQuery() : ((ADMIN.reqs && ADMIN.reqs[PE.uid]) || {}).intake || libQuery()) : makePlan(tpl);
       PE.draft.phases = np.phases || null;
       PE.draft.sessions = np.sessions;

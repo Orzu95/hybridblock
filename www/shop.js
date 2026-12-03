@@ -26,8 +26,8 @@ function shQty(k, g) {
   if (L && L[3] && L[2] >= 50) return Math.ceil(g / L[2] - 0.15) + ' ' + $t('Stk');
   if (k === 'ei' || k === 'wrap') return Math.ceil(g / (k === 'ei' ? 55 : 60) - 0.15) + ' ' + $t('Stk');
   const u = shLiquid(k);
-  if (g >= 1000) return fmt(Math.ceil(g / 100) / 10, 1) + (u ? ' l' : ' kg');
-  return fmt(Math.ceil(g / 10) * 10, 0) + (u ? ' ml' : ' g');
+  if (g >= 1000) return fmt(Math.ceil(g / 100) / 10, 1) + (u ? ' l' : ' ' + $t('kg'));
+  return fmt(Math.ceil(g / 10) * 10, 0) + (u ? ' ' + $t('ml') : ' ' + $t('g'));
 }
 /* Zutaten eines skalierten Rezepts sammeln */
 function shCollect(acc, sc, mult) {

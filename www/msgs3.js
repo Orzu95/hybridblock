@@ -94,7 +94,7 @@ function m3List(cur) {
           })
           .join('')
       : '<p class="muted small" style="padding:8px 4px">' +
-        (ADMIN.clients == null ? $t('Lade …') : all.length ? $t('Keine Gespräche in diesem Filter.') : $t('Noch keine Athleten im Team.')) +
+        (ADMIN.clients == null ? admWait() : all.length ? $t('Keine Gespräche in diesem Filter.') : $t('Noch keine Athleten im Team.')) +
         '</p>') +
     '</div></aside>'
   );
@@ -172,7 +172,7 @@ function m3LocalTime(tz) {
     };
     const d = Math.round((off(tz) - off(Intl.DateTimeFormat().resolvedOptions().timeZone)) / 60);
     const city = tz.split('/').pop().replace(/_/g, ' ');
-    return esc(t) + ' <span class="muted" style="font-weight:400">' + esc(city) + (d ? ' · ' + (d > 0 ? '+' : '−') + Math.abs(d) + ' h' : '') + '</span>';
+    return esc(t) + ' <span class="muted" style="font-weight:400">' + esc(city) + (d ? ' · ' + (d > 0 ? '+' : '−') + Math.abs(d) + ' ' + $t('h') : '') + '</span>';
   } catch (e) {
     return null;
   }
@@ -257,7 +257,7 @@ function m3Side(uid) {
 }
 
 function m3View(uid) {
-  if (ADMIN.clients == null && !ADMIN.loading)
+  if (admNeed())
     loadClients().then(() => {
       if (m3On()) render();
     });

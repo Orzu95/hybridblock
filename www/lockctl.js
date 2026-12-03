@@ -53,7 +53,7 @@ function lkState() {
   const parts = [];
   if (nx) {
     parts.push($tf('Satz {i} von {n}', { i: nx.i + 1, n: nx.n }));
-    const lr = [nx.load != null && nx.load !== '' ? fmt(num(nx.load)) + ' kg' : '', nx.reps != null && nx.reps !== '' ? '× ' + nx.reps : ''].filter(Boolean).join(' ');
+    const lr = [nx.load != null && nx.load !== '' ? fmt(num(nx.load)) + ' ' + $t('kg') : '', nx.reps != null && nx.reps !== '' ? '× ' + nx.reps : ''].filter(Boolean).join(' ');
     if (lr) parts.push(lr);
   }
   return {

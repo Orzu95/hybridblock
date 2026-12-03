@@ -636,7 +636,7 @@ function planSessionsHTML(plan) {
               esc(it.sets) +
               ' × ' +
               esc(it.reps) +
-              (it.type === 'time' ? ' s' : it.type === 'carry' ? ' m' : '') +
+              (it.type === 'time' ? ' ' + $t('s') : it.type === 'carry' ? ' m' : '') +
               '</b> ' +
               esc(LIB[it.ex] ? LIB[it.ex].name : it.ex) +
               (it.rpe != null && it.type !== 'time' ? ' <span class="muted">@' + fmt(it.rpe) + '</span>' : '') +

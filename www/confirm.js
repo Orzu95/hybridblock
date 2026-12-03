@@ -143,7 +143,7 @@ document.addEventListener('click', e => {
   const first = !a.done;
   a.done = true;
   save();
-  doneOverlay(first ? $t('Erledigt') : $t('Gespeichert'), (a.title || (ACT_MAP[a.type] || {}).name || '') + ' · ' + fmt(num(a.dur), 0) + ' min');
+  doneOverlay(first ? $t('Erledigt') : $t('Gespeichert'), (a.title || (ACT_MAP[a.type] || {}).name || '') + ' · ' + fmt(num(a.dur), 0) + ' ' + $t('min'));
   setTimeout(() => {
     ui.editAct = null;
     const h = typeof resultHref === 'function' ? resultHref({ type: 'act', id: a.id }) : '#training';

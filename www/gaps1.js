@@ -211,7 +211,7 @@ function g1BalanceCard() {
         fmt(Math.round(A)) +
         ' : ' +
         fmt(Math.round(B)) +
-        ' kg · ' +
+        ' ' + $t('kg') + ' · ' +
         $t('Richtwert') +
         ' ' +
         fmt(ref) +

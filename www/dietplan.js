@@ -295,9 +295,9 @@ function dpQtyTxt(pl, k, g) {
   const f = DP_FB[k];
   if (L && L[3] && L[2] >= 50) {
     const n = Math.round(g / L[2]);
-    return n + ' ' + $t('Stk') + ' (' + fmt(g, 0) + ' g)';
+    return n + ' ' + $t('Stk') + ' (' + fmt(g, 0) + ' ' + $t('g') + ')';
   }
-  return fmt(g, 0) + (f && /milch|kefir|drink/.test(k) ? ' ml' : ' g');
+  return fmt(g, 0) + (f && /milch|kefir|drink/.test(k) ? ' ' + $t('ml') : ' ' + $t('g'));
 }
 function dpEat(d, slot) {
   const st = dpState(),
@@ -356,7 +356,7 @@ function dpTipsCard(pl) {
   );
 }
 /* ---------- Oberfläche ---------- */
-const dpMacTxt = t => fmt(t.kcal, 0) + ' ' + $t('kcal') + ' · ' + fmt(t.p, 0) + ' g ' + $t('Protein');
+const dpMacTxt = t => fmt(t.kcal, 0) + ' ' + $t('kcal') + ' · ' + fmt(t.p, 0) + ' ' + $t('g Protein');
 function dpPicker() {
   const st = dpState();
   return (
@@ -407,11 +407,11 @@ function dpMealCard(d, slot) {
     dpMacTxt(sc.tot) +
     ' · ' +
     fmt(sc.tot.c, 0) +
-    ' g ' +
+    ' ' + $t('g') + ' ' +
     $t('KH') +
     ' · ' +
     fmt(sc.tot.f, 0) +
-    ' g ' +
+    ' ' + $t('g') + ' ' +
     $t('Fett') +
     ' · ' +
     r.t +
@@ -482,7 +482,9 @@ function viewDietPlan() {
     esc(meta[2] || '') +
     '</h1><div class="sub">' +
     $t('Ernährungsplan') +
-    '</div></div></div><div class="stack dp-v" data-pl="' +
+    '</div></div><button class="btn sm" style="background:var(--fog);flex:none;align-self:center" data-act="dpPickOpen" type="button">' +
+    $t('Andere Ernährungsform') +
+    '</button></div><div class="stack dp-v" data-pl="' +
     st.pl +
     '"><div class="dp-days">' +
     days
@@ -557,11 +559,11 @@ function dpRecSheet(id, d, slot, ctx) {
       dpMacTxt(sc.tot) +
       ' · ' +
       fmt(sc.tot.c, 0) +
-      ' g ' +
+      ' ' + $t('g') + ' ' +
       $t('KH') +
       ' · ' +
       fmt(sc.tot.f, 0) +
-      ' g ' +
+      ' ' + $t('g') + ' ' +
       $t('Fett') +
       '</div><div class="dp-meta small">' +
       '<span>⏱ ' +

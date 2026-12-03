@@ -120,7 +120,7 @@ function energyCard() {
     head +
     '<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px">' +
     stat($t('Körperfett'), fmt(lo, 0) + '–' + fmt(hi, 0) + ' %', esc($t((BF_METH[b.m] || BF_METH.est)[0])) + ' · ' + fmtDay(b.d)) +
-    stat($t('Fettfreie Masse'), ffm ? fmt(ffm, 1) + ' kg' : '–', $tf('bei {w} kg Trendgewicht', { w: fmt(w, 1) })) +
+    stat($t('Fettfreie Masse'), ffm ? fmt(ffm, 1) + ' ' + $t('kg') : '–', $tf('bei {w} kg Trendgewicht', { w: fmt(w, 1) })) +
     stat($t('Energie mit deinem Ziel'), eaT != null ? fmt(eaT, 0) : '–', $t('kcal pro kg fettfreie Masse'), eaT != null ? eaLvl(eaT) : '') +
     stat(
       $t('Energie gegessen, 7 Tage'),

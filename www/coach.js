@@ -632,7 +632,7 @@ function peHistPrep(p) {
       $t('Zuletzt:') +
       '</span> ' +
       L.map(o => '<b>' + top(o) + '</b>' + (o.d ? ' <span class="muted">' + fmtDay(o.d) + '</span>' : '')).join(' · ') +
-      (L[0].e1 ? ' · e1RM ' + fmt(Math.round(L[0].e1 * 2) / 2) + ' kg' : '') +
+      (L[0].e1 ? ' · e1RM ' + fmt(Math.round(L[0].e1 * 2) / 2) + ' ' + $t('kg') : '') +
       (nx && nx.load ? ' · <span class="t-green">' + $tf('nächstes Mal etwa {w} kg', { w: fmt(nx.load) }) + '</span>' : '') +
       '</div>';
   }

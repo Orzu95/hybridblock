@@ -5,9 +5,10 @@
    Verschwindet, wenn alles erledigt ist oder der Coach sie ausblendet (S.settings.coachOnbHide). */
 function coSteps() {
   if (typeof tplsNeed === 'function') tplsNeed();
-  if (typeof ccOk === 'function' && !ccOk() && typeof ccLoad === 'function' && !CC.loading)
+  /* Review REV-006: nach Fehlversuch frühestens nach 30 s erneut laden, nur bei Erfolg neu rendern */
+  if (typeof ccOk === 'function' && !ccOk() && typeof ccLoad === 'function' && !CC.loading && !(CC.failAt && Date.now() - CC.failAt < 30e3))
     ccLoad().then(() => {
-      if (route.name === 'admin' && !route.arg) render();
+      if (ccOk() && route.name === 'admin' && !route.arg) render();
     });
   const m = typeof ccMine === 'function' ? ccMine() : {};
   const tp = ADMIN.tpls || [];

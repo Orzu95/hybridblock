@@ -151,13 +151,13 @@ function ttPanel(all) {
     esc(s.plan ? $t(s.plan) : $t('noch kein Plan')) +
     (s.week ? ' · ' + $t('Woche ') + esc(s.week) + (s.nw ? '/' + esc(s.nw) : '') : '') +
     '</p>' +
-    kv($t('Gewicht (Trend)'), s.trend != null ? esc(fmt(s.trend, 1)) + ' kg' + (s.rate != null ? ' · ' + esc((s.rate > 0 ? '+' : '') + fmt(s.rate, 2)) + ' kg/' + $t('Wo.') : '') : null) +
+    kv($t('Gewicht (Trend)'), s.trend != null ? esc(fmt(s.trend, 1)) + ' ' + $t('kg') + (s.rate != null ? ' · ' + esc((s.rate > 0 ? '+' : '') + fmt(s.rate, 2)) + ' kg/' + $t('Wo.') : '') : null) +
     kv($t('Bereitschaft'), s.ready != null ? esc(s.ready) : null) +
-    kv($t('Schlaf Ø 7 Tage'), s.sleep7 != null ? esc(Math.floor(s.sleep7 / 60) + ' h ' + String(s.sleep7 % 60).padStart(2, '0')) : null) +
+    kv($t('Schlaf Ø 7 Tage'), s.sleep7 != null ? esc(Math.floor(s.sleep7 / 60) + ' ' + $t('h') + ' ' + String(s.sleep7 % 60).padStart(2, '0')) : null) +
     kv($t('Ruhepuls Ø 7 Tage'), s.rhr7 != null ? esc(s.rhr7) : null) +
     kv($t('Schritte Ø 7 Tage'), s.steps7 != null ? esc(fmt(s.steps7, 0)) : null) +
     kv($t('Kalorien Ø 7 Tage'), s.kcal7 != null ? esc(fmt(s.kcal7, 0)) + (s.kcalT ? ' / ' + esc(fmt(s.kcalT, 0)) : '') : null) +
-    kv($t('Protein Ø 7 Tage'), s.prot7 != null ? esc(s.prot7) + ' g' + (s.protT ? ' / ' + esc(s.protT) + ' g' : '') : null) +
+    kv($t('Protein Ø 7 Tage'), s.prot7 != null ? esc(s.prot7) + ' ' + $t('g') + (s.protT ? ' / ' + esc(s.protT) + ' ' + $t('g') : '') : null) +
     (hab ? '<p class="small muted" style="margin:8px 0 0">' + hab + '</p>' : '') +
     '<div class="row" style="gap:6px;margin-top:12px;flex-wrap:wrap"><a class="btn sm brand" href="#admin/' +
     c.id +

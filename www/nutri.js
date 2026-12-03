@@ -85,7 +85,7 @@ function nrChips(d) {
     esc($t('250 ml dazu')) +
     '">＋</button></div>' +
     '<button class="nr-chip nr-cb" data-act="nrWeight" type="button">⚖ <b class="num">' +
-    (w ? fmt(w, 1) + ' kg' : $t('Gewicht')) +
+    (w ? fmt(w, 1) + ' ' + $t('kg') : $t('Gewicht')) +
     '</b> ✎</button>' +
     (o.complete === false ? '<button class="nr-chip nr-cb t-amber" data-act="nrWeight" type="button">' + $t('Tag unvollständig') + '</button>' : '') +
     '</div>'
@@ -98,7 +98,7 @@ function nrMeal__base(m, es) {
     '<div class="card nr-meal"><div class="nr-mh"><div class="grow"><b>' +
     esc($t(m)) +
     '</b><div class="small muted num">' +
-    (es.length ? fmt(k, 0) + ' kcal · ' + fmt(p, 0) + ' g ' + $t('Protein') : $t('Noch nichts eingetragen')) +
+    (es.length ? fmt(k, 0) + ' ' + $t('kcal') + ' · ' + fmt(p, 0) + ' ' + $t('g') + ' ' + $t('Protein') : $t('Noch nichts eingetragen')) +
     '</div></div>' +
     '<button class="nr-more" data-act="mealMenu" data-meal="' +
     m +
@@ -124,7 +124,7 @@ function nrMeal__base(m, es) {
           fmt(e.kcal, 0) +
           ' kcal<small>' +
           fmt(e.p, 0) +
-          ' g ' +
+          ' ' + $t('g') + ' ' +
           $t('Protein') +
           '</small></div></div>'
       )
@@ -557,7 +557,7 @@ function nhTrends() {
     fmt(v, 0) +
     ' / ' +
     fmt(t, 0) +
-    (lab === 'kcal' ? '' : ' g') +
+    (lab === 'kcal' ? '' : ' ' + $t('g')) +
     '</span></div><div class="meter" style="background:var(--paper);margin-top:4px"><i style="width:' +
     Math.min(100, t ? (v / t) * 100 : 0) +
     '%;background:' +

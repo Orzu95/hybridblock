@@ -40,9 +40,9 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   await ev(() => { S.meta.onboarded = true; S.meta.consent = { v: 1, at: 1 }; Object.assign(S.settings, { sex: 'm', age: 31, height: 180, startWeight: 82, view: 1, spowi: false }); S.plan = makePlan('gk3'); applyPlan(); S.block.startedOn = today(); S.block.startAt = today(); save(); });
   await go('#heute'); await page.waitForTimeout(1500); await ev(() => render()); await page.waitForTimeout(400);
   const de = LANG === 'de';
-  ok(await ev(() => !!EVID && EVID.items.length === 591), 'Wissensbasis geladen');
+  ok(await ev(() => !!EVID && EVID.items.length === 590), 'Wissensbasis geladen');
   const nW = await ev(() => EVID.items.filter(x => x.w).length);
-  if (de) ok(nW === 546, 'alle 546 mit neuer Karte', nW); else ok(nW === 0 || nW === 546, 'RU: alt oder komplett', nW);
+  if (de) ok(nW === 545, 'alle 545 mit neuer Karte', nW); else ok(nW === 0 || nW === 545, 'RU: alt oder komplett', nW);
   await ev(() => document.querySelector('[data-act=homeFact]').click()); await page.waitForTimeout(600);
   ok(await ev(() => !!document.querySelector('#sheet .fct')), 'Fakt des Tages sichtbar (Fenster über die Glühbirne)');
   if (de) {

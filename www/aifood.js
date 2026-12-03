@@ -25,7 +25,7 @@ const AI = { busy: false, items: [], meal: null, mode: 'text', text: '' };
   document.head.appendChild(st);
 })();
 /* Freigabe Pilotphase: Betreiber und seine Athleten (Server prüft das ebenfalls). Für alle: AI_OPEN = true und Secret FOOD_AI_OPEN=1. */
-const AI_OPEN = false;
+const AI_OPEN = true;
 const AI_PILOT = '577b4459-ed8f-42b6-b947-6c42d0ecb677';
 const aiAllowed = () => typeof AUTH !== 'undefined' && AUTH && (AI_OPEN || AUTH.uid === AI_PILOT || (AUTH.profile && AUTH.profile.coach_id === AI_PILOT));
 const aiOk = () => !!(S.settings && S.settings.aiOk);

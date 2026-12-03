@@ -48,9 +48,9 @@ function habAuto(h, d) {
       return H.sleepMin != null ? { ok: H.sleepMin >= (h.n || 7) * 60, txt: fmtMin(H.sleepMin) } : null;
     case 'protein': {
       const g = (currentTargets() || {}).p;
-      if (!(D.entries && D.entries.length) || !g) return { ok: false, f: 0, txt: g ? '0 / ' + fmt(g, 0) + ' g' : '' };
+      if (!(D.entries && D.entries.length) || !g) return { ok: false, f: 0, txt: g ? '0 / ' + fmt(g, 0) + ' ' + $t('g') : '' };
       const p = dayTotals(d).p;
-      return { ok: p >= 0.9 * g, f: p / g, txt: fmt(p, 0) + ' / ' + fmt(g, 0) + ' g' };
+      return { ok: p >= 0.9 * g, f: p / g, txt: fmt(p, 0) + ' / ' + fmt(g, 0) + ' ' + $t('g') };
     }
     case 'log':
       return { ok: !!(D.entries && D.entries.length) && D.complete !== false, txt: '' };

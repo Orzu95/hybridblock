@@ -270,7 +270,7 @@ function spowiProgressCard() {
         (base
           ? swR(
               $t('Ruhepuls-Basis'),
-              base.v + ' bpm',
+              base.v + ' ' + $t('bpm'),
               pill('na', base.auto ? $t('automatisch') : $t('manuell')),
               $t('Dein Normalwert. Liegt der Ruhepuls mehrere Tage 5+ Schläge darüber, ist Erholung angesagt.')
             )
@@ -297,7 +297,7 @@ function spowiProgressCard() {
         .map(l =>
           swR(
             esc(l[0]),
-            fmt(l[1], 0) + ' kg',
+            fmt(l[1], 0) + ' ' + $t('kg'),
             bw ? pill('na', fmt(l[1] / bw, 2) + ' × ' + $t('KG')) : '',
             bw ? $t('Relativ zum Körpergewicht, gut für Vergleiche über die Zeit.') : ''
           )

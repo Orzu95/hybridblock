@@ -391,7 +391,7 @@ function lbView() {
                 (r.age_group || '') +
                 (r.sex ? ' · ' + (r.sex === 'm' ? '♂' : '♀') : '') +
                 '</small></span><span>' +
-                (CH.rel ? (r.e1rm / r.bw).toFixed(2) + ' ×' : Math.round(r.e1rm) + ' kg') +
+                (CH.rel ? (r.e1rm / r.bw).toFixed(2) + ' ×' : Math.round(r.e1rm) + ' ' + $t('kg')) +
                 '</span></div>'
             )
             .join('')

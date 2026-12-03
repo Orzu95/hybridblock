@@ -57,16 +57,16 @@ function pgPlan(w, k, spec, exId) {
   if (rule === 'linear') {
     const ok = last.sets.length >= spec.sets && last.sets.every(x => num(x.r) >= rng.hi);
     const load = ok && lw ? lw + inc : lw;
-    return { load, reps: rng.hi, txt: fmt(load) + ' kg × ' + rng.hi + ' · ' + (ok ? $tf('Letztes Mal alles geschafft, also +{n} kg.', { n: fmt(inc) }) : $t('Letztes Mal nicht alle Wiederholungen, also gleiches Gewicht.')), cls: '', rule };
+    return { load, reps: rng.hi, txt: fmt(load) + ' ' + $t('kg') + ' × ' + rng.hi + ' · ' + (ok ? $tf('Letztes Mal alles geschafft, also +{n} kg.', { n: fmt(inc) }) : $t('Letztes Mal nicht alle Wiederholungen, also gleiches Gewicht.')), cls: '', rule };
   }
   if (rule === 'double' || rule === 'triple') {
     if (allHi) {
       if (rule === 'triple' && (last.n || spec.sets) < spec.sets + 2)
-        return { load: lw, reps: rng.hi, addSet: 1, txt: fmt(lw) + ' kg × ' + rng.hi + ' · ' + $t('Obergrenze in allen Sätzen geschafft: heute einen Satz mehr (+ Satz), Gewicht gleich.'), cls: '', rule };
-      return { load: lw + inc, reps: rng.lo, txt: fmt(lw + inc) + ' kg × ' + rng.lo + ' · ' + $tf('Obergrenze {n} Wdh. in allen Sätzen geschafft: +{i} kg und unten neu anfangen.', { n: rng.hi, i: fmt(inc) }), cls: '', rule };
+        return { load: lw, reps: rng.hi, addSet: 1, txt: fmt(lw) + ' ' + $t('kg') + ' × ' + rng.hi + ' · ' + $t('Obergrenze in allen Sätzen geschafft: heute einen Satz mehr (+ Satz), Gewicht gleich.'), cls: '', rule };
+      return { load: lw + inc, reps: rng.lo, txt: fmt(lw + inc) + ' ' + $t('kg') + ' × ' + rng.lo + ' · ' + $tf('Obergrenze {n} Wdh. in allen Sätzen geschafft: +{i} kg und unten neu anfangen.', { n: rng.hi, i: fmt(inc) }), cls: '', rule };
     }
     const reps = Math.min(rng.hi, Math.max(rng.lo, minR + 1));
-    return { load: lw, reps, txt: fmt(lw) + ' kg × ' + reps + ' · ' + $tf('Gleiches Gewicht, Ziel {n} Wdh. in jedem Satz (bis {h}, dann mehr Gewicht).', { n: reps, h: rng.hi }), cls: '', rule };
+    return { load: lw, reps, txt: fmt(lw) + ' ' + $t('kg') + ' × ' + reps + ' · ' + $tf('Gleiches Gewicht, Ziel {n} Wdh. in jedem Satz (bis {h}, dann mehr Gewicht).', { n: reps, h: rng.hi }), cls: '', rule };
   }
   return null;
 }

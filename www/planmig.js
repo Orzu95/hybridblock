@@ -19,6 +19,16 @@ function planMigrate() {
   }
   ui.week = null;
   save();
+  /* Review REV-005: Server-Plan angleichen und Nutzer informieren */
+  try {
+    pushPlan(AUTH.uid, S.plan)
+      .then(at => {
+        S.meta.planAt = at;
+        save();
+      })
+      .catch(e => logErr('planmig:push', e, 1));
+  } catch (e) {}
+  setTimeout(() => toast($t('Dein bisheriger Plan ist nicht mehr verfügbar und liegt im Archiv. Wähle einen neuen Plan.')), 600);
   return true;
 }
 let PM_DONE = false;

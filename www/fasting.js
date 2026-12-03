@@ -59,7 +59,7 @@ function faState(now) {
   const until = (((st - cur) % 1440) + 1440) % 1440;
   return { inWin, since, until, end: hmTxt(end), start: hmTxt(st), fastH, hour: Math.floor(since / 60) + 1 };
 }
-const fmtHM = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' h';
+const fmtHM = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' ' + $t('h');
 /* Eiweiß mindestens 1,6 g/kg, solange der Timer aktiv ist */
 hbFilter('currentTargets', 'fasting', function (__v) {
   const t = __v;

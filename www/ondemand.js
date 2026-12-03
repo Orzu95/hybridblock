@@ -155,7 +155,7 @@ function viewOnDemand(arg) {
   const sug = (OD.sugT = odSuggest(OD.sug.min, OD.sug.eq));
   const chip = (act, v, cur, l) => '<button class="btn sm ' + (cur ? 'dark' : 'fog') + '" data-act="' + act + '" data-v="' + v + '" type="button">' + l + '</button>';
   const eqChips = Object.entries(OD_EQ()).map(([k, l]) => chip('odSugEq', k, OD.sug.eq === k, l)).join('');
-  const minChips = [10, 20, 30].map(m => chip('odSugMin', m, OD.sug.min === m, m + ' min')).join('');
+  const minChips = [10, 20, 30].map(m => chip('odSugMin', m, OD.sug.min === m, m + ' ' + $t('min'))).join('');
   const own = (S.odSaved || []).filter(odFilterOk);
   return (
     '<div class="stack"><div class="row" style="align-items:center;gap:10px"><a class="btn sm fog" href="#training">‹</a><h1 style="margin:0">' +

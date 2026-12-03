@@ -77,7 +77,7 @@ function gymFinishSheet(a) {
         '<li><b>' +
         esc(LIB[o.ex] ? LIB[o.ex].name : o.ex) +
         ':</b> ' +
-        (o.n.load ? fmt(o.n.load) + ' kg × ' : '') +
+        (o.n.load ? fmt(o.n.load) + ' ' + $t('kg') + ' × ' : '') +
         o.n.reps +
         $t(' Wdh.') +
         (o.n.up ? ' <span class="t-green">↑</span>' : '') +

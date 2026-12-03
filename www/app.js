@@ -176,11 +176,15 @@ const MON = [
   $t('November'),
   $t('Dezember')
 ];
+/* Review REV-018: Datumsformat je Sprache (DE wie gewohnt „Do, 3.12.“, EN „Thu, 3 Dec“, RU „Чт, 3 дек.“) */
+const fmtDM = d => (LANG === 'de' ? d.getDate() + '.' + (d.getMonth() + 1) + '.' : d.toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' }));
 const fmtDay = s => {
   const d = parseISO(s);
-  return WD[d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.';
+  if (LANG === 'de') return WD[d.getDay()] + ', ' + fmtDM(d);
+  const t = d.toLocaleDateString(LOCALE, { weekday: 'short', day: 'numeric', month: 'short' });
+  return t.charAt(0).toUpperCase() + t.slice(1);
 };
-const fmtMin = m => (m == null ? '–' : Math.floor(m / 60) + ':' + pad(Math.round(m % 60)) + (LANG === 'ru' ? ' ч' : ' h'));
+const fmtMin = m => (m == null ? '–' : Math.floor(m / 60) + ':' + pad(Math.round(m % 60)) + (LANG === 'ru' ? ' ч' : ' ' + $t('h')));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast__base(t) {
   const el = $('#toast');
@@ -3497,7 +3501,7 @@ function sleepCard() {
             { key: 'light', label: $t('Leicht'), color: $t('var(--sky)') },
             { key: 'awake', label: $t('Wach'), color: $t('var(--rule-strong)') }
           ],
-          { unit: 'h', dec: 1, ref: sleepNeed() / 60, refLabel: $t('Bedarf ') + fmt(sleepNeed() / 60, 1) + ' h' }
+          { unit: 'h', dec: 1, ref: sleepNeed() / 60, refLabel: $t('Bedarf ') + fmt(sleepNeed() / 60, 1) + ' ' + $t('h') }
         )
       : empty($t('Noch keine Schlafdaten.'))) +
     (has
@@ -3851,7 +3855,7 @@ function lineChart(id, pts, ser, o) {
   const lab = i => {
     if (pts[i].lab) return pts[i].lab;
     const d = pts[i].d;
-    return d ? parseISO(d).getDate() + '.' + (parseISO(d).getMonth() + 1) + '.' : pts[i].wk ? 'W' + pts[i].wk : '';
+    return d ? fmtDM(parseISO(d)) : pts[i].wk ? 'W' + pts[i].wk : '';
   };
   g +=
     '<text class="ax" x="' +
@@ -3989,6 +3993,9 @@ function chartLeave(box) {
 }
 
 /* ======================= EINSTELLUNGEN ======================= */
+/* Wöchentliche Umfänge je nach Geschlecht (Rückmeldung Testerin 03.12.): Frauen messen meist Taille, Hüfte, Oberschenkel, Arm. */
+const MEAS_L = { waist: 'Taillenumfang', hip: 'Hüftumfang', arm: 'Oberarmumfang', thigh: 'Oberschenkelumfang', calf: 'Wadenumfang' };
+const MEAS_F = () => (S.settings.sex === 'w' ? ['waist', 'hip', 'thigh', 'arm', 'vo2'] : ['waist', 'arm', 'thigh', 'calf', 'vo2']);
 function viewMehr__base() {
   const st = S.settings;
   const f = (k, lab, type, extra) =>
@@ -4037,8 +4044,7 @@ function viewMehr__base() {
       '" placeholder="' +
       ph +
       '"></td>';
-    rows +=
-      $t('<tr><td>Woche ') + w + '</td>' + c('waist', $t('cm')) + c('arm', $t('cm')) + c('thigh', $t('cm')) + c('calf', $t('cm')) + c('vo2', '') + '</tr>';
+    rows += '<tr><td>' + $t('Woche') + ' ' + w + '</td>' + MEAS_F().map(k => c(k, k === 'vo2' ? '' : $t('cm'))).join('') + '</tr>';
   }
   const warn = scheduleWarnings();
   const base = rhrBaseline();
@@ -4130,8 +4136,15 @@ function viewMehr__base() {
       '<p class="small muted">Der Start-Bedarf ist nur der Anfangswert. Die App ersetzt ihn Schritt für Schritt durch deinen echten Bedarf. Beim Check-in ändert sich das Ziel höchstens um 300 kcal und fällt nie unter das Minimum.</p></div>'
     ) +
     $t(
-      '<div class="card"><h2>Wöchentliche Messwerte</h2><div class="tbl"><table><thead><tr><th>Woche</th><th>Bauch</th><th>Oberarm</th><th>Oberschenkel</th><th>Wade</th><th>VO₂max</th></tr></thead><tbody>'
+      '<div class="card"><h2>Wöchentliche Messwerte</h2>'
     ) +
+    '<div class="tbl"><table><thead><tr><th>' +
+    $t('Woche') +
+    '</th>' +
+    MEAS_F()
+      .map(k => '<th>' + (k === 'vo2' ? 'VO₂max' : $t(MEAS_L[k])) + '</th>')
+      .join('') +
+    '</tr></thead><tbody>' +
     rows +
     '</tbody></table></div></div>' +
     $t(
@@ -4893,11 +4906,11 @@ document.addEventListener('click', async e => {
           '<p class="muted" style="margin:10px 0 6px">' +
           $t('Die App vergleicht deinen Gewichtstrend mit dem, was du gegessen hast, und schätzt daraus deinen echten Verbrauch. Danach wird dein Kalorienziel für die nächste Woche angepasst (höchstens ±300 kcal pro Woche).') +
           '</p>' +
-          row($t('Gewicht (Trend)'), fmt(c.trend, 1) + ' kg') +
+          row($t('Gewicht (Trend)'), fmt(c.trend, 1) + ' ' + $t('kg')) +
           row($t('Tempo'), (c.rate > 0 ? '+' : '') + fmt(c.rate, 2) + $t(' kg/Woche')) +
-          row($t('Geschätzter Verbrauch'), fmt(c.tdee, 0) + ' kcal') +
-          row($t('Kalorienziel'), fmt(prevT.kcal, 0) + ' → ' + fmt(c.kcal, 0) + ' kcal' + (dk ? ' (' + (dk > 0 ? '+' : '') + dk + ')' : '')) +
-          row($t('Protein / Fett / KH'), c.p + ' / ' + c.f + ' / ' + c.c + ' g') +
+          row($t('Geschätzter Verbrauch'), fmt(c.tdee, 0) + ' ' + $t('kcal')) +
+          row($t('Kalorienziel'), fmt(prevT.kcal, 0) + ' → ' + fmt(c.kcal, 0) + ' ' + $t('kcal') + (dk ? ' (' + (dk > 0 ? '+' : '') + dk + ')' : '')) +
+          row($t('Protein / Fett / KH'), c.p + ' / ' + c.f + ' / ' + c.c + ' ' + $t('g')) +
           '<button class="btn brand block" data-act="closeSheet" type="button" style="margin-top:14px">' +
           $t('Verstanden') +
           '</button>'
@@ -5147,7 +5160,7 @@ document.addEventListener('click', async e => {
       o.water = b.dataset.act === 'waterSet' ? v : Math.max(0, (num(o.water) || 0) + v);
       save();
       render();
-      toast(b.dataset.act === 'waterSet' ? $t('Tagesmenge gesetzt') : '+ ' + v + ' ml');
+      toast(b.dataset.act === 'waterSet' ? $t('Tagesmenge gesetzt') : '+ ' + v + ' ' + $t('ml'));
       break;
     }
     case 'water': {

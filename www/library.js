@@ -878,6 +878,10 @@ function libVisible(p) {
   if (o && typeof ui !== 'undefined' && ui.libNoExcl) return false;
   return !o || (typeof AUTH !== 'undefined' && !!AUTH && o.includes(AUTH.uid));
 }
+/* Zentrale Sperre (Review REV-004): exklusive Vorlagen nur für berechtigte Konten, sonst Ganzkörper 3×. */
+hbWrap('makePlan', 'excl', function (__next, tpl) {
+  return __next.call(this, tpl && LIB_OWNER[tpl] && !libVisible(tpl) ? 'gk3' : tpl);
+});
 function recommendPlans(q) {
   return Object.values(LIBRARY)
     .filter(p => !p.module && libVisible(p))

@@ -698,8 +698,8 @@ body:has(#tabbar a.on[data-r=lernen]) #view>.top:first-child{--hero:url(img/hero
 
 /* Erste Kennzahl als farbige Kachel (Kit: Fitness Metrics), nur in der Ansicht, nicht im Desktop-Breitbild */
 @media (max-width:1199px){
-  #view .stats>.stat:first-child{background:var(--ember);color:var(--on-ember);position:relative;overflow:hidden}
-  #view .stats>.stat:first-child :is(.k,.v,.s,.delta,.v *){color:inherit!important}
+  #view .stats>.stat:first-child:not([style*="background"]){background:var(--ember);color:var(--on-ember);position:relative;overflow:hidden}
+  #view .stats>.stat:first-child:not([style*="background"]) :is(.k,.v,.s,.delta,.v *){color:inherit!important}
   #view .stats>.stat:first-child :is(.k,.s){opacity:.85}
   #view .stats>.stat:first-child .meter{background:rgba(255,255,255,.28)}
   #view .stats>.stat:first-child .meter i{background:#fff}

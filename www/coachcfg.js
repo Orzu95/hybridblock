@@ -45,6 +45,7 @@ async function ccLoad(force) {
     ccStore();
   } catch (e) {
     logErr('coachcfg:load', e, 1);
+    CC.failAt = Date.now();
   }
   CC.loading = false;
 }

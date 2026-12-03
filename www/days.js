@@ -84,7 +84,7 @@ function openDay(d) {
             '</span><span class="grow"><b>' +
             esc(u.title) +
             '</b><br><span class="small muted">' +
-            [u.dur ? fmt(u.dur, 0) + ' min' : '', u.rpe != null ? 'RPE ' + fmt(u.rpe) : '', u.load ? $t('Belastung ') + fmt(u.load, 0) : '']
+            [u.dur ? fmt(u.dur, 0) + ' ' + $t('min') : '', u.rpe != null ? 'RPE ' + fmt(u.rpe) : '', u.load ? $t('Belastung ') + fmt(u.load, 0) : '']
               .filter(Boolean)
               .join(' · ') +
             '</span></span><span class="muted">›</span></a>'
@@ -134,7 +134,7 @@ function heatmapCard() {
   rows.forEach((row, w) => {
     const y = hh + w * (cs + gap);
     const md = parseISO(row[0].d);
-    g += '<text class="ax" x="0" y="' + (y + cs / 2 + 4) + '">' + md.getDate() + '.' + (md.getMonth() + 1) + '.</text>';
+    g += '<text class="ax" x="0" y="' + (y + cs / 2 + 4) + '">' + fmtDM(md) + '</text>';
     row.forEach((c, i) => {
       const x = lw + i * (cs + gap);
       const isT = c.d === end;
@@ -238,7 +238,7 @@ function loadBars(id) {
       '" text-anchor="end">' +
       fmt(v, 0) +
       '</text>';
-  const lab = d => parseISO(d).getDate() + '.' + (parseISO(d).getMonth() + 1) + '.';
+  const lab = d => fmtDM(parseISO(d));
   g +=
     '<text class="ax" x="' +
     L +
@@ -281,7 +281,7 @@ function loadBars(id) {
         '" fill="transparent" style="cursor:pointer"><title>' +
         fmtDay(x.d) +
         ': ' +
-        x.us.map(u => u.title + (u.load ? ' (' + fmt(u.load, 0) + ')' : '')).join(', ') +
+        x.us.map(u => esc(u.title) + (u.load ? ' (' + fmt(u.load, 0) + ')' : '')).join(', ') +
         '</title></rect>';
   });
   return (

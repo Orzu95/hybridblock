@@ -20,16 +20,16 @@ function rpTexts(ctx) {
       const wt = s.watch;
       head = SESS[ctx.k] ? SESS[ctx.k].title : $t('Einheit');
       if (wt && (num(wt.kcal) || num(wt.avgHr)))
-        body = [num(wt.dur) ? fmt(num(wt.dur), 0) + ' min' : '', num(wt.kcal) ? fmt(num(wt.kcal), 0) + ' kcal' : '', num(wt.avgHr) ? '⌀ ' + fmt(num(wt.avgHr), 0) + ' bpm' : '']
+        body = [num(wt.dur) ? fmt(num(wt.dur), 0) + ' ' + $t('min') : '', num(wt.kcal) ? fmt(num(wt.kcal), 0) + ' ' + $t('kcal') : '', num(wt.avgHr) ? '⌀ ' + fmt(num(wt.avgHr), 0) + ' ' + $t('bpm') : '']
           .filter(Boolean)
           .join(' · ') + (body ? '. ' + body : '');
     } else {
       const a = S.activities.find(x => x.id === ctx.id);
       if (!a) return null;
-      head = (a.title || (ACT_MAP[a.type] || {}).name || $t('Aktivität')) + (num(a.dist) ? ' · ' + fmt(num(a.dist), 1) + ' km' : '');
+      head = (a.title || (ACT_MAP[a.type] || {}).name || $t('Aktivität')) + (num(a.dist) ? ' · ' + fmt(num(a.dist), 1) + ' ' + $t('km') : '');
       const z = typeof rfData === 'function' ? rfData(a) : null;
       if (z) body = rfText(z).join(' ');
-      if (!body) body = [num(a.dur) ? fmt(num(a.dur), 0) + ' min' : '', num(a.avgHr) ? '⌀ ' + fmt(num(a.avgHr), 0) + ' bpm' : ''].filter(Boolean).join(' · ');
+      if (!body) body = [num(a.dur) ? fmt(num(a.dur), 0) + ' ' + $t('min') : '', num(a.avgHr) ? '⌀ ' + fmt(num(a.avgHr), 0) + ' ' + $t('bpm') : ''].filter(Boolean).join(' · ');
     }
   } catch (e) {}
   return { title: $t('Dein Bericht zur Einheit') + (head ? ': ' + head : ''), body: body || $t('Tippe hier, um dir die Einheit anzusehen.') };

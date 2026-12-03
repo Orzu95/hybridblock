@@ -9,7 +9,7 @@ h2{font-weight:750;letter-spacing:-.015em}
 /* Pills statt Segment-Leiste */
 .seg{background:transparent!important;padding:0;gap:8px}
 .seg button{background:var(--fog);border-radius:999px;padding:8px 18px}
-.seg button.on,.chip-btn.on{background:var(--ember)!important;color:#fff!important;box-shadow:none!important}
+.seg button.on,.chip-btn.on{background:var(--ember)!important;color:var(--on-ember)!important;box-shadow:none!important}
 .chip-btn{border-radius:999px}
 /* Buttons */
 .btn.brand,.btn.dark,.btn.block{border-radius:999px}

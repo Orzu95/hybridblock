@@ -84,7 +84,7 @@ hbWrap('render', 'coachtabs', function (__next) {
 function viewTermine() {
   if (!isAdmin()) return '<p>' + $t('Nur für Coach-Konten.') + '</p>';
   if (APPT.list == null) apptEnsure(['termine']);
-  if (ADMIN.clients == null && !ADMIN.loading)
+  if (admNeed())
     loadClients().then(() => {
       if (route.name === 'termine') render();
     });
@@ -151,7 +151,7 @@ function viewChats__base() {
     chatsLoad().then(() => {
       if (CHATS_LAST != null && route.name === 'chats') render();
     });
-  if (ADMIN.clients == null && !ADMIN.loading)
+  if (admNeed())
     loadClients().then(() => {
       if (route.name === 'chats') render();
     });
@@ -185,7 +185,7 @@ function viewChats__base() {
           })
           .join('') +
         '</div></div>'
-      : '<p class="muted">' + (ADMIN.clients == null ? $t('Lade …') : $t('Noch keine Athleten im Team.')) + '</p>') +
+      : '<p class="muted">' + (ADMIN.clients == null ? admWait() : $t('Noch keine Athleten im Team.')) + '</p>') +
     '</div>'
   );
 }

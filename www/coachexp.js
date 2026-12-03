@@ -34,7 +34,7 @@ function cxTraining(st) {
     if (!a) return;
     if (a.exercises && a.exercises.length)
       a.exercises.forEach(e => (e.sets || []).forEach((x, i) => x && rows.push([a.date, a.title || a.type, cxExName(e.ex), i + 1, x.w, x.r, x.rpe])));
-    else rows.push([a.date, a.title || a.type, a.dur ? a.dur + ' min' : '', '', '', a.dist ? a.dist + ' km' : '', a.rpe]);
+    else rows.push([a.date, a.title || a.type, a.dur ? a.dur + ' ' + $t('min') : '', '', '', a.dist ? a.dist + ' ' + $t('km') : '', a.rpe]);
   });
   return rows;
 }

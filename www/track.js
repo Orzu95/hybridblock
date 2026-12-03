@@ -859,7 +859,7 @@ function trBar() {
     esc(ACT_MAP[TR.type].name) +
     '</b> · ' +
     fmtClock(movingSec()) +
-    (TR.gps ? ' · ' + fmt(TR.dist / 1000, 2) + ' km' : '') +
+    (TR.gps ? ' · ' + fmt(TR.dist / 1000, 2) + ' ' + $t('km') : '') +
     (hrFresh() ? ' · ♥ ' + HRM.bpm : '') +
     (TR.paused ? $t(' · Pause') : '');
 }
@@ -1145,7 +1145,7 @@ async function trSave__base() {
       dur: String(a.dur),
       avg: avgHr ? String(avgHr) : '',
       max: maxHr ? String(maxHr) : '',
-      perf: a.dist ? fmt(a.dist, 2) + ' km' : '',
+      perf: a.dist ? fmt(a.dist, 2) + ' ' + $t('km') : '',
       rpe: a.rpe
     });
     markStarted(TR.ctx.w, TR.ctx.k);
@@ -1261,7 +1261,7 @@ function splitsCard(a) {
         '</td><td>' +
         fmtClock(l.sec) +
         '</td><td>' +
-        (l.dist > 50 ? fmt(l.dist / 1000, 2) + ' km' : '–') +
+        (l.dist > 50 ? fmt(l.dist / 1000, 2) + ' ' + $t('km') : '–') +
         '</td><td></td></tr>'
     )
     .join('');
@@ -1295,7 +1295,7 @@ function ivsCard__base(a) {
         '</td>' +
         (gd
           ? '<td>' +
-            (x.dist > 30 ? (x.dist >= 1000 ? fmt(x.dist / 1000, 2) + ' km' : x.dist + ' m') : '–') +
+            (x.dist > 30 ? (x.dist >= 1000 ? fmt(x.dist / 1000, 2) + ' ' + $t('km') : x.dist + ' m') : '–') +
             '</td><td>' +
             (x.dist > 30 ? speedTxt(t, x.dist / x.sec) : '–') +
             '</td>'
@@ -1420,7 +1420,7 @@ function trRecover() {
       esc(ACT_MAP[snap.type].name) +
       ' · ' +
       fmtClock(snap.runMs / 1000 + (snap.paused ? 0 : ((snap.savedAt || Date.now()) - snap.resumeAt) / 1000)) +
-      (snap.dist > 20 ? ' · ' + fmt(snap.dist / 1000, 2) + ' km' : '') +
+      (snap.dist > 20 ? ' · ' + fmt(snap.dist / 1000, 2) + ' ' + $t('km') : '') +
       $t('. Die App wurde während der Aufzeichnung geschlossen.</p>') +
       $t(
         '<div class="row" style="margin-top:14px"><button class="btn brand grow" data-act="trRecoverGo" type="button">Fortsetzen</button><button class="btn grow" data-act="trRecoverSave" type="button">Beenden und speichern</button></div><button class="btn block" data-act="trDiscard" type="button" style="margin-top:8px">Verwerfen</button>'

@@ -180,7 +180,7 @@ function rzSheet(type) {
                 esc(fmtDay(a.date)) +
                 ' · ' +
                 fmt(num(a.dist), 1) +
-                ' km · ' +
+                ' ' + $t('km') + ' · ' +
                 fmt(num(a.dur), 0) +
                 ' min</button>'
             )
@@ -549,7 +549,7 @@ hbFilter('trTick', 'runzones', function (__v) {
     if (cur && cur.open) {
       if (cur.km && TR.gps && TR.dist - TR.qDist0 >= cur.km * 1000) trNext();
       const el = document.getElementById('tr-qleft');
-      if (el) el.textContent = fmtClock(movingSec() - (TR.qAt || 0)) + (cur.km && TR.gps ? ' · ' + fmt((TR.dist - TR.qDist0) / 1000, 2) + ' km' : '');
+      if (el) el.textContent = fmtClock(movingSec() - (TR.qAt || 0)) + (cur.km && TR.gps ? ' · ' + fmt((TR.dist - TR.qDist0) / 1000, 2) + ' ' + $t('km') : '');
     }
   } catch (e) {}
   return r;
