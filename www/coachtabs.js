@@ -2,10 +2,10 @@
    Eigenes Training (Training, Essen, Verlauf, Lernen) gibt es nur im Modus „Mein Training“. */
 'use strict';
 const TAB_SVG = {
-  team: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.3.2 3.9 1.7 4.5 4.3"/></svg>',
-  appt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
-  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
-  tpl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>'
+  team: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='8.5' cy='8' r='3'/><path d='M3 19.5v-1.2A4.3 4.3 0 0 1 7.3 14h2.4a4.3 4.3 0 0 1 4.3 4.3v1.2'/><circle cx='16.5' cy='8.5' r='2.5'/><path d='M16.5 14.5h1a3.5 3.5 0 0 1 3.5 3.5v1.5'/></svg>",
+  appt: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='5' width='18' height='16' rx='2'/><line x1='8' y1='3' x2='8' y2='7'/><line x1='16' y1='3' x2='16' y2='7'/><line x1='3' y1='10' x2='21' y2='10'/><line x1='7.5' y1='15.5' x2='13.5' y2='15.5' class='a'/></svg>",
+  chat: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-4.2 3.2A.5.5 0 0 1 3 19.8V6a2 2 0 0 1 2-2z'/><line x1='7.5' y1='9' x2='16.5' y2='9'/><line x1='7.5' y1='12.5' x2='13' y2='12.5'/></svg>",
+  tpl: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4.5' y='3' width='15' height='18' rx='2'/><line x1='8.5' y1='8' x2='15.5' y2='8'/><line x1='8.5' y1='12' x2='15.5' y2='12'/><line x1='8.5' y1='16' x2='12.5' y2='16'/></svg>"
 };
 const coachTabsOn = () =>
   typeof isAdmin === 'function' && isAdmin() && !(typeof VIEW !== 'undefined' && VIEW) && typeof cMode === 'function' && cMode() === 'coach';
