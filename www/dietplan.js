@@ -76,7 +76,7 @@ function dpScale(r, tg) {
     else if (F.kcal > 0) b = cl((tg.kcal - G.kcal - P.kcal * a) / F.kcal);
     /* Low Carb: Beilage nie vergrößern, fehlende Energie kommt über Fett */
     if (r.pl === 'LOW') {
-      c = Math.min(c, 1);
+      c = Math.min(c, tg.kUp ? 1.8 : 1);
       if (F.kcal > 0) b = cl((tg.kcal - G.kcal - P.kcal * a - K.kcal * c) / F.kcal);
     }
   }
@@ -95,7 +95,7 @@ function dpScale(r, tg) {
     const dev = dpSum(z).kcal - tg.kcal;
     if (Math.abs(dev) <= tg.kcal * 0.05) break;
     const cand = z
-      .filter(x => x.ro === 'F' || (x.ro === 'K' && !(r.pl === 'LOW' && dev < 0)))
+      .filter(x => x.ro === 'F' || (x.ro === 'K' && !(r.pl === 'LOW' && dev < 0 && !tg.kUp)))
       .sort((p, q) => (p.ro === q.ro ? q.g - p.g : p.ro === 'K' ? -1 : 1));
     let moved = false;
     for (const x of cand) {
@@ -137,8 +137,16 @@ function dpSlotTarget(pl, d, slot) {
     spp = sl.reduce((a, s) => a + sp[s][1], 0) || 1;
   const kc = (t.kcal * sp[slot][0]) / sk;
   let p = (t.p * sp[slot][1]) / spp;
-  if (slot !== 'SN') p = Math.max(p, pl === 'LOW' ? 30 : 25);
-  return { kcal: kc, p, f: (t.f * sp[slot][0]) / sk };
+  /* ERNPL-106/111/124: pflanzliche Hauptmahlzeiten und Low Carb mindestens 30 g Protein, sonst 25 g */
+  if (slot !== 'SN') p = Math.max(p, pl === 'LOW' || pl === 'VGN' ? 30 : 25);
+  /* ERNPL-121/123/125: Low Carb an harten Trainingstagen – Beilage morgens und mittags vergrößern statt kappen */
+  let kUp = false;
+  if (pl === 'LOW' && (slot === 'FR' || slot === 'MI')) {
+    try {
+      kUp = typeof cbLevel === 'function' && cbLevel(d) >= 3;
+    } catch (e) {}
+  }
+  return { kcal: kc, p, f: (t.f * sp[slot][0]) / sk, kUp };
 }
 /* Zufall mit festem Startwert: gleicher Tag + gleiche Mahlzeit → gleiches Ergebnis */
 function dpRnd(s) {
@@ -307,6 +315,38 @@ function dpUneat(d, slot) {
   save();
 }
 
+/* Hinweise je Ernährungsform aus der Wissensbank (Kategorie EPL) */
+const DP_TIPS = () => ({
+  VGN: [
+    [$t('Vitamin B12 immer ergänzen und den Blutwert einmal im Jahr prüfen lassen.'), 'ERNPL-112'],
+    [$t('Hülsenfrüchte mit Vitamin-C-reichem Gemüse kombinieren, Kaffee und Tee mit etwa einer Stunde Abstand.'), 'ERNPL-109,ERNPL-113'],
+    [$t('Omega-3: täglich Leinsamen, Chia oder Walnüsse; EPA und DHA direkt liefert Algenöl.'), 'ERNPL-114'],
+    [$t('Kreatin (3–5 g am Tag) wirkt bei veganer Ernährung oft besonders gut.'), 'ERNPL-115']
+  ],
+  VEG: [
+    [$t('Eisen: Hülsenfrüchte mit Vitamin-C-reichem Gemüse kombinieren, Kaffee und Tee mit Abstand trinken.'), 'ERNPL-108,ERNPL-109'],
+    [$t('Zink: Käse, Eier, Hafer und Kürbiskerne regelmäßig einbauen; Einweichen und Sauerteig helfen.'), 'ERNPL-110']
+  ],
+  LOW: [[$t('An harten Trainingstagen gibt der Plan dir morgens und mittags mehr Kohlenhydrate.'), 'ERNPL-121,ERNPL-123']],
+  MED: [[$t('Mindestens zweimal Fisch pro Woche, davon einmal fettreicher Fisch.'), 'ERNPL-118']],
+  PREP: [
+    [$t('Gekochten Reis und Nudeln flach verteilt innerhalb von 2 Stunden kühlen, Kühlschrank auf höchstens 4 °C.'), 'ERNPL-133,ERNPL-135'],
+    [$t('Vorgekochtes höchstens 3 Tage lagern, Fisch 2 Tage, und einmal auf mindestens 70 °C im Kern erhitzen.'), 'ERNPL-134']
+  ],
+  FAST: [[$t('TK-Gemüse und TK-Beeren sind meist genauso nährstoffreich wie frische Ware.'), 'ERNPL-143']],
+  BUD: [[$t('Günstigstes Eiweiß: Quark, Eier, Geflügel und Hülsenfrüchte.'), 'ERNPL-127,ERNPL-128']]
+});
+function dpTipsCard(pl) {
+  const L = DP_TIPS()[pl];
+  if (!L) return '';
+  return (
+    '<details class="card dp-tips"><summary><b>' +
+    $t('Gut zu wissen') +
+    '</b></summary>' +
+    L.map(([t, ids]) => '<div class="dp-tip"><span class="grow">' + esc(t) + '</span><button class="lnk small" data-act="evOpen" data-ids="' + ids + '" type="button">' + $t('Studien') + '</button></div>').join('') +
+    '</details>'
+  );
+}
 /* ---------- Oberfläche ---------- */
 const dpMacTxt = t => fmt(t.kcal, 0) + ' ' + $t('kcal') + ' · ' + fmt(t.p, 0) + ' g ' + $t('Protein');
 function dpPicker() {
@@ -463,6 +503,7 @@ function viewDietPlan() {
     dpSlots()
       .map(s => dpMealCard(d, s))
       .join('') +
+    dpTipsCard(st.pl) +
     '<div class="row dp-foot"><button class="btn sm" style="background:var(--fog)" data-act="dpShop" type="button">' +
     $t('Einkaufsliste') +
     '</button><a class="btn sm" style="background:var(--fog)" href="#essen/rezepte">' +
@@ -692,6 +733,7 @@ document.addEventListener('click', e => {
     '.dp-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dp-ok{font-weight:700;color:var(--verdant,#3a9);margin-right:auto}.dp-done{opacity:.75}' +
     '.dp-foot{flex-wrap:wrap;gap:8px}.dp-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;opacity:.75}.dp-h3{font-size:15px;margin:16px 0 6px}' +
     '.dp-ing>*{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--rule)}.dp-ing>* > :first-child{flex:0 0 112px}.dp-shop input{width:20px;height:20px;flex:0 0 20px}.dp-shop .num{flex:0 0 80px!important}' +
+    '.dp-tips summary{cursor:pointer}.dp-tip{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--rule);font-size:14px;line-height:1.4}.dp-tip:first-of-type{margin-top:8px}' +
     '.dp-steps{margin:0;padding-left:20px}.dp-steps li{margin:6px 0;line-height:1.45}' +
     '.dp-inl{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--fog)}.dp-rn2{font-size:14.5px;min-width:0}.dp-rn2 small{display:block;font-size:11px;font-weight:700;opacity:.6;text-transform:uppercase;letter-spacing:.04em}.dp-rn2 b{display:block}.dp-rn2 span{display:block;font-weight:500;font-size:12.5px;opacity:.7}' +
     DP_PL()

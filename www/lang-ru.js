@@ -6430,6 +6430,21 @@ I18N.ru = {
 "Milchprodukte und Eier": "Молочные продукты и яйца",
 "Pflanzliches Eiweiß": "Растительный белок",
 "Brot, Getreide und Beilagen": "Хлеб, крупы и гарниры",
-"Nüsse, Samen und Aufstriche": "Орехи, семена и пасты"
+"Nüsse, Samen und Aufstriche": "Орехи, семена и пасты",
+"Vitamin B12 immer ergänzen und den Blutwert einmal im Jahr prüfen lassen.": "Всегда принимай витамин B12 добавкой и раз в год проверяй его уровень в крови.",
+"Hülsenfrüchte mit Vitamin-C-reichem Gemüse kombinieren, Kaffee und Tee mit etwa einer Stunde Abstand.": "Сочетай бобовые с овощами, богатыми витамином C; кофе и чай – примерно через час.",
+"Omega-3: täglich Leinsamen, Chia oder Walnüsse; EPA und DHA direkt liefert Algenöl.": "Омега-3: каждый день льняное семя, чиа или грецкие орехи; EPA и DHA напрямую даёт масло водорослей.",
+"Kreatin (3–5 g am Tag) wirkt bei veganer Ernährung oft besonders gut.": "Креатин (3–5 г в день) при веганском питании часто работает особенно хорошо.",
+"Eisen: Hülsenfrüchte mit Vitamin-C-reichem Gemüse kombinieren, Kaffee und Tee mit Abstand trinken.": "Железо: сочетай бобовые с овощами, богатыми витамином C, кофе и чай пей отдельно.",
+"Zink: Käse, Eier, Hafer und Kürbiskerne regelmäßig einbauen; Einweichen und Sauerteig helfen.": "Цинк: регулярно включай сыр, яйца, овсянку и тыквенные семечки; помогают замачивание и закваска.",
+"An harten Trainingstagen gibt der Plan dir morgens und mittags mehr Kohlenhydrate.": "В тяжёлые тренировочные дни план даёт тебе больше углеводов на завтрак и обед.",
+"Mindestens zweimal Fisch pro Woche, davon einmal fettreicher Fisch.": "Рыба минимум два раза в неделю, из них один раз жирная.",
+"Gekochten Reis und Nudeln flach verteilt innerhalb von 2 Stunden kühlen, Kühlschrank auf höchstens 4 °C.": "Раскладывай варёный рис и макароны тонким слоем и охлаждай в течение 2 часов; холодильник – не выше 4 °C.",
+"Vorgekochtes höchstens 3 Tage lagern, Fisch 2 Tage, und einmal auf mindestens 70 °C im Kern erhitzen.": "Храни заготовки не больше 3 дней, рыбу – 2 дня, и разогревай один раз минимум до 70 °C в центре.",
+"TK-Gemüse und TK-Beeren sind meist genauso nährstoffreich wie frische Ware.": "Замороженные овощи и ягоды обычно так же питательны, как свежие.",
+"Günstigstes Eiweiß: Quark, Eier, Geflügel und Hülsenfrüchte.": "Самый дешёвый белок: творог, яйца, птица и бобовые.",
+"Gut zu wissen": "Полезно знать",
+"Studien": "Исследования",
+"Ernährungspläne & Rezepte": "Планы питания и рецепты"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

@@ -107,6 +107,16 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(await ev(() => S.shop.own.length === 1 && Object.values(S.shop.it).some(o => o.ck)), 'Eigener Eintrag und Abhaken gespeichert');
   ok(await ev(() => { const h = shHtmlDoc(); return h.startsWith('<!DOCTYPE html>') && h.includes('type="checkbox"') && h.includes('Küchenrolle'); }), 'HTML-Datei zum Abhaken');
   await page.screenshot({ path: '/tmp/sh-' + LANG + '.png', fullPage: true });
+  /* Wissensbank EPL (hb-v163) */
+  await ev(() => dpStart('VGN')); await go('#essen/plan'); await page.waitForTimeout(300);
+  ok(await ev(() => document.querySelectorAll('.dp-tips .dp-tip').length === 4), 'Vegan-Hinweise sichtbar');
+  await ev(() => document.querySelector('.dp-tips').open = true);
+  await page.click('.dp-tips [data-act="evOpen"]'); await page.waitForTimeout(1200);
+  ok(await ev(() => !document.getElementById('sheet').hidden && /B12/.test(document.getElementById('sheetCard').textContent)), 'Studien-Fenster zu B12 öffnet');
+  ok(await ev(() => { const xs = EVID.items.filter(x => x.c === 'EPL'); return xs.length === 45 && xs.every(x => x.sl && x.sl.h && x.sl.q && x.sl.q.w.length === 3); }), '45 EPL-Einträge mit Lernkarten');
+  if (LANG === 'ru') ok(await ev(() => /[а-я]/i.test(EVID.by['ERNPL-112'].sl.h) && /[а-я]/i.test(EVID.cats.EPL)), 'EPL auf Russisch');
+  ok(await ev(() => dpSlotTarget('VGN', today(), 'MI').p >= 30), 'Vegan: mind. 30 g Protein je Hauptmahlzeit');
+  await page.screenshot({ path: '/tmp/dp-tips-' + LANG + '.png' });
   ok(!errs.length, 'keine JS-Fehler', errs);
   console.log(fails.length ? 'FEHLER (' + fails.length + '/' + steps + '):\n- ' + fails.join('\n- ') : 'OK ' + steps + ' Prüfungen');
   await browser.close(); server.close();

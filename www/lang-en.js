@@ -6430,6 +6430,21 @@ I18N.en = {
 "Milchprodukte und Eier": "Dairy and eggs",
 "Pflanzliches Eiweiß": "Plant protein",
 "Brot, Getreide und Beilagen": "Bread, grains and sides",
-"Nüsse, Samen und Aufstriche": "Nuts, seeds and spreads"
+"Nüsse, Samen und Aufstriche": "Nuts, seeds and spreads",
+"Vitamin B12 immer ergänzen und den Blutwert einmal im Jahr prüfen lassen.": "Always supplement vitamin B12 and get your blood level checked once a year.",
+"Hülsenfrüchte mit Vitamin-C-reichem Gemüse kombinieren, Kaffee und Tee mit etwa einer Stunde Abstand.": "Pair legumes with vitamin C–rich vegetables; keep coffee and tea about an hour apart.",
+"Omega-3: täglich Leinsamen, Chia oder Walnüsse; EPA und DHA direkt liefert Algenöl.": "Omega-3: flaxseed, chia or walnuts daily; algae oil provides EPA and DHA directly.",
+"Kreatin (3–5 g am Tag) wirkt bei veganer Ernährung oft besonders gut.": "Creatine (3–5 g a day) often works especially well on a vegan diet.",
+"Eisen: Hülsenfrüchte mit Vitamin-C-reichem Gemüse kombinieren, Kaffee und Tee mit Abstand trinken.": "Iron: pair legumes with vitamin C–rich vegetables, drink coffee and tea at a different time.",
+"Zink: Käse, Eier, Hafer und Kürbiskerne regelmäßig einbauen; Einweichen und Sauerteig helfen.": "Zinc: include cheese, eggs, oats and pumpkin seeds regularly; soaking and sourdough help.",
+"An harten Trainingstagen gibt der Plan dir morgens und mittags mehr Kohlenhydrate.": "On hard training days the plan gives you more carbs at breakfast and lunch.",
+"Mindestens zweimal Fisch pro Woche, davon einmal fettreicher Fisch.": "Fish at least twice a week, including oily fish once.",
+"Gekochten Reis und Nudeln flach verteilt innerhalb von 2 Stunden kühlen, Kühlschrank auf höchstens 4 °C.": "Spread cooked rice and pasta out flat and chill within 2 hours; fridge at 4 °C max.",
+"Vorgekochtes höchstens 3 Tage lagern, Fisch 2 Tage, und einmal auf mindestens 70 °C im Kern erhitzen.": "Store pre-cooked food for 3 days max, fish 2 days, and reheat once to at least 70 °C at the core.",
+"TK-Gemüse und TK-Beeren sind meist genauso nährstoffreich wie frische Ware.": "Frozen vegetables and berries are usually just as nutritious as fresh.",
+"Günstigstes Eiweiß: Quark, Eier, Geflügel und Hülsenfrüchte.": "Cheapest protein: quark, eggs, poultry and legumes.",
+"Gut zu wissen": "Good to know",
+"Studien": "Studies",
+"Ernährungspläne & Rezepte": "Meal plans & recipes"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });
