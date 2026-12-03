@@ -6460,6 +6460,27 @@ I18N.en = {
 "„Erste Schritte“ wieder anzeigen": "Show “First steps” again",
 "Eiweiß-Snack vor dem Schlafen": "Protein snack before bed",
 "Der Snack wird zur Spätmahlzeit mit 30–40 g langsamem Protein (Quark, Skyr, Hüttenkäse).": "The snack becomes a late meal with 30–40 g of slow protein (quark, skyr, cottage cheese).",
-"Vor dem Schlafen": "Before bed"
+"Vor dem Schlafen": "Before bed",
+"Kraft, Intervalle und lockere Ausdauer in einer Woche.": "Strength, intervals and easy cardio in one week.",
+"Drei Ganzkörper-Einheiten für den Einstieg ins Krafttraining.": "Three full-body sessions to get started with strength training.",
+"Fett verlieren und dabei Muskeln und Kraft halten.": "Lose fat while keeping your muscle and strength.",
+"Fit werden nur mit dem eigenen Körpergewicht – überall.": "Get fit with just your bodyweight – anywhere.",
+"In 9 Wochen vom Gehen zu 30 Minuten Laufen.": "From walking to 30 minutes of running in 9 weeks.",
+"Mehr Ausdauer mit norwegischen 4×4-Intervallen.": "Build endurance with Norwegian 4×4 intervals.",
+"Mehr Kraft und Form für Beine und Po, viermal pro Woche.": "More strength and shape for legs and glutes, four times a week.",
+"Zehn Wochen bis zur neuen Bestleistung in der Kniebeuge.": "Ten weeks to a new squat PR.",
+"Masse und Kraft mit Ober- und Unterkörper-Tagen in Wellen.": "Size and strength with upper and lower days in waves.",
+"Mehr Kraft in den vier Grundübungen, Welle für Welle.": "More strength in the four big lifts, wave by wave.",
+"Masse und Grundkraft mit schweren Sätzen und 5 × 10.": "Size and base strength with heavy sets and 5 × 10.",
+"Stärker und größer: drei Krafttage plus drei Muskeltage.": "Stronger and bigger: three strength days plus three muscle days.",
+"Schneller und explosiver mit Sprints, Sprüngen und Kniebeugen.": "Faster and more explosive with sprints, jumps and squats.",
+"Stark werden in 45 Minuten mit zwei Grundübungen pro Einheit.": "Get strong in 45 minutes with two big lifts per session.",
+"Muskelaufbau mit langsamen Tempo-Sätzen plus Kondition.": "Muscle growth with slow tempo sets plus conditioning.",
+"Fett verlieren, Muskeln halten, fitter werden – an sechs Tagen.": "Lose fat, keep muscle, get fitter – six days a week.",
+"Vom Einstieg bis zum ersten Langdistanz-Triathlon.": "From the start to your first long-distance triathlon.",
+"Zusatzmodul für kräftige Unterarme und festen Griff.": "Add-on module for strong forearms and a firm grip.",
+"Wo": "wk",
+"× pro Woche": "× a week",
+"Plan ansehen": "View plan"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

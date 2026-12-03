@@ -6460,6 +6460,27 @@ I18N.ru = {
 "„Erste Schritte“ wieder anzeigen": "Снова показать «Первые шаги»",
 "Eiweiß-Snack vor dem Schlafen": "Белковый перекус перед сном",
 "Der Snack wird zur Spätmahlzeit mit 30–40 g langsamem Protein (Quark, Skyr, Hüttenkäse).": "Перекус становится поздним приёмом пищи с 30–40 г медленного белка (творог, скир, зернёный творог).",
-"Vor dem Schlafen": "Перед сном"
+"Vor dem Schlafen": "Перед сном",
+"Kraft, Intervalle und lockere Ausdauer in einer Woche.": "Сила, интервалы и лёгкая выносливость в одной неделе.",
+"Drei Ganzkörper-Einheiten für den Einstieg ins Krafttraining.": "Три тренировки на всё тело для старта в силовом тренинге.",
+"Fett verlieren und dabei Muskeln und Kraft halten.": "Сбрось жир и сохрани мышцы и силу.",
+"Fit werden nur mit dem eigenen Körpergewicht – überall.": "Приведи себя в форму только с собственным весом – где угодно.",
+"In 9 Wochen vom Gehen zu 30 Minuten Laufen.": "От ходьбы до 30 минут бега за 9 недель.",
+"Mehr Ausdauer mit norwegischen 4×4-Intervallen.": "Больше выносливости с норвежскими интервалами 4×4.",
+"Mehr Kraft und Form für Beine und Po, viermal pro Woche.": "Больше силы и формы для ног и ягодиц, четыре раза в неделю.",
+"Zehn Wochen bis zur neuen Bestleistung in der Kniebeuge.": "Десять недель до нового PR в приседе.",
+"Masse und Kraft mit Ober- und Unterkörper-Tagen in Wellen.": "Масса и сила с днями на верх и низ тела волнами.",
+"Mehr Kraft in den vier Grundübungen, Welle für Welle.": "Больше силы в четырёх базовых упражнениях, волна за волной.",
+"Masse und Grundkraft mit schweren Sätzen und 5 × 10.": "Масса и базовая сила с тяжёлыми подходами и 5 × 10.",
+"Stärker und größer: drei Krafttage plus drei Muskeltage.": "Сильнее и больше: три силовых дня плюс три дня на мышцы.",
+"Schneller und explosiver mit Sprints, Sprüngen und Kniebeugen.": "Быстрее и взрывнее со спринтами, прыжками и приседами.",
+"Stark werden in 45 Minuten mit zwei Grundübungen pro Einheit.": "Стань сильнее за 45 минут с двумя базовыми упражнениями за тренировку.",
+"Muskelaufbau mit langsamen Tempo-Sätzen plus Kondition.": "Рост мышц с медленным темпом плюс кондиции.",
+"Fett verlieren, Muskeln halten, fitter werden – an sechs Tagen.": "Сбрось жир, сохрани мышцы, стань выносливее – шесть дней в неделю.",
+"Vom Einstieg bis zum ersten Langdistanz-Triathlon.": "От старта до первого триатлона на длинную дистанцию.",
+"Zusatzmodul für kräftige Unterarme und festen Griff.": "Дополнительный модуль для сильных предплечий и крепкого хвата.",
+"Wo": "нед",
+"× pro Woche": "× в неделю",
+"Plan ansehen": "Открыть план"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

@@ -72,7 +72,7 @@ const C = '11111111-1111-1111-1111-111111111111';
   await page.selectOption('#q-days', '4'); await page.dispatchEvent('#q-days', 'input');
   await ev(() => document.querySelector('[data-act="goalsSave"]').click()); await page.waitForTimeout(300);
   ok(await ev(() => S.settings.q.goal === 'strength' && S.settings.q.days === '5'), 'eigene Angaben des Coaches unverändert');
-  ok((await ev(() => document.querySelectorAll('.libcard').length)) > 0 && (await ev(() => /Ben/.test(document.querySelector('.section-h h2').textContent))), 'Empfehlung „Für Ben empfohlen“');
+  ok((await ev(() => document.querySelectorAll('.libcard, .pc-tile').length)) > 0 && (await ev(() => /Ben/.test(document.querySelector('.section-h h2').textContent))), 'Empfehlung „Für Ben empfohlen“');
   /* Athlet mit Angaben: Empfehlung aus seinen Daten */
   await ev(A => { ui.libFor = A; }, A);
   await go('#training'); await go('#library'); await page.waitForTimeout(500);
@@ -87,7 +87,7 @@ const C = '11111111-1111-1111-1111-111111111111';
   /* eigener Modus unverändert */
   await ev(() => { ui.libFor = null; });
   await go('#training'); await go('#library'); await page.waitForTimeout(300);
-  ok(await ev(() => /Für dich empfohlen|Recommended for you|Рекомендуем/.test(document.getElementById('view').textContent) || document.querySelectorAll('.libcard').length > 0), 'eigene Empfehlung weiter da');
+  ok(await ev(() => /Für dich empfohlen|Recommended for you|Рекомендуем/.test(document.getElementById('view').textContent) || document.querySelectorAll('.libcard, .pc-tile').length > 0), 'eigene Empfehlung weiter da');
   ok(!errs.length, 'keine JS-Fehler', errs);
   await browser.close();
   server.close();
