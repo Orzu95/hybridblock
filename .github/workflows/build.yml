@@ -23,6 +23,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
       - name: Android-SDK prüfen
         run: echo "::notice::ANDROID_HOME=${ANDROID_HOME:-fehlt}"
       - name: Build-Nummer eintragen
@@ -77,7 +78,13 @@ jobs:
         run: |
           chmod +x gradlew
           set -o pipefail
-          if ! ./gradlew assembleRelease --no-daemon --console=plain 2>&1 | tee gradle.log; then
+          ok=0
+          for i in 1 2 3; do
+            if ./gradlew assembleRelease --no-daemon --console=plain 2>&1 | tee gradle.log; then ok=1; break; fi
+            grep -q " 429 " gradle.log || break
+            echo "::warning::Maven Central drosselt (429), neuer Versuch $((i+1)) in 90 s"; sleep 90
+          done
+          if [ "$ok" != 1 ]; then
             msg=$(grep -E "error|Error|What went wrong|FAILURE|> |e: " gradle.log | tail -40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
             echo "::error title=Gradle::${msg}"
             exit 1
