@@ -64,7 +64,7 @@ hbFilter('spCard', 'libreview', function (__v, sp) {
   const tags = [
     m.level && SP_LEVEL[m.level] ? $t(SP_LEVEL[m.level]) : '',
     m.place && SP_PLACE[m.place] ? $t(SP_PLACE[m.place]) : '',
-    sp.copy_lock ? '🔒 ' + $t('Kopierschutz') : ''
+    sp.copy_lock ? hbIco('lock', 14) + ' ' + $t('Kopierschutz') : ''
   ]
     .filter(Boolean)
     .map(t => '<span class="tag">' + esc(t) + '</span>')
@@ -159,7 +159,7 @@ hbFilter('viewSharedPlan', 'libreview', function (__v, id) {
       '</button></div></div>';
   if (b.copy_lock && !own) {
     h = h.replace(/<button[^>]*data-act="libEdit"[^>]*>[\s\S]*?<\/button>/g, '');
-    top += note('sky', '🔒 ' + $t('Kopierschutz: Du kannst den Plan nutzen, aber in der App nicht bearbeiten, speichern oder weitergeben.'));
+    top += note('sky', hbIco('lock', 16) + ' ' + $t('Kopierschutz: Du kannst den Plan nutzen, aber in der App nicht bearbeiten, speichern oder weitergeben.'));
   }
   const m = '<div class="stack" style="margin-bottom:12px">';
   return top ? h.replace(m, m + top) : h;
@@ -231,7 +231,7 @@ function viewCodePlan(c) {
     pageTop(esc(b.name), '', esc((m.by || '') + (m.by ? ' · ' : '') + (m.coach ? $t('Coach') : $t('Athlet')))) +
     '<div class="stack" style="margin-bottom:12px">' +
     note('sky', esc($tf('Geteilter Plan (Code {c}).', { c }))) +
-    (b.copy_lock ? note('sky', '🔒 ' + $t('Kopierschutz: Du kannst den Plan nutzen, aber in der App nicht bearbeiten, speichern oder weitergeben.')) : '') +
+    (b.copy_lock ? note('sky', hbIco('lock', 16) + ' ' + $t('Kopierschutz: Du kannst den Plan nutzen, aber in der App nicht bearbeiten, speichern oder weitergeben.')) : '') +
     '<div class="card"><p style="margin:0">' +
     esc(b.descr || $t('Ohne Beschreibung.')) +
     '</p></div></div>' +

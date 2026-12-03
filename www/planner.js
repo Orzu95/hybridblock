@@ -874,7 +874,7 @@ function goalsFields(q, sex) {
     k +
     '">' +
     '<option value="">–</option>' +
-    opts.map(o => '<option value="' + o[0] + '"' + (String(q[k] ?? '') === String(o[0]) ? $t(' selected') : '') + '>' + esc(o[1]) + '</option>').join('') +
+    opts.map(o => '<option value="' + o[0] + '"' + (String(q[k] ?? '') === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') +
     '</select></div>';
   return (
     '<div class="fields">' +
@@ -1282,7 +1282,7 @@ function finSheet__base(w, k, fresh) {
     .join('');
   const prH = st.prs.length
     ? $t('<div class="fin-pr"><div class="lbl">Neue PRs</div>') +
-      st.prs.map(p => '<div class="row"><span class="grow">🏆 ' + esc(p.name) + '</span><b>' + fmt(p.v, 0) + $t(' kg e1RM') + '</b></div>').join('') +
+      st.prs.map(p => '<div class="row"><span class="grow">' + hbIco('trophy', 16) + ' ' + esc(p.name) + '</span><b>' + fmt(p.v, 0) + $t(' kg e1RM') + '</b></div>').join('') +
       '</div>'
     : '';
   const wk =

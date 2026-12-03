@@ -602,7 +602,7 @@ function dpRecSheet(id, d, slot, ctx) {
       ' ' + $t('g') + ' ' +
       $t('Fett') +
       '</div><div class="dp-meta small">' +
-      '<span>⏱ ' +
+      '<span>' + hbIco('timer', 14) + ' ' +
       r.t +
       ' min</span><span>' +
       '€'.repeat(r.k) +

@@ -640,16 +640,16 @@ function viewStart__base(arg) {
       '<div class="card"><div class="fields">' +
       f('name', $t('Vorname'), 'text', '', ' style="width:100%" autocomplete="given-name"') +
       $t('<div class="field"><label for="ob-sex">Geschlecht</label><select id="ob-sex" data-ob="sex"><option value="m"') +
-      (d.sex !== 'w' ? $t(' selected') : '') +
+      (d.sex !== 'w' ? ' selected' : '') +
       $t('>männlich</option><option value="w"') +
-      (d.sex === 'w' ? $t(' selected') : '') +
+      (d.sex === 'w' ? ' selected' : '') +
       $t('>weiblich</option></select></div>') +
       f('age', $t('Alter'), '', $t('Jahre')) +
       f('height', $t('Größe (cm)'), '', $t('cm')) +
       f('weight', $t('Gewicht (kg)'), '', $t('kg')) +
       f('target', $t('Zielgewicht (kg)'), '', $t('kg')) +
       $t('<div class="field" style="flex:1 1 100%"><label for="ob-act">Alltag (ohne Training)</label><select id="ob-act" data-ob="act">') +
-      ACT_LEVELS.map(a => '<option value="' + a[0] + '"' + (String(d.act || '1.45') === a[0] ? $t(' selected') : '') + '>' + a[1] + '</option>').join('') +
+      ACT_LEVELS.map(a => '<option value="' + a[0] + '"' + (String(d.act || '1.45') === a[0] ? ' selected' : '') + '>' + a[1] + '</option>').join('') +
       '</select></div>' +
       f('rhr', $t('Ruhepuls (optional)'), '', $t('bpm')) +
       f('vo2', $t('VO₂max (optional)'), '', '') +
@@ -669,7 +669,7 @@ function viewStart__base(arg) {
       k +
       $t('"><option value="">ohne festen Tag</option>') +
       [1, 2, 3, 4, 5, 6, 0]
-        .map(x => '<option value="' + x + '"' + (String(S.settings.dayMap[k]) === String(x) ? $t(' selected') : '') + '>' + WD_LONG[x] + '</option>')
+        .map(x => '<option value="' + x + '"' + (String(S.settings.dayMap[k]) === String(x) ? ' selected' : '') + '>' + WD_LONG[x] + '</option>')
         .join('') +
       '</select></div>';
     body =
@@ -685,9 +685,9 @@ function viewStart__base(arg) {
       '<div class="card"><div class="fields">' +
       ORDER.map(sel).join('') +
       $t('</div><div class="field" style="margin-top:14px"><label for="od-mode">Modus</label><select id="od-mode" data-od="mode"><option value="days"') +
-      (S.settings.mode !== 'rotation' ? $t(' selected') : '') +
+      (S.settings.mode !== 'rotation' ? ' selected' : '') +
       $t('>Feste Wochentage</option><option value="rotation"') +
-      (S.settings.mode === 'rotation' ? $t(' selected') : '') +
+      (S.settings.mode === 'rotation' ? ' selected' : '') +
       $t('>Der Reihe nach, egal welcher Tag</option></select></div>') +
       $t('<button class="btn brand block" style="margin-top:16px" data-act="onbGo" data-v="summary" type="button">Weiter</button></div>');
   } else if (ONB.step === 'summary') {
@@ -888,7 +888,7 @@ function painFields(r, v) {
     '" data-pf="' +
     f +
     '"><option value="">–</option>' +
-    opts.map(o => '<option value="' + o[0] + '"' + (v[f] === o[0] ? $t(' selected') : '') + '>' + o[1] + '</option>').join('') +
+    opts.map(o => '<option value="' + o[0] + '"' + (v[f] === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
     '</select></div>';
   const txt = (f, lab, ph) =>
     '<div class="field" style="flex:1 1 100%"><label>' +
@@ -1497,7 +1497,7 @@ function viewPlan__base(arg) {
             '" style="width:' +
             w +
             'px" aria-label="' +
-            f +
+            esc($t({ sets: 'Sätze', reps: 'Wiederholungen', rpe: 'RPE', rest: 'Pause' }[f] || f)) +
             '">';
           return (
             (it.ss && it.ss.pos === 1 && typeof ssHeadHTML === 'function' ? ssHeadHTML(it.ss) : '') +
@@ -1552,7 +1552,7 @@ function viewPlan__base(arg) {
             '" data-slot="' +
             it.slot +
             '"' +
-            (it.type === 'main' ? $t(' checked') : '') +
+            (it.type === 'main' ? ' checked' : '') +
             $t('> Haupt</label></div>') +
             '<input class="pe-note" type="text" data-pe="note" data-si="' +
             i +
@@ -1651,7 +1651,7 @@ function viewPlan__base(arg) {
       .map(k => '<option value="' + k + '"' + (p.tpl === k ? ' selected' : '') + '>' + esc($t(PLAN_TPL[k].name)) + '</option>')
       .join('') +
     '<option value="gen"' +
-    (p.tpl === 'gen' ? $t(' selected') : '') +
+    (p.tpl === 'gen' ? ' selected' : '') +
     $t('>Aus Angaben erstellen</option></select>') +
     (PE.confirm === 'tpl'
       ? $t(
@@ -1677,7 +1677,7 @@ function viewPlan__base(arg) {
       '<div class="row"><button class="btn fog" data-act="peAddSess" data-v="gym" type="button">+ Kraft-Einheit</button><button class="btn fog" data-act="peAddSess" data-v="hiit" type="button">+ HIIT</button><button class="btn fog" data-act="peAddSess" data-v="z2" type="button">+ Z2</button></div>'
     ) +
     '<div class="card"><label class="row" style="gap:10px"><input type="checkbox" data-pep="targetsOn"' +
-    (tgOn ? $t(' checked') : '') +
+    (tgOn ? ' checked' : '') +
     $t(
       '> <h2 style="margin:0">Ernährungsziele vorgeben</h2></label><p class="small muted">Leer gelassene Felder bleiben beim Athleten wie sie sind. Die adaptive Anpassung beim wöchentlichen Check-in läuft danach weiter.</p>'
     ) +

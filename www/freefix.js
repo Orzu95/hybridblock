@@ -113,7 +113,7 @@ noPlanCard = function () {
   const h = __ff_npc.apply(this, arguments);
   if (S.plan.waiting || h.indexOf('data-act="gymFree"') >= 0) return h;
   const i = h.indexOf('<div class="row" style="margin-top:12px">');
-  const btn = '<button class="btn brand block" data-act="gymFree" type="button" style="margin-top:12px">🏋️ ' + $t('Krafttraining starten') + '</button>';
+  const btn = '<button class="btn brand block" data-act="gymFree" type="button" style="margin-top:12px">' + hbIco('training', 18) + ' ' + $t('Krafttraining starten') + '</button>';
   return i < 0 ? h + btn : h.slice(0, i) + btn + h.slice(i);
 };
 

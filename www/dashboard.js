@@ -267,7 +267,7 @@ hbWrap('viewAdmin', 'dashboard', function (__next, arg) {
         ) +
         '<div class="row" style="gap:8px"><span class="small muted">' +
         $t('Sortieren:') +
-        '</span><select data-act="dashSort" style="flex:1">' +
+        '</span><select data-act="dashSort" style="flex:1" aria-label="' + $t('Sortierung') + '">' +
         [
           ['urg', 'Dringlichkeit'],
           ['last', 'Letzte Aktivität'],
@@ -341,7 +341,7 @@ hbFilter('viewClient', 'dashboard', function (__v, uid) {
   const sel =
     '<div class="card"><div class="row" style="gap:10px"><b class="grow">' +
     $t('Betreuung') +
-    '</b><select data-act="athMode" data-uid="' +
+    '</b><select data-act="athMode" aria-label="' + $t('Modus') + '" data-uid="' +
     uid +
     '"><option value="">–</option>' +
     Object.keys(ATH_MODE)

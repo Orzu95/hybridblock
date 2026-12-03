@@ -107,6 +107,7 @@ function evOverlay(j, o) {
 }
 function loadEvid() {
   if (EVID) return Promise.resolve(EVID);
+  if (EVID_ERR && Date.now() - EVID_ERR < 30e3) return Promise.reject(new Error('evid'));
   if (!EVID_LOADING) {
     const ov =
       LANG !== 'de'
@@ -124,11 +125,26 @@ function loadEvid() {
       })
       .catch(e => {
         EVID_LOADING = null;
+        EVID_ERR = Date.now();
+        if (typeof render === 'function') setTimeout(render, 0);
         throw e;
       });
   }
   return EVID_LOADING;
 }
+/* Review REV-042: Ladefehler sichtbar machen, nicht endlos neu versuchen, „Erneut versuchen“ anbieten */
+let EVID_ERR = 0;
+const evWait = () =>
+  EVID_ERR && !EVID_LOADING
+    ? '<p class="muted">' + $t('Die Wissensdaten konnten nicht geladen werden. Prüfe deine Verbindung.') + '</p><button class="btn sm" data-act="evRetry" type="button">' + $t('Erneut versuchen') + '</button>'
+    : '<p class="muted">' + $t('Lade …') + '</p>';
+document.addEventListener('click', ev => {
+  const b = ev.target.closest && ev.target.closest('[data-act=evRetry]');
+  if (!b) return;
+  EVID_ERR = 0;
+  loadEvid().then(() => render(), () => {});
+  render();
+});
 const evCat = c => (EVID && EVID.cats[c] ? $t(EVID.cats[c]) : c);
 const evG = g => '<span class="evg g' + g + '" title="' + esc($t(EV_GRADE[g] || '')) + '">' + g + '</span>';
 /* Knopf, der einen oder mehrere Einträge öffnet; funktioniert auch, bevor die Daten geladen sind */
@@ -181,7 +197,7 @@ function evMatch(x, q) {
     .every(w => s.includes(w));
 }
 function evList(q, cat, g) {
-  if (!EVID) return '<p class="muted">' + $t('Lade …') + '</p>';
+  if (!EVID) return evWait();
   let it = EVID.items;
   if (cat) it = it.filter(x => x.c === cat);
   if (g) it = it.filter(x => x.e === g);
@@ -227,7 +243,7 @@ function viewWissen__base(arg) {
     $t('Evidenzgrad: A = Meta-Analysen, B = einzelne Studien, C = schwache Daten, D = Konsens oder Lücke.') +
     '</p></div>';
   let body;
-  if (!EVID) body = '<div class="card"><p class="muted">' + $t('Lade …') + '</p></div>';
+  if (!EVID) body = '<div class="card">' + evWait() + '</div>';
   else if (cat || q || g) body = '<div class="card"><div id="ev-list">' + evList(q, cat, g) + '</div></div>';
   else
     body =

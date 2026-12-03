@@ -19,6 +19,16 @@ const ccMine = () => (ccOk() && CC.me) || {};
 const ccCoach = () => (ccOk() && CC.coach) || null;
 const ccColor = c => (/^#[0-9a-f]{6}$/i.test(c || '') ? c : '');
 const ccLogo = l => (typeof l === 'string' && /^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(l) && l.length < 200000 ? l : '');
+const ccColorName = c => {
+  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c || '');
+  if (!m) return '';
+  const [r, g, b] = m.slice(1).map(x => parseInt(x, 16));
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+  if (mx - mn < 24) return mx > 200 ? $t('Weiß') : mx < 60 ? $t('Schwarz') : $t('Grau');
+  const h = (mx === r ? (g - b) / (mx - mn) : mx === g ? 2 + (b - r) / (mx - mn) : 4 + (r - g) / (mx - mn)) * 60;
+  const H = (h + 360) % 360;
+  return $t(H < 20 || H >= 340 ? 'Rot' : H < 45 ? 'Orange' : H < 70 ? 'Gelb' : H < 170 ? 'Grün' : H < 200 ? 'Türkis' : H < 255 ? 'Blau' : H < 290 ? 'Lila' : 'Pink');
+};
 async function ccLoad(force) {
   if (typeof AUTH === 'undefined' || !AUTH || !AUTH.uid || CC.loading) return;
   if (!force && ccOk() && Date.now() - CC.at < 10 * 60e3) return;
@@ -276,7 +286,7 @@ function viewCoachCfg() {
           '" type="button" style="' +
           (c ? 'background:' + c : '') +
           '" aria-label="' +
-          esc(c || $t('Standard')) +
+          esc(c ? $t('Farbe') + ' ' + (ccColorName(c) || c) : $t('Standard')) +
           '"></button>'
       )
       .join('') +

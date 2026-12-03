@@ -186,7 +186,7 @@ function cycleFields(d) {
     '" data-d="' +
     d +
     '"><option value="">–</option>' +
-    opts.map(o => '<option value="' + o[0] + '"' + (e[f] != null && String(e[f]) === String(o[0]) ? $t(' selected') : '') + '>' + o[1] + '</option>').join('') +
+    opts.map(o => '<option value="' + o[0] + '"' + (e[f] != null && String(e[f]) === String(o[0]) ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
     '</select></div>';
   const info = cycleInfo(d);
   const pat = info && (e.flow || info.cd <= 7) ? cyclePattern(info.cd) : null;
@@ -241,7 +241,7 @@ function cycleCard() {
   const sel =
     '<select id="cy-status" data-cycstatus="1">' +
     CYC_STATUS()
-      .map(o => '<option value="' + o[0] + '"' + (c.status === o[0] ? $t(' selected') : '') + '>' + o[1] + '</option>')
+      .map(o => '<option value="' + o[0] + '"' + (c.status === o[0] ? ' selected' : '') + '>' + o[1] + '</option>')
       .join('') +
     '</select>';
   const info = cycleInfo();

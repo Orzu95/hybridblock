@@ -6655,6 +6655,26 @@ I18N.ru = {
 "Kraft- und Hybrid-Sportler": "Силовые и гибридные атлеты",
 "/Woche": "/нед.",
 "Die Rezepte lassen sich heute nicht ganz auf dein Ziel verkleinern. Lass bei einer Mahlzeit etwas Beilage weg.": "Сегодня рецепты не получается полностью уменьшить под твою цель. Убери немного гарнира в одном из приёмов пищи.",
-"Die Rezepte lassen sich heute nicht ganz auf dein Ziel vergrößern. Ergänze einen Snack, z. B. Skyr mit Nüssen.": "Сегодня рецепты не получается полностью увеличить под твою цель. Добавь перекус, например скир с орехами."
+"Die Rezepte lassen sich heute nicht ganz auf dein Ziel vergrößern. Ergänze einen Snack, z. B. Skyr mit Nüssen.": "Сегодня рецепты не получается полностью увеличить под твою цель. Добавь перекус, например скир с орехами.",
+"Zum Leeren noch einmal tippen": "Нажми ещё раз, чтобы очистить",
+"einkaufsliste": "список-покупок",
+"{a} von {n} Rezepten – grenze mit Suche oder Filter ein.": "{a} из {n} рецептов — уточни поиском или фильтром.",
+"Weiß": "Белый",
+"Schwarz": "Чёрный",
+"Grau": "Серый",
+"Rot": "Красный",
+"Orange": "Оранжевый",
+"Gelb": "Жёлтый",
+"Grün": "Зелёный",
+"Türkis": "Бирюзовый",
+"Blau": "Синий",
+"Lila": "Фиолетовый",
+"Pink": "Розовый",
+"Woche zurück": "Предыдущая неделя",
+"Woche vor": "Следующая неделя",
+"Sortierung": "Сортировка",
+"Mehr": "Ещё",
+"Die Wissensdaten konnten nicht geladen werden. Prüfe deine Verbindung.": "Не удалось загрузить базу знаний. Проверь подключение.",
+"Erneut versuchen": "Попробовать снова"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

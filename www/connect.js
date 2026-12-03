@@ -368,7 +368,7 @@ function connectCard() {
     $t(
       '<div class="field" style="flex:1 1 100%"><label for="hc-prov">Deine Uhr oder App</label><select id="hc-prov" data-hcprov="1"><option value="">Bitte wählen</option>'
     ) +
-    PROVIDERS.map(p => '<option value="' + p.id + '"' + (m.provider === p.id ? $t(' selected') : '') + '>' + esc(p.name) + '</option>').join('') +
+    PROVIDERS.map(p => '<option value="' + p.id + '"' + (m.provider === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') +
     '</select></div>';
   const how = prov ? '<p class="small" style="margin-top:6px">' + esc(prov.how) + '</p>' : '';
   if (!HEALTH.native)
@@ -401,7 +401,7 @@ function connectCard() {
       '"><option value="auto">' +
       $t('Automatisch') +
       '</option>' +
-      srcs.map(id => '<option value="' + esc(id) + '"' + (cur === id ? $t(' selected') : '') + '>' + esc(srcName(id)) + '</option>').join('') +
+      srcs.map(id => '<option value="' + esc(id) + '"' + (cur === id ? ' selected' : '') + '>' + esc(srcName(id)) + '</option>').join('') +
       '</select></div>'
     );
   }).join('');

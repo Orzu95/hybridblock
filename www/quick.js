@@ -26,7 +26,7 @@ hbFilter('nrMeal', 'quick', function (__v, m, es) {
     esc(m) +
     '" data-from="' +
     lm.d +
-    '" type="button"><span class="qk-ic">↺</span><span class="grow"><b>' +
+    '" type="button"><span class="qk-ic">' + hbIco('history', 18) + '</span><span class="grow"><b>' +
     esc(when.charAt(0).toUpperCase() + when.slice(1)) +
     ' · ' +
     fmt(k, 0) +

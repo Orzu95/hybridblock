@@ -6655,6 +6655,26 @@ I18N.en = {
 "Kraft- und Hybrid-Sportler": "Strength and hybrid athletes",
 "/Woche": "/week",
 "Die Rezepte lassen sich heute nicht ganz auf dein Ziel verkleinern. Lass bei einer Mahlzeit etwas Beilage weg.": "The recipes can't quite be scaled down to your target today. Leave out some of the side at one meal.",
-"Die Rezepte lassen sich heute nicht ganz auf dein Ziel vergrößern. Ergänze einen Snack, z. B. Skyr mit Nüssen.": "The recipes can't quite be scaled up to your target today. Add a snack, e.g. skyr with nuts."
+"Die Rezepte lassen sich heute nicht ganz auf dein Ziel vergrößern. Ergänze einen Snack, z. B. Skyr mit Nüssen.": "The recipes can't quite be scaled up to your target today. Add a snack, e.g. skyr with nuts.",
+"Zum Leeren noch einmal tippen": "Tap again to clear",
+"einkaufsliste": "shopping-list",
+"{a} von {n} Rezepten – grenze mit Suche oder Filter ein.": "{a} of {n} recipes – narrow down with search or filters.",
+"Weiß": "White",
+"Schwarz": "Black",
+"Grau": "Grey",
+"Rot": "Red",
+"Orange": "Orange",
+"Gelb": "Yellow",
+"Grün": "Green",
+"Türkis": "Turquoise",
+"Blau": "Blue",
+"Lila": "Purple",
+"Pink": "Pink",
+"Woche zurück": "Previous week",
+"Woche vor": "Next week",
+"Sortierung": "Sort order",
+"Mehr": "More",
+"Die Wissensdaten konnten nicht geladen werden. Prüfe deine Verbindung.": "The knowledge data couldn't be loaded. Check your connection.",
+"Erneut versuchen": "Try again"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

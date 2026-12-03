@@ -362,7 +362,7 @@ function viewQuiz() {
         if (route.name === 'lernen') render();
       })
       .catch(() => {});
-    return '<p class="muted">' + $t('Lade …') + '</p>';
+    return evWait();
   }
   if (!QZ) QZ = qzBuild(+S.settings.qzN || { 1: 3, 2: 4, 3: 5 }[lrnLv()]);
   const back = '<a href="#lernen" class="back">' + ICON.back + $t('Quiz und Lernen') + '</a>';
@@ -525,7 +525,7 @@ function viewLernen(arg) {
         if (route.name === 'lernen') render();
       })
       .catch(() => {});
-    return pageTop($t('Quiz und Lernen'), '', '') + '<div class="card"><p class="muted">' + $t('Lade …') + '</p></div>';
+    return pageTop($t('Quiz und Lernen'), '', '') + '<div class="card">' + evWait() + '</div>';
   }
   const L = LRN(),
     lv = lrnLv(),

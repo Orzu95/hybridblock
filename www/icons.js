@@ -128,7 +128,8 @@ function hbIco(n, s, cls) {
       ICON[k] = hbIco(MAP[k], m ? +m[1] : 0);
     });
   /* einzelne Text-Glyphen in Buttons/Links durch Icons ersetzen */
-  const GL = { '‹': 'back', '›': 'forward', '✕': 'close', '×': 'close', '✓': 'check', '⋯': 'more', '＋': 'plus', '+': 'plus', '−': 'minus' };
+  const GL = { '‹': 'back', '›': 'forward', '✕': 'close', '×': 'close', '✓': 'check', '⋯': 'more', '＋': 'plus', '+': 'plus', '−': 'minus', '↑': 'up', '↓': 'down' };
+  const GLN = { back: 'Zurück', forward: 'Weiter', close: 'Schließen', check: 'Erledigt', more: 'Mehr', plus: 'Hinzufügen', minus: 'Entfernen', up: 'Nach oben', down: 'Nach unten' };
   const SEL = 'button,a,span.chev,span.muted,span.hm-ok,span.rb-go';
   function fix(el) {
     if (el.childNodes.length !== 1 || el.firstChild.nodeType !== 3) return;
@@ -136,6 +137,8 @@ function hbIco(n, s, cls) {
     if (!n) return;
     el.innerHTML = hbIco(n, 0, 'gly');
     el.classList.add('hasgly');
+    /* Review REV-025: Standardname für Screenreader, wenn keiner gesetzt ist */
+    if (!el.getAttribute('aria-label') && typeof $t === 'function') el.setAttribute('aria-label', $t(GLN[n] || n));
   }
   function scan(root) {
     if (root.nodeType !== 1) return;
@@ -152,7 +155,7 @@ function hbIco(n, s, cls) {
   const st = document.createElement('style');
   st.textContent =
     'svg .a{stroke:var(--ember)}#tabbar svg .a,.fab svg .a,.btn:not(.fog):not(.ghost) svg .a,.evic svg .a{stroke:currentColor}' +
-    'svg.gly{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block}.chev svg.gly,.muted>svg.gly{width:18px;height:18px}' +
+    'svg.hbi{vertical-align:-.2em;flex:none}svg.gly{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block}.chev svg.gly,.muted>svg.gly{width:18px;height:18px}' +
     '.set-g>summary::after{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpolyline points=%279,5.5 15.5,12 9,18.5%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpolyline points=%279,5.5 15.5,12 9,18.5%27/%3E%3C/svg%3E") center/contain no-repeat}';
   document.head.appendChild(st);
 })();

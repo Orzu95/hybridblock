@@ -21,13 +21,16 @@ const SH_CATOF = {};
 SH_CAT.forEach(([c, , ks]) => ks.split(' ').forEach(k => k && (SH_CATOF[k] = c)));
 const shList = () => (S.shop = S.shop || { it: {}, own: [], pan: [], at: 0 });
 const shLiquid = k => /milch|kefir|drink|kokosmilch/.test(k);
+/* Review REV-030: Etikett als Kürzel speichern, erst bei der Anzeige übersetzen */
+const shLbl = l => String(l || '').replace(/@d:(\d{4}-\d\d-\d\d)/g, (m, x) => (x === today() ? $t('Heute') : fmtDay(x))).replace(/@7d/g, $t('7 Tage'));
 function shQty(k, g) {
   const L = dpLim('MIX', k);
   if (L && L[3] && L[2] >= 50) return Math.ceil(g / L[2] - 0.15) + ' ' + $t('Stk');
   if (k === 'ei' || k === 'wrap') return Math.ceil(g / (k === 'ei' ? 55 : 60) - 0.15) + ' ' + $t('Stk');
   const u = shLiquid(k);
-  if (g >= 1000) return fmt(Math.ceil(g / 100) / 10, 1) + (u ? ' l' : ' ' + $t('kg'));
-  return fmt(Math.ceil(g / 10) * 10, 0) + (u ? ' ' + $t('ml') : ' ' + $t('g'));
+  const r = g >= 995 ? Math.ceil(g / 100) * 100 : Math.ceil(g / 10) * 10;
+  if (r >= 1000) return fmt(r / 1000, 1) + ' ' + (u ? $t('l') : $t('kg'));
+  return fmt(r, 0) + ' ' + (u ? $t('ml') : $t('g'));
 }
 /* Zutaten eines skalierten Rezepts sammeln */
 function shCollect(acc, sc, mult) {
@@ -150,7 +153,7 @@ function viewShop() {
     $t('Einkaufsliste') +
     '</h1><div class="sub">' +
     (n ? $tf('{a} von {n} erledigt', { a: done, n }) : $t('Noch leer')) +
-    (L.lbl ? ' · ' + esc(L.lbl) : '') +
+    (L.lbl ? ' · ' + esc(shLbl(L.lbl)) : '') +
     '</div></div></div><div class="stack sh-v">' +
     '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn brand sm" data-act="shNew" type="button">' +
     $t('Liste erstellen') +
@@ -228,6 +231,7 @@ function shHtmlDoc() {
         '</h2>' +
         g.items
           .concat(g.own)
+          .filter(i => !i.ck)
           .map((i, n) => '<label><input type="checkbox" data-k="' + esc(g.c + n) + '"><span>' + esc(i.n) + '</span><em>' + esc(i.q) + '</em></label>')
           .join('')
     )
@@ -250,7 +254,7 @@ function shHtmlDoc() {
   );
 }
 async function shShareHtml() {
-  const name = 'einkaufsliste-' + today() + '.html';
+  const name = $t('einkaufsliste') + '-' + today() + '.html';
   const txt = shHtmlDoc();
   try {
     const file = new File([txt], name, { type: 'text/html' });
@@ -358,7 +362,8 @@ function viewRecipes() {
             );
           })
           .join('') +
-        '</div>'
+        '</div>' +
+        (list.length > 120 ? '<p class="small muted">' + $tf('{a} von {n} Rezepten – grenze mit Suche oder Filter ein.', { a: 120, n: list.length }) + '</p>' : '')
       : '<p class="small muted">' + $t('Keine Rezepte gefunden.') + '</p>') +
     '<p class="small muted">' +
     $t('Mengen sind auf deine Ziele für die jeweilige Mahlzeit umgerechnet.') +
@@ -503,7 +508,7 @@ document.addEventListener('click', e => {
     const app = !!(document.getElementById('shAppend') || {}).checked;
     const days = b.dataset.k === 'day' ? [d] : Array.from({ length: 7 }, (_, i) => addDays(today(), i));
     const acc = shFromPlan(days);
-    shApply(acc, !app, b.dataset.k === 'day' ? (d === today() ? $t('Heute') : fmtDay(d)) : $t('7 Tage'));
+    shApply(acc, !app, b.dataset.k === 'day' ? '@d:' + d : '@7d');
     closeSheet();
     location.hash = '#essen/einkauf';
     toast($t('Einkaufsliste erstellt'));
@@ -519,6 +524,12 @@ document.addEventListener('click', e => {
     L.own = L.own.filter(o => o.id !== id);
     save();
   } else if (a === 'shClear') {
+    if (!ui.shClr || Date.now() - ui.shClr > 4000) {
+      ui.shClr = Date.now();
+      toast($t('Zum Leeren noch einmal tippen'));
+      return;
+    }
+    ui.shClr = 0;
     S.shop = { it: {}, own: [], pan: [], at: Date.now() };
     save();
     toast($t('Liste geleert'));

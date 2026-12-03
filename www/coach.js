@@ -111,7 +111,7 @@ function viewTemplates() {
       '</p>' +
       (tplTags(t) || (t.tags || {}).folder
         ? '<div class="chips small-chips" style="margin-top:6px">' +
-          ((t.tags || {}).folder ? '<span class="chip">📁 ' + esc(t.tags.folder) + '</span>' : '') +
+          ((t.tags || {}).folder ? '<span class="chip">' + hbIco('template', 14) + ' ' + esc(t.tags.folder) + '</span>' : '') +
           tplTags(t) +
           '</div>'
         : '') +

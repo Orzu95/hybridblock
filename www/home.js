@@ -265,7 +265,7 @@ function homeFactSheet() {
     if (!EVID)
       loadEvid()
         .then(homeFactSheet)
-        .catch(() => {});
+        .catch(() => toast($t('Die Wissensdaten konnten nicht geladen werden. Prüfe deine Verbindung.')));
     return;
   }
   c = c.replace(/<button class="iconbtn"[^>]*data-act="factHide"[^>]*>✕<\/button>/, '');

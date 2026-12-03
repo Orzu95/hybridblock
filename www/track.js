@@ -896,7 +896,7 @@ function typeSelect(cur) {
             esc(lab) +
             '">' +
             items
-              .map(a => '<option value="' + a.id + '"' + (a.id === cur ? $t(' selected') : '') + '>' + esc(a.name) + (a.gps ? ' · GPS' : '') + '</option>')
+              .map(a => '<option value="' + a.id + '"' + (a.id === cur ? ' selected' : '') + '>' + esc(a.name) + (a.gps ? ' · GPS' : '') + '</option>')
               .join('') +
             '</optgroup>'
         : '';
@@ -912,7 +912,7 @@ function viewTrack() {
     const ctx = ui.trCtx;
     const zoneSel =
       $t('<select id="tr-zonesel" data-trzone="1"><option value="">keine</option>') +
-      ZONES.map((z, i) => '<option value="' + i + '"' + (String(ui.trZone) === String(i) ? $t(' selected') : '') + '>' + z.k + ' · ' + z.n + '</option>').join(
+      ZONES.map((z, i) => '<option value="' + i + '"' + (String(ui.trZone) === String(i) ? ' selected' : '') + '>' + z.k + ' · ' + z.n + '</option>').join(
         ''
       ) +
       '</select>';

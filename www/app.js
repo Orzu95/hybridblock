@@ -1392,7 +1392,7 @@ function healthStrip(d) {
         esc({ hc: $t('Health Connect'), zepp: $t('Datei-Import'), manual: $t('manuell') }[src] || src) +
         (S.healthMeta.lastSync
           ? $t(' · Stand ') +
-            new Date(S.healthMeta.lastSync).toLocaleString(LOCALE, { day: 'numeric', month: 'numeric', hour: $t('2-digit'), minute: $t('2-digit') })
+            new Date(S.healthMeta.lastSync).toLocaleString(LOCALE, { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })
           : '') +
         '</div>'
       : '') +
@@ -1652,7 +1652,7 @@ function viewSession__base(key) {
     '" data-ck="sleep"><option value="">' +
     (rd.autoSleep ? $t('automatisch: ') + $t(rd.sleep) : '–') +
     '</option>' +
-    ['gut', 'ok', 'schlecht'].map(o => '<option value="' + o + '"' + (c.sleep === o ? $t(' selected') : '') + '>' + $t(o) + '</option>').join('') +
+    ['gut', 'ok', 'schlecht'].map(o => '<option value="' + o + '"' + (c.sleep === o ? ' selected' : '') + '>' + $t(o) + '</option>').join('') +
     '</select></div></div></div>';
   const watch = s.watch
     ? note(
@@ -2230,7 +2230,7 @@ function viewFree__base(id) {
     $t('<div class="field"><label for="a-type">Art</label><select id="a-type" data-aid="') +
     a.id +
     '" data-af="type">' +
-    ACT_TYPES.map(x => '<option value="' + x.id + '"' + (x.id === a.type ? $t(' selected') : '') + '>' + x.name + '</option>').join('') +
+    ACT_TYPES.map(x => '<option value="' + x.id + '"' + (x.id === a.type ? ' selected' : '') + '>' + x.name + '</option>').join('') +
     '</select></div>' +
     f('date', $t('Datum'), '', 'date') +
     f('dur', $t('Dauer (min)'), 'min') +
@@ -2247,7 +2247,7 @@ function viewFree__base(id) {
       ? '<label class="row" style="margin-top:14px;gap:10px"><input type="checkbox" data-aid="' +
         a.id +
         '" data-af="countsZ"' +
-        (a.countsAs && a.countsAs === zk ? $t(' checked') : '') +
+        (a.countsAs && a.countsAs === zk ? ' checked' : '') +
         $t('> <span>Zählt als Z2-Einheit von Woche ') +
         w +
         $t('</span></label><p class="small muted">Nur wenn du locker in Zone 2 unterwegs warst und es mindestens ') +
@@ -2491,12 +2491,12 @@ function qtySheet__base(id, entry) {
       ) +
       qty +
       $t('"></div><div class="field"><label for="qu">Einheit</label><select id="qu">') +
-      units.map(u => '<option value="' + u + '"' + (u === unit ? $t(' selected') : '') + '>' + $t(u) + '</option>').join('') +
+      units.map(u => '<option value="' + u + '"' + (u === unit ? ' selected' : '') + '>' + $t(u) + '</option>').join('') +
       '</select></div>' +
       (entry
         ? ''
         : $t('<div class="field"><label for="qm">Mahlzeit</label><select id="qm">') +
-          MEALS.map(m => '<option value="' + m + '"' + (m === ui.meal ? $t(' selected') : '') + '>' + $t(m) + '</option>').join('') +
+          MEALS.map(m => '<option value="' + m + '"' + (m === ui.meal ? ' selected' : '') + '>' + $t(m) + '</option>').join('') +
           '</select></div>') +
       '</div>' +
       '<div id="qprev" class="card" style="padding:14px 18px"></div><div class="row" style="margin-top:14px">' +
@@ -2556,9 +2556,9 @@ function foodForm(f, code) {
     v('name') +
     '"></div>' +
     $t('<div class="field"><label for="ff-base">Werte pro</label><select id="ff-base"><option value="100g"') +
-    (f.base === '100g' ? $t(' selected') : '') +
+    (f.base === '100g' ? ' selected' : '') +
     '>100 g</option><option value="piece"' +
-    (f.base === 'piece' ? $t(' selected') : '') +
+    (f.base === 'piece' ? ' selected' : '') +
     $t('>Stück</option></select></div>') +
     ['kcal', 'p', 'c', 'f']
       .map(
@@ -4025,7 +4025,7 @@ function viewMehr__base() {
     k +
     $t('"><option value="">ohne festen Tag</option>') +
     [1, 2, 3, 4, 5, 6, 0]
-      .map(d => '<option value="' + d + '"' + (String(st.dayMap[k]) === String(d) ? $t(' selected') : '') + '>' + WD_LONG[d] + '</option>')
+      .map(d => '<option value="' + d + '"' + (String(st.dayMap[k]) === String(d) ? ' selected' : '') + '>' + WD_LONG[d] + '</option>')
       .join('') +
     '</select></div>';
   let rows = '';
@@ -4066,15 +4066,15 @@ function viewMehr__base() {
       '<p class="small muted">Faustregel: keine harten Intervalle am Tag vor einem schweren Beintag, und zwischen zwei Krafttagen möglichst ein anderer Tag. Die App prüft das für deinen Plan und warnt oben.</p>'
     ) +
     $t('<div class="field" style="margin-top:12px"><label for="st-mode">Modus</label><select id="st-mode" data-st="mode"><option value="days"') +
-    (st.mode !== 'rotation' ? $t(' selected') : '') +
+    (st.mode !== 'rotation' ? ' selected' : '') +
     $t('>Feste Wochentage</option><option value="rotation"') +
-    (st.mode === 'rotation' ? $t(' selected') : '') +
+    (st.mode === 'rotation' ? ' selected' : '') +
     $t('>Reihenfolge (') +
     ORDER.map(k => SESS[k].title).join(', ') +
     $t(', egal welcher Tag)</option></select></div>') +
     $t('<div class="row" style="margin-top:10px"><span class="grow small">Aktuelle Trainingswoche: <b>') +
     curWeek() +
-    '</b></span><button class="btn sm" data-act="wkMinus" type="button">−</button><button class="btn sm" data-act="wkPlus" type="button">+</button></div></div>' +
+    '</b></span><button class="btn sm" data-act="wkMinus" type="button" aria-label="' + $t('Woche zurück') + '">−</button><button class="btn sm" data-act="wkPlus" type="button" aria-label="' + $t('Woche vor') + '">+</button></div></div>' +
     healthCard +
     hrmCard() +
     $t('<div class="card"><h2>Training</h2><div class="fields">') +
@@ -5701,7 +5701,7 @@ function readinessCard__base(d) {
     '" data-d="' +
     d +
     '"><option value="">–</option>' +
-    opts.map(o => '<option value="' + o[0] + '"' + (String(dl[f]) === String(o[0]) ? $t(' selected') : '') + '>' + o[1] + '</option>').join('') +
+    opts.map(o => '<option value="' + o[0] + '"' + (String(dl[f]) === String(o[0]) ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
     '</select></div>';
   const lvlTxt = { green: $t('Bereit'), amber: $t('Eingeschränkt'), red: $t('Erholung zuerst') };
   return (

@@ -82,7 +82,7 @@ async function xsRun(aid, image) {
         $t('Zur Suche') +
         '</button><div class="grow"></div><button class="btn fog" data-act="xsPhoto" data-aid="' +
         esc(aid) +
-        '" type="button">📷 ' +
+        '" type="button">' + hbIco('camera', 18) + ' ' +
         $t('Neues Foto') +
         '</button></div>' +
         (r.limit != null && r.used != null ? '<p class="small muted" style="margin-top:8px">' + $tf('Noch {n} KI-Erkennungen heute', { n: Math.max(0, r.limit - r.used) }) + '</p>' : '')
@@ -113,7 +113,7 @@ exPickSheet = function (aid, q) {
     if (box && !document.getElementById('xsbtn'))
       box.insertAdjacentHTML(
         'afterend',
-        '<button id="xsbtn" class="btn fog block" data-act="xsPhoto" data-aid="' + esc(aid) + '" type="button" style="margin-top:8px">📷 ' + $t('Gerät fotografieren') + '</button>'
+        '<button id="xsbtn" class="btn fog block" data-act="xsPhoto" data-aid="' + esc(aid) + '" type="button" style="margin-top:8px">' + hbIco('camera', 18) + ' ' + $t('Gerät fotografieren') + '</button>'
       );
   }
   return r;

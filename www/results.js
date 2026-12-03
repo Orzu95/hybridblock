@@ -628,7 +628,7 @@ function viewSessResult(w, k) {
       $t('Neue PRs') +
       '</h2>' +
       st.prs
-        .map(p => '<div class="row" style="margin-top:6px"><span class="grow">🏆 ' + esc(p.name) + '</span><b>' + fmt(p.v, 0) + ' kg e1RM</b></div>')
+        .map(p => '<div class="row" style="margin-top:6px"><span class="grow">' + hbIco('trophy', 16) + ' ' + esc(p.name) + '</span><b>' + fmt(p.v, 0) + ' ' + $t('kg') + ' e1RM</b></div>')
         .join('') +
       '</div>'
     : '';
