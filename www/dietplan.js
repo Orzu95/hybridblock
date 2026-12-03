@@ -27,6 +27,12 @@ const DP_SPLIT = {
 const DP_LOCK = { def: [3, 5, 3], VGN: [7, 5, 3], MED: [4, 5, 3], LOW: [3, 7, 3], BUD: [3, 5, 2] };
 const DP_FISH = new Set(['lachs', 'lachs_wild', 'lachs_geraeuchert', 'makrele', 'makrele_geraeuchert', 'forelle', 'hering', 'hering_eingelegt', 'sardinen']);
 const DP_REDMAX = { MED: 1 };
+/* ERNPL-105/140: langsames Milch- bzw. Sojaprotein vor dem Schlafen */
+const DP_LATE = new Set(['skyr', 'quark_fett', 'huettenkaese', 'griech_joghurt', 'joghurt', 'sojaskyr', 'kefir']);
+const dpLateOn = pl => {
+  const st = S.dietPlan;
+  return !!(st && st.late && (!pl || st.pl === pl));
+};
 const DP_FB = {};
 if (typeof FOODBASE !== 'undefined') FOODBASE.forEach(f => (DP_FB[f.id.slice(2)] = f));
 const DP_R = {};
@@ -139,6 +145,7 @@ function dpSlotTarget(pl, d, slot) {
   let p = (t.p * sp[slot][1]) / spp;
   /* ERNPL-106/111/124: pflanzliche Hauptmahlzeiten und Low Carb mindestens 30 g Protein, sonst 25 g */
   if (slot !== 'SN') p = Math.max(p, pl === 'LOW' || pl === 'VGN' ? 30 : 25);
+  else if (dpLateOn(pl)) p = Math.max(p, 30);
   /* ERNPL-121/123/125: Low Carb an harten Trainingstagen – Beilage morgens und mittags vergrößern statt kappen */
   let kUp = false;
   if (pl === 'LOW' && (slot === 'FR' || slot === 'MI')) {
@@ -201,6 +208,7 @@ function dpPick(st, d, slot, seed) {
     if (main && dpIsRed(r) && red >= (DP_REDMAX[pl] != null ? DP_REDMAX[pl] : 4)) s -= 3;
     if (main && dpIsFish(r) && fish < (pl === 'MED' ? 2 : 1) && idx >= 2) s += 0.8;
     if (tr && (slot === 'FR' || slot === 'SN') && r.tags.some(t => /workout/.test(t))) s += 0.3;
+    if (slot === 'SN' && st.late && r.z.some(z => DP_LATE.has(z[0]))) s += 1.5;
     return s;
   };
   return pool.slice().sort((p, q) => sc(q) - sc(p))[0];
@@ -387,7 +395,7 @@ function dpMealCard(d, slot) {
     '<div class="card dp-mc' +
     (eaten ? ' dp-done' : '') +
     '"><div class="dp-mh"><div class="grow"><small class="dp-sl">' +
-    esc($t(DP_MEAL[slot])) +
+    esc(slot === 'SN' && st.late ? $t('Vor dem Schlafen') : $t(DP_MEAL[slot])) +
     (w.rest === slot ? ' · ' + $t('Rest von gestern') : '') +
     '</small><button class="dp-rn" data-act="dpRecipe" data-d="' +
     d +
@@ -500,9 +508,20 @@ function viewDietPlan() {
     ': <span class="num">' +
     dpMacTxt(t) +
     '</span></div></div>' +
-    dpSlots()
+    (st.late ? dpSlots().filter(s => s !== 'SN').concat(dpSlots().includes('SN') ? ['SN'] : []) : dpSlots())
       .map(s => dpMealCard(d, s))
       .join('') +
+    (dpSlots().includes('SN')
+      ? '<label class="card dp-late row" style="gap:12px;cursor:pointer"><input type="checkbox" data-act="dpLate"' +
+        (st.late ? ' checked' : '') +
+        '><span class="grow"><b>' +
+        $t('Eiweiß-Snack vor dem Schlafen') +
+        '</b><small>' +
+        $t('Der Snack wird zur Spätmahlzeit mit 30–40 g langsamem Protein (Quark, Skyr, Hüttenkäse).') +
+        '</small></span><button class="lnk small" data-act="evOpen" data-ids="ERNPL-105,ERNPL-140" type="button">' +
+        $t('Studien') +
+        '</button></label>'
+      : '') +
     dpTipsCard(st.pl) +
     '<div class="row dp-foot"><button class="btn sm" style="background:var(--fog)" data-act="dpShop" type="button">' +
     $t('Einkaufsliste') +
@@ -696,6 +715,17 @@ document.addEventListener('click', e => {
     if (b.dataset.close) closeSheet();
     render();
     toast($tf('{m} eingetragen', { m: $t(DP_MEAL[s]) }));
+  } else if (a === 'dpLate') {
+    const st = dpState();
+    st.late = b.checked ? 1 : 0;
+    Object.keys(st.w).forEach(x => {
+      if (x < today() || st.eat[x + '|SN']) return;
+      const r = dpPick(st, x, 'SN', x + 'SN' + (st.seed || '') + (st.late ? 'L' : ''));
+      if (r) st.w[x].SN = r.id;
+    });
+    save();
+    render();
+    return;
   } else if (a === 'dpUneat') {
     dpUneat(d, s);
     render();
@@ -734,6 +764,7 @@ document.addEventListener('click', e => {
     '.dp-foot{flex-wrap:wrap;gap:8px}.dp-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;opacity:.75}.dp-h3{font-size:15px;margin:16px 0 6px}' +
     '.dp-ing>*{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--rule)}.dp-ing>* > :first-child{flex:0 0 112px}.dp-shop input{width:20px;height:20px;flex:0 0 20px}.dp-shop .num{flex:0 0 80px!important}' +
     '.dp-tips summary{cursor:pointer}.dp-tip{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--rule);font-size:14px;line-height:1.4}.dp-tip:first-of-type{margin-top:8px}' +
+    '.dp-late b{display:block;font-size:14.5px}.dp-late small{display:block;font-size:12.5px;opacity:.7;margin-top:2px}.dp-late input{width:22px;height:22px;flex:0 0 22px;accent-color:var(--ember)}' +
     '.dp-steps{margin:0;padding-left:20px}.dp-steps li{margin:6px 0;line-height:1.45}' +
     '.dp-inl{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--fog)}.dp-rn2{font-size:14.5px;min-width:0}.dp-rn2 small{display:block;font-size:11px;font-weight:700;opacity:.6;text-transform:uppercase;letter-spacing:.04em}.dp-rn2 b{display:block}.dp-rn2 span{display:block;font-weight:500;font-size:12.5px;opacity:.7}' +
     DP_PL()

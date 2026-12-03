@@ -117,6 +117,22 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   if (LANG === 'ru') ok(await ev(() => /[а-я]/i.test(EVID.by['ERNPL-112'].sl.h) && /[а-я]/i.test(EVID.cats.EPL)), 'EPL auf Russisch');
   ok(await ev(() => dpSlotTarget('VGN', today(), 'MI').p >= 30), 'Vegan: mind. 30 g Protein je Hauptmahlzeit');
   await page.screenshot({ path: '/tmp/dp-tips-' + LANG + '.png' });
+  /* Spät-Snack + Coach-Onboarding (hb-v164) */
+  await ev(() => dpStart('MIX')); await go('#essen/plan'); await page.waitForTimeout(300);
+  await ev(() => document.querySelector('.dp-late input').click()); await page.waitForTimeout(300);
+  ok(await ev(() => { const st = S.dietPlan; const ids = Object.keys(st.w).filter(d => d >= today()).map(d => DP_R[st.w[d].SN]); return st.late === 1 && ids.filter(r => r.z.some(z => DP_LATE.has(z[0]))).length >= 4 && dpSlotTarget('MIX', today(), 'SN').p >= 30; }), 'Spät-Snack: Milchprotein, mind. 30 g');
+  ok(await ev(() => [...document.querySelectorAll('.dp-mc .dp-sl')].pop().textContent.length > 0 && document.querySelectorAll('.dp-mc').length === 4), 'Snack steht als letzte Mahlzeit');
+  ok(await ev(() => !RECIPES.some(r => r.z.some(z => z[0] === 'wuerstchen'))), 'Keine Würstchen mehr in Rezepten');
+  await ev(() => { AUTH = { uid: 'c1', profile: { id: 'c1', role: 'admin', username: 'coach' } }; CC.forUid = 'c1'; CC.me = {}; ADMIN.clients = []; ADMIN.invites = []; ADMIN.tpls = []; ADMIN.loading = true; localStorage.setItem('hb_cmode', 'coach'); });
+  await go('#admin'); await ev(() => render()); await page.waitForTimeout(400);
+  ok(await ev(() => document.querySelectorAll('.co-onb .co-st').length === 5 && !document.querySelector('.co-st.ok')), 'Coach: Erste Schritte mit 5 offenen Punkten');
+  await page.keyboard.press('Escape'); await ev(() => { closeSheet(); document.querySelectorAll('[class*=ov]').forEach(x => { if (getComputedStyle(x).position === 'fixed') x.remove(); }); }); await page.waitForTimeout(200);
+  await page.screenshot({ path: '/tmp/co-' + LANG + '.png' });
+  await ev(() => { ADMIN.invites = [{ code: 'X', name: 'Max', expires_at: '2027-01-01T00:00:00Z' }]; CC.me = { brand: { name: 'Team O' } }; ADMIN.tpls = [{ id: 't', assigned: [] }]; render(); });
+  ok(await ev(() => document.querySelectorAll('.co-st.ok').length === 3 && document.querySelector('.co-st:not(.ok) .btn.brand').closest('.co-st').dataset.co === 'assign'), 'Erledigtes abgehakt, nächster Schritt hervorgehoben');
+  await ev(() => document.querySelector('[data-act="coHide"]').click()); await page.waitForTimeout(300);
+  ok(await ev(() => !document.querySelector('.co-onb') && S.settings.coachOnbHide), 'Ausblenden');
+  await ev(() => { AUTH = null; });
   ok(!errs.length, 'keine JS-Fehler', errs);
   console.log(fails.length ? 'FEHLER (' + fails.length + '/' + steps + '):\n- ' + fails.join('\n- ') : 'OK ' + steps + ' Prüfungen');
   await browser.close(); server.close();

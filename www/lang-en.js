@@ -4360,7 +4360,7 @@ I18N.en = {
 "Vorlage gespeichert:": "Template saved:",
 "Vorlage löschen": "Delete template",
 "Vorlage speichern": "Save template",
-"Vorlage zuweisen": "Assign template",
+"Vorlage zuweisen": "Assign a template",
 "Vorlagen": "Templates",
 "Vorname": "First name",
 "Vorne": "Front",
@@ -6445,6 +6445,21 @@ I18N.en = {
 "Günstigstes Eiweiß: Quark, Eier, Geflügel und Hülsenfrüchte.": "Cheapest protein: quark, eggs, poultry and legumes.",
 "Gut zu wissen": "Good to know",
 "Studien": "Studies",
-"Ernährungspläne & Rezepte": "Meal plans & recipes"
+"Ernährungspläne & Rezepte": "Meal plans & recipes",
+"Coaching-Profil anlegen": "Set up your coaching profile",
+"Name, Logo und Farbe – so erscheinst du bei deinen Athleten.": "Name, logo and color – how you appear to your athletes.",
+"Ersten Athleten einladen": "Invite your first athlete",
+"Code erstellen und per WhatsApp oder E-Mail schicken.": "Create a code and send it via WhatsApp or email.",
+"Plan-Vorlage anlegen": "Create a plan template",
+"Einen eigenen Plan bauen oder einen aus der Bibliothek übernehmen.": "Build your own plan or take one from the library.",
+"Mit Startdatum an einen Athleten geben – der Plan erscheint sofort in seiner App.": "Give it to an athlete with a start date – the plan shows up in their app right away.",
+"Begrüßung automatisch schicken": "Send a welcome automatically",
+"Nachricht, sobald ein Athlet deinen Code einlöst.": "A message as soon as an athlete redeems your code.",
+"Erste Schritte als Coach": "First steps as a coach",
+"Ausgeblendet. Im Coaching-Profil wieder einblendbar.": "Hidden. You can show it again in your coaching profile.",
+"„Erste Schritte“ wieder anzeigen": "Show “First steps” again",
+"Eiweiß-Snack vor dem Schlafen": "Protein snack before bed",
+"Der Snack wird zur Spätmahlzeit mit 30–40 g langsamem Protein (Quark, Skyr, Hüttenkäse).": "The snack becomes a late meal with 30–40 g of slow protein (quark, skyr, cottage cheese).",
+"Vor dem Schlafen": "Before bed"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });
