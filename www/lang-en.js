@@ -6675,6 +6675,7 @@ I18N.en = {
 "Sortierung": "Sort order",
 "Mehr": "More",
 "Die Wissensdaten konnten nicht geladen werden. Prüfe deine Verbindung.": "The knowledge data couldn't be loaded. Check your connection.",
-"Erneut versuchen": "Try again"
+"Erneut versuchen": "Try again",
+"Icons: Solar von 480 Design (CC BY 4.0), Tabler Icons (MIT).": "Icons: Solar by 480 Design (CC BY 4.0), Tabler Icons (MIT)."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

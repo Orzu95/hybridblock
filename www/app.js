@@ -4354,7 +4354,7 @@ function plusMenu() {
       ' type="button"><span class="badge ' +
       cls +
       ' sm">' +
-      label.slice(0, 1) +
+      (typeof PLUS_ICO === 'object' && PLUS_ICO[act] ? "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' aria-hidden='true'>" + PLUS_ICO[act] + '</svg>' : label.slice(0, 1)) +
       '</span><span class="grow">' +
       label +
       '<br><span class="small muted" style="font-weight:500">' +

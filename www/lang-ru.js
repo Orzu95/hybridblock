@@ -6675,6 +6675,7 @@ I18N.ru = {
 "Sortierung": "Сортировка",
 "Mehr": "Ещё",
 "Die Wissensdaten konnten nicht geladen werden. Prüfe deine Verbindung.": "Не удалось загрузить базу знаний. Проверь подключение.",
-"Erneut versuchen": "Попробовать снова"
+"Erneut versuchen": "Попробовать снова",
+"Icons: Solar von 480 Design (CC BY 4.0), Tabler Icons (MIT).": "Иконки: Solar от 480 Design (CC BY 4.0), Tabler Icons (MIT)."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

@@ -57,7 +57,7 @@ const evIcSvg = (c, s) =>
   s +
   '" height="' +
   s +
-  '" fill="none" stroke="currentColor" stroke-width="' + (typeof CAT_ICO === 'object' && CAT_ICO[c] ? '1.75' : '2') + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '" fill="none"' + (typeof CAT_ICO === 'object' && CAT_ICO[c] ? '' : ' stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"') + ' aria-hidden="true">' +
   (typeof CAT_ICO === 'object' && CAT_ICO[c] ? CAT_ICO[c] : '<path d="' + (EVC[c] || ['', 'M12 8v5M12 16h0'])[1] + '"/>') +
   '</svg>';
 const evIc = (c, s) =>

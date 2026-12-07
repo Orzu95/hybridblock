@@ -19,9 +19,11 @@ const fails = []; let steps = 0; const ok = (c, l, i) => { steps++; if (!c) fail
   const go = async h => { await ev(x => { location.hash = x; }, h); await page.waitForTimeout(400); };
   await page.goto(base); await page.waitForTimeout(700);
   await ev(() => { S.meta.onboarded = true; S.meta.consent = { v: 1, at: 1 }; Object.assign(S.settings, { sex: 'm', age: 31, height: 180, startWeight: 82 }); save(); render(); });
-  ok(await ev(() => document.querySelectorAll('#tabbar svg path, #tabbar svg line, #tabbar svg g').length > 8 && !!document.querySelector('#tabbar [data-r="essen"] svg g')), 'Tab-Bar mit neuen Icons');
-  ok(await ev(() => /stroke-width="1.75"/.test(actIco({ id: 'tennis' })) && /ellipse/.test(actIco({ id: 'tennis' }))), 'Aktivitäts-Icon neu');
-  ok(await ev(() => /<g transform/.test(evIcSvg('ERN', 20)) && /polyline/.test(evIcSvg('EIN', 20))), 'Kategorie-Icons neu');
+  ok(await ev(() => document.querySelectorAll('#tabbar svg path').length > 8 && !!document.querySelector('#tabbar [data-r="essen"] svg .a')), 'Tab-Bar mit Solar-Icons');
+  ok(await ev(() => /class='a'/.test(actIco({ id: 'tennis' })) && !/stroke-width="1.75"/.test(actIco({ id: 'tennis' }))), 'Aktivitäts-Icon Solar');
+  ok(await ev(() => evIcSvg('ERN', 20).includes(CAT_ICO.ERN) && /class='a'/.test(evIcSvg('PSY', 20))), 'Kategorie-Icons Solar');
+  ok(await ev(() => { plusMenu(); return document.querySelectorAll('.act-pick .badge svg').length >= 6; }), 'Plus-Menü mit Icons');
+  await ev(() => closeSheet && closeSheet());
   ok(await ev(() => /hbi/.test(ICON.back) && /width='16'/.test(ICON.back)), 'ICON.back ersetzt, Größe bleibt');
   for (const h of ['#heute', '#training', '#essen', '#lernen', '#challenges', '#mehr']) {
     await go(h);

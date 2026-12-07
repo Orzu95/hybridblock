@@ -270,7 +270,7 @@ document.addEventListener('click', e => {
 /* Quellen und Lizenzen ergänzen (Karte unter „Mehr“) */
 const LIC_MORE = () =>
   [
-    '<li>' + $t('Icons: Tabler Icons (MIT).') + '</li>',
+    '<li>' + $t('Icons: Solar von 480 Design (CC BY 4.0), Tabler Icons (MIT).') + '</li>',
     '<li>' + $t('Karten: Leaflet (BSD-2), MapLibre GL JS (BSD-3), Kartenkacheln von OpenFreeMap, Kartendaten © OpenStreetMap-Mitwirkende (ODbL).') + '</li>',
     '<li>' + $t('QR-Codes: qrcode-generator von Kazuhiko Arase (MIT) · App-Gerüst: Capacitor (MIT).') + '</li>',
     '<li>' + $t('Übungsbilder: exercise-dataset.com, zur Laufzeit geladen.') + '</li>',

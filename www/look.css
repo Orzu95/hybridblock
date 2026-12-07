@@ -31,3 +31,8 @@ h2{font-weight:750;letter-spacing:-.015em}
 /* Review REV-024: Tippflächen mindestens 44 px (unsichtbar vergrößert) */
 .wk,.histbtn,.stbtn,.nh-d,.sh-x,.lnk.small,.dp-rn{position:relative}
 .wk::after,.histbtn::after,.stbtn::after,.nh-d::after,.sh-x::after,.lnk.small::after,.dp-rn::after{content:"";position:absolute;inset:-10px -4px;min-height:44px}
+/* Plus-Menü mit Solar-Icons (Dez. 2026): neutrale Kachel, Icon weiß mit orangem Akzent */
+.act-pick[data-act] .badge{background:var(--paper)!important;color:var(--graphite)!important;font-size:inherit}
+.act-pick[data-act] .badge::after{display:none!important}
+.act-pick[data-act] .badge svg{width:24px;height:24px}
+.act-pick[data-act] .badge svg .a{color:var(--ember)}
