@@ -39,4 +39,10 @@ h2{font-weight:750;letter-spacing:-.015em}
 /* Ernährungsplan: langer Titel über volle Breite, ohne Silbentrennung */
 .dp-h1{font-size:clamp(26px,8vw,34px);line-height:1.15;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal;margin:2px 0 0}
 /* Klebende Leisten (Einheit läuft, Satz-Kopf) unter der Statusleiste halten; Capacitor SystemBars setzt --safe-area-inset-top */
-.viewbar,.lghead{top:calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 6px)!important}
+.viewbar{top:calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 6px)!important}
+/* Einheit läuft: Dauer/Pause-Leiste auf dem Handy unten über der Tab-Bar (wie in der Web-App gewohnt) */
+@media (max-width:1023px){
+  .lghead{position:fixed!important;top:auto!important;left:12px;right:12px;bottom:calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 86px);margin:0!important;box-shadow:0 10px 28px rgba(0,0,0,.35);z-index:40}
+  body.lgon #view{padding-bottom:150px}
+  body.lgon .ex{scroll-margin-top:16px}
+}
