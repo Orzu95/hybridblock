@@ -36,3 +36,5 @@ h2{font-weight:750;letter-spacing:-.015em}
 .act-pick[data-act] .badge::after{display:none!important}
 .act-pick[data-act] .badge svg{width:24px;height:24px}
 .act-pick[data-act] .badge svg .a{color:var(--ember)}
+/* Ernährungsplan: langer Titel über volle Breite, ohne Silbentrennung */
+.dp-h1{font-size:clamp(26px,8vw,34px);line-height:1.15;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal;margin:2px 0 0}

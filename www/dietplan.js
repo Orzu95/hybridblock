@@ -508,13 +508,13 @@ function viewDietPlan() {
   const days = Array.from({ length: 7 }, (_, i) => addDays(today(), i));
   return (
     back +
-    '<div class="top"><div class="grow"><h1>' +
-    esc(meta[2] || '') +
-    '</h1><div class="sub">' +
+    '<div class="top"><div class="grow"><div class="sub">' +
     $t('Ernährungsplan') +
-    '</div></div><button class="btn sm" style="background:var(--fog);flex:none;align-self:center" data-act="dpPickOpen" type="button">' +
+    '</div></div></div><h1 class="dp-h1">' +
+    esc(meta[2] || '') +
+    '</h1><button class="btn sm" style="background:var(--fog);margin:6px 0 14px" data-act="dpPickOpen" type="button">' +
     $t('Andere Ernährungsform') +
-    '</button></div><div class="stack dp-v" data-pl="' +
+    '</button><div class="stack dp-v" data-pl="' +
     st.pl +
     '"><div class="dp-days">' +
     days

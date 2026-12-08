@@ -36,7 +36,7 @@ const fails = []; let steps = 0; const ok = (c, l, i) => { steps++; if (!c) fail
   await go('#essen/plan');
   await ev(() => { if (!S.dietPlan || !S.dietPlan.pl) { const b = document.querySelector('[data-act=dpChoose]'); b && b.click(); } });
   await page.waitForTimeout(400);
-  ok(await ev(() => !!document.querySelector('.top [data-act=dpPickOpen]')), 'Ernährungsform oben wechselbar');
+  ok(await ev(() => !!document.querySelector('.dp-h1 + [data-act=dpPickOpen]')), 'Ernährungsform oben wechselbar');
   if (LANG === 'ru') ok(await ev(() => !/\d g /.test(document.body.innerText)), 'RU ohne lateinisches g');
   ok(!errs.length, 'keine JS-Fehler', errs);
   console.log(fails.length ? 'FEHLER (' + fails.length + '/' + steps + '):\n- ' + fails.join('\n- ') : 'OK ' + steps + ' Prüfungen');
