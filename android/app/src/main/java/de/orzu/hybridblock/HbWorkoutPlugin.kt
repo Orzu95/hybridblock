@@ -24,7 +24,7 @@ import com.getcapacitor.annotation.CapacitorPlugin
 @CapacitorPlugin(name = "HbWorkout")
 class HbWorkoutPlugin : Plugin() {
     companion object {
-        const val CHANNEL = "hb_workout"
+        const val CHANNEL = "hb_workout2"
         const val NOTIF_ID = 9101
         const val PREFS = "hb_workout"
         var instance: HbWorkoutPlugin? = null
@@ -46,7 +46,11 @@ class HbWorkoutPlugin : Plugin() {
         instance = this
         if (Build.VERSION.SDK_INT >= 26) {
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            val ch = NotificationChannel(CHANNEL, "Training", NotificationManager.IMPORTANCE_LOW)
+            /* Kanal mit Standard-Wichtigkeit (ohne Ton/Vibration): stumme Kanäle (LOW) blendet Android auf dem Sperrbildschirm aus */
+            try { nm.deleteNotificationChannel("hb_workout") } catch (e: Exception) {}
+            val ch = NotificationChannel(CHANNEL, "Training", NotificationManager.IMPORTANCE_DEFAULT)
+            ch.setSound(null, null)
+            ch.enableVibration(false)
             ch.description = "Aktuelle Übung und Pause auf dem Sperrbildschirm"
             ch.lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
             ch.setShowBadge(false)
@@ -95,7 +99,7 @@ class HbWorkoutPlugin : Plugin() {
             .setCategory(NotificationCompat.CATEGORY_WORKOUT)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setContentIntent(openPi)
-            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
         if (!sub.isNullOrEmpty()) b.setSubText(sub)
         val resting = restEnd > System.currentTimeMillis()
         if (resting) {
