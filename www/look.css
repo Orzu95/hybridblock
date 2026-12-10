@@ -46,3 +46,11 @@ h2{font-weight:750;letter-spacing:-.015em}
   body.lgon #view{padding-bottom:150px}
   body.lgon .ex{scroll-margin-top:16px}
 }
+/* Übungskarte: Teile ohne eigenen Innenabstand nicht an den runden Kartenrand stoßen lassen (Bericht 10.12.) */
+.ex>.lnk{display:block;margin:2px 20px 12px;text-align:left}
+.ex>details.cue{margin:8px 20px 6px}
+.ex.exom{padding:14px 16px 14px 20px}
+.ex.exom .row{gap:12px}
+/* Tabellen in aufklappbaren Einstellungen: horizontal scrollen statt über den Rand laufen */
+.set-g .tbl{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.set-g{overflow:hidden}
