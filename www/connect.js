@@ -128,7 +128,7 @@ const sid = x => x.sourceId || x.sourceName || '?';
 /* quiet = stiller Abgleich im Hintergrund (hcauto.js): kein Toast, neu gezeichnet wird nur, wenn gerade nichts eingegeben wird und kein Sheet offen ist */
 async function hcSync(full, quiet) {
   const H = HEALTH.plugin;
-  if (!H || HEALTH.busy) return;
+  if (!H || HEALTH.busy || (typeof VIEW !== 'undefined' && VIEW)) return;
   HEALTH.busy = true;
   const m = hcMeta();
   try {

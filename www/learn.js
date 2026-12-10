@@ -52,7 +52,11 @@ function factPool() {
   if (!EVID) return [];
   const goal = (S.settings.q || {}).goal;
   const pref = GOAL_CATS[goal] || [];
-  return EVID.items.filter(x => (x.e === 'A' || x.e === 'B') && lrnForMe(x)).map(x => ({ x, w: pref.includes(x.c) ? 3 : 1 }));
+  /* nur Einträge mit fertiger Lernkarte (Review REV-040: sonst Rohtext im Fakt des Tages) */
+  const card = x => (LANG === 'de' ? !!x.w : !!(x.w || x.sl));
+  const all = EVID.items.filter(x => (x.e === 'A' || x.e === 'B') && lrnForMe(x));
+  const withCard = all.filter(card);
+  return (withCard.length ? withCard : all).map(x => ({ x, w: pref.includes(x.c) ? 3 : 1 }));
 }
 function factPick(skip) {
   const L = LRN();

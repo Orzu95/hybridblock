@@ -128,3 +128,58 @@ document.addEventListener('click', e => {
   render();
   toast($t('Getrennt. Die Uhr-Einheit steht wieder als freie Aktivität drin.'));
 });
+
+/* Uhr-Daten von Hand übernehmen (Wunsch 10.12.): Einheit erst später eingetragen → Zeitfenster passt nicht zur Uhr.
+   Zeigt synchronisierte Uhr-Einheiten ±1 Tag um das Datum der Einheit zur Auswahl. */
+function wbCands(s) {
+  const d = s.date || today();
+  const lo = addDays(d, -1),
+    hi = addDays(d, 1);
+  return (S.activities || []).filter(a => wbSrcOk(a) && a.date >= lo && a.date <= hi).sort((x, y) => (y.start || 0) - (x.start || 0));
+}
+function wbLinkBtn(w, k, s) {
+  if (!isGym(k) || !s || s.watch || !Object.keys(s.logs || {}).length) return '';
+  if (!wbCands(s).length) return '';
+  return (
+    '<button class="btn sm fog" data-act="wbLinkOpen" data-w="' + w + '" data-k="' + esc(k) + '" type="button">' + hbIco('heartbeat', 16) + ' ' + $t('Uhr-Daten übernehmen') + '</button>'
+  );
+}
+function wbLinkSheet(w, k) {
+  const s = peekSess(w, k);
+  if (!s) return;
+  const c = wbCands(s);
+  const tm = a => (a.start ? new Date(a.start).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }) : '');
+  openSheet(
+    sheetHead($t('Uhr-Daten übernehmen')) +
+      '<p class="small muted" style="margin:6px 0 12px">' +
+      $t('Wähle die Aufzeichnung deiner Uhr, die zu dieser Einheit gehört. Dauer, Kalorien und Puls hängen dann an der Einheit, der doppelte Eintrag verschwindet.') +
+      '</p><div class="stack">' +
+      c
+        .map(
+          a =>
+            '<button class="wkr" data-act="wbLink" data-w="' + w + '" data-k="' + esc(k) + '" data-id="' + esc(a.id) + '" type="button"><b>' +
+            esc(a.title || $t((ACT_MAP[a.type] || ACT_MAP.sonst).name)) +
+            '</b><span>' +
+            esc(fmtDay(a.date) + (tm(a) ? ', ' + tm(a) : '') + ' · ' + fmt(num(a.dur), 0) + ' ' + $t('min') + (a.kcal ? ' · ' + fmt(num(a.kcal), 0) + ' ' + $t('kcal') : '') + (a.avgHr ? ' · Ø ' + a.avgHr + ' ' + $t('bpm') : '')) +
+            '</span></button>'
+        )
+        .join('') +
+      '</div>'
+  );
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-act="wbLinkOpen"],[data-act="wbLink"]');
+  if (!b) return;
+  const w = +b.dataset.w,
+    k = b.dataset.k;
+  if (b.dataset.act === 'wbLinkOpen') return wbLinkSheet(w, k);
+  const s = sess(w, k),
+    a = (S.activities || []).find(x => x.id === b.dataset.id);
+  if (!a) return;
+  wbMerge(a, { w, k, s });
+  save();
+  closeSheet();
+  WB.at = Date.now();
+  render();
+  toast($t('Uhr-Daten übernommen.'));
+});

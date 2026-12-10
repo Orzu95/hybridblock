@@ -164,8 +164,14 @@ function cloudCopy__base() {
 function cloudCopy() {
   return hbRun('cloudCopy', this, arguments, cloudCopy__base);
 }
+/* Coach-Ansicht (Bericht 10.12.): Wechselt der Coach während eines laufenden Abgleichs in die Ansicht eines Athleten,
+   zeigt S auf den Stand des Athleten. Nach jedem await prüfen, ob S noch der eigene Stand ist, sonst abbrechen,
+   damit weder der Athletenstand hochgeladen noch der eigene Cloud-Stand in die Athletenansicht gemischt wird. */
+const SYNC_VIEW = 'sync:view';
+const syncStale = own => (typeof VIEW !== 'undefined' && VIEW) || S !== own;
 async function pushState__base() {
   if (!AUTH || VIEW) return;
+  const own = S;
   if (SYNC.busy) {
     cloudDirty();
     return;
@@ -181,9 +187,11 @@ async function pushState__base() {
     /* Sync-Schutz: Ist der Stand in der Cloud neuer als unser letzter Sync, zuerst zusammenführen, dann hochladen */
     if (!S.meta.forcePush) {
       const r = await api(base + '&select=updated_at');
+      if (syncStale(own)) throw new Error(SYNC_VIEW);
       const rAt = r && r[0] && r[0].updated_at;
       if (rAt && (!S.meta.syncAt || Date.parse(rAt) > Date.parse(S.meta.syncAt) + 500)) {
         const st = await api(base + '&select=state,updated_at');
+        if (syncStale(own)) throw new Error(SYNC_VIEW);
         if (st && st[0] && st[0].state) merged = smMergeIn(st[0].state);
       }
     }
@@ -192,16 +200,18 @@ async function pushState__base() {
       headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
       body: JSON.stringify({ user_id: AUTH.uid, state: cloudCopy(), summary: makeSummary(), updated_at: new Date().toISOString() })
     });
-    S.meta.syncAt = (res && res[0] && res[0].updated_at) || new Date().toISOString();
-    S.meta.syncMod = mod;
-    delete S.meta.forcePush;
+    own.meta.syncAt = (res && res[0] && res[0].updated_at) || new Date().toISOString();
+    own.meta.syncMod = mod;
+    delete own.meta.forcePush;
     SYNC.err = null;
+    if (syncStale(own)) return;
     persist();
     if (merged && merged.changed && !document.querySelector('input:focus,select:focus,textarea:focus')) render();
   } catch (e) {
+    if (e && e.message === SYNC_VIEW) return;
     SYNC.err = errTxt(e);
-    S.meta.syncAt = prevAt;
-    S.meta.syncMod = prevMod === mod ? null : prevMod;
+    own.meta.syncAt = prevAt;
+    own.meta.syncMod = prevMod === mod ? null : prevMod;
   } finally {
     SYNC.busy = false;
   }
@@ -224,11 +234,12 @@ function planRetrySet(v) {
 }
 async function planRetryRun() {
   const r = planRetryGet();
-  if (!r || !AUTH || !AUTH.uid || r.uid !== AUTH.uid) return;
+  if (!r || !AUTH || !AUTH.uid || r.uid !== AUTH.uid || VIEW) return;
+  const own = S;
   try {
-    S.meta.planAt = await pushPlan__base(r.uid, S.plan);
+    own.meta.planAt = await pushPlan__base(r.uid, own.plan);
     planRetrySet(null);
-    persist();
+    if (!syncStale(own)) persist();
   } catch (e) {}
 }
 async function pushPlan__base(uid, plan) {
@@ -298,11 +309,13 @@ function setPlan() {
 async function pullAll__base(opts) {
   opts = opts || {};
   if (!AUTH || VIEW) return { changed: false };
+  const own = S;
   let changed = false;
   try {
     await loadProfile();
     const pl = await api('/rest/v1/plans?user_id=eq.' + AUTH.uid + '&select=plan,updated_at,updated_by');
     const st = await api('/rest/v1/user_state?user_id=eq.' + AUTH.uid + '&select=state,updated_at');
+    if (syncStale(own)) return { changed: false };
     const remote = st && st[0];
     if (remote && remote.state) {
       const rAt = Date.parse(remote.updated_at),
@@ -321,6 +334,7 @@ async function pullAll__base(opts) {
     }
     const p = pl && pl[0];
     if (planRetryGet()) await planRetryRun();
+    if (syncStale(own)) return { changed };
     if (
       p &&
       !planRetryGet() &&
@@ -452,7 +466,14 @@ function makeSummary() {
 }
 
 /* ======================= ANSICHT ALS KUNDE ======================= */
-function enterView(uid, name, state, to) {
+/* Erst in die Athletenansicht wechseln, wenn kein eigener Abgleich (Cloud, Health Connect) mehr läuft (max. 15 s) */
+async function enterView(uid, name, state, to) {
+  for (let i = 0; i < 75 && ((typeof SYNC !== 'undefined' && SYNC.busy) || (typeof HEALTH !== 'undefined' && HEALTH.busy)); i++) await new Promise(r => setTimeout(r, 200));
+  clearTimeout(SYNC.t);
+  if (VIEW) return;
+  try {
+    persist();
+  } catch (e) {}
   VIEW = { uid, name, own: S, back: '#admin/' + uid };
   S = loadState(JSON.stringify(state));
   applyPlan();
@@ -467,6 +488,8 @@ function exitView() {
   VIEW = null;
   applyPlan();
   document.body.classList.remove('viewing');
+  /* Änderungen, die während der Ansicht nicht hochgeladen wurden, jetzt nachholen */
+  if ((S.meta.modAt || 0) > (S.meta.syncMod || 0)) cloudDirty();
   ui.week = null;
   location.hash = back;
 }

@@ -1660,7 +1660,9 @@ function viewSession__base(key) {
         $t('Uhr: ') + fmt(s.watch.dur, 0) + $t(' min') + (s.watch.kcal ? ' · ' + fmt(s.watch.kcal, 0) + $t(' kcal') : '') + $t(' von der Uhr übernommen.'),
         s.watch.act && typeof wbSplitBtn === 'function' ? wbSplitBtn('data-w="' + w + '" data-k="' + k + '"') : ''
       )
-    : '';
+    : typeof wbLinkBtn === 'function'
+      ? wbLinkBtn(w, k, s)
+      : '';
   return (
     head +
     '<div class="stack">' +

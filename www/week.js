@@ -678,6 +678,7 @@ const OMIT_WHY = () => ({
   pain: $t('Schmerz'),
   time: $t('Keine Zeit'),
   tired: $t('Zu müde'),
+  mood: $t('Keine Lust auf diese Übung'),
   short: $t('Kurzversion'),
   early: $t('früher beendet')
 });
@@ -694,7 +695,8 @@ function wkOmitSheet(w, k, slot) {
         ['eq', $t('Gerät belegt oder fehlt'), $t('Zeigt dir gleichwertige Alternativen.')],
         ['pain', $t('Schmerz'), $t('Auslassen und beobachten. Bei Bedarf schonende Variante wählen.')],
         ['time', $t('Keine Zeit'), $t('Wenn dadurch Volumen fehlt, schlägt die App einen Ausgleich vor.')],
-        ['tired', $t('Zu müde'), $t('Zählt nicht als Lücke, solange die Woche sonst reicht.')]
+        ['tired', $t('Zu müde'), $t('Zählt nicht als Lücke, solange die Woche sonst reicht.')],
+        ['mood', $t('Keine Lust auf diese Übung'), $t('Heute einfach weglassen. Fehlt dadurch Volumen, schlägt die App einen Ausgleich vor.')]
       ]
         .map(
           r =>

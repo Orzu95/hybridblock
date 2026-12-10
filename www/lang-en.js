@@ -6676,6 +6676,23 @@ I18N.en = {
 "Mehr": "More",
 "Die Wissensdaten konnten nicht geladen werden. Prüfe deine Verbindung.": "The knowledge data couldn't be loaded. Check your connection.",
 "Erneut versuchen": "Try again",
-"Icons: Solar von 480 Design (CC BY 4.0), Tabler Icons (MIT).": "Icons: Solar by 480 Design (CC BY 4.0), Tabler Icons (MIT)."
+"Icons: Solar von 480 Design (CC BY 4.0), Tabler Icons (MIT).": "Icons: Solar by 480 Design (CC BY 4.0), Tabler Icons (MIT).",
+"Keine Lust auf diese Übung": "Not feeling this exercise",
+"Heute einfach weglassen. Fehlt dadurch Volumen, schlägt die App einen Ausgleich vor.": "Just skip it today. If that leaves volume missing, the app suggests a make-up.",
+"Eigene Alternative angeben": "Add your own alternative",
+"Uhr-Daten übernehmen": "Use watch data",
+"Wähle die Aufzeichnung deiner Uhr, die zu dieser Einheit gehört. Dauer, Kalorien und Puls hängen dann an der Einheit, der doppelte Eintrag verschwindet.": "Pick the watch recording that belongs to this session. Duration, calories and heart rate are then attached to the session and the duplicate entry disappears.",
+"Uhr-Daten übernommen.": "Watch data added.",
+"Andere Möglichkeiten": "Other possibilities",
+"Sicher erkannt": "Confident match",
+"Wahrscheinlich": "Likely",
+"Unsicher – bitte vergleichen": "Not sure – please compare",
+"Auf deinem Foto:": "In your photo:",
+"Dein Foto": "Your photo",
+"So sieht die Übung aus": "What the exercise looks like",
+"So prüfst du es: Sitzt oder stehst du gleich? Sind Griffe, Polster und Bewegungsrichtung wie auf dem Bild? Öffne die Anleitung und vergleiche.": "How to check: Are you sitting or standing the same way? Do the handles, pads and direction of movement match the picture? Open the instructions and compare.",
+"Passt, übernehmen": "That's it, add",
+"Unsicher? Frag kurz beim Studio-Personal nach oder fotografier das ganze Gerät mit Sitz und Griffen.": "Not sure? Ask the gym staff or take a photo of the whole machine including seat and handles.",
+"Zurück zur Erkennung": "Back to results"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

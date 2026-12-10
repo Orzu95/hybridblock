@@ -152,7 +152,9 @@ function cxSheet(aid, name) {
       opts('') +
       '</select></div></div><p class="small muted">' +
       $t('Der Hauptmuskel zählt voll, der zweite halb ins Wochenvolumen.') +
-      '</p><div class="row" style="margin-top:12px;gap:8px"><button class="btn" data-act="freeAddEx" data-aid="' +
+      '</p><div class="row" style="margin-top:12px;gap:8px"><button class="btn" data-act="' +
+      (/^swap:/.test(aid || '') ? 'cxBackVar' : 'freeAddEx') +
+      '" data-aid="' +
       esc(aid) +
       '" type="button">' +
       $t('Zurück') +
@@ -163,6 +165,18 @@ function cxSheet(aid, name) {
       '</button></div>'
   );
 }
+/* Eigene Alternative im Variantenfenster (Wunsch 10.12.): nicht nur die vorgeschlagenen Varianten */
+const __cx_vs = variantsSheet;
+variantsSheet = function (w, k, slot) {
+  const r = __cx_vs.apply(this, arguments);
+  const sh = document.getElementById('sheet');
+  if (sh && !document.getElementById('cxalt'))
+    sh.insertAdjacentHTML(
+      'beforeend',
+      '<button id="cxalt" class="btn fog block" data-act="cxNew" data-aid="swap:' + esc(slot) + '" data-back="' + w + ':' + esc(k) + ':' + esc(slot) + '" type="button" style="margin-top:12px">+ ' + $t('Eigene Alternative angeben') + '</button>'
+    );
+  return r;
+};
 const __cx_pick = exPickSheet;
 exPickSheet = function (aid, q) {
   const r = __cx_pick.apply(this, arguments);
@@ -176,7 +190,10 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const a = b.dataset.act;
-  if (a === 'cxNew') {
+  if (a === 'cxBackVar') {
+    const r = sessFromRoute();
+    if (r) variantsSheet(r.w, r.k, String(b.dataset.aid).slice(5));
+  } else if (a === 'cxNew') {
     const q = document.getElementById('exq');
     cxSheet(b.dataset.aid, b.dataset.name || (q && q.value) || '');
   } else if (a === 'cxSave') {
@@ -189,10 +206,13 @@ document.addEventListener('click', e => {
     S.settings.customEx = cxList().concat([{ id, name, m1, m2: m2 && m2 !== m1 ? m2 : '' }]);
     save();
     cxReg();
-    /* wie ein Klick auf die Übung in der Liste: gleiches Ziel (freies Training, Einheit, Vorlage) */
+    /* wie ein Klick auf die Übung in der Liste: gleiches Ziel (freies Training, Einheit, Vorlage);
+       aus dem Variantenfenster („swap:<slot>“) wird die eigene Übung als Alternative eingetauscht */
+    const sw = /^swap:(.+)$/.exec(b.dataset.aid || '');
     const el = document.createElement('div');
-    el.dataset.act = 'freePickEx';
-    el.dataset.aid = b.dataset.aid;
+    el.dataset.act = sw ? 'doswap' : 'freePickEx';
+    if (sw) el.dataset.slot = sw[1];
+    else el.dataset.aid = b.dataset.aid;
     el.dataset.ex = id;
     el.style.display = 'none';
     document.getElementById('sheet').appendChild(el);

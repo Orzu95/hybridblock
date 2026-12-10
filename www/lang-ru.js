@@ -6676,6 +6676,23 @@ I18N.ru = {
 "Mehr": "Ещё",
 "Die Wissensdaten konnten nicht geladen werden. Prüfe deine Verbindung.": "Не удалось загрузить базу знаний. Проверь подключение.",
 "Erneut versuchen": "Попробовать снова",
-"Icons: Solar von 480 Design (CC BY 4.0), Tabler Icons (MIT).": "Иконки: Solar от 480 Design (CC BY 4.0), Tabler Icons (MIT)."
+"Icons: Solar von 480 Design (CC BY 4.0), Tabler Icons (MIT).": "Иконки: Solar от 480 Design (CC BY 4.0), Tabler Icons (MIT).",
+"Keine Lust auf diese Übung": "Нет желания делать это упражнение",
+"Heute einfach weglassen. Fehlt dadurch Volumen, schlägt die App einen Ausgleich vor.": "Просто пропусти сегодня. Если из-за этого не хватит объёма, приложение предложит компенсацию.",
+"Eigene Alternative angeben": "Указать свою альтернативу",
+"Uhr-Daten übernehmen": "Взять данные с часов",
+"Wähle die Aufzeichnung deiner Uhr, die zu dieser Einheit gehört. Dauer, Kalorien und Puls hängen dann an der Einheit, der doppelte Eintrag verschwindet.": "Выбери запись с часов, которая относится к этой тренировке. Длительность, калории и пульс прикрепятся к тренировке, а дубликат исчезнет.",
+"Uhr-Daten übernommen.": "Данные с часов добавлены.",
+"Andere Möglichkeiten": "Другие варианты",
+"Sicher erkannt": "Распознано уверенно",
+"Wahrscheinlich": "Вероятно",
+"Unsicher – bitte vergleichen": "Не уверено — сравни, пожалуйста",
+"Auf deinem Foto:": "На твоём фото:",
+"Dein Foto": "Твоё фото",
+"So sieht die Übung aus": "Так выглядит упражнение",
+"So prüfst du es: Sitzt oder stehst du gleich? Sind Griffe, Polster und Bewegungsrichtung wie auf dem Bild? Öffne die Anleitung und vergleiche.": "Как проверить: ты сидишь или стоишь так же? Ручки, валики и направление движения такие же, как на картинке? Открой инструкцию и сравни.",
+"Passt, übernehmen": "Подходит, добавить",
+"Unsicher? Frag kurz beim Studio-Personal nach oder fotografier das ganze Gerät mit Sitz und Griffen.": "Сомневаешься? Спроси у персонала зала или сфотографируй тренажёр целиком, с сиденьем и ручками.",
+"Zurück zur Erkennung": "Назад к результатам"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

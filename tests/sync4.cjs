@@ -48,6 +48,33 @@ const fails = []; let steps = 0; const ok = (c, l, i) => { steps++; if (!c) fail
     api = orig; AUTH = null;
     return pend && !planRetryGet();
   }), 'Plan-Upload wird nach Fehler wiederholt');
+  /* Bericht 10.12.: Coach wechselt in die Athletenansicht, während ein Abgleich läuft */
+  const cv = await ev(async () => {
+    AUTH = { uid: 'coach1', profile: {} };
+    S.meta.modAt = Date.now(); S.meta.syncMod = 0; S.meta.syncAt = new Date(0).toISOString();
+    S.settings.kcal = 1111;
+    const own = S, orig = api, posted = [];
+    let release;
+    const gate = new Promise(r => (release = r));
+    api = async (url, o) => {
+      if (o && o.method === 'POST') { posted.push(JSON.parse(o.body).state.settings.kcal); return [{ updated_at: new Date().toISOString() }]; }
+      await gate;
+      if (/select=state/.test(url)) return [{ state: Object.assign(JSON.parse(JSON.stringify(own)), { settings: Object.assign({}, own.settings, { kcal: 1111 }) }), updated_at: new Date(Date.now() + 5000).toISOString() }];
+      return [{ updated_at: new Date(Date.now() + 5000).toISOString() }];
+    };
+    const p = pushState();
+    const athlete = JSON.parse(JSON.stringify(own)); athlete.settings.kcal = 2999;
+    const v = enterView('ath1', 'Athlet', athlete, '#verlauf');
+    await new Promise(r => setTimeout(r, 300));
+    release();
+    await p; await v;
+    const inView = S.settings.kcal, viewOk = !!VIEW;
+    exitView();
+    const back = S === own && S.settings.kcal === 1111;
+    api = orig; AUTH = null;
+    return { posted, inView, viewOk, back };
+  });
+  ok(cv.posted.every(k => k === 1111) && cv.inView === 2999 && cv.viewOk && cv.back, 'Coach-Ansicht: kein Vermischen von eigenem und Athletenstand', cv);
   ok(!errs.length, 'keine JS-Fehler', errs);
   console.log(fails.length ? 'FEHLER (' + fails.length + '/' + steps + '):\n- ' + fails.join('\n- ') : 'OK ' + steps + ' Prüfungen');
   await browser.close(); server.close(); process.exit(fails.length ? 1 : 0);
