@@ -72,3 +72,15 @@ h2{font-weight:750;letter-spacing:-.015em}
 .md-li .md-b{background:color-mix(in srgb,var(--iris) 25%,transparent);color:var(--iris);font-weight:800}
 .md-offer{margin:14px 0 4px;padding:14px;border-radius:16px;background:var(--fog);border:1px solid color-mix(in srgb,var(--iris) 45%,transparent);text-align:left}
 .md-today{border:1px solid color-mix(in srgb,var(--iris) 45%,transparent)}
+/* Cover und Branding für Coach-Pläne (hb-v183) */
+.pcv{position:relative;overflow:hidden;border-radius:var(--r,20px);min-height:170px;background:linear-gradient(135deg,var(--pcv,var(--iris)) 0%,color-mix(in srgb,var(--pcv,var(--iris)) 35%,#000) 100%);display:flex;align-items:flex-end;margin-bottom:12px}
+.pcv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcv.has-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.78) 100%)}
+.pcv-in{position:relative;z-index:1;padding:16px;color:#fff;width:100%}
+.pcv-t{font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.pcv-l{font-size:14px;opacity:.92;margin-top:4px}
+.pcv-by{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;background:rgba(0,0,0,.35);border-radius:999px;padding:4px 10px 4px 4px;margin-bottom:10px}
+.pcv-logo,.pcv-ini{width:22px;height:22px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.pcv-ini{display:inline-grid;place-items:center;background:var(--pcv,var(--iris));color:#fff;font-weight:800;font-size:12px}
+.pcv-mini{min-height:0;height:110px;margin:10px 0 6px}
+.tpl-cov{margin-top:6px}

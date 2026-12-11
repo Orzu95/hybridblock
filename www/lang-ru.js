@@ -6736,6 +6736,15 @@ I18N.ru = {
 "Gemerkt: draußen. Das Modul kommt an einen anderen Tag.": "Запомнили: на улице. Модуль перенесётся на другой день.",
 "{m} heute": "{m} сегодня",
 "Nach {h}: {u} (~{n} min). Nur wenn du dich frisch fühlst, sonst „Heute nicht“.": "После «{h}»: {u} (~{n} мин). Только если чувствуешь себя свежо, иначе «Сегодня нет».",
-"Kein eigener Trainingstag: Die App hängt jede Einheit an einen Tag, an dem du sowieso im Gym bist, nie an schwere Tage. Am Ende der Einheit entscheidest du, ob du noch Kraft hast.": "Без отдельного тренировочного дня: приложение добавляет каждую тренировку к дню, когда ты и так в зале, но никогда к тяжёлым дням. В конце тренировки решаешь ты, остались ли силы."
+"Kein eigener Trainingstag: Die App hängt jede Einheit an einen Tag, an dem du sowieso im Gym bist, nie an schwere Tage. Am Ende der Einheit entscheidest du, ob du noch Kraft hast.": "Без отдельного тренировочного дня: приложение добавляет каждую тренировку к дню, когда ты и так в зале, но никогда к тяжёлым дням. В конце тренировки решаешь ты, остались ли силы.",
+"von {n}": "от {n}",
+"Cover und Einzeiler": "Обложка и подзаголовок",
+"So sehen deine Athleten den Plan im Training: Cover, Einzeiler sowie dein Name, Logo und Farbe aus dem Coaching-Profil.": "Так твои атлеты видят план в разделе «Тренировки»: обложка, подзаголовок, а также твоё имя, логотип и цвет из профиля тренера.",
+"Einzeiler": "Подзаголовок",
+"z. B. 8 Wochen Kraft und Kondition für die Rückrunde": "например, 8 недель силы и выносливости ко второму кругу сезона",
+"Cover ändern": "Изменить обложку",
+"Cover hochladen": "Загрузить обложку",
+"Cover entfernt. Speichern nicht vergessen.": "Обложка удалена. Не забудь сохранить.",
+"Cover hochgeladen. Speichern nicht vergessen.": "Обложка загружена. Не забудь сохранить."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

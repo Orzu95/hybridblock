@@ -6736,6 +6736,15 @@ I18N.en = {
 "Gemerkt: draußen. Das Modul kommt an einen anderen Tag.": "Noted: outdoors. The module moves to another day.",
 "{m} heute": "{m} today",
 "Nach {h}: {u} (~{n} min). Nur wenn du dich frisch fühlst, sonst „Heute nicht“.": "After {h}: {u} (~{n} min). Only if you feel fresh, otherwise “Not today”.",
-"Kein eigener Trainingstag: Die App hängt jede Einheit an einen Tag, an dem du sowieso im Gym bist, nie an schwere Tage. Am Ende der Einheit entscheidest du, ob du noch Kraft hast.": "No separate training day: the app attaches each session to a day you’re at the gym anyway, never to heavy days. At the end of the session you decide whether you still have energy left."
+"Kein eigener Trainingstag: Die App hängt jede Einheit an einen Tag, an dem du sowieso im Gym bist, nie an schwere Tage. Am Ende der Einheit entscheidest du, ob du noch Kraft hast.": "No separate training day: the app attaches each session to a day you’re at the gym anyway, never to heavy days. At the end of the session you decide whether you still have energy left.",
+"von {n}": "by {n}",
+"Cover und Einzeiler": "Cover and tagline",
+"So sehen deine Athleten den Plan im Training: Cover, Einzeiler sowie dein Name, Logo und Farbe aus dem Coaching-Profil.": "This is how your athletes see the plan in Training: cover, tagline, plus your name, logo and colour from your coaching profile.",
+"Einzeiler": "Tagline",
+"z. B. 8 Wochen Kraft und Kondition für die Rückrunde": "e.g. 8 weeks of strength and conditioning for the second half of the season",
+"Cover ändern": "Change cover",
+"Cover hochladen": "Upload cover",
+"Cover entfernt. Speichern nicht vergessen.": "Cover removed. Don’t forget to save.",
+"Cover hochgeladen. Speichern nicht vergessen.": "Cover uploaded. Don’t forget to save."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });
