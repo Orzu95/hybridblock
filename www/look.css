@@ -54,3 +54,8 @@ h2{font-weight:750;letter-spacing:-.015em}
 /* Tabellen in aufklappbaren Einstellungen: horizontal scrollen statt über den Rand laufen */
 .set-g .tbl{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .set-g{overflow:hidden}
+/* Coaching-Profil: sichtbare Rückmeldung + Vorschau auch bei dunkler Markenfarbe */
+.cc-msg{margin:8px 0 0;color:var(--verdant,#22c55e);font-weight:600}
+.cc-msg.bad{color:var(--danger,#ef4444)}
+.cc-brand{border:1px solid var(--rule)}
+.cc-brand .cc-ini{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}

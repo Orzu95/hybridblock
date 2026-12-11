@@ -6693,6 +6693,9 @@ I18N.en = {
 "So prüfst du es: Sitzt oder stehst du gleich? Sind Griffe, Polster und Bewegungsrichtung wie auf dem Bild? Öffne die Anleitung und vergleiche.": "How to check: Are you sitting or standing the same way? Do the handles, pads and direction of movement match the picture? Open the instructions and compare.",
 "Passt, übernehmen": "That's it, add",
 "Unsicher? Frag kurz beim Studio-Personal nach oder fotografier das ganze Gerät mit Sitz und Griffen.": "Not sure? Ask the gym staff or take a photo of the whole machine including seat and handles.",
-"Zurück zur Erkennung": "Back to results"
+"Zurück zur Erkennung": "Back to results",
+"Logo übernommen. Tippe auf „Auftritt speichern“, damit deine Athleten es sehen.": "Logo added. Tap “Save branding” so your athletes can see it.",
+"Das Bild konnte nicht gelesen werden. Nimm ein JPG oder PNG.": "The image couldn’t be read. Use a JPG or PNG.",
+"Logo entfernt. Tippe auf „Auftritt speichern“.": "Logo removed. Tap “Save branding”."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

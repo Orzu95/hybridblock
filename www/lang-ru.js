@@ -6693,6 +6693,9 @@ I18N.ru = {
 "So prüfst du es: Sitzt oder stehst du gleich? Sind Griffe, Polster und Bewegungsrichtung wie auf dem Bild? Öffne die Anleitung und vergleiche.": "Как проверить: ты сидишь или стоишь так же? Ручки, валики и направление движения такие же, как на картинке? Открой инструкцию и сравни.",
 "Passt, übernehmen": "Подходит, добавить",
 "Unsicher? Frag kurz beim Studio-Personal nach oder fotografier das ganze Gerät mit Sitz und Griffen.": "Сомневаешься? Спроси у персонала зала или сфотографируй тренажёр целиком, с сиденьем и ручками.",
-"Zurück zur Erkennung": "Назад к результатам"
+"Zurück zur Erkennung": "Назад к результатам",
+"Logo übernommen. Tippe auf „Auftritt speichern“, damit deine Athleten es sehen.": "Логотип добавлен. Нажми «Сохранить оформление», чтобы твои спортсмены его увидели.",
+"Das Bild konnte nicht gelesen werden. Nimm ein JPG oder PNG.": "Не удалось прочитать изображение. Используй JPG или PNG.",
+"Logo entfernt. Tippe auf „Auftritt speichern“.": "Логотип удалён. Нажми «Сохранить оформление»."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

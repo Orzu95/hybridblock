@@ -215,6 +215,10 @@ function ccExByName(n) {
   if (!q) return null;
   return Object.keys(LIB).find(id => LIB[id].name.toLowerCase() === q || $t(LIB[id].name).toLowerCase() === q) || null;
 }
+function ccKeepName() {
+  const el = document.getElementById('cc-name');
+  if (el) ui.ccName = el.value;
+}
 function viewCoachCfg() {
   if (!ccOk() && !CC.loading)
     ccLoad(true).then(() => {
@@ -262,7 +266,7 @@ function viewCoachCfg() {
     '</p><div class="fields" style="margin-top:10px"><div class="field" style="flex:1 1 100%"><label for="cc-name">' +
     $t('Name oder Marke') +
     '</label><input id="cc-name" type="text" maxlength="40" value="' +
-    esc(name) +
+    esc(ui.ccName != null ? ui.ccName : name) +
     '" style="width:100%"></div></div>' +
     '<div class="row" style="margin-top:10px;gap:10px;align-items:center">' +
     (ui.ccLogo
@@ -272,7 +276,9 @@ function viewCoachCfg() {
     (ui.ccLogo ? $t('Logo ändern') : $t('Logo hochladen')) +
     '<input type="file" accept="image/*" data-act="ccLogo" hidden></label>' +
     (ui.ccLogo ? '<button class="btn sm fog" data-act="ccLogoOff" type="button">' + $t('Entfernen') + '</button>' : '') +
-    '</div><p class="small" style="margin:12px 0 6px"><b>' +
+    '</div>' +
+    (ui.ccMsg ? '<p class="small cc-msg' + (ui.ccMsg.bad ? ' bad' : '') + '" role="status">' + esc(ui.ccMsg.t) + '</p>' : '') +
+    '<div><p class="small" style="margin:12px 0 6px"><b>' +
     $t('Farbe') +
     '</b></p><div class="row" style="gap:8px">' +
     ['']
@@ -300,7 +306,9 @@ function viewCoachCfg() {
     ccBadge({ name: name || $t('Dein Name'), logo: ui.ccLogo, color: ui.ccCol }, true) +
     '<button class="btn brand block" style="margin-top:12px" data-act="ccSaveBrand" type="button">' +
     $t('Auftritt speichern') +
-    '</button></div>' +
+    '</button>' +
+    (ui.ccSaved ? '<p class="small cc-msg" role="status">' + esc(ui.ccSaved) + '</p>' : '') +
+    '</div>' +
     '<div class="card"><h2>' +
     $t('Eigene Übungsvideos') +
     '</h2><p class="small muted">' +
@@ -393,24 +401,49 @@ hbWrap('viewAdmin', 'coachcfg', function (__next, arg) {
   return j < 0 ? h : h.slice(0, j + 4) + '<a class="btn fog" href="#admin/profil">' + $t('Profil') + '</a>' + h.slice(j + 4);
 });
 
-function ccShrinkLogo(file) {
-  return new Promise((res, rej) => {
-    const img = new Image(),
-      url = URL.createObjectURL(file);
-    img.onload = () => {
-      const s = Math.min(1, 160 / Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
-      c.width = Math.max(1, Math.round(img.width * s));
-      c.height = Math.max(1, Math.round(img.height * s));
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      let d = c.toDataURL('image/webp', 0.85);
-      if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/png');
-      res(d);
-    };
-    img.onerror = () => rej(new Error('image'));
-    img.src = url;
-  });
+/* Logo robust laden: createImageBitmap → <img> mit Blob-URL → FileReader-Data-URL (Android-WebView liefert teils Dateien ohne Typ) */
+async function ccDecode(file) {
+  if (typeof createImageBitmap === 'function')
+    try {
+      return await createImageBitmap(file);
+    } catch (e) {}
+  const load = src =>
+    new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => res(img);
+      img.onerror = () => rej(new Error('image'));
+      img.src = src;
+    });
+  const url = URL.createObjectURL(file);
+  try {
+    return await load(url);
+  } catch (e) {
+    const d = await new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = () => rej(new Error('image'));
+      r.readAsDataURL(file);
+    });
+    return await load(d);
+  } finally {
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+}
+async function ccShrinkLogo(file) {
+  const img = await ccDecode(file);
+  const w = img.width || img.naturalWidth,
+    h = img.height || img.naturalHeight;
+  if (!w || !h) throw new Error('image');
+  const s = Math.min(1, 160 / Math.max(w, h));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * s));
+  c.height = Math.max(1, Math.round(h * s));
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  if (img.close) img.close();
+  let d = c.toDataURL('image/webp', 0.85);
+  if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/png');
+  if (!ccLogo(d)) throw new Error('image');
+  return d;
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest && e.target.closest('[data-act]');
@@ -419,10 +452,15 @@ document.addEventListener('click', async e => {
   const v = id => (document.getElementById(id) || {}).value;
   try {
     if (a === 'ccCol') {
+      ccKeepName();
       ui.ccCol = b.dataset.v;
+      ui.ccSaved = '';
       render();
     } else if (a === 'ccLogoOff') {
+      ccKeepName();
       ui.ccLogo = '';
+      ui.ccSaved = '';
+      ui.ccMsg = { t: $t('Logo entfernt. Tippe auf „Auftritt speichern“.') };
       render();
     } else if (a === 'ccSaveBrand') {
       const show = document.getElementById('cc-show');
@@ -436,6 +474,9 @@ document.addEventListener('click', async e => {
           off: !!(show && !show.checked)
         }
       });
+      ui.ccMsg = null;
+      ui.ccName = null;
+      ui.ccSaved = '✓ ' + $t('Gespeichert') + ' · ' + new Date().toLocaleTimeString(LANG, { hour: '2-digit', minute: '2-digit' });
       toast($t('Auftritt gespeichert'));
       render();
     } else if (a === 'ccSaveAuto') {
@@ -480,12 +521,17 @@ document.addEventListener('change', async e => {
   const t = e.target;
   if (!t || !t.dataset) return;
   if (t.dataset.act === 'ccLogo' && t.files && t.files[0]) {
+    ccKeepName();
     try {
       ui.ccLogo = await ccShrinkLogo(t.files[0]);
-      render();
+      ui.ccSaved = '';
+      ui.ccMsg = { t: $t('Logo übernommen. Tippe auf „Auftritt speichern“, damit deine Athleten es sehen.') };
     } catch (err) {
-      toast($t('Das Bild konnte nicht gelesen werden.'));
+      ui.ccMsg = { bad: 1, t: $t('Das Bild konnte nicht gelesen werden. Nimm ein JPG oder PNG.') };
+      logErr('coachcfg:logo', err, 1);
     }
+    t.value = '';
+    render();
   } else if (t.dataset.act === 'ccVidFile' && t.files && t.files[0]) {
     const ex = ccExByName((document.getElementById('cc-ex') || {}).value);
     if (!ex) {
