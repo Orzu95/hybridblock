@@ -3,7 +3,7 @@
 /* Verteilung der Tage über die Woche (1 = Mo … 6 = Sa, 0 = So), möglichst mit Pausen zwischen den Einheiten. */
 const SPREAD = { 1: [1], 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 5, 6], 6: [1, 2, 3, 4, 5, 6], 7: [1, 2, 3, 4, 5, 6, 0] };
 const wishDays = () => {
-  const q = S.settings.q || {};
+  const q = (typeof tgtSettings === 'function' ? tgtSettings().q : S.settings.q) || {};
   const n = parseInt(q.days, 10);
   return n >= 1 && n <= 7 ? n : null;
 };

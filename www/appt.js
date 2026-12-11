@@ -514,7 +514,8 @@ async function coSend(a) {
 async function coToPlan(a) {
   const uid2 = a.coachFor;
   const r = await api('/rest/v1/plans?user_id=eq.' + uid2 + '&select=plan');
-  const plan = r && r[0] && r[0].plan ? r[0].plan : makePlan('blank');
+  /* neuer Plan für den Athleten: ohne leere Einheiten aus der Tagezahl des Coaches */
+  const plan = r && r[0] && r[0].plan ? r[0].plan : Object.assign(makePlan('blank'), { sessions: [], dayMap: {} });
   const k = nextKey(plan);
   const add = (a.exercises || []).map(e => {
     const done = (e.sets || []).filter(x => x && (x.done || x.r != null));

@@ -627,7 +627,8 @@ function incFor(exId) {
 const isPrio = exId => {
   const m = LIB[exId] && LIB[exId].muscles;
   if (!m) return false;
-  return PRIORITY.some(p => m[p] >= 1);
+  const pr = typeof tgtIsMe !== 'function' || tgtIsMe() ? PRIORITY : tgtPrio();
+  return pr.some(p => m[p] >= 1);
 };
 
 function planSuggestion__base(w, k, spec, exId, rd) {

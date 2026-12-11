@@ -15,7 +15,7 @@ function chkGoal(plan, ctx) {
   if (plan.gen && plan.gen.goal) return plan.gen.goal;
   const L2 = typeof LIBRARY !== 'undefined' && LIBRARY[plan.tpl];
   if (L2 && L2.goals) return L2.goals[0];
-  return (ctx.me && (S.settings.q || {}).goal) || 'muscle';
+  return (ctx.st ? (ctx.st.q || {}).goal : ctx.me && (S.settings.q || {}).goal) || 'muscle';
 }
 function chkSessTitle(s) {
   const d = sessDef(s) || {};
@@ -156,7 +156,7 @@ function checkPlan(plan, ctx) {
     hyp = CHK_HYP.includes(goal);
   const gymKs = Object.keys(sc.sv),
     mus = m => MUSCLES[m],
-    prio = ctx.me ? S.settings.prio || [] : [];
+    prio = ctx.st ? tgtPrio(ctx.st) : ctx.me ? S.settings.prio || [] : [];
   const sessOf = k => plan.sessions.find(s => s.k === k);
   const mod = !!(LIBRARY[plan.tpl] && LIBRARY[plan.tpl].module);
   if (gymKs.length && !mod) {
@@ -327,9 +327,9 @@ function chkCtxOf(where) {
   if (where === 'lib') return { goal: ui.chkLibGoal };
   if (where === 'pe') {
     const me = PE.uid === 'me';
-    return { me, dayMap: me ? S.settings.dayMap : null };
+    return { me, dayMap: me ? S.settings.dayMap : null, st: me ? null : tgtSettings(PE.uid) };
   }
-  return { me: !ui.libFor };
+  return ui.libFor ? { me: false, st: tgtSettings(ui.libFor) } : { me: true };
 }
 function chkFindingHTML(f, where) {
   const gm = gradeMode(f.g),

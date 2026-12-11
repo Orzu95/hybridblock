@@ -371,7 +371,7 @@ const SCALE = {
 const SCALE_TXT = { e: $t('Leichter'), h: $t('Schwerer') };
 const exEq = id => EX_EQ[id] || [];
 function exAvailable(id, st) {
-  st = st || (typeof S !== 'undefined' ? S.settings : {});
+  st = st || (typeof tgtSettings === 'function' ? tgtSettings() : typeof S !== 'undefined' ? S.settings : {});
   const miss = st.missingEq || [],
     no = st.noEx || [];
   if (no.includes(id)) return false;
@@ -852,7 +852,7 @@ function scorePlan(p, q) {
   if (q.place === 'minimal' && p.place !== 'minimal') s -= 50;
   if (q.place === 'home' && p.place === 'gym') s -= 25;
   if (q.place === 'gym' && p.place === 'minimal') s -= 20;
-  const fo = q.focus || ((q.sex || (typeof S !== 'undefined' && S.settings.sex)) === 'w' ? 'lower' : 'balanced');
+  const fo = q.focus || ((q.sex || (typeof tgtSettings === 'function' ? tgtSettings().sex : typeof S !== 'undefined' && S.settings.sex)) === 'w' ? 'lower' : 'balanced');
   if (p.focus === 'lower') {
     if (fo === 'lower') {
       s += 22;
@@ -974,10 +974,9 @@ function avoidSet(q) {
 }
 function pickEx(pattern, q, used) {
   const avoid = avoidSet(q);
-  const st = {
-    missingEq: q.missingEq || (typeof S !== 'undefined' ? S.settings.missingEq : []) || [],
-    noEx: (typeof S !== 'undefined' && S.settings.noEx) || []
-  };
+  /* Geräte und Ausschlüsse des Ziels (eigener Plan, Athlet oder neutral bei Vorlagen) */
+  const T = typeof tgtSettings === 'function' ? tgtSettings() : (typeof S !== 'undefined' && S.settings) || {};
+  const st = { missingEq: q.missingEq || T.missingEq || [], noEx: T.noEx || [] };
   let list = PATTERNS[pattern].filter(x => LIB[x] && !used.has(x));
   if (q.place === 'minimal') list = list.filter(x => exEq(x).every(e => ['pullbar', 'dipbar', 'rings', 'band', 'rack', 'box'].includes(e)));
   if (q.place === 'home')
@@ -1047,7 +1046,7 @@ function generatePlan__base(q) {
     ]
   };
   /* Schwerpunkt Beine und Po: bleibt Ganzkörper, Gesäß in jeder Einheit zuerst, Arme ohne eigene Sätze (arbeiten bei Zug und Druck mit) */
-  const focus = q.focus || ((q.sex || (typeof S !== 'undefined' && S.settings.sex)) === 'w' ? 'lower' : 'balanced');
+  const focus = q.focus || ((q.sex || (typeof tgtSettings === 'function' ? tgtSettings().sex : typeof S !== 'undefined' && S.settings.sex)) === 'w' ? 'lower' : 'balanced');
   if (focus === 'lower') {
     const T = [
       ['glute', 'squat', 'vpull', 'hpush', 'ham', 'abd', 'core'],

@@ -1368,17 +1368,4 @@ document.addEventListener('click', e => {
   }
 });
 
-/* Coach erstellt einen Plan für einen Athleten: Geräte und ausgeschlossene Übungen des Athleten verwenden */
-hbWrap('generatePlan', 'libfor', function (__next) {
-  const A = route.name === 'library' && ui.libFor ? libAth() : null;
-  if (!A) return __next.apply(this, Array.prototype.slice.call(arguments, 1));
-  const keep = { m: S.settings.missingEq, n: S.settings.noEx };
-  S.settings.missingEq = A.settings.missingEq || [];
-  S.settings.noEx = A.settings.noEx || [];
-  try {
-    return __next.apply(this, Array.prototype.slice.call(arguments, 1));
-  } finally {
-    S.settings.missingEq = keep.m;
-    S.settings.noEx = keep.n;
-  }
-});
+/* Geräte, Schwerpunkte und Geschlecht des Athleten kommen jetzt über tgtctx.js (tgtSettings) */
