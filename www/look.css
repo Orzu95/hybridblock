@@ -66,3 +66,9 @@ h2{font-weight:750;letter-spacing:-.015em}
 .ctxbar .ctx-sep{opacity:.6}
 .ctxbar .ctx-t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (min-width:1024px){.ctxbar{top:8px}}
+/* Zusatzmodule am Gym-Tag (hb-v182) */
+.md-chip{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--iris) 22%,transparent);color:var(--iris);font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+.md-card .list{border-top:1px solid var(--rule)}
+.md-li .md-b{background:color-mix(in srgb,var(--iris) 25%,transparent);color:var(--iris);font-weight:800}
+.md-offer{margin:14px 0 4px;padding:14px;border-radius:16px;background:var(--fog);border:1px solid color-mix(in srgb,var(--iris) 45%,transparent);text-align:left}
+.md-today{border:1px solid color-mix(in srgb,var(--iris) 45%,transparent)}

@@ -223,7 +223,10 @@ const ICON = {
 
 /* ======================= PLAN / WOCHEN ======================= */
 const sKey = (w, k) => 'w' + pad(w) + '-' + k;
+/* ORDER = Einheiten des Plans (Wochenplanung, Liste, Tage). Zusatzmodule (x.mod) laufen nicht als eigene Einheiten,
+   sie hängen an Trainingstagen (modday.js). ORDER_ALL = alle Einheiten für Verlauf, Vorwerte und Last. */
 let ORDER = [],
+  ORDER_ALL = [],
   SESS = {};
 const TPL_SESS = Object.fromEntries(SESSIONS.map(s => [s.k, s]));
 function sessDef(x) {
@@ -242,7 +245,8 @@ function resolveSessions(plan) {
   );
 }
 function applyPlan__base() {
-  ORDER = S.plan.sessions.map(x => x.k);
+  ORDER_ALL = S.plan.sessions.map(x => x.k);
+  ORDER = S.plan.sessions.filter(x => !x.mod).map(x => x.k);
   SESS = resolveSessions(S.plan);
   S.plan.sessions.forEach(x => {
     if (!(x.k in S.settings.dayMap)) S.settings.dayMap[x.k] = '';
@@ -393,7 +397,7 @@ function substituteEx(id) {
   return null;
 }
 function chronIndex(w, k) {
-  return (w - 1) * ORDER.length + ORDER.indexOf(k);
+  return (w - 1) * ORDER_ALL.length + ORDER_ALL.indexOf(k);
 }
 const curWeek = () => Math.max(1, Math.min(NW(), S.block.week || 1));
 function markStarted(w, k) {
@@ -514,8 +518,8 @@ function sleepQuality(min) {
 /* ======================= READINESS ======================= */
 function lastBack(w, k) {
   for (let j = chronIndex(w, k) - 1; j >= 0; j--) {
-    const ww = Math.floor(j / ORDER.length) + 1,
-      kk = ORDER[j % ORDER.length];
+    const ww = Math.floor(j / ORDER_ALL.length) + 1,
+      kk = ORDER_ALL[j % ORDER_ALL.length];
     if (!isGym(kk)) continue;
     const s = peekSess(ww, kk);
     const v = s && num(s.check && s.check.back);
@@ -582,8 +586,8 @@ function loggedSets(log) {
 }
 function prevLog(w, k, exId) {
   for (let j = chronIndex(w, k) - 1; j >= 0; j--) {
-    const ww = Math.floor(j / ORDER.length) + 1,
-      kk = ORDER[j % ORDER.length];
+    const ww = Math.floor(j / ORDER_ALL.length) + 1,
+      kk = ORDER_ALL[j % ORDER_ALL.length];
     const s = peekSess(ww, kk);
     if (!s || !s.logs) continue;
     const found = [];
@@ -601,8 +605,8 @@ function prevLog(w, k, exId) {
 }
 function lastAny(exId) {
   for (let w = NW(); w >= 1; w--)
-    for (let i = ORDER.length - 1; i >= 0; i--) {
-      const h = prevLog(w, ORDER[i], exId);
+    for (let i = ORDER_ALL.length - 1; i >= 0; i--) {
+      const h = prevLog(w, ORDER_ALL[i], exId);
       if (h) return h;
     }
   return null;
@@ -3534,7 +3538,7 @@ function sleepCard() {
 function exListCard() {
   const ids = new Set();
   for (let w = 1; w <= NW(); w++)
-    ORDER.forEach(k => {
+    ORDER_ALL.forEach(k => {
       const s = peekSess(w, k);
       if (s && s.logs)
         Object.values(s.logs).forEach(lg => {
@@ -3596,7 +3600,7 @@ function exListCard() {
 function exHistory(exId) {
   const out = [];
   for (let w = 1; w <= NW(); w++)
-    ORDER.forEach(k => {
+    ORDER_ALL.forEach(k => {
       const s = peekSess(w, k);
       if (!s || !s.logs) return;
       const sets = [];
@@ -3783,7 +3787,7 @@ function keyLifts() {
 function liftSeries(exId) {
   const out = [];
   for (let w = 1; w <= NW(); w++)
-    ORDER.forEach(k => {
+    ORDER_ALL.forEach(k => {
       const s = peekSess(w, k);
       if (!s) return;
       let best = null;
@@ -5814,7 +5818,7 @@ function dailyLoad(d) {
     } else missing++;
   };
   for (let w = 1; w <= NW(); w++)
-    ORDER.forEach(k => {
+    ORDER_ALL.forEach(k => {
       const s = peekSess(w, k);
       if (!s || s.date !== d) return;
       const L = sessLoad(w, k);

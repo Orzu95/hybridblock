@@ -735,9 +735,11 @@ function libActions(id) {
       ? $t('<button class="btn block" data-act="modDel" data-id="') + id + $t('" type="button">Modul aus meinem Plan entfernen</button>')
       : $t('<button class="btn brand block" data-act="modAdd" data-id="') +
           id +
-          $t(
-            '" type="button">Zu meinem Plan hinzufügen</button><p class="small muted" style="margin-top:6px">Die Einheiten kommen zusätzlich an die vorgesehenen Tage. Du kannst sie jederzeit verschieben oder wieder entfernen.</p>'
-          );
+          '" type="button">' +
+          $t('Zu meinem Plan hinzufügen') +
+          '</button><p class="small muted" style="margin-top:6px">' +
+          $t('Kein eigener Trainingstag: Die App hängt jede Einheit an einen Tag, an dem du sowieso im Gym bist, nie an schwere Tage. Am Ende der Einheit entscheidest du, ob du noch Kraft hast.') +
+          '</p>';
   }
   if (ui.libFor) return '<button class="btn brand block" data-act="libUseFor" data-id="' + id + $t('" type="button">Für diesen Athleten übernehmen</button>');
   if (route.name === 'start') return '<button class="btn brand block" data-act="onbPick" data-id="' + id + $t('" type="button">Diesen Plan wählen</button>');
@@ -1099,7 +1101,7 @@ document.addEventListener('click', e => {
       ss.forEach(x => {
         x.mod = id;
         S.plan.sessions.push(x);
-        S.settings.dayMap[x.k] = (TPL_DAYMAP[id] || {})[x.k] || '';
+        S.settings.dayMap[x.k] = ''; /* kein eigener Tag: modday.js hängt die Einheit an einen Gym-Tag */
       });
       S.plan.mods = (S.plan.mods || []).concat(id);
       applyPlan();
