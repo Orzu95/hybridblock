@@ -6696,6 +6696,12 @@ I18N.en = {
 "Zurück zur Erkennung": "Back to results",
 "Logo übernommen. Tippe auf „Auftritt speichern“, damit deine Athleten es sehen.": "Logo added. Tap “Save branding” so your athletes can see it.",
 "Das Bild konnte nicht gelesen werden. Nimm ein JPG oder PNG.": "The image couldn’t be read. Use a JPG or PNG.",
-"Logo entfernt. Tippe auf „Auftritt speichern“.": "Logo removed. Tap “Save branding”."
+"Logo entfernt. Tippe auf „Auftritt speichern“.": "Logo removed. Tap “Save branding”.",
+"Vorlage: {n}": "Template: {n}",
+"Plan für {n}": "Plan for {n}",
+"Plan eines Athleten": "An athlete’s plan",
+"Plan wählen für {n}": "Choose a plan for {n}",
+"Chat mit {n}": "Chat with {n}",
+"Athlet: {n}": "Athlete: {n}"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

@@ -6696,6 +6696,12 @@ I18N.ru = {
 "Zurück zur Erkennung": "Назад к результатам",
 "Logo übernommen. Tippe auf „Auftritt speichern“, damit deine Athleten es sehen.": "Логотип добавлен. Нажми «Сохранить оформление», чтобы твои спортсмены его увидели.",
 "Das Bild konnte nicht gelesen werden. Nimm ein JPG oder PNG.": "Не удалось прочитать изображение. Используй JPG или PNG.",
-"Logo entfernt. Tippe auf „Auftritt speichern“.": "Логотип удалён. Нажми «Сохранить оформление»."
+"Logo entfernt. Tippe auf „Auftritt speichern“.": "Логотип удалён. Нажми «Сохранить оформление».",
+"Vorlage: {n}": "Шаблон: {n}",
+"Plan für {n}": "План для {n}",
+"Plan eines Athleten": "План атлета",
+"Plan wählen für {n}": "Выбери план для {n}",
+"Chat mit {n}": "Чат с {n}",
+"Athlet: {n}": "Атлет: {n}"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

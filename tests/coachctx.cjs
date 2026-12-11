@@ -84,6 +84,18 @@ const COACH = '11111111-1111-1111-1111-111111111111', ATH = '22222222-2222-2222-
   await go('#training'); await page.waitForTimeout(300);
   ok(await ev(() => isPrio('curl_lying') && PRIORITY.join() === 'h'), 'eigenes Training unverändert');
   ok(await ev(j => JSON.stringify(S.settings) === j, ownJ), 'eigene Einstellungen nicht verändert');
+  /* 4. Sichtbare Trennung (hb-v181): Balken + Modus folgt der Seite */
+  await go('#training'); await page.waitForTimeout(300);
+  ok(await ev(() => cMode() === 'own' && !document.querySelector('.ctxbar') && !document.querySelector('.coachfab')), 'eigenes Training: Modus „Mein Training“, kein Balken');
+  await go('#plan/tpl:t1'); await page.waitForTimeout(400);
+  ok(await ev(() => cMode() === 'coach' && /Grundlage/.test((document.querySelector('.ctxbar') || {}).textContent || '') && !!document.querySelector('#tabbar .coachfab')), 'Vorlage: Coaching-Modus, Balken mit Vorlagen-Namen, Coach-Plus');
+  await page.screenshot({ path: '/tmp/ctx-tpl-' + LANG + '.png' });
+  await go('#plan/' + ATH); await page.waitForTimeout(400);
+  ok(await ev(() => /Max/.test((document.querySelector('.ctxbar') || {}).textContent || '')), 'Athlet: Balken mit Namen');
+  await go('#plan/me'); await page.waitForTimeout(400);
+  ok(await ev(() => cMode() === 'own' && !document.querySelector('.ctxbar')), 'eigener Plan: zurück in „Mein Training“');
+  await go('#admin'); await page.waitForTimeout(300);
+  ok(await ev(() => cMode() === 'coach' && !!document.querySelector('.ctxbar')), 'Team: Coaching-Balken');
   ok(!errs.length, 'keine JS-Fehler', errs);
   console.log(fails.length ? 'FEHLER (' + fails.length + '/' + steps + '):\n- ' + fails.join('\n- ') : 'OK coachctx ' + LANG + ': ' + steps + ' Prüfungen');
   await browser.close(); server.close(); process.exit(fails.length ? 1 : 0);
