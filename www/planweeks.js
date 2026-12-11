@@ -194,7 +194,7 @@ function peWeeksCard() {
       $t('Plan erstellen lassen') +
       '</button><button class="btn sm" data-act="peSelfWeeks" type="button">' +
       $t('Selbst bauen') +
-      '</button></div></div>'
+      '</button></div></div></div>'
     : '';
   return (
     '<div class="card"><div class="row" style="gap:10px;align-items:flex-end"><div class="field" style="margin:0"><label for="pe-weeks">' +
