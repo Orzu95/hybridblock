@@ -59,3 +59,15 @@ begin
 end $$;
 revoke all on function public.join_challenge(text, text) from public, anon;
 grant execute on function public.join_challenge(text, text) to authenticated;
+
+-- R15: Athlet löst sich selbst vom Coach (Widerruf der Datenfreigabe). Coach verliert sofort den Zugriff (RLS über coach_id).
+create or replace function public.leave_coach() returns boolean
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then raise exception 'auth'; end if;
+  update profiles set coach_id = null where id = auth.uid();
+  delete from plan_requests where user_id = auth.uid();
+  return true;
+end $$;
+revoke all on function public.leave_coach() from public, anon;
+grant execute on function public.leave_coach() to authenticated;

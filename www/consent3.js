@@ -3,7 +3,7 @@
    Stufe 1: Onboarding-Einwilligung mit aktiver, nicht vorausgewählter Checkbox (Art. 9 Abs. 2 lit. a DSGVO).
    Stufe 2: „Just in time“ vor der ersten GPS-Aufzeichnung (S.meta.consentGps). Health Connect hat seine eigene (privacy.js).
    Stufe 3: Coach-Freigabe als eigene Einwilligung, sobald ein Coach verknüpft ist (S.meta.consentCoach = coach_id).
-   Ablehnen → Coach verlassen (hb-auth action 'leave'). Widerruf jederzeit unter Mehr → Datenschutz. */
+   Ablehnen → Coach verlassen (RPC leave_coach). Widerruf jederzeit unter Mehr → Datenschutz. */
 
 /* ---------- Stufe 1: Checkbox im Einwilligungs-Dialog ---------- */
 const _consentSheet3 = consentSheet;
@@ -91,7 +91,7 @@ function coachConsentSheet() {
   );
 }
 async function coachLeave() {
-  await fnCall({ action: 'leave' }, true);
+  await api('/rest/v1/rpc/leave_coach', { method: 'POST', body: '{}' });
   if (AUTH && AUTH.profile) AUTH.profile.coach_id = null;
   saveAuth();
   S.meta.consentCoach = null;

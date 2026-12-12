@@ -71,7 +71,7 @@ const COACH = '11111111-1111-1111-1111-111111111111', ATH = '22222222-2222-2222-
   ok(await ev(() => !!document.querySelector('[data-act="coachLeaveAsk"]')), 'Coach verlassen unter Datenschutz');
   await ev(() => document.querySelector('[data-act="coachLeaveAsk"]').click()); await page.waitForTimeout(200);
   await page.click('[data-act="coachLeaveYes"]'); await page.waitForTimeout(400);
-  ok(await ev(() => window.__calls.some(c => c[0] === 'fn' && c[1] === 'leave') && !AUTH.profile.coach_id), 'leave aufgerufen, Coach entfernt');
+  ok(await ev(() => window.__calls.some(c => /rpc\/leave_coach/.test(c[0])) && !AUTH.profile.coach_id), 'leave aufgerufen, Coach entfernt');
   /* L6: AV-Vertrag vor der ersten Einladung */
   await ev(() => {
     closeSheet();
