@@ -3,7 +3,7 @@ alter table public.athlete_notes add column if not exists cat text not null defa
 alter table public.athlete_notes add column if not exists pin boolean not null default false;
 alter table public.athlete_notes drop constraint if exists athlete_notes_cat_chk;
 alter table public.athlete_notes add constraint athlete_notes_cat_chk check (cat in ('allg','verl','abspr','privat'));
--- Anpinnen nachträglich ändern (wartet auf Bestätigung)
+-- Anpinnen nachträglich ändern (eingespielt 12.12.)
 drop policy if exists an_update on public.athlete_notes;
 create policy an_update on public.athlete_notes for update to authenticated
   using (coach_id = (select auth.uid())) with check (coach_id = (select auth.uid()));
