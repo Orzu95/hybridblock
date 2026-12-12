@@ -49,6 +49,33 @@ const EX_SCHEMA = {
   },
   required: ['seen', 'unclear', 'picks']
 };
+/* K3: Nährwerttabelle einer Verpackung abfotografieren (unbekannter Barcode) */
+const LABEL_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    unclear: { type: 'BOOLEAN' },
+    name: { type: 'STRING' },
+    brand: { type: 'STRING' },
+    kcal100: { type: 'NUMBER' },
+    p100: { type: 'NUMBER' },
+    c100: { type: 'NUMBER' },
+    sug100: { type: 'NUMBER' },
+    f100: { type: 'NUMBER' },
+    fib100: { type: 'NUMBER' },
+    salt100: { type: 'NUMBER' },
+    serving: { type: 'NUMBER' },
+    per: { type: 'STRING', enum: ['100g', '100ml', 'serving'] }
+  },
+  required: ['unclear', 'kcal100', 'p100', 'c100', 'f100', 'per']
+};
+function labelPrompt(lang: string) {
+  return `The photo shows a nutrition facts table on food packaging (EU format or similar). Read the numbers exactly as printed, do not estimate.
+- Use the column "per 100 g" or "per 100 ml". Only if no 100 g/ml column exists, use the per-serving column and convert to per 100 g using the printed serving size; then set per = "serving".
+- kcal100 = energy in kcal (if only kJ is printed, divide by 4.184). p100 protein, c100 carbohydrates, sug100 of which sugars, f100 fat, fib100 fibre, salt100 salt (if only sodium is printed, multiply by 2.5), all in g.
+- serving = printed serving size in g if visible, else 0.
+- name and brand only if readable on the photo (in ${LANG[lang]} if the product name is generic), else "".
+- unclear = true if no readable nutrition table is visible.`;
+}
 function exPrompt(lang: string, cat: string) {
   return `You are an assistant in a strength training app. The photo shows gym equipment (a machine, cable station, bench, bar, rack, dumbbells, kettlebell, band or similar) or a person using it.
 1. "seen": name the equipment and attachment/grip you see, in ${LANG[lang]}, max 60 characters.
@@ -184,7 +211,7 @@ Deno.serve(async req => {
   } catch {
     return json({ error: 'bad_request' }, 400);
   }
-  const mode = b.mode === 'photo' ? 'photo' : b.mode === 'exercise' ? 'exercise' : 'text';
+  const mode = b.mode === 'photo' ? 'photo' : b.mode === 'exercise' ? 'exercise' : b.mode === 'label' ? 'label' : 'text';
   const cat = String(b.cat || '').slice(0, 60000);
   const catIds = new Set(cat.split(';').map(x => x.split(':')[0].trim()).filter(Boolean));
   const lang = ['de', 'en', 'ru'].includes(String(b.lang)) ? String(b.lang) : 'de';
@@ -197,7 +224,7 @@ Deno.serve(async req => {
   const { data: n, error: le } = await db.rpc('ai_usage_hit', { p_user: uid, p_limit: LIMIT });
   if (le) return json({ error: 'limit_check' }, 500);
   if (n === -1) return json({ error: 'limit', limit: LIMIT }, 429);
-  const parts: unknown[] = [{ text: mode === 'exercise' ? exPrompt(lang, cat) : prompt(mode, lang, text) }];
+  const parts: unknown[] = [{ text: mode === 'exercise' ? exPrompt(lang, cat) : mode === 'label' ? labelPrompt(lang) : prompt(mode, lang, text) }];
   if (mode !== 'text') parts.push({ inline_data: { mime_type: 'image/jpeg', data: img } });
   const ac = new AbortController();
   const t = setTimeout(() => ac.abort(), 25000);
@@ -205,7 +232,7 @@ Deno.serve(async req => {
     const r = await callGemini(
       {
         contents: [{ role: 'user', parts }],
-        generationConfig: { temperature: 0.2, responseMimeType: 'application/json', responseSchema: mode === 'exercise' ? EX_SCHEMA : SCHEMA, maxOutputTokens: 1500 }
+        generationConfig: { temperature: 0.2, responseMimeType: 'application/json', responseSchema: mode === 'exercise' ? EX_SCHEMA : mode === 'label' ? LABEL_SCHEMA : SCHEMA, maxOutputTokens: 1500 }
       },
       ac.signal
     );
@@ -234,6 +261,23 @@ Deno.serve(async req => {
         .slice(0, 3)
         .map((x: { id: string; conf: number }) => ({ id: String(x.id), conf: clamp(x.conf, 0, 1) }));
       return json({ seen: String(res.seen || '').slice(0, 80), unclear: !!res.unclear || !picks.length, picks, used: n, limit: LIMIT, model: MODEL });
+    }
+    if (mode === 'label') {
+      const lab = {
+        unclear: !!res.unclear || !(Number(res.kcal100) > 0),
+        name: String(res.name || '').slice(0, 80),
+        brand: String(res.brand || '').slice(0, 60),
+        kcal100: clamp(res.kcal100, 0, 900),
+        p100: clamp(res.p100, 0, 100),
+        c100: clamp(res.c100, 0, 100),
+        sug100: clamp(res.sug100, 0, 100),
+        f100: clamp(res.f100, 0, 100),
+        fib100: clamp(res.fib100, 0, 100),
+        salt100: clamp(res.salt100, 0, 100),
+        serving: clamp(res.serving, 0, 2000),
+        per: ['100g', '100ml', 'serving'].includes(res.per) ? res.per : '100g'
+      };
+      return json({ ...lab, used: n, limit: LIMIT, model: MODEL });
     }
     res.items = (Array.isArray(res.items) ? res.items : [])
       .slice(0, 15)

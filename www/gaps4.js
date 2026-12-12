@@ -80,19 +80,26 @@ function g4FoodCsv() {
 const SHOE_TYPES = ['joggen', 'trail', 'laufband'];
 const shoeList = () => (Array.isArray(S.settings.shoes) ? S.settings.shoes : []);
 const shoeKm = id => S.activities.filter(a => a.shoe === id && num(a.dist)).reduce((s, a) => s + num(a.dist), 0);
+/* K6: Standardschuh je Sportart (S.settings.shoeBy[typ] = Schuh-ID), sonst der aktive Schuh */
+const shoeBy = () => S.settings.shoeBy || {};
+function shoeFor(type) {
+  const L = shoeList();
+  const by = L.find(x => x.id === shoeBy()[type] && !x.ret);
+  return by || L.find(x => x.id === S.settings.shoeId && !x.ret) || null;
+}
 function shoeAssign() {
-  const id = S.settings.shoeId;
-  const sh = shoeList().find(x => x.id === id && !x.ret);
-  if (!sh) return;
   let ch = false;
   S.activities.forEach(a => {
-    if (a.shoe === undefined && SHOE_TYPES.includes(a.type) && a.date >= sh.since && !a.coachFor) {
+    if (a.shoe !== undefined || !SHOE_TYPES.includes(a.type) || a.coachFor) return;
+    const sh = shoeFor(a.type);
+    if (sh && a.date >= sh.since) {
       a.shoe = sh.id;
       ch = true;
     }
   });
   if (ch) save();
 }
+const shoeTypeName = t => ($t((ACT_MAP[t] || {}).name || t));
 function shoeCard() {
   shoeAssign();
   const L = shoeList();
@@ -106,6 +113,11 @@ function shoeCard() {
       '<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between;gap:8px"><b>' +
       esc(x.name) +
       (x.id === S.settings.shoeId && !x.ret ? ' <span class="pill">' + $t('aktiv') + '</span>' : '') +
+      (!x.ret
+        ? SHOE_TYPES.filter(t => shoeBy()[t] === x.id)
+            .map(t => ' <span class="pill">' + esc(shoeTypeName(t)) + '</span>')
+            .join('')
+        : '') +
       '</b><span class="num small">' +
       fmt(km, 0) +
       ' / ' +
@@ -153,8 +165,21 @@ function shoeSheet(id) {
       $t('Grenze (km)') +
       '</label><input id="sh-m" type="number" inputmode="numeric" min="100" max="2000" value="' +
       (num(x.max) || 700) +
-      '"></div></div><p class="small muted">' +
-      $t('Läufe ab diesem Datum ohne Schuh werden diesem Schuh zugeordnet, wenn er aktiv ist.') +
+      '"></div></div><p class="small muted" style="margin:10px 0 4px">' +
+      $t('Standard für') +
+      '</p><div class="row" style="gap:12px;flex-wrap:wrap">' +
+      SHOE_TYPES.map(
+        t =>
+          '<label class="small row" style="gap:6px"><input type="checkbox" class="sh-t" value="' +
+          t +
+          '"' +
+          (id && shoeBy()[t] === id ? ' checked' : '') +
+          '> ' +
+          esc(shoeTypeName(t)) +
+          '</label>'
+      ).join('') +
+      '</div><p class="small muted">' +
+      $t('Läufe dieser Sportart ab dem Datum ohne Schuh zählen auf diesen Schuh. Ohne Häkchen gilt der aktive Schuh.') +
       '</p><div class="row" style="margin-top:12px"><div class="grow"></div><button class="btn brand" data-act="shoeSave" data-id="' +
       esc(id || '') +
       '" type="button">' +
@@ -228,9 +253,18 @@ document.addEventListener('click', e => {
     else {
       const nid = 'sh' + uid();
       L.push({ id: nid, name, since, max });
-      S.settings.shoeId = nid;
+      /* nur als Standard für einzelne Sportarten angelegt: der bisher aktive Schuh bleibt aktiv */
+      const typed = [...document.querySelectorAll('.sh-t')].some(c => c.checked);
+      if (!typed || !shoeList().some(x => x.id === S.settings.shoeId && !x.ret)) S.settings.shoeId = nid;
     }
     S.settings.shoes = L;
+    const sid = id || L[L.length - 1].id;
+    const by = Object.assign({}, shoeBy());
+    document.querySelectorAll('.sh-t').forEach(c => {
+      if (c.checked) by[c.value] = sid;
+      else if (by[c.value] === sid) delete by[c.value];
+    });
+    S.settings.shoeBy = by;
     save();
     closeSheet();
     render();

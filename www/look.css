@@ -87,3 +87,9 @@ h2{font-weight:750;letter-spacing:-.015em}
 /* Einwilligung mit Häkchen (consent3.js) */
 .cons-ok{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;line-height:1.4;cursor:pointer}
 .cons-ok input{width:20px;height:20px;flex:0 0 20px;margin-top:1px;accent-color:var(--brand,#ff5406)}
+/* Wochenmenü: Gericht festhalten (kwins.js) */
+.dp-pin.on{background:var(--ember)!important;color:var(--on-ember)!important}
+.lbl-hit{outline:2px solid var(--ember);outline-offset:1px}
+/* Karte: km-Marken und Farblegende (kwins.js) */
+.rm-km{background:#fff;color:#111;border:2px solid #111;border-radius:50%;font:700 10px/16px system-ui,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.rm-leg{display:inline-flex;align-items:center;gap:6px}.rm-leg i{display:inline-block;width:56px;height:6px;border-radius:3px}

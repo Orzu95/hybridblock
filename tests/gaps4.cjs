@@ -61,6 +61,15 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(/10[.,]?\d?\s*\/\s*300 km|11 \/ 300 km|10 \/ 300 km/.test(await ev(() => document.getElementById('shoecard').textContent)), 'Kilometer nur ab Datum und nur Läufe', await ev(() => document.getElementById('shoecard').textContent));
   await go('#frei/r1'); await page.waitForTimeout(300);
   ok(await ev(() => !!document.getElementById('sh-pick')), 'Schuh im Lauf wählbar');
+  /* K6: zweiter Schuh als Standard fürs Laufband */
+  await go('#mehr'); await page.waitForTimeout(300);
+  await ev(() => document.querySelector('#shoecard .btn.sm[data-act="shoeEdit"]').click()); await page.waitForTimeout(200);
+  await page.fill('#sh-n', 'Band'); await page.fill('#sh-s', await ev(() => addDays(today(), -10)));
+  await page.check('.sh-t[value="laufband"]');
+  await page.click('[data-act="shoeSave"]'); await page.waitForTimeout(200);
+  await ev(() => { S.activities.push({ id: 'r4', type: 'laufband', date: today(), dist: 5, dur: 30 }, { id: 'r5', type: 'joggen', date: today(), dist: 6, dur: 33 }); save(); render(); });
+  await page.waitForTimeout(300);
+  ok(await ev(() => { const L = S.settings.shoes; const band = L.find(x => x.name === 'Band'), blau = L.find(x => x.name === 'Blau'); const a4 = S.activities.find(a => a.id === 'r4'), a5 = S.activities.find(a => a.id === 'r5'); return a4.shoe === band.id && a5.shoe === blau.id; }), 'Standardschuh je Sportart', await ev(() => [S.settings.shoeBy, S.settings.shoeId, S.activities.filter(a => /r[45]/.test(a.id)).map(a => a.shoe)]));
   /* Grundumsatz */
   await ev(() => { S.settings.bfLog = [{ d: today(), v: 15, m: 'bia' }]; save(); });
   await go('#verlauf'); await page.waitForTimeout(500);
