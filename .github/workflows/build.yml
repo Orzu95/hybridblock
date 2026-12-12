@@ -49,7 +49,7 @@ jobs:
           for f in tests/*.cjs; do
             b=$(basename "$f" .cjs)
             [ "$b" = dpsim ] || [ "$b" = smoke ] && continue
-            for l in de en ru; do node "$f" $l > /tmp/t.log 2>&1 || { echo "::error::$b $l"; tail -20 /tmp/t.log; fail=1; }; done
+            for l in de en ru; do timeout 300 node "$f" $l > /tmp/t.log 2>&1 || { echo "::error::$b $l"; tail -20 /tmp/t.log; fail=1; }; done
           done
           exit $fail
       - run: npx cap sync android

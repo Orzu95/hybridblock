@@ -147,6 +147,7 @@ const COACH = '11111111-1111-1111-1111-111111111111', ATH = '22222222-2222-2222-
   /* CJ5 Echtzeit */
   const rt = await ev(async ([C, A]) => {
     const sent = [], fet = [];
+    window.__wantRt = true;
     window.WebSocket = class { constructor(u) { this.u = u; this.readyState = 1; window.__ws = this; setTimeout(() => this.onopen && this.onopen(), 10); } send(x) { sent.push(JSON.parse(x)); } close() {} };
     token = async () => 'tk';
     let loaded = 0;

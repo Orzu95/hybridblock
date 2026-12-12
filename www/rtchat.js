@@ -25,6 +25,8 @@ function rtStop() {
 }
 async function rtStart() {
   RT.t = null;
+  /* automatisierte Tests: keine echte Verbindung, außer der Test fordert sie an */
+  if (navigator.webdriver && !window.__wantRt) return;
   if (typeof WebSocket === 'undefined' || typeof chatOn !== 'function' || !chatOn()) return rtStop();
   if (RT.ws && RT.uid === AUTH.uid) return;
   clearInterval(RT.hb);
