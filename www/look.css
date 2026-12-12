@@ -93,3 +93,6 @@ h2{font-weight:750;letter-spacing:-.015em}
 /* Karte: km-Marken und Farblegende (kwins.js) */
 .rm-km{background:#fff;color:#111;border:2px solid #111;border-radius:50%;font:700 10px/16px system-ui,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .rm-leg{display:inline-flex;align-items:center;gap:6px}.rm-leg i{display:inline-block;width:56px;height:6px;border-radius:3px}
+/* Formcheck-Werkzeuge (formpro.js) */
+.fp-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fp-bar .btn.sm.on{background:var(--ember);color:var(--on-ember)}

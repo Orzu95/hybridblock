@@ -1,9 +1,9 @@
 /* Hybridblock – Formcheck per Video und Check-in-Fotos für den Coach (Konkurrenzanalyse: Muss vor Pilot, 7.9/7.10)
    Speicher: privater Supabase-Bucket „media“, Pfad <uid>/coach/… Lesen dürfen nur der Athlet selbst und sein Coach (RLS).
-   Videos: höchstens 30 s, im Browser ohne Ton neu kodiert (480 px). Fotos nur nach Einwilligung geteilt. Löschung nach 90 Tagen (beim App-Start).
+   Videos: höchstens 120 s (bis Dez. 2026: 30 s), im Browser neu kodiert (480 px); Ton nur, wenn der Athlet „Ton mitsenden“ wählt. Fotos nur nach Einwilligung geteilt. Löschung nach 90 Tagen (beim App-Start).
    Kommentare über RPC media_comment (mit Zeitstempel im Video). */
 'use strict';
-const CM_MAX_S = 30,
+const CM_MAX_S = 120,
   CM_DAYS = 90;
 const cmUrl = {};
 async function cmAuthH() {
@@ -36,11 +36,11 @@ async function cmDelete(paths) {
   });
 }
 const cmHasCoach = () => typeof AUTH !== 'undefined' && AUTH && AUTH.profile && AUTH.profile.coach_id && !VIEW;
-/* Video ohne Ton und verkleinert neu aufnehmen (Datenschutz: keine Stimmen/Umgebungsgeräusche) */
-function cmReencode(file) {
+/* Video verkleinert neu aufnehmen. Ohne Ton (Standard, Datenschutz: keine Stimmen/Umgebungsgeräusche) oder mit Ton, wenn gewählt. */
+function cmReencode(file, withAudio, onProg) {
   return new Promise((res, rej) => {
     const v = document.createElement('video');
-    v.muted = true;
+    v.muted = !withAudio;
     v.playsInline = true;
     v.src = URL.createObjectURL(file);
     v.onloadedmetadata = () => {
@@ -57,21 +57,44 @@ function cmReencode(file) {
       c.width = Math.round((v.videoWidth * sc) / 2) * 2;
       c.height = Math.round((v.videoHeight * sc) / 2) * 2;
       const g = c.getContext('2d');
-      const mime = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m));
+      const mime = (withAudio ? ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus'] : [])
+        .concat(['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'])
+        .find(m => MediaRecorder.isTypeSupported(m));
       if (!mime) {
         res({ blob: file, type: file.type || 'video/mp4', raw: true });
         return;
       }
-      const rec = new MediaRecorder(c.captureStream(30), { mimeType: mime, videoBitsPerSecond: 900000 });
+      const stream = c.captureStream(30);
+      if (withAudio) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          const ac = new AC();
+          const src = ac.createMediaElementSource(v);
+          const dst = ac.createMediaStreamDestination();
+          src.connect(dst);
+          dst.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+          v._ac = ac;
+        } catch (e) {
+          v.muted = true;
+        }
+      }
+      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 700000, audioBitsPerSecond: 32000 });
       const chunks = [];
       rec.ondataavailable = e => e.data.size && chunks.push(e.data);
       rec.onstop = () => {
         URL.revokeObjectURL(v.src);
+        if (v._ac) v._ac.close().catch(() => {});
         res({ blob: new Blob(chunks, { type: 'video/webm' }), type: 'video/webm' });
       };
       let raf;
+      let lastP = -1;
       const draw = () => {
         g.drawImage(v, 0, 0, c.width, c.height);
+        const p = Math.floor((v.currentTime / v.duration) * 10);
+        if (onProg && p !== lastP) {
+          lastP = p;
+          onProg(p * 10);
+        }
         if (!v.ended) raf = requestAnimationFrame(draw);
       };
       v.onended = () => {
@@ -85,10 +108,12 @@ function cmReencode(file) {
   });
 }
 async function cmFormUpload(file, meta) {
+  const withAudio = !!S.settings.cmAudio;
   toast($t('Video wird vorbereitet …'));
+  meta = Object.assign({}, meta, { audio: withAudio });
   let enc;
   try {
-    enc = await cmReencode(file);
+    enc = await cmReencode(file, withAudio, p => p > 0 && p < 100 && toast($tf('Video wird vorbereitet … {p} %', { p })));
   } catch (e) {
     toast(
       e.message === 'long'
@@ -97,8 +122,8 @@ async function cmFormUpload(file, meta) {
     );
     return;
   }
-  if (enc.blob.size > 25 * 1024 * 1024) {
-    toast($t('Das Video ist zu groß (max. 25 MB).'));
+  if (enc.blob.size > 40 * 1024 * 1024) {
+    toast($t('Das Video ist zu groß (max. 40 MB).'));
     return;
   }
   const ext = enc.type.includes('webm') ? 'webm' : enc.type.includes('quicktime') ? 'mov' : 'mp4';

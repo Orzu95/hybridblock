@@ -167,5 +167,8 @@ document.addEventListener(
 );
 /* nach dem Laden und nach jeder Anmeldung prüfen */
 setInterval(() => {
-  if (S.meta.onboarded && AUTH && route.name !== 'start' && route.name !== 'datenschutz') coachConsentSheet();
+  if (!S.meta.onboarded || !AUTH || route.name === 'start' || route.name === 'datenschutz') return;
+  /* nicht mitten in der Coach-Arbeit (Coaches mit eigenem Coach) */
+  if (typeof ctxRouteKind === 'function' && ctxRouteKind() === 'coach') return;
+  coachConsentSheet();
 }, 4000);

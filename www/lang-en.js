@@ -6799,6 +6799,21 @@ I18N.en = {
 "langsam": "slow",
 "schnell": "fast",
 "Standard für": "Default for",
-"Läufe dieser Sportart ab dem Datum ohne Schuh zählen auf diesen Schuh. Ohne Häkchen gilt der aktive Schuh.": "Runs of this sport from this date without a shoe count towards this shoe. Without a tick, the active shoe applies."
+"Läufe dieser Sportart ab dem Datum ohne Schuh zählen auf diesen Schuh. Ohne Häkchen gilt der aktive Schuh.": "Runs of this sport from this date without a shoe count towards this shoe. Without a tick, the active shoe applies.",
+"Formcheck an den Coach": "Form check for your coach",
+"Video bis {s} Sekunden, seitlich gefilmt. Die App verkleinert es vor dem Hochladen. Das Video wird nach {d} Tagen gelöscht.": "Video up to {s} seconds, filmed from the side. The app shrinks it before uploading. The video is deleted after {d} days.",
+"Mitgeschickt:": "Included:",
+"Ton mitsenden (Atmung, Pressatmung, eigene Hinweise). Ohne Häkchen wird der Ton entfernt.": "Include sound (breathing, bracing, your own notes). Without a tick the sound is removed.",
+"Video aufnehmen oder wählen": "Record or choose video",
+"Sätze:": "Sets:",
+"Ein Bild zurück": "One frame back",
+"Ein Bild vor": "One frame forward",
+"Linie": "Line",
+"Winkel": "Angle",
+"Vergleichen mit": "Compare with",
+"Zeichnungen gelten nur für das angehaltene Bild und werden nicht gespeichert. Winkel: drei Punkte tippen (Scheitel in der Mitte).": "Drawings apply only to the paused frame and are not saved. Angle: tap three points (vertex in the middle).",
+"Vergleich": "Comparison",
+"Video wird vorbereitet … {p} %": "Preparing video … {p} %",
+"Das Video ist zu groß (max. 40 MB).": "The video is too large (max. 40 MB)."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

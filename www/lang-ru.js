@@ -6799,6 +6799,21 @@ I18N.ru = {
 "langsam": "медленно",
 "schnell": "быстро",
 "Standard für": "По умолчанию для",
-"Läufe dieser Sportart ab dem Datum ohne Schuh zählen auf diesen Schuh. Ohne Häkchen gilt der aktive Schuh.": "Пробежки этого вида спорта с этой даты без указанной обуви засчитываются этой паре. Без галочки действует активная пара."
+"Läufe dieser Sportart ab dem Datum ohne Schuh zählen auf diesen Schuh. Ohne Häkchen gilt der aktive Schuh.": "Пробежки этого вида спорта с этой даты без указанной обуви засчитываются этой паре. Без галочки действует активная пара.",
+"Formcheck an den Coach": "Проверка техники для тренера",
+"Video bis {s} Sekunden, seitlich gefilmt. Die App verkleinert es vor dem Hochladen. Das Video wird nach {d} Tagen gelöscht.": "Видео до {s} секунд, снятое сбоку. Приложение уменьшит его перед загрузкой. Видео удаляется через {d} дней.",
+"Mitgeschickt:": "Отправляется вместе:",
+"Ton mitsenden (Atmung, Pressatmung, eigene Hinweise). Ohne Häkchen wird der Ton entfernt.": "Отправить со звуком (дыхание, натуживание, свои комментарии). Без галочки звук удаляется.",
+"Video aufnehmen oder wählen": "Записать или выбрать видео",
+"Sätze:": "Подходы:",
+"Ein Bild zurück": "На кадр назад",
+"Ein Bild vor": "На кадр вперёд",
+"Linie": "Линия",
+"Winkel": "Угол",
+"Vergleichen mit": "Сравнить с",
+"Zeichnungen gelten nur für das angehaltene Bild und werden nicht gespeichert. Winkel: drei Punkte tippen (Scheitel in der Mitte).": "Рисунки действуют только для остановленного кадра и не сохраняются. Угол: отметь три точки (вершина — посередине).",
+"Vergleich": "Сравнение",
+"Video wird vorbereitet … {p} %": "Подготовка видео … {p} %",
+"Das Video ist zu groß (max. 40 MB).": "Видео слишком большое (макс. 40 МБ)."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });
