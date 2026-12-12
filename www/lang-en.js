@@ -6878,6 +6878,10 @@ I18N.en = {
 "Tag 3, 7 und 14 nach dem Start mit dir, jede Nachricht nur einmal. Leeres Feld = an diesem Tag nichts.": "Day 3, 7 and 14 after starting with you, each message only once. Empty field = nothing on that day.",
 "Tag 3": "Day 3",
 "Tag 7": "Day 7",
-"Tag 14": "Day 14"
+"Tag 14": "Day 14",
+"Willst du die Änderung auch an die {n} zugewiesenen Athleten senden?": "Do you also want to send the change to the {n} assigned athletes?",
+"Fortschritt, Planwoche und Trainingstage bleiben. Übungen, die du bei einzelnen Athleten angepasst hast, bleiben ebenfalls; nur unveränderte Stellen bekommen die neue Fassung.": "Progress, plan week and training days stay. Exercises you adjusted for individual athletes stay too; only unchanged parts get the new version.",
+"Auch individuelle Anpassungen überschreiben": "Also overwrite individual adjustments",
+"An {n} Athleten gesendet · {k} individuelle Anpassungen bei {w} Athleten behalten": "Sent to {n} athletes · kept {k} individual adjustments for {w} athletes"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

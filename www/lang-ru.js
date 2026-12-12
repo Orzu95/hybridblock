@@ -6878,6 +6878,10 @@ I18N.ru = {
 "Tag 3, 7 und 14 nach dem Start mit dir, jede Nachricht nur einmal. Leeres Feld = an diesem Tag nichts.": "На 3-й, 7-й и 14-й день после начала работы с тобой, каждое сообщение один раз. Пустое поле — в этот день ничего.",
 "Tag 3": "День 3",
 "Tag 7": "День 7",
-"Tag 14": "День 14"
+"Tag 14": "День 14",
+"Willst du die Änderung auch an die {n} zugewiesenen Athleten senden?": "Отправить изменения и {n} назначенным атлетам?",
+"Fortschritt, Planwoche und Trainingstage bleiben. Übungen, die du bei einzelnen Athleten angepasst hast, bleiben ebenfalls; nur unveränderte Stellen bekommen die neue Fassung.": "Прогресс, неделя плана и дни тренировок сохранятся. Упражнения, которые ты менял(а) для отдельных атлетов, тоже останутся; новую версию получат только неизменённые места.",
+"Auch individuelle Anpassungen überschreiben": "Перезаписать и индивидуальные изменения",
+"An {n} Athleten gesendet · {k} individuelle Anpassungen bei {w} Athleten behalten": "Отправлено {n} атлетам · сохранено индивидуальных изменений: {k} у {w} атлетов"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

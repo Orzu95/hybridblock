@@ -117,6 +117,33 @@ const COACH = '11111111-1111-1111-1111-111111111111', ATH = '22222222-2222-2222-
     return { sig: sig && sig.name, coach: /Max Mustermann/.test(h) && /pqPdf/.test(h) };
   }, ATH);
   ok(pq.sig === 'Max Mustermann' && pq.coach, 'Gesundheits-Check unterschrieben, Coach sieht Unterschrift', pq);
+  /* CJ8 Vorlagen-Abo */
+  const ts = await ev(() => {
+    const base = makePlan('gk3');
+    const T = 'tpl-1';
+    const athlete = clone(base);
+    athlete.assign = { tpl: T, at: 'x', startAt: today(), fp: tsFp(base) };
+    /* Athlet individuell: Slot 1 der Einheit A geändert, eigener Slot ergänzt */
+    athlete.sessions[0].add[0].sets = 5;
+    athlete.sessions[0].add.push({ slot: 'own1', ex: 'plank', sets: 3, reps: '30 s', rpe: 7, rest: 60, type: 'dp', note: '', sup: '' });
+    /* Coach ändert Vorlage: Slot 1 und Slot 2 neue Wdh., Slot 3 gelöscht */
+    const tpl = clone(base);
+    tpl.sessions[0].add[0].reps = '6–8';
+    tpl.sessions[0].add[1].reps = '6–8';
+    const gone = tpl.sessions[0].add.splice(2, 1)[0].slot;
+    const m = tsMerge(tpl, athlete, T);
+    const A0 = m.plan.sessions[0].add;
+    return {
+      kept: m.kept,
+      s1: A0.find(x => x.slot === base.sessions[0].add[0].slot),
+      s2: A0.find(x => x.slot === base.sessions[0].add[1].slot).reps,
+      gone: !A0.some(x => x.slot === gone),
+      own: A0.some(x => x.slot === 'own1'),
+      fpOld: m.plan.assign.fp[base.sessions[0].k + '|' + base.sessions[0].add[0].slot] === athlete.assign.fp[base.sessions[0].k + '|' + base.sessions[0].add[0].slot]
+    };
+  });
+  ok(ts.s1.sets === 5 && ts.s1.reps !== '6–8', 'individuell angepasster Slot bleibt', ts);
+  ok(ts.s2 === '6–8' && ts.gone && ts.own && ts.kept === 2 && ts.fpOld, 'unveränderte Slots übernehmen die Vorlage, eigene bleiben', ts);
   /* CJ5 Echtzeit */
   const rt = await ev(async ([C, A]) => {
     const sent = [], fet = [];
