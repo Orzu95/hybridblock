@@ -165,18 +165,46 @@ function cxSheet(aid, name) {
       '</button></div>'
   );
 }
-/* Eigene Alternative im Variantenfenster (Wunsch 10.12.): nicht nur die vorgeschlagenen Varianten */
+/* Eigene Alternative im Variantenfenster (Wunsch 10.12., korrigiert 12.12.): beliebige Übung aus der Suche wählen
+   (oder dort eine eigene anlegen). Der Knopf sitzt jetzt in der Karte, nicht mehr über dem Fenster. */
 const __cx_vs = variantsSheet;
 variantsSheet = function (w, k, slot) {
   const r = __cx_vs.apply(this, arguments);
-  const sh = document.getElementById('sheet');
-  if (sh && !document.getElementById('cxalt'))
-    sh.insertAdjacentHTML(
-      'beforeend',
-      '<button id="cxalt" class="btn fog block" data-act="cxNew" data-aid="swap:' + esc(slot) + '" data-back="' + w + ':' + esc(k) + ':' + esc(slot) + '" type="button" style="margin-top:12px">+ ' + $t('Eigene Alternative angeben') + '</button>'
-    );
+  const card = document.getElementById('sheetCard');
+  if (card && !document.getElementById('cxalt')) {
+    const html =
+      '<div id="cxalt" style="margin-top:14px"><button class="btn fog block" data-act="cxSearch" data-slot="' +
+      esc(slot) +
+      '" type="button">🔍 ' +
+      $t('Andere Übung suchen') +
+      '</button><p class="small muted" style="margin:6px 2px 0">' +
+      $t('Keine passt? Such dir jede Übung aus der Bibliothek aus oder leg eine eigene an. Es gilt die Auswahl oben.') +
+      '</p></div>';
+    const h = [...card.querySelectorAll('h3, h2')].find(x => /Gerät fehlt/.test(x.textContent) || x.textContent.trim() === $t('Gerät fehlt?'));
+    if (h) h.insertAdjacentHTML('beforebegin', html);
+    else card.insertAdjacentHTML('beforeend', html);
+  }
   return r;
 };
+/* Auswahl aus der Suche mit aid „swap:<slot>“ = Tausch wie in der Variantenliste */
+window.addEventListener(
+  'click',
+  e => {
+    const b = e.target.closest && e.target.closest('[data-act="freePickEx"]');
+    if (!b || !/^swap:/.test(b.dataset.aid || '')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    const el = document.createElement('div');
+    el.dataset.act = 'doswap';
+    el.dataset.slot = b.dataset.aid.slice(5);
+    el.dataset.ex = b.dataset.ex;
+    el.style.display = 'none';
+    document.getElementById('sheetCard').appendChild(el);
+    el.click();
+    el.remove();
+  },
+  true
+);
 const __cx_pick = exPickSheet;
 exPickSheet = function (aid, q) {
   const r = __cx_pick.apply(this, arguments);
@@ -190,6 +218,16 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const a = b.dataset.act;
+  if (a === 'cxSearch') {
+    exPickSheet('swap:' + b.dataset.slot, '');
+    const card = document.getElementById('sheetCard');
+    if (card)
+      card.insertAdjacentHTML(
+        'beforeend',
+        '<button class="btn block" style="margin-top:8px" data-act="cxBackVar" data-aid="swap:' + esc(b.dataset.slot) + '" type="button">' + $t('Zurück zu den Varianten') + '</button>'
+      );
+    return;
+  }
   if (a === 'cxBackVar') {
     const r = sessFromRoute();
     if (r) variantsSheet(r.w, r.k, String(b.dataset.aid).slice(5));

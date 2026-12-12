@@ -14,14 +14,35 @@ const LKS = {
   last: '',
   ctx: null
 };
-/* nächster offener Satz der Einheit im Training-Reiter */
+/* nächster offener Satz der Einheit im Training-Reiter.
+   Fix 12.12.: nicht mehr stur der erste offene Satz im Plan (blieb an einer Übung mit vergessenem Satz hängen),
+   sondern die Übung, an der zuletzt gearbeitet wurde; ist die fertig, die nächste danach, erst dann von vorn. */
+function lkFocus(w, k) {
+  const s = sess(w, k);
+  if (LKS.focus && LKS.focus.key === w + '-' + k) return LKS.focus.slot;
+  let best = '',
+    bt = 0;
+  Object.keys(s.logs || {}).forEach(sl =>
+    ((s.logs[sl] && s.logs[sl].sets) || []).forEach(x => {
+      if (x && x.done && (x.t || 0) > bt) {
+        bt = x.t || 0;
+        best = sl;
+      }
+    })
+  );
+  return best;
+}
 function lkNext(w, k) {
   const s = sess(w, k);
-  for (const spec of planFor(w, k)) {
-    if (!spec.sets) continue;
+  const list = planFor(w, k).filter(sp => sp.sets && !(s.omit && s.omit[sp.slot]));
+  const f = lkFocus(w, k);
+  const fi = Math.max(0, list.findIndex(sp => sp.slot === f));
+  const order = list.slice(fi).concat(list.slice(0, fi));
+  for (const spec of order) {
     const lg = (s.logs || {})[spec.slot];
     const sets = (lg && lg.sets) || [];
-    for (let i = 0; i < spec.sets; i++) {
+    const n = spec.sets + ((lg && lg.extra) || 0);
+    for (let i = 0; i < n; i++) {
       if (sets[i] && sets[i].done) continue;
       const ex = actualEx(w, k, spec);
       let load = sets[i] && sets[i].w,
@@ -34,11 +55,24 @@ function lkNext(w, k) {
           if (reps == null || reps === '') reps = sg.reps;
         }
       } catch (e) {}
-      return { spec, ex, i, n: spec.sets, load, reps };
+      return { spec, ex, i, n, load, reps };
     }
   }
   return null;
 }
+/* Fokus merken: Abhaken, Eingabe oder Tippen in eine Übungskarte */
+function lkSetFocus(el) {
+  const card = el && el.closest && el.closest('[id^="ex-"]');
+  const r = typeof sessFromRoute === 'function' ? sessFromRoute() : null;
+  if (!card || !r) return;
+  const slot = card.id.slice(3);
+  if (!LKS.focus || LKS.focus.slot !== slot || LKS.focus.key !== r.w + '-' + r.k) {
+    LKS.focus = { key: r.w + '-' + r.k, slot };
+    lkUpdate();
+  }
+}
+document.addEventListener('focusin', e => lkSetFocus(e.target), true);
+document.addEventListener('click', e => lkSetFocus(e.target), true);
 function lkState() {
   const r = typeof sessFromRoute === 'function' ? sessFromRoute() : null;
   if (!r || !isGym(r.k)) return null;

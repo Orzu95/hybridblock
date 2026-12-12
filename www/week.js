@@ -769,7 +769,9 @@ function wkVolHost(w, m) {
     .filter(o => wkOpen(o) && !o.cardio && o.date >= t)
     .filter(o => {
       const s = peekSess(w, o.k);
-      const vbSets = ((s && s.extra) || []).filter(e => /^vb_/.test(e.slot)).reduce((a, e) => a + e.sets, 0);
+      const vbSets =
+        ((s && s.extra) || []).filter(e => /^vb_/.test(e.slot)).reduce((a, e) => a + e.sets, 0) +
+        Object.values((s && s.logs) || {}).reduce((a, l) => a + ((l && l.vb) || 0), 0);
       if (vbSets >= 3) return false;
       if (legM && (pl.ev[addDays(o.date, 1)] || []).some(x => x.leg || x.hiit)) return false;
       return true;
@@ -780,7 +782,12 @@ function wkVolHost(w, m) {
 function wkVolCard(w) {
   if (w !== curWeek()) return '';
   const gaps = wkVolGaps(w)
-    .map(g => ({ g, host: wkVolHost(w, g.m), ex: wkIsoFor(g.m, w) }))
+    .map(g => {
+      const host = wkVolHost(w, g.m);
+      /* Fix 12.12.: steht in der Einheit schon eine Übung für den Muskel, bekommt sie mehr Sätze statt einer zweiten gleichen Übung */
+      const hit = host && planFor(w, host.k).find(p => { const e = LIB[actualEx(w, host.k, p)]; return e && e.muscles && (e.muscles[g.m] || 0) >= 1 && !e.cardio; });
+      return { g, host, slot: hit ? hit.slot : '', ex: hit ? actualEx(w, host.k, hit) : wkIsoFor(g.m, w) };
+    })
     .filter(x => x.host && x.ex)
     .slice(0, 2);
   if (!gaps.length) return '';
@@ -802,7 +809,9 @@ function wkVolCard(w) {
           $t(' Sätzen') +
           (x.g.prio ? ' · ' + $t('Schwerpunkt') : '') +
           '</span><br><span class="small">' +
-          $tf('{n} Sätze {ex} an {s} ({d}) anhängen', { n: x.g.n, ex: LIB[x.ex].name, s: SESS[x.host.k].title, d: wkDay(x.host.date) }) +
+          (x.slot
+            ? $tf('{n} Sätze mehr bei {ex} an {s} ({d})', { n: x.g.n, ex: LIB[x.ex].name, s: SESS[x.host.k].title, d: wkDay(x.host.date) })
+            : $tf('{n} Sätze {ex} an {s} ({d}) anhängen', { n: x.g.n, ex: LIB[x.ex].name, s: SESS[x.host.k].title, d: wkDay(x.host.date) })) +
           '</span></div><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm fog" data-act="wkVbNo" data-m="' +
           x.g.m +
           '" type="button">' +
@@ -813,6 +822,8 @@ function wkVolCard(w) {
           x.host.k +
           '" data-ex="' +
           x.ex +
+          '" data-slot="' +
+          esc(x.slot) +
           '" data-n="' +
           x.g.n +
           '" type="button">' +
@@ -826,6 +837,48 @@ function wkVolCard(w) {
     '</div></div>'
   );
 }
+
+/* Reparatur 12.12.: früher angehängte Ausgleichsübung, obwohl die Einheit den Muskel schon trainiert
+   (z. B. „Calf Raise stehend“ hinter „Calf Raise an der Beinpresse“) → als Zusatzsätze der vorhandenen Übung führen.
+   Nur solange an der angehängten Übung noch kein Satz abgehakt ist. */
+function wkVbRepair() {
+  let ch = false;
+  Object.keys(S.sessions || {}).forEach(key => {
+    const s = S.sessions[key],
+      mm = /^w(\d+)-([A-Z])$/.exec(key);
+    if (!s || !mm || !(s.extra || []).some(e => /^vb_/.test(e.slot))) return;
+    const w = +mm[1],
+      k = mm[2];
+    if (!SESS[k]) return;
+    s.extra.slice().forEach(e => {
+      const m = (/^vb_([a-z]+)_/.exec(e.slot) || [])[1];
+      if (!m) return;
+      const lg = s.logs && s.logs[e.slot];
+      if (lg && (lg.sets || []).some(x => x && x.done)) return;
+      const hit = planFor(w, k).find(p => {
+        if (/^vb_/.test(p.slot)) return false;
+        const x = LIB[actualEx(w, k, p)];
+        return x && x.muscles && (x.muscles[m] || 0) >= 1 && !x.cardio;
+      });
+      if (!hit) return;
+      s.logs = s.logs || {};
+      const hl = s.logs[hit.slot] || (s.logs[hit.slot] = { ex: actualEx(w, k, hit), sets: [] });
+      hl.extra = (hl.extra || 0) + e.sets;
+      hl.vb = (hl.vb || 0) + e.sets;
+      s.extra = s.extra.filter(x => x.slot !== e.slot);
+      if (s.logs[e.slot]) delete s.logs[e.slot];
+      ch = true;
+    });
+  });
+  if (ch) save();
+  return ch;
+}
+hbWrap('render', 'wkvb', function (__next) {
+  try {
+    if (S && S.sessions) wkVbRepair();
+  } catch (e) {}
+  return __next.apply(this, Array.prototype.slice.call(arguments, 1));
+});
 
 /* ---------- Einbindung ---------- */
 (function () {
@@ -1115,7 +1168,13 @@ document.addEventListener('click', e => {
       m = b.dataset.m,
       s = sess(ww, b.dataset.k);
     s.extra = s.extra || [];
-    s.extra.push({
+    const sl = b.dataset.slot;
+    const sp = sl && planFor(ww, b.dataset.k).find(p => p.slot === sl);
+    if (sp) {
+      const lg = s.logs[sl] || (s.logs[sl] = { ex: actualEx(ww, b.dataset.k, sp), sets: [] });
+      lg.extra = (lg.extra || 0) + +b.dataset.n;
+      lg.vb = (lg.vb || 0) + +b.dataset.n;
+    } else s.extra.push({
       slot: 'vb_' + m + '_' + uid(),
       ex: b.dataset.ex,
       sets: +b.dataset.n,

@@ -6882,6 +6882,10 @@ I18N.ru = {
 "Willst du die Änderung auch an die {n} zugewiesenen Athleten senden?": "Отправить изменения и {n} назначенным атлетам?",
 "Fortschritt, Planwoche und Trainingstage bleiben. Übungen, die du bei einzelnen Athleten angepasst hast, bleiben ebenfalls; nur unveränderte Stellen bekommen die neue Fassung.": "Прогресс, неделя плана и дни тренировок сохранятся. Упражнения, которые ты менял(а) для отдельных атлетов, тоже останутся; новую версию получат только неизменённые места.",
 "Auch individuelle Anpassungen überschreiben": "Перезаписать и индивидуальные изменения",
-"An {n} Athleten gesendet · {k} individuelle Anpassungen bei {w} Athleten behalten": "Отправлено {n} атлетам · сохранено индивидуальных изменений: {k} у {w} атлетов"
+"An {n} Athleten gesendet · {k} individuelle Anpassungen bei {w} Athleten behalten": "Отправлено {n} атлетам · сохранено индивидуальных изменений: {k} у {w} атлетов",
+"Andere Übung suchen": "Найти другое упражнение",
+"Keine passt? Such dir jede Übung aus der Bibliothek aus oder leg eine eigene an. Es gilt die Auswahl oben.": "Ничего не подходит? Выбери любое упражнение из библиотеки или создай своё. Действует выбор выше.",
+"Zurück zu den Varianten": "Назад к вариантам",
+"{n} Sätze mehr bei {ex} an {s} ({d})": "Ещё подходов: {n} — {ex}, {s} ({d})"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

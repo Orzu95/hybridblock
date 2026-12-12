@@ -6882,6 +6882,10 @@ I18N.en = {
 "Willst du die Änderung auch an die {n} zugewiesenen Athleten senden?": "Do you also want to send the change to the {n} assigned athletes?",
 "Fortschritt, Planwoche und Trainingstage bleiben. Übungen, die du bei einzelnen Athleten angepasst hast, bleiben ebenfalls; nur unveränderte Stellen bekommen die neue Fassung.": "Progress, plan week and training days stay. Exercises you adjusted for individual athletes stay too; only unchanged parts get the new version.",
 "Auch individuelle Anpassungen überschreiben": "Also overwrite individual adjustments",
-"An {n} Athleten gesendet · {k} individuelle Anpassungen bei {w} Athleten behalten": "Sent to {n} athletes · kept {k} individual adjustments for {w} athletes"
+"An {n} Athleten gesendet · {k} individuelle Anpassungen bei {w} Athleten behalten": "Sent to {n} athletes · kept {k} individual adjustments for {w} athletes",
+"Andere Übung suchen": "Search other exercises",
+"Keine passt? Such dir jede Übung aus der Bibliothek aus oder leg eine eigene an. Es gilt die Auswahl oben.": "None fit? Pick any exercise from the library or create your own. The choice above applies.",
+"Zurück zu den Varianten": "Back to variations",
+"{n} Sätze mehr bei {ex} an {s} ({d})": "{n} more sets of {ex} in {s} ({d})"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });
