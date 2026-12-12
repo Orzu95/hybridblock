@@ -52,6 +52,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
       if (p.startsWith('/rest/v1/challenges')) return D.ch;
       if (p.startsWith('/rest/v1/challenge_members') && m === 'POST') { D.mem.push(Object.assign({ user_id: U, progress: 0 }, b)); return []; }
       if (p.startsWith('/rest/v1/challenge_members') && m === 'PATCH') { D.mem.forEach(x => x.user_id === U && (x.progress = b.progress)); return []; }
+      if (p.startsWith('/rest/v1/rpc/challenge_board')) return D.mem.map(x => ({ challenge_id: x.challenge_id, alias: x.alias, progress: x.progress, me: x.user_id === U })).concat([{ challenge_id: C1, alias: 'Lena', progress: 3, me: false }]);
       if (p.startsWith('/rest/v1/challenge_members')) return D.mem.concat([{ challenge_id: C1, user_id: 'u-2', alias: 'Lena', progress: 3 }]);
       if (p.startsWith('/rest/v1/lift_board') && m === 'POST') { D.lb = b; return []; }
       if (p.startsWith('/rest/v1/lift_board') && m === 'DELETE') { D.lb = []; return []; }
@@ -72,6 +73,8 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(c && /^[A-Z0-9]{6}$/.test(c.code) && c.tiers.length === 5 && c.tiers[0] === 5, 'Challenge angelegt (Code, Stufen)', c);
   ok(await ev(() => window.__db.mem[0].progress === 1), 'Fortschritt aus eigenen Daten hochgeladen', await ev(() => window.__db.mem));
   ok(await ev(() => document.querySelectorAll('.lbrow').length === 2 && !!document.querySelector('.chtiers')), 'Detail mit Stufen und Rangliste');
+  ok(await ev(() => !/max/i.test(window.__db.mem[0].alias) && window.__db.mem[0].alias.length >= 2), 'Pseudonym statt Benutzername', await ev(() => window.__db.mem[0].alias));
+  ok(await ev(() => window.__calls.some(c => /rpc\/challenge_board/.test(c[1])) && !window.__calls.some(c => /challenge_members\?challenge_id=in/.test(c[1]))), 'Rangliste ohne Konto-IDs (challenge_board)');
   await page.screenshot({ path: '/tmp/ch-' + LANG + '.png', fullPage: true });
   /* Bestenliste */
   await go('#challenges/board'); await page.waitForTimeout(400);

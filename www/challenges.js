@@ -22,7 +22,21 @@ const lbSex = () => (S.settings.sex === 'w' ? 'f' : S.settings.sex === 'm' ? 'm'
 const LB_LIFTS = ['squat', 'bench', 'dl', 'ohp', 'fs', 'trap'];
 const CH = { list: null, members: {}, err: '', board: null, lift: 'squat', filt: 'all', rel: false, busy: false };
 const chAuth = () => typeof AUTH !== 'undefined' && AUTH && AUTH.uid;
-const chAlias = () => (S.settings.lb && S.settings.lb.alias) || (AUTH && AUTH.profile && (AUTH.profile.display_name || AUTH.profile.username)) || 'Athlet';
+/* Anzeigename in Challenges: nie automatisch Benutzername/Klarname, sondern Pseudonym (REV-034) */
+const chAlias = () => {
+  if (S.settings.chAlias) return S.settings.chAlias;
+  if (S.settings.lb && S.settings.lb.alias) return S.settings.lb.alias;
+  return $t('Athlet') + ' ' + String(1000 + Math.floor(Math.random() * 9000));
+};
+const chAliasInp = () =>
+  '<p class="small muted" style="margin:10px 0 4px">' + $t('Dein Anzeigename in Challenges') + '</p><input class="inp" id="chA" maxlength="24" value="' + esc(chAlias()) + '">';
+function chAliasTake() {
+  const v = (($('#chA') || {}).value || '').trim();
+  if (v.length < 2) { toast($t('Bitte einen Anzeigenamen eingeben')); return false; }
+  S.settings.chAlias = v;
+  save();
+  return true;
+}
 
 /* ---------- Fortschritt aus eigenen Daten ---------- */
 function chProgress(kind, from, to) {
@@ -74,7 +88,12 @@ async function chLoad() {
           body: JSON.stringify({ progress: v, updated_at: new Date().toISOString() })
         }).catch(() => {});
     }
-    const all = ids.length ? await api('/rest/v1/challenge_members?challenge_id=in.(' + ids.join(',') + ')&select=challenge_id,user_id,alias,progress&order=progress.desc') : [];
+    const all = ids.length
+      ? await api('/rest/v1/rpc/challenge_board', { method: 'POST', body: JSON.stringify({ p_ids: ids }) })
+          .then(r => (r || []).map((m, i) => Object.assign({}, m, { user_id: m.me ? AUTH.uid : 'x' + i })))
+          /* Übergang, bis die Migration 20261212_challenges_rls eingespielt ist */
+          .catch(() => api('/rest/v1/challenge_members?challenge_id=in.(' + ids.join(',') + ')&select=challenge_id,user_id,alias,progress&order=progress.desc'))
+      : [];
     CH.members = {};
     (all || []).forEach(m => (CH.members[m.challenge_id] = CH.members[m.challenge_id] || []).push(m));
     CH.err = '';
@@ -262,7 +281,7 @@ function chNewSheet() {
       $t('Tage') +
       '</option></select><p class="small muted" style="margin:10px 0">' +
       $t('Die Stufen Bronze bis Diamant passen sich an die Dauer an. Teilnehmende sehen nur deinen Anzeigenamen und den Fortschritt.') +
-      '</p><button class="btn" data-act="chCreate" type="button">' +
+      '</p>' + chAliasInp() + '<button class="btn" data-act="chCreate" type="button">' +
       $t('Anlegen') +
       '</button>'
   );
@@ -272,7 +291,7 @@ function chJoinSheet() {
     sheetHead($t('Mit Code beitreten')) +
       '<input class="inp" id="chC" maxlength="6" autocapitalize="characters" placeholder="ABC123" style="text-transform:uppercase;letter-spacing:.2em"><p class="small muted">' +
       $t('Teilnehmende sehen deinen Anzeigenamen und deinen Fortschritt in dieser Challenge.') +
-      '</p><button class="btn" data-act="chJoin" type="button">' +
+      '</p>' + chAliasInp() + '<button class="btn" data-act="chJoin" type="button">' +
       $t('Beitreten') +
       '</button>'
   );
@@ -424,6 +443,7 @@ document.addEventListener('click', async e => {
     else if (a === 'chCreate') {
       const title = ($('#chT').value || '').trim();
       if (title.length < 2) return toast($t('Bitte einen Namen eingeben'));
+      if (!chAliasTake()) return;
       b.disabled = true;
       const c = await chCreate({ title, kind: $('#chK').value, days: +$('#chD').value });
       closeSheet();
@@ -433,8 +453,15 @@ document.addEventListener('click', async e => {
     } else if (a === 'chJoin') {
       const code = ($('#chC').value || '').trim();
       if (code.length !== 6) return toast($t('Der Code hat 6 Zeichen'));
+      if (!chAliasTake()) return;
       b.disabled = true;
-      const id = await chJoin(code);
+      let id;
+      try {
+        id = await chJoin(code);
+      } catch (x) {
+        b.disabled = false;
+        return toast(/rate_limit/.test(String((x && x.message) || x)) ? $t('Zu viele Versuche. Bitte in einer Stunde erneut probieren.') : $t('Verbindung fehlgeschlagen. Später erneut versuchen.'));
+      }
       b.disabled = false;
       if (!id) return toast($t('Code nicht gefunden'));
       closeSheet();

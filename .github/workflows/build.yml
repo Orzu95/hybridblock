@@ -75,7 +75,7 @@ jobs:
           set -o pipefail
           ok=0
           for i in 1 2 3; do
-            if ./gradlew assembleRelease --no-daemon --console=plain 2>&1 | tee gradle.log; then ok=1; break; fi
+            if ./gradlew assembleRelease bundleRelease --no-daemon --console=plain 2>&1 | tee gradle.log; then ok=1; break; fi
             grep -q " 429 " gradle.log || break
             echo "::warning::Maven Central drosselt (429), neuer Versuch $((i+1)) in 90 s"; sleep 90
           done
@@ -89,6 +89,13 @@ jobs:
         with:
           name: Hybridblock-APK
           path: Hybridblock.apk
+      - name: App Bundle für den Play Store (L9)
+        if: env.HB_KEYSTORE != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hybridblock-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: warn
       - name: Als Release veröffentlichen
         if: env.HB_KEYSTORE != '' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2

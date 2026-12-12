@@ -104,7 +104,9 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   await ev(() => closeSheet());
   await go('#track');
   const a1 = await ev(() => S.activities.length);
-  await page.click('[data-act=trStart]'); await page.waitForTimeout(800);
+  await page.click('[data-act=trStart]'); await page.waitForTimeout(400);
+  ok(!!(await page.$('[data-act=gpsYes]')), 'Standort-Einwilligung vor der ersten Aufzeichnung');
+  await page.click('[data-act=gpsYes]'); await page.waitForTimeout(800);
   for (let i = 1; i <= 6; i++) { await ctx.setGeolocation({ latitude: 50.1 + i * 0.0004, longitude: 8.6, accuracy: 5 }); await page.waitForTimeout(700); }
   ok(!!(await page.$('[data-act=trStop]')), 'Aufzeichnung läuft');
   await page.click('[data-act=trStop]'); await page.waitForTimeout(600);

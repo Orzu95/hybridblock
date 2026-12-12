@@ -364,6 +364,16 @@ Deno.serve(async req => {
     return json({ ok: true });
   }
 
+  /* R15: Athlet löst sich selbst vom Coach (Widerruf der Datenfreigabe). Coach verliert sofort den Zugriff (RLS über coach_id). */
+  if (body.action === 'leave') {
+    const u = await me();
+    if (!u) return json({ error: 'unauthorized' }, 401);
+    const { error } = await admin.from('profiles').update({ coach_id: null }).eq('id', u.id);
+    if (error) return json({ error: 'leave_failed' }, 400);
+    await admin.from('plan_requests').delete().eq('user_id', u.id);
+    return json({ ok: true });
+  }
+
   /* Eigenes Konto mit allen Daten löschen (Datenschutz, Play-Store-Pflicht). Bestätigung mit dem eigenen Benutzernamen. */
   if (body.action === 'delete') {
     const u = await me();

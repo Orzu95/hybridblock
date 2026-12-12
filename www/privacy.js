@@ -171,3 +171,28 @@ document.addEventListener(
 setTimeout(() => {
   if (S.meta.onboarded && !hasConsent() && !VIEW && route.name !== 'start' && route.name !== 'datenschutz') consentSheet();
 }, 1200);
+
+/* L4: Kontolöschung per Link (öffentliche Seite konto-loeschen.html → App #konto-loeschen).
+   Angemeldet: Lösch-Dialog öffnen. Nicht angemeldet: zur Anmeldung, danach Dialog. */
+const DEL_KEY = 'hb_del_req';
+function delReqCheck() {
+  if (location.hash === '#konto-loeschen') {
+    try { sessionStorage.setItem(DEL_KEY, '1'); } catch (x) {}
+    location.hash = AUTH ? '#mehr' : '#start/login';
+  }
+  let want = false;
+  try { want = sessionStorage.getItem(DEL_KEY) === '1'; } catch (x) {}
+  if (!want || !AUTH || VIEW) return;
+  try { sessionStorage.removeItem(DEL_KEY); } catch (x) {}
+  setTimeout(() => {
+    const b = document.createElement('button');
+    b.dataset.act = 'deleteAccount';
+    b.hidden = true;
+    document.body.appendChild(b);
+    b.click();
+    b.remove();
+  }, 400);
+}
+window.addEventListener('hashchange', delReqCheck);
+setTimeout(delReqCheck, 900);
+setInterval(() => { try { if (sessionStorage.getItem(DEL_KEY) === '1' && AUTH) delReqCheck(); } catch (x) {} }, 2000);
