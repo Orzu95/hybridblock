@@ -55,6 +55,7 @@ const COACH = '11111111-1111-1111-1111-111111111111', ATH = '22222222-2222-2222-
   /* Stufe 3: Coach */
   await ev(() => {
     window.__calls = [];
+    window.__wantCoachCons = true;
     AUTH = { uid: 'u-1', token: 't', profile: { id: 'u-1', role: 'client', username: 'max', coach_id: 'c-9' } };
     api = async (p, o) => { window.__calls.push([p, o && o.method]); return []; };
     fnCall = async b => { window.__calls.push(['fn', b.action]); return { ok: true }; };

@@ -203,7 +203,12 @@ async function ccVidSet(exId, v) {
 const CC_AUTO = () => ({
   welcome: $t('Hallo {name}, willkommen im Team! Schau dir deinen Plan an und schreib mir hier, wenn du Fragen hast.'),
   idle: $t('Hey {name}, du hast ein paar Tage nicht trainiert. Alles okay? Sag Bescheid, wenn wir etwas anpassen sollen.'),
-  form: $t('Hallo {name}, heute ist dein Check-in fällig. Nimm dir 2 Minuten, damit ich deine nächste Woche planen kann.')
+  form: $t('Hallo {name}, heute ist dein Check-in fällig. Nimm dir 2 Minuten, damit ich deine nächste Woche planen kann.'),
+  end: $t('Hallo {name}, dein Plan geht in seine letzte Woche. Lass uns kurz besprechen, wie es danach weitergeht.'),
+  pr: $t('Stark, {name}! Neuer Rekord: {rekord}. Weiter so!'),
+  d3: $t('Hallo {name}, wie fühlen sich die ersten Tage an? Passt die Belastung?'),
+  d7: $t('Eine Woche geschafft, {name}! Was lief gut, was war schwer?'),
+  d14: $t('Zwei Wochen dabei, {name}. Lass uns schauen, ob wir etwas anpassen sollten.')
 });
 function ccExName(id) {
   return LIB[id] ? $t(LIB[id].name) : id;
@@ -387,6 +392,26 @@ function viewCoachCfg() {
         '</span></div>'
     ) +
     auto('form', $t('Check-in fällig'), $t('am Check-in-Tag, wenn der Athlet noch nicht geantwortet hat (Fragebogen im Plan einrichten)')) +
+    auto('end', $t('Plan endet bald'), $t('in der letzten Planwoche, höchstens einmal in 10 Tagen')) +
+    auto('pr', $t('Neuer Rekord'), $t('am Tag nach einem neuen Rekord; {rekord} wird durch Übung und Wert ersetzt')) +
+    (() => {
+      const o = a.seq || {};
+      const ta = (k, l) =>
+        '<label class="small" for="cc-s-' + k + '" style="display:block;margin-top:8px">' + esc(l) + '</label><textarea id="cc-s-' + k + '" rows="2" style="width:100%">' + esc(o[k] != null ? o[k] : D[k]) + '</textarea>';
+      return (
+        '<div class="cc-auto"><label class="row" style="gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="cc-a-seq"' +
+        (o.on ? ' checked' : '') +
+        '><span class="grow"><b>' +
+        esc($t('Begleitung in den ersten zwei Wochen')) +
+        '</b><br><span class="small muted">' +
+        esc($t('Tag 3, 7 und 14 nach dem Start mit dir, jede Nachricht nur einmal. Leeres Feld = an diesem Tag nichts.')) +
+        '</span></span></label>' +
+        ta('d3', $t('Tag 3')) +
+        ta('d7', $t('Tag 7')) +
+        ta('d14', $t('Tag 14')) +
+        '</div>'
+      );
+    })() +
     '<button class="btn brand block" style="margin-top:12px" data-act="ccSaveAuto" type="button">' +
     $t('Nachrichten speichern') +
     '</button></div></div>'
@@ -489,7 +514,15 @@ document.addEventListener('click', async e => {
       const auto = {
         welcome: one('welcome'),
         idle: Object.assign(one('idle'), { days: Math.max(2, Math.min(30, parseInt(v('cc-d-idle'), 10) || 4)) }),
-        form: one('form')
+        form: one('form'),
+        end: one('end'),
+        pr: one('pr'),
+        seq: {
+          on: !!(document.getElementById('cc-a-seq') || {}).checked,
+          d3: String(v('cc-s-d3') || '').trim().slice(0, 1000),
+          d7: String(v('cc-s-d7') || '').trim().slice(0, 1000),
+          d14: String(v('cc-s-d14') || '').trim().slice(0, 1000)
+        }
       };
       await ccSave({ auto });
       toast($t('Nachrichten gespeichert'));

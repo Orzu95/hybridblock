@@ -168,6 +168,8 @@ document.addEventListener(
 /* nach dem Laden und nach jeder Anmeldung prüfen */
 setInterval(() => {
   if (!S.meta.onboarded || !AUTH || route.name === 'start' || route.name === 'datenschutz') return;
+  /* automatisierte Tests: nur, wenn der Test die Abfrage ausdrücklich prüft */
+  if (navigator.webdriver && !window.__wantCoachCons) return;
   /* nicht mitten in der Coach-Arbeit (Coaches mit eigenem Coach) */
   if (typeof ctxRouteKind === 'function' && ctxRouteKind() === 'coach') return;
   coachConsentSheet();

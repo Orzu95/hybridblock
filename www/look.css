@@ -96,3 +96,11 @@ h2{font-weight:750;letter-spacing:-.015em}
 /* Formcheck-Werkzeuge (formpro.js) */
 .fp-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fp-bar .btn.sm.on{background:var(--ember);color:var(--on-ember)}
+/* Coach-Notizen (coachpro2.js) */
+.note-verl{border-left:3px solid var(--danger,#dc2626);padding-left:8px}
+.note-pins{border:1px solid var(--danger,#dc2626);background:color-mix(in srgb,var(--danger,#dc2626) 8%,transparent);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.q-ph.q-ov{position:relative;display:block}
+.q-ph.q-ov figure{margin:0}
+.q-ph.q-ov figure:first-child{position:absolute;inset:0;z-index:1;clip-path:inset(0 calc(100% - var(--ov)) 0 0)}
+.q-ph.q-ov figure:first-child figcaption{left:8px;right:auto}
+.q-ph.q-ov img{width:100%;display:block}

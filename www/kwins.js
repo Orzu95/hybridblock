@@ -273,7 +273,11 @@ prCheck = function (exId, w, k, set) {
     .reduce((m, o) => Math.max(m, o.e1 || 0), 0);
   const spec = planFor(w, k).find(p => (sess(w, k).logs[p.slot] || {}).ex === exId);
   const v = x.w > 0 && x.r ? e1rmEst(x.w, x.r, Math.min(10, num(set.rpe) ?? (spec && spec.rpe) ?? 8)) : 0;
-  if (before > 0 && v > before * 1.005) return _prCheck2.apply(this, arguments);
+  if (before > 0 && v > before * 1.005) {
+    /* für die automatische Coach-Nachricht „Neuer Rekord“ (CJ2) */
+    S.meta.prLast = { d: today(), txt: $t(LIB[exId] ? LIB[exId].name : exId) + ' ' + fmt(x.w) + ' kg × ' + x.r };
+    return _prCheck2.apply(this, arguments);
+  }
   if (!(x.w > 0) || !(x.r >= 1) || x.r > 12 || set.part) return;
   const { rep, best } = repRecords(exId, skip);
   if (!Object.keys(rep).length) return;
@@ -283,6 +287,7 @@ prCheck = function (exId, w, k, set) {
   if (x.w > prevAt) msg = $tf('Neuer Rekord: {r} Wdh. mit {w} kg (vorher {p} kg)', { r: x.r, w: fmt(x.w), p: prevAt ? fmt(prevAt) : '–' });
   else if (best.set && x.w * x.r > best.set.v) msg = $tf('Neuer Rekord: schwerster Satz nach Volumen, {v} kg', { v: fmt(x.w * x.r, 0) });
   if (msg) {
+    S.meta.prLast = { d: today(), txt: $t(LIB[exId] ? LIB[exId].name : exId) + ' ' + fmt(x.w) + ' kg × ' + x.r };
     setTimeout(() => toast(msg), 400);
     if (typeof buzz === 'function') buzz([40, 60, 40]);
   }
