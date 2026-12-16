@@ -6914,6 +6914,10 @@ I18N.en = {
 "Verlauf ansehen": "View history",
 "Woche {w}": "Week {w}",
 "letzte Nacht": "last night",
-"von {n} kcal": "of {n} kcal"
+"von {n} kcal": "of {n} kcal",
+"Neuer Look „Noir“ (Vorschau)": "New “Noir” look (preview)",
+"Asphalt und Orange, große Zahlen, Startseite mit Bild. Gilt für Heute, Training und Essen.": "Asphalt and orange, big numbers, home screen with image. Applies to Today, Training and Food.",
+"Noir ist an": "Noir is on",
+"Noir ist aus": "Noir is off"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

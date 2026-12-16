@@ -364,7 +364,8 @@ ckHead = function (c) {
    als große Zahl, darunter Kalorien mit Makros, Wochenband Mo–So und Schlaf/HRV 14 Tage. Ersetzt am Desktop die
    Kacheln „Nächste Einheit“ und „Bereitschaft“; alle anderen Startseiten-Kacheln bleiben darunter. */
 const NX_MQ = window.matchMedia ? window.matchMedia('(min-width:1200px)') : { matches: false };
-const nxHomeOn = () => !!(NX_MQ.matches && route && route.name === 'heute' && !(typeof VIEW !== 'undefined' && VIEW) && !(typeof cMode === 'function' && isAdmin() && cMode() === 'coach'));
+const nxM = () => !!(typeof S !== 'undefined' && S.settings && S.settings.noirM);
+const nxHomeOn = () => !!((NX_MQ.matches || nxM()) && route && route.name === 'heute' && !(typeof VIEW !== 'undefined' && VIEW) && !(typeof cMode === 'function' && isAdmin() && cMode() === 'coach'));
 function nxNext() {
   const w = curWeek();
   if (!ORDER.length) return { k: null, kind: 'free', w };
@@ -544,7 +545,9 @@ hbWrap('viewHeute', 'noir', function (__next) {
 hbWrap('render', 'noirhome', function (__next) {
   const r = __next.apply(this, Array.prototype.slice.call(arguments, 1));
   queueMicrotask(() => {
-    if (document.body) document.body.classList.toggle('dk-home', nxHomeOn() && !!document.querySelector('.nx-home'));
+    if (!document.body) return;
+    document.body.classList.toggle('dk-home', nxHomeOn() && !!document.querySelector('.nx-home'));
+    document.body.classList.toggle('nx-m', nxM());
   });
   return r;
 });
@@ -552,3 +555,30 @@ if (NX_MQ.addEventListener)
   NX_MQ.addEventListener('change', () => {
     if (route && route.name === 'heute') render();
   });
+
+/* ===================== Schritt 4: Handy im Noir-Stil (Vorschau, Wunsch 16.12.) =====================
+   Schalter in den Einstellungen unter „Erscheinungsbild“ (S.settings.noirM, Standard aus). Dann: Heute mit Bühne
+   (wie Desktop, untereinander), Training und Essen per CSS in Asphalt + Ember mit Oswald-Zahlen (Klasse body.nx-m). */
+const _nxTheme = themeCard;
+themeCard = function () {
+  const h = _nxTheme.apply(this, arguments);
+  const on = nxM();
+  return h.replace(
+    /<\/div><\/div>$/,
+    '</div><label class="row nx-sw" style="margin-top:14px;gap:12px;cursor:pointer"><span class="grow"><b>' +
+      esc($t('Neuer Look „Noir“ (Vorschau)')) +
+      '</b><br><span class="small muted">' +
+      esc($t('Asphalt und Orange, große Zahlen, Startseite mit Bild. Gilt für Heute, Training und Essen.')) +
+      '</span></span><input type="checkbox" data-act="noirM"' +
+      (on ? ' checked' : '') +
+      '></label></div>'
+  );
+};
+document.addEventListener('change', e => {
+  const b = e.target.closest && e.target.closest('[data-act="noirM"]');
+  if (!b) return;
+  S.settings.noirM = !!b.checked;
+  save();
+  render();
+  toast(b.checked ? $t('Noir ist an') : $t('Noir ist aus'));
+});

@@ -211,3 +211,69 @@ body.dk-team #view>.top h1 .t-ember{color:var(--nr-ink)}
 body.dk-home{background:var(--nr-0)}
 body.dk-home .stack.hm .hm-next,body.dk-home .stack.hm .hm-rings,body.dk-home .stack.hm a.card.hm-food,body.dk-home .stack.hm a.card[href="#essen"]:not(.nx-tile){display:none!important}
 @media (max-width:1439px){.nx-home-row{grid-template-columns:1fr 1.3fr}.nx-home-row>.nx-tile:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--nr-hair);padding-left:0}}
+
+/* ===================== Schritt 4: Handy (Vorschau, body.nx-m) ===================== */
+body.nx-m{--bg:#0b0b0d;background:var(--nr-0)}
+body.nx-m .stack.hm .hm-next,body.nx-m .stack.hm .hm-rings{display:none}
+body.nx-m .stack.hm a.card[href="#essen"]:not(.nx-tile){display:none!important}
+@media (max-width:1199px){
+  body.nx-m .nx-home{padding:22px 18px 8px;border-radius:24px;min-height:0;margin:0 0 14px}
+  body.nx-m .nx-home-ph{left:0;right:0;width:auto;top:0;height:300px;background-position:62% 30%;
+    -webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,#000 35%,transparent 100%);opacity:.75}
+  body.nx-m .nx-home-top{grid-template-columns:minmax(0,1fr) auto;gap:10px;min-height:250px;align-items:end}
+  body.nx-m .nx-home-t{font-size:clamp(34px,10vw,46px);max-width:none}
+  body.nx-m .nx-home-main .nx-sub{font-size:14px}
+  body.nx-m .nx-home-cta .nx-btn.big{width:100%;justify-content:center}
+  body.nx-m .nx-ready{width:auto;margin:0 0 70px;align-self:start}
+  body.nx-m .nx-ready svg{width:88px;height:88px}
+  body.nx-m .nx-ready b{height:88px;font-size:36px}
+  body.nx-m .nx-ready small{display:none}
+  body.nx-m .nx-home-top{position:relative}
+  body.nx-m .nx-home-top>.nx-ready{position:absolute;right:0;top:0}
+  body.nx-m .nx-home-row{grid-template-columns:1fr;margin-top:18px}
+  body.nx-m .nx-tile,body.nx-m .nx-home-row>.nx-tile:last-child{border-left:0;padding:16px 0 8px;border-top:1px solid var(--nr-hair);grid-column:auto}
+  body.nx-m .nx-tile:first-child{border-top:0}
+  body.nx-m .nx-home-row>.nx-tile:nth-child(2){order:-1;border-top:0}
+  body.nx-m .nx-home-row>.nx-tile:first-child{border-top:1px solid var(--nr-hair)}
+  body.nx-m .nx-kcal b{font-size:34px}
+  body.nx-m .nx-day i{height:30px}
+}
+
+/* Karten allgemein: Haarlinie statt Fläche */
+body.nx-m .card,body.nx-m .ex{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.012));box-shadow:inset 0 0 0 1px var(--nr-hair);border:0}
+body.nx-m .card h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--nr-ink3);font-weight:650}
+body.nx-m .tabbar a.on,body.nx-m .tabbar a.on svg{color:var(--nr-ember)}
+body.nx-m #view>.top h1{letter-spacing:-.02em}
+
+/* Training: Übungsname groß und schmal, Zahlen Oswald, erledigt = Ember statt Grün */
+body.nx-m .ex-h .nm{font-family:var(--nr-num);font-weight:500;font-size:22px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+body.nx-m .sethead span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
+body.nx-m .set .n{font-family:var(--nr-num);font-size:16px;font-weight:500}
+body.nx-m .set input{font-family:var(--nr-num);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--nr-hair2);border:0;color:var(--nr-ink)}
+body.nx-m .set input:focus{box-shadow:inset 0 0 0 1.5px var(--nr-ember);outline:0}
+body.nx-m .chk{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--nr-hair2);border-radius:50%}
+body.nx-m .set.done .chk{background:var(--nr-ember);color:#140700;box-shadow:0 0 12px var(--nr-ember-glow)}
+body.nx-m .set.done input{color:var(--nr-ink2);background:transparent}
+body.nx-m .lg-t{font-family:var(--nr-num);font-weight:500;font-size:26px}
+
+/* Essen: ein Orange-Ring statt bunter Ringe, Makros in Grau mit Protein in Orange */
+body.nx-m .nr-ring circle{stroke-width:6}
+body.nx-m .nr-ring circle:first-child{stroke:rgba(255,255,255,.08)}
+body.nx-m .nr-ring circle+circle{filter:drop-shadow(0 0 6px var(--nr-ember-glow))}
+body.nx-m .nr-hero{background:radial-gradient(ellipse 70% 90% at 50% -10%,rgba(236,232,226,.1),transparent 70%),var(--nr-0)}
+body.nx-m .nr-hero .nr-c b,body.nx-m .nr-hero .nr-c .big{font-family:var(--nr-num);font-weight:500;font-size:52px;letter-spacing:0}
+body.nx-m .nr-m{background:transparent;box-shadow:inset 0 0 0 1px var(--nr-hair);border-radius:16px}
+body.nx-m .nr-ml i{background:var(--nr-ink3)!important}
+body.nx-m .nr-m:first-child .nr-ml i{background:var(--nr-ember)!important}
+body.nx-m .nr-m .meter>i,body.nx-m .nr-m .meter>span,body.nx-m .nr-m .meter>div{background:var(--nr-ink2)!important}
+body.nx-m .nr-m:first-child .meter>i,body.nx-m .nr-m:first-child .meter>span,body.nx-m .nr-m:first-child .meter>div{background:var(--nr-ember)!important}
+body.nx-m .nr-mv{font-family:var(--nr-num);font-weight:500;font-size:15px}
+body.nx-m .nr-sf,body.nx-m .nr-cb,body.nx-m .nr-chip{background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--nr-hair2)}
+body.nx-m .nr-mh b{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--nr-ink3)}
+body.nx-m.dk-home #view>.top:first-child{--hero:none!important}
+body.nx-m.dk-home #view>.top:first-child::before,body.nx-m.dk-home #view>.top:first-child::after{opacity:0}
+body.nx-m #view>.top h1{font-family:var(--nr-num);font-weight:500;text-transform:uppercase;letter-spacing:.005em;line-height:1}
+body.nx-m .lg-k{text-transform:uppercase;letter-spacing:.12em;font-size:10.5px}
+body.nx-m{--amber:#ff5406}
+body.nx-m .nr-side b{font-family:var(--nr-num);font-weight:500;font-size:22px}
+body.nx-m .nr-side span,body.nx-m .nr-c span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}

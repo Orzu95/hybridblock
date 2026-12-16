@@ -6914,6 +6914,10 @@ I18N.ru = {
 "Verlauf ansehen": "Посмотреть историю",
 "Woche {w}": "Неделя {w}",
 "letzte Nacht": "прошлой ночью",
-"von {n} kcal": "из {n} ккал"
+"von {n} kcal": "из {n} ккал",
+"Neuer Look „Noir“ (Vorschau)": "Новый стиль «Noir» (превью)",
+"Asphalt und Orange, große Zahlen, Startseite mit Bild. Gilt für Heute, Training und Essen.": "Асфальт и оранжевый, крупные цифры, главная с фото. Для разделов «Сегодня», «Тренировка» и «Питание».",
+"Noir ist an": "Noir включён",
+"Noir ist aus": "Noir выключен"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });
