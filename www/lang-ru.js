@@ -6902,7 +6902,7 @@ I18N.ru = {
 "{a} von {b} laufen ohne Auffälligkeiten.": "{a} из {b} — без отклонений.",
 "Std.": "ч",
 "<em>{n}</em> braucht heute deinen Blick": "<em>{n}</em> сегодня требует твоего внимания",
-"<em>{n}</em> ist heute belastbar": "Для <em>{n}</em> сегодня можно давать нагрузку",
+"<em>{n}</em> ist heute belastbar": "<em>{n}</em>: сегодня можно давать нагрузку",
 "<em>{n}</em> ist heute im mittleren Bereich": "<em>{n}</em> сегодня в среднем состоянии",
 "<em>{n}</em> sollte heute ruhiger trainieren": "<em>{n}</em> сегодня лучше тренироваться легче",
 "<em>{n}</em> – heute ohne Tageswerte": "<em>{n}</em> — сегодня без дневных данных",
