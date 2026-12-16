@@ -6908,6 +6908,12 @@ I18N.ru = {
 "<em>{n}</em> – heute ohne Tageswerte": "<em>{n}</em> — сегодня без дневных данных",
 "Belastung und Bereitschaft · 28 Tage": "Нагрузка и готовность · 28 дней",
 "Schlaf knapp (Ø {t})": "Мало сна (в среднем {t})",
-"Schlaf stabil": "Сон стабильный"
+"Schlaf stabil": "Сон стабильный",
+"Noch keine Schlaf- oder HRV-Werte. Verbinde deine Uhr unter „Einstellungen“.": "Пока нет данных о сне и HRV. Подключи часы в «Настройках».",
+"Schlaf und HRV · 14 Tage": "Сон и HRV · 14 дней",
+"Verlauf ansehen": "Посмотреть историю",
+"Woche {w}": "Неделя {w}",
+"letzte Nacht": "прошлой ночью",
+"von {n} kcal": "из {n} ккал"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

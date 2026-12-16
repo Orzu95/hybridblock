@@ -6908,6 +6908,12 @@ I18N.en = {
 "<em>{n}</em> – heute ohne Tageswerte": "<em>{n}</em> – no daily data today",
 "Belastung und Bereitschaft · 28 Tage": "Load and readiness · 28 days",
 "Schlaf knapp (Ø {t})": "Short sleep (avg {t})",
-"Schlaf stabil": "Sleep steady"
+"Schlaf stabil": "Sleep steady",
+"Noch keine Schlaf- oder HRV-Werte. Verbinde deine Uhr unter „Einstellungen“.": "No sleep or HRV data yet. Connect your watch under “Settings”.",
+"Schlaf und HRV · 14 Tage": "Sleep and HRV · 14 days",
+"Verlauf ansehen": "View history",
+"Woche {w}": "Week {w}",
+"letzte Nacht": "last night",
+"von {n} kcal": "of {n} kcal"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });
