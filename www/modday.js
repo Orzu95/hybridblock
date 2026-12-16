@@ -115,7 +115,11 @@ function mdSignals(w, k, d) {
   if (h.sleepMin != null && h.sleepMin < 360) warn.push($tf('Wenig Schlaf ({t})', { t: fmtMin(h.sleepMin) }));
   const feel = num((S.daily[d] || {}).feel);
   if (feel != null && feel <= 2) bad.push($t('Energie heute niedrig'));
-  const L = sessLoad(w, k);
+  let L = sessLoad(w, k);
+  /* Fix 16.12.: bei Ausdauer-/HIIT-Gastgebern kommt die Session-RPE auch aus dem Abschluss-Bogen (s.end) */
+  const ps = peekSess(w, k),
+    er = ps && ps.end ? num(ps.end.rpe) : null;
+  if (er != null && (!L || L.rpe == null)) L = Object.assign({}, L || {}, { rpe: er, dur: (L && L.dur) || num(ps.end.dur) || 0 });
   if (L && L.rpe != null && L.rpe >= 9) bad.push($tf('Die Einheit war sehr hart (RPE {r})', { r: fmt(L.rpe) }));
   else if (L && L.rpe != null && L.rpe >= 8 && L.dur >= 75) warn.push($t('Lange, harte Einheit'));
   try {
