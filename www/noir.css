@@ -277,3 +277,4 @@ body.nx-m .lg-k{text-transform:uppercase;letter-spacing:.12em;font-size:10.5px}
 body.nx-m{--amber:#ff5406}
 body.nx-m .nr-side b{font-family:var(--nr-num);font-weight:500;font-size:22px}
 body.nx-m .nr-side span,body.nx-m .nr-c span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
+body.nx-m.dk-home #view{--hm-img:none!important}
