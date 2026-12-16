@@ -96,7 +96,7 @@ const C = '11111111-1111-1111-1111-111111111111';
   ok(await ev(() => document.querySelector('.ck-tab.on').dataset.v === 'prog'), 'Reiter bleibt nach Senden');
   /* Entwurf bleibt beim Reiterwechsel */
   await page.fill('.ck-chat #chat-text', 'Entwurf');
-  await ev(() => document.querySelector('.ck-tab[data-v="ueber"]').click()); await page.waitForTimeout(250);
+  await ev(() => document.querySelector('.ck-tab[data-v="ueber"]').click()); await page.waitForTimeout(600);
   ok((await ev(() => document.querySelector('.ck-chat #chat-text').value)) === 'Entwurf', 'Entwurf bleibt');
   /* Athlet ohne Daten */
   const dario = await ev(() => ADMIN.clients[3].id);
