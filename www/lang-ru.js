@@ -6886,6 +6886,20 @@ I18N.ru = {
 "Andere Übung suchen": "Найти другое упражнение",
 "Keine passt? Such dir jede Übung aus der Bibliothek aus oder leg eine eigene an. Es gilt die Auswahl oben.": "Ничего не подходит? Выбери любое упражнение из библиотеки или создай своё. Действует выбор выше.",
 "Zurück zu den Varianten": "Назад к вариантам",
-"{n} Sätze mehr bei {ex} an {s} ({d})": "Ещё подходов: {n} — {ex}, {s} ({d})"
+"{n} Sätze mehr bei {ex} an {s} ({d})": "Ещё подходов: {n} — {ex}, {s} ({d})",
+"+ {n} weitere in der Tabelle unten": "+ ещё {n} в таблице ниже",
+"<em>1 Athlet</em> braucht dich heute": "Ждёт тебя сегодня: <em>1 спортсмен</em>",
+"<em>{n} Athleten</em> brauchen dich heute": "Ждут тебя сегодня: <em>{n}</em>",
+"Alle Trainingsblöcke auf einer Zeitachse, zuerst die, die bald enden": "Все тренировочные блоки на одной шкале, сначала те, что скоро закончатся",
+"Alle sind auf Kurs": "Все идут по плану",
+"Block-Band": "Лента блоков",
+"Keine Warnungen, keine offenen Check-ins. Zeit für Plan-Arbeit.": "Ни предупреждений, ни открытых чек-инов. Время заняться планами.",
+"Umsetzung der letzten 4 Wochen": "Выполнение за последние 4 недели",
+"Woche {w} von {n}": "Неделя {w} из {n}",
+"endet in ≤ 1 Woche": "заканчивается в течение недели",
+"geschafft": "выполнено",
+"noch offen": "осталось",
+"{a} von {b} laufen ohne Auffälligkeiten.": "{a} из {b} — без отклонений.",
+"Std.": "ч"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

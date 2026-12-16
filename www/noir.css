@@ -1,0 +1,113 @@
+/* Hybridblock – Gestaltungsvorgabe „Noir“ (Mischung Studio Noir + Atmos, 14.12.2026)
+   Asphalt #0B0B0D / #1A1B1F / #2A2B31, eine Akzentfarbe Ember #FF5406.
+   Regeln: Licht statt Kästen (Spotlight von oben, Filmkorn), Haarlinien statt Karten, große schmale Zahlen (Oswald),
+   kleine Großbuchstaben-Labels, tabellarische Ziffern, Orange nur für Warnungen, Hauptaktion und Kernwerte.
+   Erst nur auf der Coach-Startseite ab 1024 px (body.dk-team). */
+@font-face{font-family:'Oswald';font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/oswald-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/oswald-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/oswald-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+:root{
+  --nr-0:#0b0b0d; --nr-1:#1a1b1f; --nr-2:#2a2b31; --nr-hair:rgba(255,255,255,.07); --nr-hair2:rgba(255,255,255,.12);
+  --nr-ink:#f0ede8; --nr-ink2:#a9a8a6; --nr-ink3:#6f6f73;
+  --nr-ember:#ff5406; --nr-ember-soft:rgba(255,84,6,.16); --nr-ember-glow:rgba(255,84,6,.45);
+  --nr-num:'Oswald','Golos Text',system-ui,sans-serif;
+}
+
+/* ---------- Bühne: Spotlight + Filmkorn ---------- */
+.nr-stage{position:relative;isolation:isolate;margin:0 0 18px;padding:34px 34px 28px;border-radius:22px;overflow:hidden;color:var(--nr-ink);
+  background:
+    radial-gradient(ellipse 55% 75% at 50% -12%,rgba(236,232,226,.13),rgba(236,232,226,.035) 45%,transparent 72%),
+    radial-gradient(ellipse 40% 60% at 100% 110%,rgba(255,84,6,.07),transparent 70%),
+    var(--nr-0);
+  box-shadow:inset 0 0 0 1px var(--nr-hair)}
+.nr-stage::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.nr-pulse{position:absolute;left:-34px;right:-34px;top:-21px;width:calc(100% + 68px);height:42px;z-index:-1;pointer-events:none;opacity:.55;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.nr-pulse path{fill:none;stroke:var(--nr-ember);stroke-width:1.4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px var(--nr-ember-glow));
+  stroke-dasharray:2400;stroke-dashoffset:2400;animation:nrDraw 2.4s cubic-bezier(.6,0,.2,1) .2s forwards}
+@keyframes nrDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.nr-pulse path{animation:none;stroke-dashoffset:0}}
+
+/* ---------- Typo ---------- */
+.nr-lab{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--nr-ink3)}
+.nr-h{font-family:var(--f);font-weight:700;font-size:clamp(28px,2.6vw,42px);line-height:1.08;letter-spacing:-.025em;margin:8px 0 6px;color:var(--nr-ink)}
+.nr-h em{font-style:normal;color:var(--nr-ember)}
+.nr-sub{color:var(--nr-ink2);margin:0;font-size:15px}
+.nr-num{font-family:var(--nr-num);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:.95}
+
+/* ---------- Kopfzeile: Satz links, Team-Puls rechts ---------- */
+.nr-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+.nr-pulsebox{display:flex;gap:0}
+.nr-kpi{padding:0 22px;border-left:1px solid var(--nr-hair2);min-width:112px}
+.nr-kpi:first-child{border-left:0}
+.nr-kpi .nr-num{font-size:56px;display:block;margin-top:6px;color:var(--nr-ink)}
+.nr-kpi .nr-num small{font-size:22px;color:var(--nr-ink3);margin-left:2px}
+.nr-kpi.hot .nr-num{color:var(--nr-ember);text-shadow:0 0 22px var(--nr-ember-soft)}
+
+/* ---------- Wer braucht dich: Zeilen mit Haarlinien ---------- */
+.nr-need{position:relative;margin-top:30px;padding-top:6px}
+.nr-row{display:grid;grid-template-columns:40px minmax(150px,.9fr) minmax(0,2fr) 40px auto;gap:16px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--nr-hair);color:inherit;text-decoration:none;transition:background .15s}
+.nr-row:hover{background:linear-gradient(90deg,transparent,rgba(255,255,255,.025),transparent)}
+.nr-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--nr-num);font-size:16px;color:var(--nr-ink);
+  background:radial-gradient(circle at 30% 25%,#3a3b42,var(--nr-1));box-shadow:inset 0 0 0 1px var(--nr-hair2),0 0 0 3px var(--nr-0),0 0 0 4px var(--nr-ember-soft)}
+.nr-name b{display:block;font-weight:650;color:var(--nr-ink)}
+.nr-name small{color:var(--nr-ink3);font-size:12px}
+.nr-why{color:var(--nr-ink2);font-size:14px;line-height:1.35}
+.nr-why i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--nr-ember);box-shadow:0 0 8px var(--nr-ember-glow);margin:0 8px 1px 0;vertical-align:middle}
+.nr-spark{display:flex;gap:5px;align-items:flex-end;justify-content:flex-end;height:26px}
+.nr-spark span{flex:none;width:5px;border-radius:3px;background:var(--nr-2);position:relative;overflow:hidden;height:100%}
+.nr-spark span i{position:absolute;left:0;right:0;bottom:0;border-radius:3px;background:var(--nr-ember);box-shadow:0 0 6px var(--nr-ember-glow)}
+.nr-acts{display:flex;gap:6px}
+.nr-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;font:600 13px var(--f);color:var(--nr-ink);background:transparent;border:1px solid var(--nr-hair2);text-decoration:none;cursor:pointer}
+.nr-btn:hover{border-color:var(--nr-ember);color:#fff}
+.nr-btn.go{background:var(--nr-ember);border-color:var(--nr-ember);color:#140700}
+.nr-btn svg{width:15px;height:15px}
+.nr-ok{padding:18px 2px;color:var(--nr-ink2)}
+
+/* ---------- Block-Band: alle Blöcke auf einer Zeitachse ---------- */
+.nr-band{margin-top:30px}
+.nr-band-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.nr-band-h small{color:var(--nr-ink3);font-size:12px}
+.nr-axis{position:relative;height:18px;margin-left:150px;border-bottom:1px solid var(--nr-hair)}
+.nr-axis span{position:absolute;bottom:4px;transform:translateX(-50%);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--nr-ink3);white-space:nowrap}
+.nr-lanes{position:relative}
+.nr-lane{display:grid;grid-template-columns:150px 1fr;align-items:center;height:26px;color:inherit;text-decoration:none}
+.nr-lane>b{font-weight:550;font-size:13px;color:var(--nr-ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px}
+.nr-lane:hover>b{color:var(--nr-ink)}
+.nr-track{position:relative;height:100%}
+.nr-blk{position:absolute;top:9px;height:8px;border-radius:4px;background:var(--nr-2);box-shadow:inset 0 0 0 1px var(--nr-hair)}
+.nr-blk i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,rgba(255,84,6,.35),var(--nr-ember));box-shadow:0 0 10px var(--nr-ember-soft)}
+.nr-blk.end::after{content:"";position:absolute;right:-5px;top:-3px;width:14px;height:14px;border-radius:50%;border:2px solid var(--nr-ember);box-shadow:0 0 10px var(--nr-ember-glow);background:var(--nr-0)}
+.nr-today{position:absolute;top:-18px;bottom:0;width:1px;background:linear-gradient(var(--nr-ink),rgba(240,237,232,.15));pointer-events:none}
+.nr-today span{position:absolute;top:0;left:6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink)}
+.nr-band-leg{display:flex;gap:18px;margin:10px 0 0 150px;font-size:12px;color:var(--nr-ink3)}
+.nr-band-leg i{display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle;background:var(--nr-ember)}
+.nr-band-leg i.g{background:var(--nr-2)}
+.nr-band-leg i.e{width:10px;height:10px;border-radius:50%;background:none;border:2px solid var(--nr-ember)}
+
+/* ---------- Seite drumherum im gleichen Ton ---------- */
+body.dk-team{background:var(--nr-0)}
+body.dk-team .tt .tt-sort,body.dk-team .tt th{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+body.dk-team .dtile b{font-family:var(--nr-num);font-weight:500;font-size:30px;font-variant-numeric:tabular-nums}
+body.dk-team .dtile.hot b{color:var(--nr-ember)}
+@media (max-width:1279px){.nr-row{grid-template-columns:40px minmax(130px,1fr) minmax(0,2fr) auto}.nr-spark{display:none}.nr-kpi .nr-num{font-size:44px}}
+
+/* Kopf der Seite: Titel ruhig, Unterzeile übernimmt die Bühne */
+body.dk-team #view>.top .sub{display:none}
+body.dk-team #view>.top h1 .t-ember{color:var(--nr-ink)}
+
+/* Coach-Modus am Desktop in Asphalt + Ember statt Lila (Wunsch 14.12.: nicht bunt) */
+@media (min-width:1024px){
+  body.mode-coach .modebar{background:var(--nr-1);box-shadow:inset 0 0 0 1px var(--nr-hair)}
+  body.mode-coach .modebar button{color:var(--nr-ink3);opacity:1}
+  body.mode-coach .modebar button.on{background:var(--nr-0);color:var(--nr-ink);box-shadow:inset 0 -2px 0 var(--nr-ember),inset 0 0 0 1px var(--nr-hair2)}
+  body.mode-coach .ctxbar{background:var(--nr-1);color:var(--nr-ink2);box-shadow:inset 0 0 0 1px var(--nr-hair)}
+  body.mode-coach .ctxbar .ctx-dot{background:var(--nr-ember);box-shadow:0 0 8px var(--nr-ember-glow)}
+  body.mode-coach .ctxbar b{letter-spacing:.16em;font-size:11px;color:var(--nr-ink)}
+  body.mode-coach .coachfab,body.mode-coach .fab{background:var(--nr-ember);color:#140700;box-shadow:0 0 0 1px rgba(255,84,6,.4),0 8px 28px rgba(255,84,6,.22)}
+  body.mode-coach .tabbar a.on{color:var(--nr-ember)}
+  body.mode-coach .tabbar a.on::after{background:var(--nr-ember)}
+  body.mode-coach .dtile.on{box-shadow:inset 0 0 0 1px var(--nr-ember)}
+}

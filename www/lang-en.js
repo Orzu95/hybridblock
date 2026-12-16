@@ -6886,6 +6886,20 @@ I18N.en = {
 "Andere Übung suchen": "Search other exercises",
 "Keine passt? Such dir jede Übung aus der Bibliothek aus oder leg eine eigene an. Es gilt die Auswahl oben.": "None fit? Pick any exercise from the library or create your own. The choice above applies.",
 "Zurück zu den Varianten": "Back to variations",
-"{n} Sätze mehr bei {ex} an {s} ({d})": "{n} more sets of {ex} in {s} ({d})"
+"{n} Sätze mehr bei {ex} an {s} ({d})": "{n} more sets of {ex} in {s} ({d})",
+"+ {n} weitere in der Tabelle unten": "+ {n} more in the table below",
+"<em>1 Athlet</em> braucht dich heute": "<em>1 athlete</em> needs you today",
+"<em>{n} Athleten</em> brauchen dich heute": "<em>{n} athletes</em> need you today",
+"Alle Trainingsblöcke auf einer Zeitachse, zuerst die, die bald enden": "All training blocks on one timeline, those ending soon first",
+"Alle sind auf Kurs": "Everyone is on track",
+"Block-Band": "Block band",
+"Keine Warnungen, keine offenen Check-ins. Zeit für Plan-Arbeit.": "No warnings, no open check-ins. Time to work on plans.",
+"Umsetzung der letzten 4 Wochen": "Adherence over the last 4 weeks",
+"Woche {w} von {n}": "Week {w} of {n}",
+"endet in ≤ 1 Woche": "ends in ≤ 1 week",
+"geschafft": "done",
+"noch offen": "still open",
+"{a} von {b} laufen ohne Auffälligkeiten.": "{a} of {b} are running without issues.",
+"Std.": "h"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

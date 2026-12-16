@@ -1,11 +1,12 @@
 /* Hybridblock Service Worker: App offline, Schriften gecacht, Open Food Facts immer live */
-const VERSION = 'hb-v189';
+const VERSION = 'hb-v190';
 const SHELL = [
   './',
   './index.html',
   './csp.js',
   './app.css',
   './look.css',
+  './noir.css',
   './app.js',
   './icons.js',
   './icons/icon-maskable.png',
@@ -190,6 +191,7 @@ const SHELL = [
   './coachpro2.js',
   './rtchat.js',
   './tplsync.js',
+  './noir.js',
   './konto-loeschen.html',
   './datenquellen.html',
   './boot.js',
@@ -206,6 +208,9 @@ const SHELL = [
   './fonts/golos-text-latin.woff2',
   './fonts/golos-text-latin-ext.woff2',
   './fonts/golos-text-cyrillic.woff2',
+  './fonts/oswald-latin-wght-normal.woff2',
+  './fonts/oswald-latin-ext-wght-normal.woff2',
+  './fonts/oswald-cyrillic-wght-normal.woff2',
   './img/start-hero.webp',
   './img/hero-today.webp',
   './img/hero-training.webp',
