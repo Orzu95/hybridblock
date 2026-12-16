@@ -3,6 +3,24 @@
    die dringendsten Athleten mit Begründung in einem Satz, Umsetzung 4 Wochen als Mini-Balken, Schnellaktionen,
    darunter das Block-Band: alle Trainingsblöcke auf einer Kalenderachse (wessen Block endet bald). Stil in noir.css. */
 'use strict';
+/* Look-Wahl (Wunsch 16.12.: Orzu entscheidet selbst): S.settings.look = 'noir' | 'classic'; ohne Wahl wie bisher
+   (Desktop-Bühnen an, Rest klassisch). 'noir' setzt html[data-look=noir] → ganze App in Noir (noir.css, Abschnitt 5). */
+function nxLook() {
+  const st = typeof S !== 'undefined' && S && S.settings ? S.settings : {};
+  if (st.look === 'noir' || st.look === 'classic') return st.look;
+  return st.noirM ? 'noir' : null;
+}
+function nxLookApply() {
+  const l = nxLook();
+  const r = document.documentElement;
+  if (l === 'noir') r.dataset.look = 'noir';
+  else delete r.dataset.look;
+  try {
+    localStorage.setItem('hb_look', l || '');
+  } catch (e) {}
+}
+nxLookApply();
+const nxDesk = () => nxLook() !== 'classic';
 const NR_TOP = 4;
 function nrInit(c) {
   return String(cname(c) || '?')
@@ -183,7 +201,7 @@ function nrStage() {
 }
 hbWrap('viewAdmin', 'noir', function (__next, arg) {
   const h = __next.apply(this, Array.prototype.slice.call(arguments, 1));
-  if (arg || typeof ttOn !== 'function' || !ttOn()) return h;
+  if (arg || typeof ttOn !== 'function' || !ttOn() || !nxDesk()) return h;
   try {
     const st = nrStage();
     const i = h.indexOf('<div class="tt-grid');
@@ -308,6 +326,7 @@ function nrLoadChart(s) {
 }
 const _nrCkHead = ckHead;
 ckHead = function (c) {
+  if (!nxDesk()) return _nrCkHead.apply(this, arguments);
   try {
     const s = c.summary || {};
     const st = nrState(c);
@@ -364,8 +383,8 @@ ckHead = function (c) {
    als große Zahl, darunter Kalorien mit Makros, Wochenband Mo–So und Schlaf/HRV 14 Tage. Ersetzt am Desktop die
    Kacheln „Nächste Einheit“ und „Bereitschaft“; alle anderen Startseiten-Kacheln bleiben darunter. */
 const NX_MQ = window.matchMedia ? window.matchMedia('(min-width:1200px)') : { matches: false };
-const nxM = () => !!(typeof S !== 'undefined' && S.settings && S.settings.noirM);
-const nxHomeOn = () => !!((NX_MQ.matches || nxM()) && route && route.name === 'heute' && !(typeof VIEW !== 'undefined' && VIEW) && !(typeof cMode === 'function' && isAdmin() && cMode() === 'coach'));
+const nxM = () => nxLook() === 'noir';
+const nxHomeOn = () => !!(((NX_MQ.matches && nxDesk()) || nxM()) && route && route.name === 'heute' && !(typeof VIEW !== 'undefined' && VIEW) && !(typeof cMode === 'function' && isAdmin() && cMode() === 'coach'));
 function nxNext() {
   const w = curWeek();
   if (!ORDER.length) return { k: null, kind: 'free', w };
@@ -548,6 +567,7 @@ hbWrap('render', 'noirhome', function (__next) {
     if (!document.body) return;
     document.body.classList.toggle('dk-home', nxHomeOn() && !!document.querySelector('.nx-home'));
     document.body.classList.toggle('nx-m', nxM());
+    nxLookApply();
   });
   return r;
 });
@@ -562,23 +582,29 @@ if (NX_MQ.addEventListener)
 const _nxTheme = themeCard;
 themeCard = function () {
   const h = _nxTheme.apply(this, arguments);
-  const on = nxM();
+  const l = nxLook() || 'classic';
+  const opt = (v, lab, sub) =>
+    '<button type="button" class="nx-lk' + (l === v ? ' on' : '') + '" data-act="nxLook" data-v="' + v + '"><i class="nx-lk-' + v + '"></i><b>' + esc($t(lab)) + '</b><small>' + esc($t(sub)) + '</small></button>';
   return h.replace(
     /<\/div><\/div>$/,
-    '</div><label class="row nx-sw" style="margin-top:14px;gap:12px;cursor:pointer"><span class="grow"><b>' +
-      esc($t('Neuer Look „Noir“ (Vorschau)')) +
-      '</b><br><span class="small muted">' +
-      esc($t('Asphalt und Orange, große Zahlen, Startseite mit Bild. Gilt für Heute, Training und Essen.')) +
-      '</span></span><input type="checkbox" data-act="noirM"' +
-      (on ? ' checked' : '') +
-      '></label></div>'
+    '</div><div class="nx-lks" role="group" aria-label="' +
+      esc($t('Look')) +
+      '"><span class="small muted" style="grid-column:1/-1;font-weight:600">' +
+      esc($t('Look')) +
+      '</span>' +
+      opt('classic', 'Klassisch', 'Grau mit Farben, Fotos oben') +
+      opt('noir', 'Noir', 'Asphalt und Orange, große Zahlen, ganze App') +
+      '</div></div>'
   );
 };
-document.addEventListener('change', e => {
-  const b = e.target.closest && e.target.closest('[data-act="noirM"]');
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-act="nxLook"]');
   if (!b) return;
-  S.settings.noirM = !!b.checked;
+  e.stopImmediatePropagation();
+  S.settings.look = b.dataset.v;
+  delete S.settings.noirM;
   save();
+  nxLookApply();
   render();
-  toast(b.checked ? $t('Noir ist an') : $t('Noir ist aus'));
-});
+  toast(b.dataset.v === 'noir' ? $t('Noir ist an') : $t('Klassischer Look ist an'));
+}, true);

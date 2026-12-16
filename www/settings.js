@@ -21,6 +21,10 @@ function themeApply() {
 }
 themeApply();
 document.addEventListener('DOMContentLoaded', themeApply);
+/* Look „Noir“ früh setzen (Wahl in noir.js), damit beim Start nichts aufblitzt */
+try {
+  if (localStorage.getItem('hb_look') === 'noir') document.documentElement.dataset.look = 'noir';
+} catch (e) {}
 
 const SET_GROUPS = () => [
   ['look', $t('Darstellung'), ['Sprache', 'Ansicht', 'Energie anzeigen in', 'Module', 'Fakt des Tages'], ['kjcard', 'modcard']],

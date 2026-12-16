@@ -6918,6 +6918,10 @@ I18N.en = {
 "Neuer Look „Noir“ (Vorschau)": "New “Noir” look (preview)",
 "Asphalt und Orange, große Zahlen, Startseite mit Bild. Gilt für Heute, Training und Essen.": "Asphalt and orange, big numbers, home screen with image. Applies to Today, Training and Food.",
 "Noir ist an": "Noir is on",
-"Noir ist aus": "Noir is off"
+"Noir ist aus": "Noir is off",
+"Look": "Look",
+"Grau mit Farben, Fotos oben": "Grey with colours, photos on top",
+"Asphalt und Orange, große Zahlen, ganze App": "Asphalt and orange, big numbers, whole app",
+"Klassischer Look ist an": "Classic look is on"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

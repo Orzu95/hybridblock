@@ -2348,7 +2348,7 @@ I18N.ru = {
 "Klare doppelte Progression und Volumenstufen": "Чёткая двойная прогрессия и ступени объёма",
 "Klare lineare Periodisierung, gut für Kraftspitzen": "Чёткая линейная периодизация, хороша для пика силы",
 "Klare, sichere Progression über Trainingsmax": "Чёткая, безопасная прогрессия через тренировочный максимум",
-"Klassisch": "Классика",
+"Klassisch": "Классический",
 "Klassischer Kraftblock: erst Achter, dann Fünfer, jede Woche schwerer, am Ende ein Test.": "Классический силовой блок: сначала восьмёрки, затем пятёрки, каждую неделю тяжелее, в конце тест.",
 "Kleine Abweichungen oder bewusst so gewählt": "Есть небольшие или запланированные отклонения",
 "Klet": "Скал",
@@ -6918,6 +6918,10 @@ I18N.ru = {
 "Neuer Look „Noir“ (Vorschau)": "Новый стиль «Noir» (превью)",
 "Asphalt und Orange, große Zahlen, Startseite mit Bild. Gilt für Heute, Training und Essen.": "Асфальт и оранжевый, крупные цифры, главная с фото. Для разделов «Сегодня», «Тренировка» и «Питание».",
 "Noir ist an": "Noir включён",
-"Noir ist aus": "Noir выключен"
+"Noir ist aus": "Noir выключен",
+"Look": "Стиль",
+"Grau mit Farben, Fotos oben": "Серый с цветами, фото сверху",
+"Asphalt und Orange, große Zahlen, ganze App": "Асфальт и оранжевый, крупные цифры, всё приложение",
+"Klassischer Look ist an": "Классический стиль включён"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

@@ -46,9 +46,11 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   await go('#heute'); await page.waitForTimeout(500);
   ok(await ev(() => !document.querySelector('.nx-home') && !document.body.classList.contains('nx-m')), 'ohne Schalter wie bisher');
   await go('#mehr'); await page.waitForTimeout(400);
-  ok(await ev(() => !!document.querySelector('[data-act="noirM"]')), 'Schalter in den Einstellungen');
-  await ev(() => { const c = document.querySelector('[data-act="noirM"]'); c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); }); await page.waitForTimeout(300);
-  ok(await ev(() => S.settings.noirM === true), 'Schalter speichert');
+  ok(await ev(() => document.querySelectorAll('[data-act="nxLook"]').length === 2), 'Look-Wahl in den Einstellungen');
+  await ev(() => document.querySelector('[data-act="nxLook"][data-v="noir"]').click()); await page.waitForTimeout(400);
+  ok(await ev(() => S.settings.look === 'noir' && document.documentElement.dataset.look === 'noir'), 'Wahl speichert und setzt den Look');
+  ok(await ev(() => getComputedStyle(document.body).backgroundColor === 'rgb(11, 11, 13)'), 'Grund Asphalt', await ev(() => getComputedStyle(document.body).backgroundColor));
+  await page.screenshot({ path: '/tmp/nxm_mehr_' + LANG + '.png' });
   await go('#heute'); await page.waitForTimeout(700);
   ok(await ev(() => !!document.querySelector('.nx-home') && document.body.classList.contains('nx-m')), 'Heute mit Bühne');
   ok(await ev(() => document.querySelector('.nx-home').getBoundingClientRect().width <= 390), 'passt in die Breite', await ev(() => document.querySelector('.nx-home').getBoundingClientRect().width));
@@ -68,6 +70,14 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   await go('#essen'); await page.waitForTimeout(600);
   ok(await ev(() => getComputedStyle(document.querySelector('.nr-ring circle')).strokeWidth === '6px'), 'Essen-Ring dünn');
   await page.screenshot({ path: '/tmp/nxm_essen_' + LANG + '.png' });
+  for (const r of ['training', 'verlauf', 'lernen']) {
+    await go('#' + r); await page.waitForTimeout(600);
+    ok(await ev(() => getComputedStyle(document.querySelector('#view h1') || document.body).fontFamily.includes('Oswald')), r + ': Überschrift Oswald');
+    await page.screenshot({ path: '/tmp/nxm_' + r + '_' + LANG + '.png' });
+  }
+  await go('#mehr'); await page.waitForTimeout(300);
+  await ev(() => document.querySelector('[data-act="nxLook"][data-v="classic"]').click()); await page.waitForTimeout(300);
+  ok(await ev(() => S.settings.look === 'classic' && !document.documentElement.dataset.look && !document.body.classList.contains('nx-m')), 'zurück auf Klassisch');
   ok(!errs.length, 'keine JS-Fehler', errs.slice(0, 3));
   console.log((fails.length ? 'FEHLER ' : 'OK ') + steps + ' Prüfungen' + (fails.length ? '\n - ' + fails.join('\n - ') : ''));
   await browser.close(); server.close(); process.exit(fails.length ? 1 : 0);
