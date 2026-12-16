@@ -6900,6 +6900,14 @@ I18N.ru = {
 "geschafft": "выполнено",
 "noch offen": "осталось",
 "{a} von {b} laufen ohne Auffälligkeiten.": "{a} из {b} — без отклонений.",
-"Std.": "ч"
+"Std.": "ч",
+"<em>{n}</em> braucht heute deinen Blick": "<em>{n}</em> сегодня требует твоего внимания",
+"<em>{n}</em> ist heute belastbar": "Для <em>{n}</em> сегодня можно давать нагрузку",
+"<em>{n}</em> ist heute im mittleren Bereich": "<em>{n}</em> сегодня в среднем состоянии",
+"<em>{n}</em> sollte heute ruhiger trainieren": "<em>{n}</em> сегодня лучше тренироваться легче",
+"<em>{n}</em> – heute ohne Tageswerte": "<em>{n}</em> — сегодня без дневных данных",
+"Belastung und Bereitschaft · 28 Tage": "Нагрузка и готовность · 28 дней",
+"Schlaf knapp (Ø {t})": "Мало сна (в среднем {t})",
+"Schlaf stabil": "Сон стабильный"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

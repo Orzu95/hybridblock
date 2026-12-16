@@ -6900,6 +6900,14 @@ I18N.en = {
 "geschafft": "done",
 "noch offen": "still open",
 "{a} von {b} laufen ohne Auffälligkeiten.": "{a} of {b} are running without issues.",
-"Std.": "h"
+"Std.": "h",
+"<em>{n}</em> braucht heute deinen Blick": "<em>{n}</em> needs your attention today",
+"<em>{n}</em> ist heute belastbar": "<em>{n}</em> is ready for load today",
+"<em>{n}</em> ist heute im mittleren Bereich": "<em>{n}</em> is in the middle range today",
+"<em>{n}</em> sollte heute ruhiger trainieren": "<em>{n}</em> should train lighter today",
+"<em>{n}</em> – heute ohne Tageswerte": "<em>{n}</em> – no daily data today",
+"Belastung und Bereitschaft · 28 Tage": "Load and readiness · 28 days",
+"Schlaf knapp (Ø {t})": "Short sleep (avg {t})",
+"Schlaf stabil": "Sleep steady"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

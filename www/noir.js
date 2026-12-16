@@ -193,3 +193,168 @@ hbWrap('viewAdmin', 'noir', function (__next, arg) {
     return h;
   }
 });
+
+/* ===================== Schritt 2: Athleten-Cockpit (ab 1200 px, Wunsch 16.12.) =====================
+   Kopf als Bühne mit Silhouette im Gegenlicht (Orzus Foto), Zustandssatz, vier Ringe (Bereitschaft, Umsetzung,
+   Ernährung, Schlaf) und Belastung gegen Bereitschaft über 28 Tage. Dafür lädt der Athlet zwei kurze Reihen mit hoch. */
+hbFilter('makeSummary', 'noir', function (s) {
+  try {
+    const ld = [],
+      rd = [];
+    const byD = {};
+    Object.keys(S.sessions || {}).forEach(key => {
+      const m = /^w(\d+)-([A-Z0-9]+)$/.exec(key),
+        x = S.sessions[key];
+      if (!m || !x || !x.date) return;
+      try {
+        const L = sessLoad(+m[1], m[2]);
+        if (L && L.load) byD[x.date] = (byD[x.date] || 0) + L.load;
+      } catch (e) {}
+    });
+    for (let i = 27; i >= 0; i--) {
+      const d = addDays(today(), -i);
+      ld.push(byD[d] ? Math.round(byD[d]) : 0);
+      let r = null;
+      try {
+        const dr = dailyReadiness(d);
+        r = dr && dr.score != null ? Math.round(dr.score) : null;
+      } catch (e) {}
+      rd.push(r);
+    }
+    if (ld.some(Boolean) || rd.some(v => v != null)) s.lr = { ld, rd };
+  } catch (e) {}
+  return s;
+});
+function nrFirst(c) {
+  return String(cname(c) || '').split(/\s+/)[0];
+}
+function nrRing(lab, pct, txt, hot) {
+  const r = 30,
+    C = 2 * Math.PI * r,
+    p = pct == null ? 0 : Math.max(0, Math.min(1, pct));
+  return (
+    '<div class="nr-ring' +
+    (hot ? ' hot' : '') +
+    '"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="' +
+    r +
+    '" class="tr"/><circle cx="36" cy="36" r="' +
+    r +
+    '" class="fg" stroke-dasharray="' +
+    (C * p).toFixed(1) +
+    ' ' +
+    C.toFixed(1) +
+    '"/></svg><b class="nr-num">' +
+    (txt == null ? '–' : esc(txt)) +
+    '</b><span class="nr-lab">' +
+    esc($t(lab)) +
+    '</span></div>'
+  );
+}
+function nrState(c) {
+  const s = c.summary || {},
+    f = typeof ttFlags === 'function' ? ttFlags(c).f : dashFlags(c);
+  const n = nrFirst(c);
+  const bits = [];
+  const sl = nrSleepH(s.sleep7);
+  if (sl != null) bits.push(sl >= 7 ? $t('Schlaf stabil') : $tf('Schlaf knapp (Ø {t})', { t: Math.floor(sl) + ':' + String(Math.round((sl % 1) * 60)).padStart(2, '0') }));
+  const q = quotaOf(s);
+  if (q != null) bits.push($tf('Umsetzung {p} %', { p: q }));
+  let head;
+  if (f.warn || f.plan || f.inactive) head = $tf('<em>{n}</em> braucht heute deinen Blick', { n: esc(n) });
+  else if (s.ready == null) head = $tf('<em>{n}</em> – heute ohne Tageswerte', { n: esc(n) });
+  else if (s.ready >= 70) head = $tf('<em>{n}</em> ist heute belastbar', { n: esc(n) });
+  else if (s.ready >= 50) head = $tf('<em>{n}</em> ist heute im mittleren Bereich', { n: esc(n) });
+  else head = $tf('<em>{n}</em> sollte heute ruhiger trainieren', { n: esc(n) });
+  const why = [f.warn, f.plan, f.inactive, f.checkin].filter(Boolean);
+  return { head, sub: why.length ? why.join(' · ') : bits.join(' · ') };
+}
+function nrLoadChart(s) {
+  const lr = s.lr;
+  if (!lr) return '';
+  const W = 560,
+    H = 120,
+    n = lr.ld.length - 1;
+  const mx = Math.max(1, ...lr.ld);
+  const x = i => (((i + 0.5) / (n + 1)) * W).toFixed(1);
+  const yl = v => (H - 6 - (v / mx) * (H - 22)).toFixed(1);
+  const bw = W / lr.ld.length;
+  const bars = lr.ld
+    .map((v, i) => (v ? '<rect x="' + (i * bw + bw * 0.28).toFixed(1) + '" y="' + yl(v) + '" width="' + (bw * 0.44).toFixed(1) + '" height="' + (H - 6 - yl(v)).toFixed(1) + '" rx="2"/>' : '<rect class="z" x="' + (i * bw + bw * 0.28).toFixed(1) + '" y="' + (H - 8) + '" width="' + (bw * 0.44).toFixed(1) + '" height="2" rx="1"/>'))
+    .join('');
+  let rl = '',
+    pen = false;
+  lr.rd.forEach((v, i) => {
+    if (v == null) return (pen = false);
+    rl += (pen ? 'L' : 'M') + x(i) + ' ' + (H - 6 - (v / 100) * (H - 22)).toFixed(1) + ' ';
+    pen = true;
+  });
+  return (
+    '<div class="nr-lchart"><div class="nr-band-h"><span class="nr-lab">' +
+    esc($t('Belastung und Bereitschaft · 28 Tage')) +
+    '</span><small><i class="o"></i>' +
+    esc($t('Belastung')) +
+    ' <i class="g"></i>' +
+    esc($t('Bereitschaft')) +
+    '</small></div><svg viewBox="0 0 ' +
+    W +
+    ' ' +
+    H +
+    '" preserveAspectRatio="none" aria-hidden="true"><g class="bars">' +
+    bars +
+    '</g>' +
+    (rl ? '<path d="' + rl + '" class="rd"/>' : '') +
+    '</svg></div>'
+  );
+}
+const _nrCkHead = ckHead;
+ckHead = function (c) {
+  try {
+    const s = c.summary || {};
+    const st = nrState(c);
+    const sl = nrSleepH(s.sleep7);
+    const q = quotaOf(s);
+    const kp = s.kcal7 && s.kcalT ? Math.round((s.kcal7 / s.kcalT) * 100) : null;
+    const pain = String(s.pain || '')
+      .split(',')
+      .filter(Boolean);
+    const meta = [];
+    if (s.plan) meta.push(esc($t(s.plan)) + (s.week ? ' · ' + esc($tf('Woche {w} von {n}', { w: s.week, n: s.nw || '?' })) : ''));
+    if (s.target != null) meta.push(esc($t('Ziel ') + fmt(s.target, 1) + $t(' kg')) + (s.trend != null ? ' · ' + esc($t('jetzt ') + fmt(s.trend, 1) + $t(' kg')) : ''));
+    meta.push(esc($t('Sync ') + ago(c.updated_at)));
+    if (s.tz && typeof m3LocalTime === 'function' && m3LocalTime(s.tz)) meta.push(esc($t('Ortszeit') + ' ' + m3LocalTime(s.tz)));
+    return (
+      '<section class="nr-stage nr-ck"><div class="nr-ck-ph" aria-hidden="true"></div><div class="nr-ck-in"><a href="#admin" class="nr-back">' +
+      ICON.back +
+      esc($t('Team')) +
+      '</a><div class="nr-ck-top"><div class="nr-ck-who"><span class="nr-lab">@' +
+      esc(c.username || '') +
+      '</span><h1 class="nr-ck-name">' +
+      esc(cname(c)) +
+      '</h1><p class="nr-sub">' +
+      meta.join(' · ') +
+      '</p>' +
+      (pain.length
+        ? '<div class="nr-lim"><span class="nr-lab">' +
+          esc($t('Einschränkungen')) +
+          '</span>' +
+          pain.map(r => '<span>' + esc(typeof REGION_TXT !== 'undefined' && REGION_TXT[r] ? REGION_TXT[r] : r) + '</span>').join('') +
+          '</div>'
+        : '') +
+      '</div><div class="nr-ck-state"><h2 class="nr-h">' +
+      st.head +
+      '</h2><p class="nr-sub">' +
+      esc(st.sub) +
+      '</p><div class="nr-rings">' +
+      nrRing('Bereitschaft', s.ready != null ? s.ready / 100 : null, s.ready, s.ready != null && s.ready < 50) +
+      nrRing('Umsetzung', q != null ? q / 100 : null, q != null ? q + ' %' : null, q != null && q < 60) +
+      nrRing('Ernährung', kp != null ? Math.min(1, kp / 100) : null, kp != null ? kp + ' %' : null, kp != null && (kp < 80 || kp > 115)) +
+      nrRing('Schlaf', sl != null ? Math.min(1, sl / 8) : null, sl != null ? Math.floor(sl) + ':' + String(Math.round((sl % 1) * 60)).padStart(2, '0') : null, sl != null && sl < 6.5) +
+      '</div></div></div>' +
+      nrLoadChart(s) +
+      '</div></section>'
+    );
+  } catch (e) {
+    logErr('noir:ckHead', e);
+    return _nrCkHead.apply(this, arguments);
+  }
+};

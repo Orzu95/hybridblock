@@ -111,3 +111,50 @@ body.dk-team #view>.top h1 .t-ember{color:var(--nr-ink)}
   body.mode-coach .tabbar a.on::after{background:var(--nr-ember)}
   body.mode-coach .dtile.on{box-shadow:inset 0 0 0 1px var(--nr-ember)}
 }
+
+/* ===================== Schritt 2: Athleten-Cockpit ===================== */
+.nr-ck{padding:0;min-height:300px}
+.nr-ck-ph{position:absolute;left:0;top:0;bottom:0;width:min(30%,380px);z-index:-1;
+  background:url(img/noir-box.webp) center 30%/cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,#000 35%,transparent 98%),linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 35%,transparent 98%);opacity:.9}
+.nr-ck-in{position:relative;padding:22px 30px 24px calc(min(30%,380px) * .78)}
+.nr-back{display:inline-flex;align-items:center;gap:6px;color:var(--nr-ink2);text-decoration:none;font-size:13px;font-weight:600;margin-bottom:10px}
+.nr-back:hover{color:var(--nr-ink)}.nr-back svg{width:16px;height:16px}
+.nr-ck-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.nr-ck-name{font-family:var(--nr-num);font-weight:500;font-size:clamp(40px,3.6vw,60px);line-height:.95;letter-spacing:.005em;text-transform:uppercase;margin:6px 0 8px;color:var(--nr-ink)}
+.nr-lim{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.nr-lim span:not(.nr-lab){padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--nr-ember);box-shadow:inset 0 0 0 1px rgba(255,84,6,.45);background:var(--nr-ember-soft)}
+.nr-ck-state .nr-h{font-size:clamp(24px,2vw,32px);margin-top:0}
+.nr-rings{display:flex;gap:26px;margin-top:18px;flex-wrap:wrap}
+.nr-ring{position:relative;min-width:84px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.nr-ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.nr-ring circle{fill:none;stroke-width:4}
+.nr-ring .tr{stroke:var(--nr-2)}
+.nr-ring .fg{stroke:var(--nr-ink2);stroke-linecap:round;transition:stroke-dasharray .8s cubic-bezier(.3,.7,.2,1)}
+.nr-ring.hot .fg,.nr-ring:first-child .fg{stroke:var(--nr-ember);filter:drop-shadow(0 0 4px var(--nr-ember-glow))}
+.nr-ring b{position:absolute;top:0;height:84px;display:grid;place-items:center;font-size:22px;color:var(--nr-ink)}
+.nr-ring.hot b{color:var(--nr-ember)}
+.nr-lchart{margin-top:22px}
+.nr-lchart svg{display:block;width:100%;height:120px}
+.nr-lchart .bars rect{fill:var(--nr-ember);filter:drop-shadow(0 0 4px var(--nr-ember-glow))}
+.nr-lchart .bars rect.z{fill:var(--nr-2);filter:none}
+.nr-lchart .rd{fill:none;stroke:var(--nr-ink2);stroke-width:1.4;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.nr-lchart small i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin:0 6px 0 12px;background:var(--nr-ember)}
+.nr-lchart small i.g{background:none;border-top:2px dashed var(--nr-ink2);height:0}
+
+/* Cockpit-Spalten im gleichen Ton: Haarlinien, Tabs mit Ember-Strich */
+@media (min-width:1200px){
+  body.dk-ck{background:var(--nr-0)}
+  body.dk-ck .ck-tabs{border-bottom:1px solid var(--nr-hair2)}
+  body.dk-ck .ck-tab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
+  body.dk-ck .ck-tab.on{color:var(--nr-ink);border-bottom-color:var(--nr-ember)}
+  body.dk-ck .ck-tab i{background:var(--nr-ember-soft);color:var(--nr-ember)}
+  body.dk-ck .ck-grid .card{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));box-shadow:inset 0 0 0 1px var(--nr-hair);border:0}
+  body.dk-ck .ck-grid .card h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--nr-ink3);font-weight:600}
+  body.dk-ck .ck-sp svg{color:var(--nr-ember)}
+  body.dk-ck .hb-bar i,body.dk-ck .hb-bar>span,body.dk-ck .hb-bar>div{background:var(--nr-ember)!important}
+  body.dk-ck .ck-sp div b{font-family:var(--nr-num);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
+  body.dk-ck .ck-chat{background:rgba(26,27,31,.72);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--nr-hair)}
+  body.dk-ck .ck-chat .chat-m.me{background:var(--nr-ember);color:#140700}
+}
+@media (max-width:1499px){.nr-ck-top{gap:22px}.nr-rings{gap:18px}.nr-ring{min-width:72px}.nr-ring .nr-lab{font-size:10px;letter-spacing:.1em}.nr-ring svg{width:72px;height:72px}.nr-ring b{height:72px;font-size:19px}.nr-ck-name{font-size:40px}}
