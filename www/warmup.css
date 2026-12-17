@@ -1,0 +1,49 @@
+/* Warm-up: Karte in der Einheit + angeleiteter Player (warmup.js). Farben über Tokens → passt zu Klassisch und Noir. */
+.wu-card .wu-head{display:flex;flex-direction:column;gap:3px}
+.wu-card .wu-head b{font-size:17px}
+.wu-card .wu-head small{color:var(--muted);font-size:13px}
+.wu-lab{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ember-text)}
+.wu-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.wu-btns .btn{min-height:44px}
+.wu-btns .btn svg{width:16px;height:16px}
+.wu-ok{margin:8px 0 0;color:var(--muted);font-size:13px}
+.wu-card.done .wu-head b{color:var(--muted)}
+.wu-sub{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:14px 0 6px}
+.wu-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.wu-chip{border:0;border-radius:999px;background:var(--paper);color:var(--graphite);padding:8px 13px;min-height:38px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:inset 0 0 0 1px var(--rule)}
+.wu-chip.on{background:var(--ember);color:var(--on-ember);box-shadow:none}
+.wu-tog{padding:10px 0;border-top:1px solid var(--rule);gap:10px}
+.wu-tog input{width:22px;height:22px;accent-color:var(--ember)}
+
+.wu-p{display:flex;flex-direction:column;gap:10px;min-height:min(72vh,620px)}
+.wu-bar{display:flex;gap:3px}
+.wu-bar i{flex:1;height:4px;border-radius:2px;background:var(--rule)}
+.wu-bar i.d{background:var(--ember);opacity:.55}
+.wu-bar i.on{background:var(--ember)}
+.wu-meta{display:flex;justify-content:space-between}
+.wu-name{font-size:28px;line-height:1.1;margin:4px 0 0}
+.wu-cue{color:var(--muted);margin:0;font-size:15px;line-height:1.45}
+.wu-dose{margin:0;font-weight:700;color:var(--graphite)}
+.wu-ring{--p:0;position:relative;align-self:center;width:210px;height:210px;border-radius:50%;margin:12px 0;display:grid;place-items:center;
+  background:conic-gradient(var(--ember) calc(var(--p)*360deg),var(--rule) 0)}
+.wu-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--float)}
+.wu-ring b{position:relative;font-size:56px;font-weight:700;font-variant-numeric:tabular-nums}
+.wu-ring span{position:absolute;bottom:46px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-text)}
+.wu-big{align-self:center;margin:26px 0}
+.wu-big b{font-size:48px;font-weight:700}
+.wu-ramp{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.wu-ramp>b{font-size:16px;margin-bottom:4px}
+.wu-rs{display:grid;grid-template-columns:28px auto auto 1fr;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--rule)}
+.wu-rs .wu-n{color:var(--faint);font-weight:700}
+.wu-rs b{font-size:22px}
+.wu-rs small{text-align:right;color:var(--muted)}
+.wu-ctl{display:flex;gap:8px;margin-top:auto}
+.wu-ctl .btn{min-height:52px;font-size:16px}
+.wu-ctl .grow{flex:1}
+.wu-next{margin:0;color:var(--muted);font-size:13px;text-align:center}
+.wu-foot{display:flex;justify-content:space-between}
+.wu-link{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 0}
+.wu-end{justify-content:center;min-height:40vh}
+html[data-look=noir] .wu-name{font-family:var(--nr-num);font-weight:500;text-transform:uppercase;font-size:34px;letter-spacing:.005em}
+html[data-look=noir] .wu-ring b,html[data-look=noir] .wu-big b,html[data-look=noir] .wu-rs b{font-family:var(--nr-num);font-weight:500}
+html[data-look=noir] .wu-ring{filter:drop-shadow(0 0 10px rgba(255,84,6,.25))}

@@ -5,7 +5,7 @@ const server=http.createServer((q,s)=>{const p=path.join(ROOT,decodeURIComponent
 (async()=>{await new Promise(r=>server.listen(0,r));const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844}});
 await c.route('**/*supabase.co/**',r=>r.abort());await c.route(/openfoodfacts|openfreemap|exercise-dataset/,r=>r.abort());
 await c.addInitScript(l=>{if(!sessionStorage.getItem('i')){localStorage.clear();localStorage.setItem('hb_notour','1');localStorage.setItem('hb_lang',l);sessionStorage.setItem('i','1');}},LANG);
-const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));await p.goto('http://localhost:'+server.address().port+'/');await p.waitForTimeout(900);
+const p=await c.newPage();/* feste Uhr (Mittwoch): die Modul-Planung hängt vom Wochentag ab */await p.clock.setSystemTime(new Date('2026-12-16T10:00:00'));const errs=[];p.on('pageerror',e=>errs.push(String(e)));await p.goto('http://localhost:'+server.address().port+'/');await p.waitForTimeout(900);
 const fails=[];let steps=0;const ok=(c,l,i)=>{steps++;if(!c)fails.push(l+(i!==undefined?' → '+JSON.stringify(i):''));};
 const ev=(f,a)=>p.evaluate(f,a);const go=async h=>{await ev(x=>{location.hash=x;},h);await p.waitForTimeout(400);};
 /* Plan: 3× Kraft, HIIT, Z2 + Iron Grip */
@@ -42,7 +42,7 @@ await ev(()=>{const c=S.plan.sessions.find(x=>x.k==='C');c.add=c.add.filter(x=>!
 ok(await ev(w=>{const ph=S.plan.phases?S.plan.phases.slice():null;S.plan.phases=Array(NW()).fill('test');const r=mdHeavy(w,'A');S.plan.phases=ph;return r;},w),'Testwoche = schwer');
 /* heute: Hinweis auf Heute + Frage am Ende */
 P=await ev(w=>mdPlan(w),w);
-const td=await ev(()=>today());
+let td=await ev(()=>today());
 const tx=P.days[td];
 ok(!!tx&&!!tx.host,'heute an einer Einheit geplant',P.days);
 const HK=tx.host;
