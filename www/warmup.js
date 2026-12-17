@@ -9,7 +9,7 @@
 'use strict';
 const WU_LANG = () => (typeof LANG !== 'undefined' && WU_EX.wup_light_jog.i18n[LANG] ? LANG : 'de');
 const wuTx = id => {
-  const e = WU_EX[id];
+  const e = WU_EX[id] || (typeof MOB_EX !== 'undefined' && MOB_EX[id]);
   return (e && (e.i18n[WU_LANG()] || e.i18n.de)) || { name: id, cue: '' };
 };
 const wuMsg = key => {
@@ -425,7 +425,15 @@ function wuLoop() {
     if (el) el.textContent = wuClock(left);
     const ring = document.getElementById('wu-ring');
     if (ring) ring.style.setProperty('--p', (1 - left / (it.val * 1000)).toFixed(3));
-    if (it.uni && r.side === 0 && left <= (it.val * 1000) / 2) {
+    if (it.seg > 1) {
+      const sg = Math.min(it.seg - 1, Math.floor(((it.val * 1000 - left) / (it.val * 1000)) * it.seg));
+      if (sg !== r.side) {
+        r.side = sg;
+        wuSignal(true);
+        const s = document.getElementById('wu-side');
+        if (s) s.textContent = wuSegTxt(it, sg);
+      }
+    } else if (it.uni && r.side === 0 && left <= (it.val * 1000) / 2) {
       r.side = 1;
       wuSignal(true);
       const s = document.getElementById('wu-side');
@@ -456,10 +464,17 @@ function wuNext() {
   if (r.i >= r.plan.items.length) return wuFinish();
   wuEnter();
 }
+function wuSegTxt(it, sg) {
+  const set = it.uni ? Math.floor(sg / 2) : sg;
+  const side = it.uni ? (sg % 2 ? $t('Zweite Seite') : $t('Erste Seite')) : '';
+  const st = it.sets > 1 ? $tf('Satz {n}', { n: set + 1 }) : '';
+  return [side, st].filter(Boolean).join(' · ');
+}
 function wuDose(it) {
+  if (it.mob && it.unit === 'sec') return (it.sets > 1 ? it.sets + ' × ' : '') + it.per + ' s' + (it.uni ? ' ' + $t('pro Seite') : '');
   if (it.unit === 'sec') return (it.sets > 1 ? it.sets + ' × ' : '') + wuClock(it.val * 1000) + (it.uni ? ' · ' + $t('beide Seiten') : '');
   if (it.unit === 'm') return (it.sets > 1 ? it.sets + ' × ' : '') + it.val + ' m';
-  if (it.unit === 'reps') return (it.sets > 1 ? it.sets + ' × ' : '') + it.val + ' ' + (it.uni ? $t('pro Seite') : $t('Wdh.'));
+  if (it.unit === 'reps') return (it.sets > 1 ? it.sets + ' × ' : '') + it.val + ' ' + (it.uni ? $t('pro Seite') : $t('Wdh.')) + (it.hold ? ' · ' + $tf('{s} s halten', { s: it.hold }) : '');
   return '';
 }
 function wuRender() {
@@ -467,7 +482,7 @@ function wuRender() {
   const it = r.plan.items[r.i];
   const tx = wuTx(it.id);
   const n = r.plan.items.length;
-  const segs = r.plan.items.map((x, j) => '<i class="' + x.ph + (j < r.i ? ' d' : j === r.i ? ' on' : '') + '"></i>').join('');
+  const segs = r.plan.items.map((x, j) => '<i class="ph-' + x.ph + (j < r.i ? ' d' : j === r.i ? ' on' : '') + '"></i>').join('');
   const nxt = r.plan.items[r.i + 1];
   let body = '';
   if (it.id === 'wup_specific_ramp_up' && r.ramp) {
@@ -498,7 +513,7 @@ function wuRender() {
       '<div class="wu-ring" id="wu-ring" style="--p:0"><b class="num" id="wu-t">' +
       wuClock(r.paused ? r.left : Math.max(0, r.end - Date.now())) +
       '</b><span id="wu-side">' +
-      (it.uni ? esc($t('Erste Seite')) : '') +
+      esc(it.seg > 1 ? wuSegTxt(it, r.side) : it.uni ? $t('Erste Seite') : '') +
       '</span></div>';
   } else {
     body = '<div class="wu-big"><b class="num">' + esc(wuDose(it)) + '</b></div>';
@@ -519,6 +534,7 @@ function wuRender() {
       '</h2><p class="wu-cue">' +
       esc(tx.cue) +
       '</p>' +
+      (it.tip ? '<p class="wu-tip">' + esc(it.tip) + '</p>' : '') +
       body +
       '<div class="wu-ctl"><button class="btn" type="button" data-act="wuBack"' +
       (r.i ? '' : ' disabled') +
@@ -546,6 +562,12 @@ function wuRender() {
 function wuMarkDone() {
   const r = WU.run;
   if (!r) return;
+  if (r.ctx.mob) {
+    if (r.done) return;
+    r.done = 1;
+    if (typeof mobLogDone === 'function') mobLogDone(r);
+    return;
+  }
   const rec = { at: Date.now(), key: r.plan.key, min: Math.max(1, Math.round((Date.now() - r.t0) / 60000)) };
   if (r.ctx.w) sess(r.ctx.w, r.ctx.k).wu = rec;
   else if (r.ctx.aid) {
@@ -559,6 +581,7 @@ function wuFinish() {
   clearInterval(WU.tick);
   wuMarkDone();
   const low = r.plan.notes.includes('low');
+  if (r.ctx.mob && typeof mobFinishHtml === 'function') return openSheet(mobFinishHtml(r));
   openSheet(
     '<div class="wu-p wu-end" id="wu-p"><span class="wu-lab">' +
       esc($t('Aufwärmen')) +
