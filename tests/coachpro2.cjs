@@ -79,6 +79,7 @@ const COACH = '11111111-1111-1111-1111-111111111111', ATH = '22222222-2222-2222-
   ok(await ev(() => !!document.querySelector('[data-act="noteCat"][data-k="verl"]') && /📌/.test(document.querySelector('.notes-card').textContent)), 'Notizen mit Kategorien und Anpinnen');
   await ev(() => { document.querySelector('[data-act="noteCat"][data-k="abspr"]').click(); });
   await page.waitForTimeout(150);
+  await page.click('.cs-tabs [data-v=note]');
   await page.fill('#note-new', 'Montags nur 45 Minuten');
   await ev(() => document.querySelector('[data-act="noteAdd"]').click()); await page.waitForTimeout(300);
   ok(await ev(() => { const c = window.__calls.filter(x => /athlete_notes$/.test(x[0]) && x[1] === 'POST').pop(); return c && JSON.parse(c[2]).cat === 'abspr'; }), 'Notiz mit Kategorie gespeichert');

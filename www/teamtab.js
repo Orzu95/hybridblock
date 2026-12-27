@@ -330,7 +330,7 @@ function viewTeamTable() {
             '<th></th></tr></thead><tbody>' +
             L.map(ttRow).join('') +
             '</tbody></table></div><p class="small muted" style="margin:0 4px">' +
-            $t('Training: Punkte pro Einheit dieser Woche (grün erledigt, gelb angefangen oder verschoben, rot ausgelassen, grau offen), darunter die Umsetzung der letzten Wochen. Ernährung: erfasste Tage der letzten 7 Tage und Ø Kalorien zum Ziel. „Erledigt“ blendet die Hinweise aus, bis sich beim Athleten etwas ändert.') +
+            $t('Training: Zeichen pro Einheit dieser Woche (Punkt erledigt, Ring angefangen oder verschoben, Strich ausgelassen, grau offen), darunter die Umsetzung der letzten Wochen. Ernährung: erfasste Tage der letzten 7 Tage und Ø Kalorien zum Ziel. „Erledigt“ blendet die Hinweise aus, bis sich beim Athleten etwas ändert.') +
             '</p>'
           : '<p class="muted">' + $t('Niemand in diesem Filter.') + '</p>'
         : '<div class="card"><h2>' +

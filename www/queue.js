@@ -208,7 +208,7 @@ function qReply(it) {
       : '<button class="btn fog" data-act="qDone" type="button">' + (it.t === 'over' ? $t('Überspringen') : $t('Erledigt')) + '</button>') +
     '<button class="btn brand" data-act="qSend" type="button">' +
     (it.st === 'done' ? $t('Senden') : $t('Senden & nächster')) +
-    '</button></div><p class="small muted" style="margin:8px 0 0">' +
+    '</button></div><p class="small muted q-keys" style="margin:8px 0 0">' +
     $t('Strg+Enter sendet. J / K springt zum nächsten / vorigen Eintrag.') +
     '</p></div></aside>'
   );

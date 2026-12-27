@@ -106,3 +106,56 @@ html[data-look=noir] .nh-dot.high{background:var(--nr-ink)!important;border-colo
 #mob-card{margin-top:16px}
 /* Wochenband auf Heute: abgeschnittene Namen („Ganz…“) helfen am Handy nicht */
 @media (max-width:767px){.nx-week small{display:none}}
+
+/* ---------- Coach-Bereich (coachseiten.js) ---------- */
+html[data-look=noir] body.mode-coach .modebar{background:var(--nr-1);box-shadow:inset 0 0 0 1px var(--nr-hair)}
+html[data-look=noir] body.mode-coach .modebar button{color:var(--nr-ink2);opacity:1}
+html[data-look=noir] body.mode-coach .modebar button.on{background:var(--nr-ember);color:#140700;box-shadow:none}
+html[data-look=noir] body.mode-coach .ctxbar{background:var(--nr-1);color:var(--nr-ink);box-shadow:inset 0 0 0 1px var(--nr-hair2)}
+html[data-look=noir] body.mode-coach .ctxbar .ctx-dot{background:var(--nr-ember)}
+@media (min-width:1024px){.modebar{max-width:380px}#tabbar .fab{border-radius:16px!important}
+  body.dk-team .tt-main .row>a.btn:is([href="#admin/pruefen"],[href="#admin/vorlagen"],[href="#plan/me"]){display:none}
+  html[data-look=noir] body.dk-team .tt .tt-sort,html[data-look=noir] body.dk-team .tt th{font-size:13px;letter-spacing:0;text-transform:none}
+  .tt-act{position:sticky;right:0;background:var(--bg)}
+  .nx-today span{background:var(--nr-0);padding:0 6px;left:0;transform:translateX(-50%)}}
+.sd-y{background:none;box-shadow:inset 0 0 0 2px var(--sunset)}.sd-r{height:3px;border-radius:2px;align-self:center}.sdots{align-items:center}
+html[data-look=noir] .sd-r{background:var(--nr-ink)}
+.cs-chk{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px 0 20px;border-radius:18px;background:var(--ember);color:var(--on-ember);text-decoration:none}
+.cs-chk svg{transform:rotate(-90deg)}
+.on-white[hidden],.cs-pan[hidden],.cs-body[hidden]{display:none!important}
+.cs-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.cs-chips::-webkit-scrollbar{display:none}
+.cs-chips button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--fog);color:var(--graphite);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.cs-chips button.on{background:var(--ember);color:var(--on-ember)}
+#view .cs-list,#view .cs-list .list{background:none!important;box-shadow:none!important;border:0;border-radius:0;display:block;padding:0}
+#view .cs-list .dash-li{display:flex;align-items:center;gap:4px;padding:0;margin:0;background:none!important;box-shadow:none!important;border:0;border-top:1px solid var(--rule);border-radius:0}
+.cs-a{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 0;color:inherit;text-decoration:none}
+.cs-a .grow{min-width:0}.cs-a b{display:block;font-size:17px;font-weight:650}
+.cs-why{display:block;font-size:14px;line-height:1.35;color:var(--ember-ink,var(--ember));margin:1px 0}
+html[data-look=noir] .cs-why,html[data-look=noir] .cs-whyline{color:var(--nr-ember)}
+.cs-a small{display:block;font-size:14px;color:var(--muted)}
+.cs-ic{flex:0 0 48px;height:48px;display:grid;place-items:center;color:var(--muted);text-decoration:none}.cs-ic svg{width:22px;height:22px}
+.tr-row{color:inherit;text-decoration:none}
+.cs-whyline{margin:0;font-size:15px;font-weight:600;color:var(--ember-ink,var(--ember))}
+.cs-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cs-two .btn{min-height:52px;justify-content:center;text-align:center}
+.cs-tabs{display:grid!important;grid-template-columns:repeat(4,auto)!important;gap:6px}
+.cs-tabs button{min-height:44px;font-size:14px!important;padding:0 8px!important;white-space:nowrap}
+.cc-auto:has(>label>input[type=checkbox]:not(:checked))>:not(label:first-child){display:none!important}
+/* Plan-Editor */
+.cs-sess,.cs-ex{display:grid;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.cs-sess{grid-template-columns:auto minmax(0,1fr) auto 20px;min-height:44px;padding:0}
+.cs-ex{grid-template-columns:minmax(0,1fr) auto 20px;min-height:48px;padding:6px 0}
+.cs-sess b{font-size:17px;font-weight:650;overflow-wrap:anywhere}.cs-ex b{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.cs-sess span:not(.badge),.cs-ex span{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cs-sess svg,.cs-ex svg{color:var(--muted);transition:transform .18s ease-out}
+.cs-sess[aria-expanded=true]>svg,.cs-ex[aria-expanded=true]>svg{transform:rotate(180deg)}
+.cs-body{padding-top:14px}
+.pe-row.cs-closed{padding-top:2px;padding-bottom:2px}
+.pe-row.cs-closed>:not(.cs-ex),.pe-row.cs-closed+.ss-link:not(:has(.on)){display:none!important}
+.cs-swap{font-size:14px!important;color:var(--muted)!important}
+.cs-sess:focus-visible,.cs-ex:focus-visible,.cs-a:focus-visible,.cs-ic:focus-visible,.cs-chips button:focus-visible{outline:2px solid var(--ember);outline-offset:-2px}
+@media (max-width:767px){.pe-sess{padding:14px 16px}}
+.chip[data-act=tplF],span.chip{text-decoration:none!important}
+@media (hover:none),(max-width:1023px){.q-keys{display:none}}
+.cs-two .btn::after,.cs-two .btn svg{display:none!important}
+.cs-dup{display:none!important}
+.cs-body label.row{flex-wrap:nowrap;align-items:flex-start}

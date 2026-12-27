@@ -61,6 +61,7 @@ const COACH = '11111111-1111-1111-1111-111111111111', ATH = '22222222-2222-2222-
   await go('#admin/profil');
   ok(await ev(() => !!document.getElementById('cc-name') && !!document.getElementById('cc-a-welcome')), 'Coaching-Profil zeigt Auftritt und Automatik');
   await shot('cc_profil');
+  await ev(() => document.querySelectorAll('#view .tr-row[data-act=seOpen][aria-expanded=false]').forEach(b => b.click()));
   await page.fill('#cc-name', 'Team Orzu');
   await page.click('#view [data-act=ccCol][data-v="#0f9d58"]'); await page.waitForTimeout(150);
   await page.fill('#cc-name', 'Team Orzu');
@@ -89,6 +90,7 @@ const COACH = '11111111-1111-1111-1111-111111111111', ATH = '22222222-2222-2222-
   /* Plan-Editor (Vorlage): Gewohnheit + Fragebogen */
   await go('#plan/tpl:t1'); await page.waitForTimeout(400);
   ok(await ev(() => !!document.getElementById('habedit') && !!document.getElementById('cfedit')), 'Plan-Editor zeigt Gewohnheiten und Fragebogen');
+  await ev(() => document.querySelectorAll('#view .tr-row[data-act=seOpen][aria-expanded=false]').forEach(b => b.click()));
   await page.click('#view [data-act=habAdd]'); await page.waitForTimeout(200);
   await page.selectOption('#hab-kind', 'task'); await page.waitForTimeout(200);
   await page.fill('#hab-t', '10 Minuten Mobility');

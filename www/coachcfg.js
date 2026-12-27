@@ -313,7 +313,7 @@ function viewCoachCfg() {
     $t('Auftritt speichern') +
     '</button>' +
     (ui.ccSaved ? '<p class="small cc-msg" role="status">' + esc(ui.ccSaved) + '</p>' : '') +
-    '</div>' +
+    '</div></div>' +
     '<div class="card"><h2>' +
     $t('Eigene Übungsvideos') +
     '</h2><p class="small muted">' +

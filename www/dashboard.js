@@ -286,7 +286,7 @@ hbWrap('viewAdmin', 'dashboard', function (__next, arg) {
             : '<p class="muted">' + $t('Niemand in diesem Filter.') + '</p>') +
           '<p class="small muted" style="margin:0 4px">' +
           $t(
-            'Punkte pro Einheit dieser Woche: grün erledigt, gelb angefangen oder verschoben, rot ausgelassen, grau offen. Umsetzung = erledigte Einheiten der letzten Wochen.'
+            'Zeichen pro Einheit dieser Woche: Punkt erledigt, Ring angefangen oder verschoben, Strich ausgelassen, grau offen. Umsetzung = erledigte Einheiten der letzten Wochen.'
           ) +
           '</p>'
         : '<div class="card"><h2>' +

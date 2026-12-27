@@ -62,6 +62,7 @@ const COACH = '11111111-1111-1111-1111-111111111111', ATH = '22222222-2222-2222-
   ok(await ev(() => !!document.querySelector('.tpl-cov .pcv-mini') && /Acht Wochen/.test(document.querySelector('.tpl-cov').textContent)), 'Vorlagen-Liste: Cover und Einzeiler');
   await go('#plan/tpl:t2'); await page.waitForTimeout(500);
   ok(await ev(() => !!document.querySelector('.pcv-card #pcv-line') && !!document.querySelector('.pcv-card [data-act="pcvFile"]')), 'Editor: Karte Cover und Einzeiler');
+  await ev(() => document.querySelectorAll('#view .tr-row[data-act=seOpen][aria-expanded=false]').forEach(b => b.click()));
   await page.fill('#pcv-line', 'Kraft für die Rückrunde');
   ok(await ev(() => PE.draft.line === 'Kraft für die Rückrunde' && PE.dirty && /Rückrunde/.test(document.querySelector('.pcv-prev').textContent)), 'Einzeiler landet im Entwurf und in der Vorschau');
   ok(await ev(() => /Coach Orzu/.test(document.querySelector('.pcv-prev').textContent)), 'Vorschau mit Coach-Namen');

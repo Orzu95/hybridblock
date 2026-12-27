@@ -95,7 +95,7 @@ const COACH = '11111111-1111-1111-1111-111111111111', ATH = '22222222-2222-2222-
   await go('#plan/me'); await page.waitForTimeout(400);
   ok(await ev(() => cMode() === 'own' && !document.querySelector('.ctxbar')), 'eigener Plan: zurück in „Mein Training“');
   await go('#admin'); await page.waitForTimeout(300);
-  ok(await ev(() => cMode() === 'coach' && !!document.querySelector('.ctxbar')), 'Team: Coaching-Balken');
+  ok(await ev(() => cMode() === 'coach' && !!document.querySelector('.modebar') && !document.querySelector('.ctxbar')), 'Team: genau ein Balken (Umschalter)');
   ok(!errs.length, 'keine JS-Fehler', errs);
   console.log(fails.length ? 'FEHLER (' + fails.length + '/' + steps + '):\n- ' + fails.join('\n- ') : 'OK coachctx ' + LANG + ': ' + steps + ' Prüfungen');
   await browser.close(); server.close(); process.exit(fails.length ? 1 : 0);
