@@ -8970,6 +8970,8 @@ I18N.en = {
 "Einkaufsliste": "Shopping list",
 "Neu zusammenstellen": "Reshuffle",
 "Plan beenden": "End plan",
+"Ø aus {n} Nächten": "avg of {n} nights",
+"kein Schlaf erfasst": "no sleep logged",
 "Der Plan endet heute. Dein Verlauf bleibt erhalten. Danach trainierst du frei und kannst jederzeit einen neuen Plan wählen.": "The plan ends today. Your history is kept. After that you train freely and can pick a new plan any time.",
 "Ja, beenden": "Yes, end it",
 "Plan beendet – du trainierst jetzt frei.": "Plan ended – you’re now training freely.",

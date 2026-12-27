@@ -203,6 +203,10 @@ body.dk-team #view>.top h1 .t-ember{color:var(--nr-ink)}
 .nx-ss path{fill:none;vector-effect:non-scaling-stroke}
 .nx-ss .s{stroke:var(--nr-ember);stroke-width:1.6;filter:drop-shadow(0 0 4px var(--nr-ember-glow))}
 .nx-ss .v{stroke:var(--nr-ink2);stroke-width:1.3;stroke-dasharray:3 4}
+.nx-sbars{display:flex;align-items:flex-end;gap:4px;height:56px;margin:10px 0 4px}
+.nx-sbars i{flex:1;min-width:0;border-radius:3px;background:color-mix(in srgb,var(--nr-ember) 55%,transparent)}
+.nx-sbars i.now{background:var(--nr-ember);box-shadow:0 0 8px var(--nr-ember-glow)}
+.nx-sbars i.no{background:var(--nr-2)}
 .nx-leg{display:flex;gap:14px;font-size:11px;color:var(--nr-ink3);margin:6px 0 10px}
 .nx-leg i{display:inline-block;width:14px;height:0;border-top:2px solid var(--nr-ember);vertical-align:middle;margin-right:6px}
 .nx-leg i.v{border-top:2px dashed var(--nr-ink2)}

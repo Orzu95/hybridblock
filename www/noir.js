@@ -438,35 +438,34 @@ function nxWeek(w) {
   }
   return days.join('');
 }
-function nxSleepSpark() {
+/* Schlaf/HRV-Kachel (27.12. überarbeitet): statt zweier abgerissener Linien 14 Balken Schlaf pro Nacht (fehlende Nacht = Strich),
+   Kopfzahl = Ø der vorhandenen Nächte, HRV als Ø-Zahl. */
+function nxSleepData() {
   const t = today(),
     pts = [];
   for (let i = 13; i >= 0; i--) {
     const h = S.health[addDays(t, -i)] || {};
-    pts.push({ s: h.sleepMin != null ? h.sleepMin / 60 : null, v: h.hrv != null ? h.hrv : null });
+    pts.push({ s: h.sleepMin != null && h.sleepMin > 0 ? h.sleepMin : null, v: h.hrv != null && h.hrv > 0 ? h.hrv : null });
   }
-  const W = 240,
-    H = 56;
-  const ln = (key, lo, hi) => {
-    let d = '',
-      pen = false;
-    pts.forEach((p, i) => {
-      const v = p[key];
-      if (v == null) return (pen = false);
-      const y = H - 4 - ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo || 1)) * (H - 8);
-      d += (pen ? 'L' : 'M') + ((i / 13) * W).toFixed(1) + ' ' + y.toFixed(1) + ' ';
-      pen = true;
-    });
-    return d;
-  };
-  const hv = pts.map(p => p.v).filter(v => v != null);
-  const sl = ln('s', 4, 10),
-    hr = hv.length ? ln('v', Math.min(...hv) * 0.9, Math.max(...hv) * 1.1) : '';
-  if (!sl && !hr) return '<p class="nx-sub">' + esc($t('Noch keine Schlaf- oder HRV-Werte. Verbinde deine Uhr unter „Einstellungen“.')) + '</p>';
-  return '<svg class="nx-ss" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' + (sl ? '<path class="s" d="' + sl + '"/>' : '') + (hr ? '<path class="v" d="' + hr + '"/>' : '') + '</svg>';
+  const sl = pts.map(p => p.s).filter(v => v != null),
+    hv = pts.map(p => p.v).filter(v => v != null);
+  const avg = a => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+  return { pts, n: sl.length, sAvg: avg(sl), hAvg: avg(hv), last: pts[13].s };
+}
+function nxSleepSpark(D) {
+  D = D || nxSleepData();
+  if (!D.n && D.hAvg == null) return '<p class="nx-sub">' + esc($t('Noch keine Schlaf- oder HRV-Werte. Verbinde deine Uhr unter „Einstellungen“.')) + '</p>';
+  return (
+    '<div class="nx-sbars" aria-hidden="true">' +
+    D.pts
+      .map((p, i) => '<i class="' + (p.s == null ? 'no' : i === 13 ? 'now' : '') + '" style="height:' + (p.s == null ? 6 : Math.round(15 + (Math.max(240, Math.min(600, p.s)) - 240) / 360 * 85)) + '%"></i>')
+      .join('') +
+    '</div>'
+  );
 }
 function nxHome() {
   const d = today();
+  const SD = nxSleepData();
   const h = S.health[d] || {};
   const r = typeof dailyReadiness === 'function' ? dailyReadiness(d) : null;
   const sc = r && r.score != null ? Math.round(r.score) : null;
@@ -550,14 +549,13 @@ function nxHome() {
     '</div></a><button class="nx-tile" data-act="homeReady" type="button"><span class="nx-lab">' +
     esc($t('Schlaf und HRV · 14 Tage')) +
     '</span><div class="nx-kcal"><b class="nx-num">' +
-    (h.sleepMin != null ? fmtMin(h.sleepMin) : '–') +
+    (SD.last != null ? fmtMin(SD.last) : SD.sAvg != null ? fmtMin(SD.sAvg) : '–') +
     '</b><small>' +
-    (h.hrv != null ? 'HRV ' + fmt(h.hrv, 0) + ' ms' : esc($t('letzte Nacht'))) +
+    esc(SD.last != null ? $t('letzte Nacht') : SD.sAvg != null ? $tf('Ø aus {n} Nächten', { n: SD.n }) : $t('kein Schlaf erfasst')) +
+    (SD.hAvg != null ? ' · HRV Ø ' + fmt(SD.hAvg, 0) + ' ms' : '') +
     '</small></div>' +
-    nxSleepSpark() +
-    '<div class="nx-leg"><span><i class="s"></i>' +
-    esc($t('Schlaf')) +
-    '</span><span><i class="v"></i>HRV</span></div></button></div></section>'
+    nxSleepSpark(SD) +
+    '</button></div></section>'
   );
 }
 hbWrap('viewHeute', 'noir', function (__next) {

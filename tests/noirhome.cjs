@@ -50,7 +50,10 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(await ev(() => /\d/.test(document.querySelector('.nx-ready b').textContent)), 'Bereitschaft als Zahl', await ev(() => document.querySelector('.nx-ready b').textContent));
   ok(await ev(() => /380/.test(document.querySelector('.nx-kcal b').textContent) && document.querySelectorAll('.nx-mac').length === 3), 'Kalorien + 3 Makros');
   ok(await ev(() => document.querySelectorAll('.nx-day').length === 7 && document.querySelectorAll('.nx-day.now').length === 1), 'Wochenband Mo–So mit heute');
-  ok(await ev(() => !!document.querySelector('.nx-ss .s') && !!document.querySelector('.nx-ss .v')), 'Schlaf + HRV');
+  ok(await ev(() => document.querySelectorAll('.nx-sbars i').length === 14 && /HRV Ø/.test(document.querySelector('.nx-sbars').parentElement.textContent)), 'Schlaf-Balken + HRV');
+  /* lückenhafte Daten wie auf Orzus Handy: keine abgerissenen Linien, Ø statt Strich */
+  const sp = await ev(() => { const d = today(); for (let i = 0; i < 14; i++) { const x = addDays(d, -i); S.health[x] = [3, 4, 5, 6, 9].includes(i) ? { sleepMin: 380 + i * 10, hrv: i === 9 ? 48 : undefined } : {}; } save(); render(); return new Promise(r => setTimeout(() => { const b = document.querySelector('.nx-sbars'); r({ no: b.querySelectorAll('i.no').length, txt: b.parentElement.textContent }); }, 400)); });
+  ok(sp.no === 9 && /Ø/.test(sp.txt), 'Lückenhafte Schlafdaten', sp);
   ok(await ev(() => getComputedStyle(document.querySelector('.stack.hm .hm-rings') || document.body).display === 'none' || !document.querySelector('.stack.hm>.hm-rings')), 'alte Bereitschafts-Kachel ausgeblendet');
   ok(await ev(() => getComputedStyle(document.querySelector('.nx-home-ph')).backgroundImage.includes('noir-run')), 'Läufer-Silhouette');
   ok(await ev(() => [...document.querySelectorAll('.stack.hm a.card[href="#essen"]')].every(a => getComputedStyle(a).display === 'none')), 'doppelte Ernaehrungs-Kachel ausgeblendet');

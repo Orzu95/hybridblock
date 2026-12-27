@@ -8970,6 +8970,8 @@ I18N.ru = {
 "Einkaufsliste": "Список покупок",
 "Neu zusammenstellen": "Собрать заново",
 "Plan beenden": "Завершить план",
+"Ø aus {n} Nächten": "Ø за {n} ноч.",
+"kein Schlaf erfasst": "сон не записан",
 "Der Plan endet heute. Dein Verlauf bleibt erhalten. Danach trainierst du frei und kannst jederzeit einen neuen Plan wählen.": "План завершится сегодня. История сохранится. Дальше тренируйся свободно и выбирай новый план, когда захочешь.",
 "Ja, beenden": "Да, завершить",
 "Plan beendet – du trainierst jetzt frei.": "План завершён – теперь тренируйся свободно.",
