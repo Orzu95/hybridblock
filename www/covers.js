@@ -5,7 +5,7 @@
    Plan-Namen sind Eigennamen und werden nicht übersetzt; der Einzeiler sagt, was der Plan macht.
    Später: Coaches können eigene Cover hinterlegen (PLAN_COVER erweitern). */
 const PLAN_COVER = {};
-'hybrid gk3 fatloss bwrr c25k vo2 lowerfb squatlab hightide bedrock broadside dualdrive springloaded tripleplay temposhift razor longhaul irongrip'
+'hybrid gk3 fatloss bwrr c25k vo2 lowerfb squatlab hightide bedrock broadside dualdrive springloaded tripleplay temposhift razor longhaul irongrip afterglow chainreaction checkpoint cleansweep countdown crosswind cutglass dailybread dawntodusk deepend doubledown evergreen fastbreak firstdown frontrunner fullswing groundfloor headstart kickoff launchpad longfuse lowrider milemarker nobrakes overland pressurecooker sandstorm steamroller throwback thunderclap upperhand weekdaywarrior'
   .split(' ')
   .forEach(id => (PLAN_COVER[id] = 'img/plan/' + id + '.webp'));
 const PLAN_LINE = () => ({

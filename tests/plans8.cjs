@@ -57,6 +57,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(await ev(() => { const x = LIBRARY.throwback, l = LIBRARY.lowrider; return x.hiVol && /Erfahrung/.test(x.notice) && !l.module && /Oberkörper/.test(l.notice); }), 'Kennzeichnung sehr hohes Volumen, Hinweis Lowrider');
   ok(await ev(() => ['beginner', 'intermediate'].every(level => ['muscle', 'strength', 'fat', 'hybrid'].every(goal => recommendPlans({ goal, level, days: 5, minutes: 90, place: 'gym' }).slice(0, 5).every(x => !x.p.hiVol)))), 'sehr hohes Volumen nur für Erfahrene empfohlen');
   ok(await ev(() => { const rd = { rpeShift: 0 }, sp = { slot: 't', sets: 3, reps: '10/8/6', rpe: 8, type: 'main' }; const l = [0, 1, 2].map(i => setSuggestion(1, 'A', sp, 'squat', i, { est: 100, reps: 10 }, rd, [])); return l.map(x => x.reps).join() === '10,8,6' && l[2].load > l[0].load; }), 'eigene Wiederholungen je Satz');
+  ok(await ev(async () => (await Promise.all(Object.keys(P8).map(id => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth === 720 && i.naturalHeight === 900); i.onerror = () => r(false); i.src = PLAN_COVER[id] || 'x'; })))).every(Boolean)), 'Cover für alle 32 Pläne');
   for (const id of IDS) {
     await ev(x => { location.hash = '#library/' + x; }, id); await page.waitForTimeout(60);
     ok(await ev(x => route.arg === x && document.body.textContent.includes(LIBRARY[x].name) && !/undefined|NaN/.test(document.querySelector('main,#app,#view') ? document.querySelector('main,#app,#view').textContent : ''), id), 'Detailseite ' + id);
@@ -71,6 +72,8 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
     }
   }
   await go('#library'); await page.screenshot({ path: '/tmp/p8-lib-' + LANG + '.png' });
+  await ev(() => document.querySelector('.pc-tile[data-pcv="throwback"]').click()); await page.waitForTimeout(500); await page.screenshot({ path: '/tmp/p8-pv-' + LANG + '.png' }); await ev(() => pcClose());
+  await ev(() => document.querySelector('.pc-tile[data-pcv="nobrakes"]').scrollIntoView({ block: 'center' })); await page.waitForTimeout(400); await page.screenshot({ path: '/tmp/p8-grid-' + LANG + '.png' });
   await go('#library/throwback'); await page.waitForTimeout(300); await page.screenshot({ path: '/tmp/p8-tb-' + LANG + '.png' });
   ok(!errs.length, 'keine JS-Fehler', errs);
   console.log(fails.length ? 'FEHLER (' + fails.length + '/' + steps + '):\n- ' + fails.join('\n- ') : 'OK ' + steps + ' Prüfungen');
