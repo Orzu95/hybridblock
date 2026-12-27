@@ -41,7 +41,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(await ev(() => LIBRARY.gk3.name === 'Full Body' && LIBRARY.fatloss.name === 'Shred' && LIBRARY.bwrr.name === 'Just Move' && LIBRARY.lowerfb.name === 'Glute Lab' && PLAN_TPL.hybrid.name === 'Hybrid Block'), 'Neue Plan-Namen');
   ok(await ev(() => { S.plan = makePlan('gk3'); S.plan.name = 'Ganzkörper 3×'; render(); return S.plan.name === 'Full Body'; }), 'Laufender Plan wird umbenannt');
   await go('#library'); await page.waitForTimeout(500);
-  const n = await ev(() => document.querySelectorAll('.pc-grid .pc-tile').length);
+  const n = await ev(() => document.querySelectorAll('.se-shelf .pc-tile').length);
   ok(n >= 15, 'Cover-Raster in der Bibliothek', n);
   ok(await ev(() => [...document.querySelectorAll('.pc-tile b')].some(b => b.textContent === 'Full Body')), 'Name bleibt unübersetzt');
   await page.screenshot({ path: '/tmp/cov-' + LANG + '.png' });

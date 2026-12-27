@@ -86,3 +86,11 @@ html[data-look=noir] h1 .t-green,html[data-look=noir] .stat .t-green{color:var(-
 .se-vtb button{font-size:14px!important}
 .se-ex[hidden]{display:none!important}
 @media (max-width:639px){.se-vt .stats .stat:last-child:nth-child(odd){grid-column:1/-1}}
+.se-two{display:flex;flex-direction:column;gap:10px;margin-top:14px}.se-two .btn{min-height:48px}
+.se-sh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 2px 6px}
+.se-sh h2{font-size:18px;margin:0}
+.se-sh .linkbtn{min-height:44px;padding:0 4px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.se-shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px;scrollbar-width:none}
+.se-shelf::-webkit-scrollbar{display:none}
+.se-shelf .pc-tile{flex:0 0 158px;scroll-snap-align:start}
+@media (max-width:767px){.libtabs{display:flex!important;flex-wrap:nowrap!important}.libtabs button{flex:1 1 auto;font-size:14px;padding-left:10px;padding-right:10px;white-space:nowrap}}

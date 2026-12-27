@@ -102,6 +102,14 @@ function srGoSetting(h2) {
     const el = [...document.querySelectorAll('#view .card h2')].find(x => x.textContent.trim() === h2);
     if (el) {
       const c = el.closest('.card');
+      const g = c.closest('details.set-g'); /* Bereich ist meist zugeklappt */
+      if (g && !g.open) {
+        document.querySelectorAll('details.set-g[open]').forEach(x => (x.open = false));
+        g.open = true;
+        try {
+          localStorage.setItem('hb_setopen', g.dataset.g);
+        } catch (er) {}
+      }
       c.scrollIntoView({ behavior: 'smooth', block: 'start' });
       c.style.transition = 'box-shadow .3s';
       c.style.boxShadow = '0 0 0 3px var(--ember)';

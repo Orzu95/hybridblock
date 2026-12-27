@@ -38,7 +38,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   const boot = async () => { await page.goto(base); await page.waitForTimeout(700); };
   await boot();
   await ev(() => { S.meta.onboarded = true; S.meta.consent = { v: 1, at: 1 }; Object.assign(S.settings, { sex: 'm', age: 31, height: 180, startWeight: 82 }); save(); persist(); });
-  await go('#mehr'); await page.waitForTimeout(400);
+  await go('#mehr'); await page.waitForTimeout(400); await page.evaluate(() => document.querySelectorAll('details.set-g').forEach(d => (d.open = true))); /* Bereiche sind seit hb-v206 zuerst zugeklappt */
   const to = await ev(() => (LANG === 'ru' ? 'en' : 'ru'));
   await page.click('[data-act="setLang"][data-v="' + to + '"]'); await page.waitForTimeout(300);
   ok(await ev(() => !!document.querySelector('#sheet:not([hidden]) [data-act="langGo"]')), 'Hinweis vor dem Neustart');

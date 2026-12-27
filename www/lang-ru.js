@@ -1,5 +1,8 @@
 /* Русский – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.ru = {
+"Passenden Plan finden": "Найти подходящий план",
+"Sag der App dein Ziel, deine Erfahrung und wie oft du trainierst.": "Укажи цель, опыт и сколько раз в неделю ты тренируешься.",
+"Alle {n}": "Все: {n}",
 "Alle {n} anzeigen": "Показать все: {n}",
 " Einheit · ": " тренировка · ",
 "Körper": "Тело",
@@ -5943,7 +5946,7 @@ I18N.ru = {
 "Plan einmal bauen, vielen zuweisen": "Составь план один раз и назначай его разным атлетам",
 "Plan endet diese Woche": "План заканчивается на этой неделе",
 "Plan erstellen": "Создать план",
-"Plan erstellen lassen": "Подобрать план",
+"Plan erstellen lassen": "Составить план",
 "Plan erstellt und geprüft": "План создан и проверен",
 "Plan freigeben": "Одобрить план",
 "Plan für den Wiedereinstieg: Start mit etwa {l} % der Gewichte und {s} % der Sätze, Laufen mit etwa {run} % der Kilometer. In etwa {w} Wochen bist du wieder beim vollen Plan.": "План возвращения: начни примерно с {l} % привычного веса и {s} % подходов. Для бега — примерно {run} % привычного километража. Примерно через {w} нед. вернёшься к полному плану.",

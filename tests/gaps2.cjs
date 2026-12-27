@@ -55,7 +55,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(await ev(() => !document.querySelector('.fct')), 'Fakt des Tages ausgeblendet');
   await go('#essen'); await page.waitForTimeout(400);
   ok(await ev(() => location.hash === '#heute'), 'Route Essen → Heute');
-  await go('#mehr'); await page.waitForTimeout(300);
+  await go('#mehr'); await page.waitForTimeout(300); await page.evaluate(() => document.querySelectorAll('details.set-g').forEach(d => (d.open = true))); /* Bereiche sind seit hb-v206 zuerst zugeklappt */
   ok(await ev(() => !!document.querySelector('#modcard [data-g2mod="essen"]') && !!document.querySelector('[data-act="g2Health"]')), 'Module-Karte und Apple-Health-Import unter Mehr');
   await page.click('[data-act="g2ModAll"][data-v="1"]'); await page.waitForTimeout(300);
   ok(await ev(() => getComputedStyle(document.querySelector('#tabbar a[data-r="essen"]')).display !== 'none'), '„Alles“ blendet wieder ein');

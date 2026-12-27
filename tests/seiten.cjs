@@ -72,6 +72,23 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   await page.click('[data-act=seTab][data-v=rec]'); h = await seen(); ok(h.includes(T.s) && !h.includes(T.p), 'Reiter Erholung, Ruhepuls ohne Daten fehlt', h);
   await ev(() => render()); ok((await vis('.se-vt[data-vt=rec]')) === 1, 'Reiter bleibt nach render()');
   ok(await ev(() => { const t = document.querySelector('.se-vt[data-vt=rec] .chart .ax'); return t.getBoundingClientRect().height >= 9; }), 'Achsenschrift lesbar');
+
+  /* Bibliothek */
+  await go('#library');
+  const lib = await ev(() => ({ all: Object.values(LIBRARY).filter(p => !p.module && libVisible(p) && PLAN_COVER[p.id]).length, tiles: new Set([...document.querySelectorAll('.se-shelf .pc-tile')].map(t => t.dataset.pcv)).size, sh: document.querySelectorAll('.se-shelf').length }));
+  ok(lib.all === lib.tiles && lib.sh >= 5, 'jeder Plan steht in einer Reihe', lib);
+  ok((await vis('[data-act=libAsk]')) === 1 && (await vis('[data-act=genPlan]')) === 1, 'Plan finden und erstellen');
+  ok(await ev(() => document.documentElement.scrollWidth <= innerWidth), 'Bibliothek: Seite scrollt nicht seitlich');
+  await page.click('.se-sh [data-act=libGoal]'); await page.waitForTimeout(300);
+  ok((await vis('.se-shelf')) === 0 && (await vis('.pc-grid .pc-tile')) > 2 && (await vis('.seg [data-act=libGoal]')) > 3, 'Alle zu einem Ziel, mit Filter zurück');
+  await page.click('.seg [data-act=libGoal][data-v=""]'); await page.waitForTimeout(300); ok((await vis('.se-shelf')) >= 5, 'zurück zu den Reihen');
+  /* Einstellungen */
+  await ev(() => { localStorage.removeItem('hb_setopen'); localStorage.removeItem('hb_setall'); });
+  await go('#mehr');
+  ok((await vis('.set-g>summary')) >= 5 && (await ev(() => document.querySelectorAll('.set-g[open]').length)) === 0 && await ev(() => document.querySelector('#view').scrollHeight <= innerHeight * 1.2), 'Einstellungen: kurze Liste');
+  ok(await ev(() => [...document.querySelectorAll('.set-g>summary small')].every(x => x.textContent.trim().length > 3)), 'jede Zeile sagt, was drin ist');
+  await ev(() => srGoSetting($t('Sprache'))); await page.waitForTimeout(300);
+  ok((await vis('.set-g[data-g=look] .card')) >= 3 && (await vis('[data-act=lvSet]')) === 3, 'Suche öffnet den Bereich; Ansichtsstufe steht dort');
 /*WEITER*/
   const log = await ev(() => ERRLOG.list.map(x => x.ctx + ': ' + x.msg));
   ok(!log.length, 'Fehlerprotokoll leer', log);

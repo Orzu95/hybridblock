@@ -176,3 +176,57 @@ function seEssen(html) {
   return box.innerHTML;
 }
 hbFilter('viewEssen', 'seiten', seEssen);
+
+/* ---------- Bibliothek: ein Einstieg statt zwei Karten, Pläne nach Ziel in Reihen zum Wischen ---------- */
+function seLib(html) {
+  if (ui.libFor || (typeof libTab === 'function' && libTab() !== 'cur')) return html;
+  const box = ehEl(html);
+  const st = box.querySelector('.stack');
+  if (!st) return html;
+  const kid = f => [...st.children].find(f);
+  const gen = kid(c => c.matches('.card') && c.querySelector('[data-act="genPlan"]')),
+    ask = kid(c => c.matches('.card') && c.querySelector('[data-act="libAsk"]'));
+  if (gen && ask) {
+    const b = gen.querySelector('[data-act="genPlan"]');
+    b.className = 'btn';
+    b.textContent = $t('Plan erstellen lassen');
+    const row = document.createElement('div');
+    row.className = 'se-two';
+    const a = ask.querySelector('[data-act="libAsk"]');
+    a.removeAttribute('style');
+    a.textContent = $t('Passenden Plan finden');
+    ask.querySelector('p').textContent = $t('Sag der App dein Ziel, deine Erfahrung und wie oft du trainierst.');
+    ask.append(row);
+    row.append(a, b);
+    gen.remove();
+  }
+  const seg = kid(c => c.querySelector(':scope > [data-act="libGoal"]'));
+  const grid = seg && seg.nextElementSibling;
+  if (!ui.libGoal && grid && grid.classList.contains('pc-grid')) {
+    const by = {};
+    [...grid.querySelectorAll('.pc-tile')].forEach(t => {
+      const p = LIBRARY[t.dataset.pcv];
+      const g = (p && p.goals && p.goals[0]) || 'health';
+      (by[g] = by[g] || []).push(t);
+    });
+    const mine = (S.settings.q || {}).goal;
+    const keys = Object.keys(GOALS).filter(g => by[g]).sort((a, b) => (b === mine) - (a === mine));
+    const all = Object.values(LIBRARY).filter(p => !p.module && libVisible(p));
+    const wrap = document.createElement('div');
+    wrap.className = 'se-shelves';
+    keys.forEach(g => {
+      const n = all.filter(p => p.goals.includes(g)).length;
+      wrap.insertAdjacentHTML(
+        'beforeend',
+        '<div class="se-sh"><h2>' + esc(GOALS[g]) + '</h2><button type="button" class="linkbtn" data-act="libGoal" data-v="' + g + '">' + $tf('Alle {n}', { n }) + '</button></div><div class="se-shelf" tabindex="0" role="group" aria-label="' + esc(GOALS[g]) + '"></div>'
+      );
+      wrap.lastElementChild.append(...by[g]);
+    });
+    const head = seg.previousElementSibling;
+    if (head && head.classList.contains('section-h')) head.remove();
+    seg.remove();
+    grid.replaceWith(wrap);
+  }
+  return box.innerHTML;
+}
+hbFilter('viewLibrary', 'seiten', seLib);

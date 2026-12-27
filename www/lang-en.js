@@ -1,5 +1,8 @@
 /* English – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.en = {
+"Passenden Plan finden": "Find my plan",
+"Sag der App dein Ziel, deine Erfahrung und wie oft du trainierst.": "Tell the app your goal, your experience and how often you train.",
+"Alle {n}": "All {n}",
 "Alle {n} anzeigen": "Show all {n}",
 " Einheit · ": " session · ",
 "Körper": "Body",

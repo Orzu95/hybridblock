@@ -68,12 +68,16 @@ hbWrap('viewMehr', 'settings', function (__next) {
       const h = el.querySelector('h2');
       const title = (h ? h.textContent : el.querySelector('b') ? el.querySelector('b').textContent : '').trim();
       const g = G.find(x => x[3].includes(el.id) || x[2].some(k => $t(k) === title || k === title));
-      if (g) out[g[0]].push(el.outerHTML);
+      if (g) {
+        const i = g[2].findIndex(k => $t(k) === title || k === title);
+        out[g[0]].push({ i: i < 0 ? 99 : i, h: el.outerHTML });
+      }
       else if (!el.classList.contains('card')) top.push(el.outerHTML);
       else rest.push(el.outerHTML);
     });
+    G.forEach(g => (out[g[0]] = out[g[0]].sort((a, b) => a.i - b.i).map(x => x.h)));
     out.look.unshift(themeCard());
-    let open = 'look';
+    let open = '';
     try {
       const v = localStorage.getItem('hb_setopen');
       if (v != null) open = v;
@@ -81,9 +85,16 @@ hbWrap('viewMehr', 'settings', function (__next) {
     try {
       if (localStorage.getItem('hb_setall') === '1') open = 'all';
     } catch (e) {}
+    /* Unterzeile: die ersten Themen des Bereichs statt einer Anzahl */
+    const sub = items =>
+      items
+        .map(x => ((/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(x) || /<b[^>]*>([\s\S]*?)<\/b>/.exec(x) || [])[1] || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim())
+        .filter((x, i, a) => x && a.indexOf(x) === i)
+        .slice(0, 3)
+        .join(', ');
     const sec = (id, name, items) =>
       items.length
-        ? '<details class="set-g" data-g="' + id + '"' + (open === id || open === 'all' ? ' open' : '') + '><summary>' + esc(name) + '<small>' + items.length + '</small></summary><div class="stack">' + items.join('') + '</div></details>'
+        ? '<details class="set-g" data-g="' + id + '"' + (open === id || open === 'all' ? ' open' : '') + '><summary><span><b>' + esc(name) + '</b><small>' + esc(sub(items)) + '</small></span></summary><div class="stack">' + items.join('') + '</div></details>'
         : '';
     let body = top.join('');
     G.forEach(g => (body += sec(g[0], g[1], out[g[0]])));
@@ -121,9 +132,9 @@ document.addEventListener('click', e => {
 (function () {
   const st = document.createElement('style');
   st.textContent =
-    '.set-g{background:var(--fog);border-radius:22px;padding:0 6px}.set-g>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:16px 14px;font-size:18px;font-weight:800}' +
-    '.set-g>summary::-webkit-details-marker{display:none}.set-g>summary small{margin-left:auto;font-size:13px;color:var(--muted);font-weight:700}' +
+    '.set-g{border-top:1px solid var(--rule)}.set-g:last-of-type{border-bottom:1px solid var(--rule)}#view .stack:has(>.set-g){gap:0}.set-g>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:68px;padding:10px 4px}' +
+    '.set-g>summary::-webkit-details-marker{display:none}.set-g>summary>span{flex:1;min-width:0}.set-g>summary b{display:block;font-size:17px;font-weight:650}.set-g>summary small{display:block;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.set-g>summary::after{content:"›";font-size:22px;color:var(--faint);transition:transform .2s}.set-g[open]>summary::after{transform:rotate(90deg)}' +
-    '.set-g>.stack{padding:0 0 8px}.set-g>.stack>.card{background:var(--bg)}';
+    '.set-g>.stack{padding:4px 0 20px}';
   document.head.appendChild(st);
 })();
