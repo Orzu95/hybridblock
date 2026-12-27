@@ -1,5 +1,14 @@
 /* English – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.en = {
+"Kein Training geplant": "No workout planned",
+"Einheit ansehen": "View session",
+"Mehr zur Woche": "More for this week",
+"Frühere Tage": "Earlier days",
+"1 Eintrag": "1 entry",
+"{n} Einträge": "{n} entries",
+"Ohne Plan trainieren": "Train without a plan",
+"Auswertung": "Analysis",
+"Muskeln und Volumen": "Muscles and volume",
 "Mehr zur Übung": "More for this exercise",
 "Mehr zur Einheit": "More for this session",
 "Angaben": "Details",

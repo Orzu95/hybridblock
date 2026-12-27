@@ -174,6 +174,14 @@ function ehPrep(html, free) {
     const zt = z && z.querySelector('.num');
     add('z', z, $t('Zeit'), zt ? zt.textContent : '');
   }
+  /* freies Krafttraining: nur ein Abschluss. „Fertig – speichern“ erst, wenn nach „Training beenden“ noch die Dauer fehlt */
+  const gf = free && st.querySelector('[data-act="gymFinish"]'),
+    ad = free && st.querySelector('[data-act="actDone"]');
+  if (gf && ad) {
+    const act = S.activities.find(x => x.id === ad.dataset.aid);
+    if (act && act.done) gf.remove();
+    else if (act && !act.fin && !act.coachFor) ad.remove();
+  }
   const more = document.createElement('div');
   more.className = 'eh-more';
   more.hidden = true;
@@ -271,7 +279,10 @@ document.addEventListener('click', e => {
       ehSheet(card.querySelector('.eh-n').textContent, card.querySelector('.eh-more'), card);
       break;
     case 'ehTools':
-      ehSheet($t('Einheit'), document.querySelector('#view .stack > .eh-more'));
+      {
+        const m = document.querySelector('#view .stack > .eh-more');
+        ehSheet(m.dataset.t || $t('Einheit'), m);
+      }
       break;
     case 'ehDo': {
       const t = EH.btns && EH.btns[+b.dataset.i];

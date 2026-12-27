@@ -1,5 +1,14 @@
 /* Русский – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.ru = {
+"Kein Training geplant": "Тренировка не запланирована",
+"Einheit ansehen": "Посмотреть тренировку",
+"Mehr zur Woche": "Ещё к неделе",
+"Frühere Tage": "Прошедшие дни",
+"1 Eintrag": "1 запись",
+"{n} Einträge": "Записей: {n}",
+"Ohne Plan trainieren": "Тренировка без плана",
+"Auswertung": "Анализ",
+"Muskeln und Volumen": "Мышцы и объём",
 "Mehr zur Übung": "Ещё к упражнению",
 "Mehr zur Einheit": "Ещё к тренировке",
 "Angaben": "Данные",

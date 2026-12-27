@@ -136,7 +136,9 @@ document.addEventListener('click', e => {
   if (!a) return;
   if (!num(a.dur)) {
     toast($t('Bitte noch die Dauer eintragen.'));
-    const el = document.getElementById('a-dur');
+    const el = document.getElementById('a-durtxt') || document.getElementById('a-dur');
+    const pan = el && el.closest('.eh-pan[hidden]');
+    if (pan) document.querySelector('.eh-chip[data-pan="' + pan.dataset.pan + '"]').click();
     if (el) el.focus();
     return;
   }

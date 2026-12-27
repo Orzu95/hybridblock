@@ -140,6 +140,11 @@ function gymFinish(a) {
     const m = Math.round((Date.now() - a.t0) / 60000);
     if (m >= 5 && m <= 240) a.dur = String(m);
   }
+  /* Dauer bekannt: damit ist das Training auch gespeichert, kein zweiter Knopf nötig */
+  if (num(a.dur)) {
+    a.done = true;
+    ui.editAct = null;
+  }
   save();
   render();
   gymFinishSheet(a);

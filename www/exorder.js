@@ -150,6 +150,24 @@ function ordSave() {
     const ps = S.plan.sessions.find(x => x.k === o.k);
     if (!ps) return;
     ps.ord = slots;
+    /* Wochen mit eigenen Übungen (wkPlans) haben ihre eigene Liste: ab dieser Woche mit umsortieren, zuerst nach Platz, sonst nach Übung */
+    const exs = o.blocks.flatMap(b => b.items.map(x => x.ex));
+    Object.keys(S.plan.wkPlans || {}).forEach(wn => {
+      const e = +wn >= o.w && S.plan.wkPlans[wn][o.k];
+      if (!e || !e.add) return;
+      const known = e.add.filter(x => slots.includes(x.slot)).length;
+      const by = known >= 2 ? x => slots.indexOf(x.slot) : x => exs.indexOf(x.ex);
+      const idx = [],
+        hit = [];
+      e.add.forEach((x, i) => {
+        if (by(x) >= 0) {
+          idx.push(i);
+          hit.push(x);
+        }
+      });
+      hit.sort((a, b) => by(a) - by(b));
+      idx.forEach((i, j) => (e.add[i] = hit[j]));
+    });
     delete s.ord;
     pushOwn();
     toast($t('Reihenfolge im Plan gespeichert'));

@@ -89,7 +89,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   /* Drucken */
   await go('#training'); await page.waitForTimeout(400);
   await ev(() => { window.print = () => { window.__pr = 1; }; });
-  await page.click('[data-act="g3Print"]'); await page.waitForTimeout(300);
+  await ev(() => document.querySelector('[data-act="g3Print"]').click()); /* liegt seit hb-v202 im Wochen-Menü */ await page.waitForTimeout(300);
   await page.emulateMedia({ media: 'print' });
   ok(await ev(() => window.__pr === 1 && document.querySelectorAll('#g3print tbody tr').length > 3 && getComputedStyle(document.getElementById('g3print')).display === 'block' && getComputedStyle(document.getElementById('app') || document.querySelector('main')).display === 'none'), 'Druckansicht der Woche');
   await page.emulateMedia({ media: 'screen' });

@@ -95,6 +95,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   /* 4. Freie Aktivität anlegen */
   await go('#training');
   const a0 = await ev(() => S.activities.length);
+  await page.click('[data-act=tsOpen][data-g=free]');
   await page.click('#view [data-act=newAct]'); await page.waitForTimeout(300);
   await page.click('#sheet [data-act=pickAct]'); await page.waitForTimeout(400);
   ok((await ev(() => S.activities.length)) === a0 + 1, 'Aktivität angelegt');
