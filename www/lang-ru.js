@@ -1,5 +1,7 @@
 /* Русский – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.ru = {
+"Bereit ab": "Готовность от",
+"Kräftiger = höhere Belastung. Tippe einen Tag an, um die Einheit zu öffnen.": "Ярче — выше нагрузка. Нажми на день, чтобы открыть тренировку.",
 "Passenden Plan finden": "Найти подходящий план",
 "Sag der App dein Ziel, deine Erfahrung und wie oft du trainierst.": "Укажи цель, опыт и сколько раз в неделю ты тренируешься.",
 "Alle {n}": "Все: {n}",

@@ -192,7 +192,7 @@ function heatmapCard() {
     g +
     '</svg>' +
     '<p class="small muted" style="margin-top:8px">' +
-    $t('Dunkler = höhere Belastung. Tippe einen Tag an, um die Einheit zu öffnen.') +
+    $t('Kräftiger = höhere Belastung. Tippe einen Tag an, um die Einheit zu öffnen.') +
     '</p></div>'
   );
 }

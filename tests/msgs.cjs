@@ -82,6 +82,8 @@ const C = '11111111-1111-1111-1111-111111111111';
   await page.waitForTimeout(250);
   ok((await ev(() => [...document.querySelectorAll('.m3-li')].filter(a => !a.hidden).length)) === 1, 'Namenssuche');
   ok(await ev(() => document.activeElement && document.activeElement.id === 'm3q'), 'Suchfeld behält Fokus');
+  await ev(() => render());
+  ok(await ev(() => document.activeElement && document.activeElement.id === 'm3q'), 'Suchfeld behält Fokus auch beim Neuzeichnen im Hintergrund');
   await page.fill('#m3q', '');
   await shot('m3_list');
   const anna = await ev(() => ADMIN.clients[0].id);

@@ -9,7 +9,7 @@
 
 :root{
   --nr-0:#0b0b0d; --nr-1:#1a1b1f; --nr-2:#2a2b31; --nr-hair:rgba(255,255,255,.07); --nr-hair2:rgba(255,255,255,.12);
-  --nr-ink:#f0ede8; --nr-ink2:#a9a8a6; --nr-ink3:#6f6f73;
+  --nr-ink:#f0ede8; --nr-ink2:#a9a8a6; --nr-ink3:#8f8e92;
   --nr-ember:#ff5406; --nr-ember-soft:rgba(255,84,6,.16); --nr-ember-glow:rgba(255,84,6,.45);
   --nr-num:'Oswald','Golos Text',system-ui,sans-serif;
 }
@@ -31,7 +31,7 @@
 @media (prefers-reduced-motion:reduce){.nx-pulse path{animation:none;stroke-dashoffset:0}}
 
 /* ---------- Typo ---------- */
-.nx-lab{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--nr-ink3)}
+.nx-lab{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--nr-ink3)}
 .nx-h{font-family:var(--f);font-weight:700;font-size:clamp(28px,2.6vw,42px);line-height:1.08;letter-spacing:-.025em;margin:8px 0 6px;color:var(--nr-ink)}
 .nx-h em{font-style:normal;color:var(--nr-ember)}
 .nx-sub{color:var(--nr-ink2);margin:0;font-size:15px}
@@ -71,7 +71,7 @@
 .nx-band-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .nx-band-h small{color:var(--nr-ink3);font-size:12px}
 .nx-axis{position:relative;height:18px;margin-left:150px;border-bottom:1px solid var(--nr-hair)}
-.nx-axis span{position:absolute;bottom:4px;transform:translateX(-50%);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--nr-ink3);white-space:nowrap}
+.nx-axis span{position:absolute;bottom:4px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--nr-ink3);white-space:nowrap}
 .nx-lanes{position:relative}
 .nx-lane{display:grid;grid-template-columns:150px 1fr;align-items:center;height:26px;color:inherit;text-decoration:none}
 .nx-lane>b{font-weight:550;font-size:13px;color:var(--nr-ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px}
@@ -81,7 +81,7 @@
 .nx-blk i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,rgba(255,84,6,.35),var(--nr-ember));box-shadow:0 0 10px var(--nr-ember-soft)}
 .nx-blk.end::after{content:"";position:absolute;right:-5px;top:-3px;width:14px;height:14px;border-radius:50%;border:2px solid var(--nr-ember);box-shadow:0 0 10px var(--nr-ember-glow);background:var(--nr-0)}
 .nx-today{position:absolute;top:-18px;bottom:0;width:1px;background:linear-gradient(var(--nr-ink),rgba(240,237,232,.15));pointer-events:none}
-.nx-today span{position:absolute;top:0;left:6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink)}
+.nx-today span{position:absolute;top:0;left:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink)}
 .nx-band-leg{display:flex;gap:18px;margin:10px 0 0 150px;font-size:12px;color:var(--nr-ink3)}
 .nx-band-leg i{display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle;background:var(--nr-ember)}
 .nx-band-leg i.g{background:var(--nr-2)}
@@ -89,7 +89,7 @@
 
 /* ---------- Seite drumherum im gleichen Ton ---------- */
 body.dk-team{background:var(--nr-0)}
-body.dk-team .tt .tt-sort,body.dk-team .tt th{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+body.dk-team .tt .tt-sort,body.dk-team .tt th{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 body.dk-team .dtile b{font-family:var(--nr-num);font-weight:500;font-size:30px;font-variant-numeric:tabular-nums}
 body.dk-team .dtile.hot b{color:var(--nr-ember)}
 @media (max-width:1279px){.nx-row{grid-template-columns:40px minmax(130px,1fr) minmax(0,2fr) auto}.nx-spark{display:none}.nx-kpi .nx-num{font-size:44px}}
@@ -105,7 +105,7 @@ body.dk-team #view>.top h1 .t-ember{color:var(--nr-ink)}
   body.mode-coach .modebar button.on{background:var(--nr-0);color:var(--nr-ink);box-shadow:inset 0 -2px 0 var(--nr-ember),inset 0 0 0 1px var(--nr-hair2)}
   body.mode-coach .ctxbar{background:var(--nr-1);color:var(--nr-ink2);box-shadow:inset 0 0 0 1px var(--nr-hair)}
   body.mode-coach .ctxbar .ctx-dot{background:var(--nr-ember);box-shadow:0 0 8px var(--nr-ember-glow)}
-  body.mode-coach .ctxbar b{letter-spacing:.16em;font-size:11px;color:var(--nr-ink)}
+  body.mode-coach .ctxbar b{letter-spacing:.16em;font-size:12px;color:var(--nr-ink)}
   body.mode-coach .coachfab,body.mode-coach .fab{background:var(--nr-ember);color:#140700;box-shadow:0 0 0 1px rgba(255,84,6,.4),0 8px 28px rgba(255,84,6,.22)}
   body.mode-coach .tabbar a.on{color:var(--nr-ember)}
   body.mode-coach .tabbar a.on::after{background:var(--nr-ember)}
@@ -146,18 +146,18 @@ body.dk-team #view>.top h1 .t-ember{color:var(--nr-ink)}
 @media (min-width:1200px){
   body.dk-ck{background:var(--nr-0)}
   body.dk-ck .ck-tabs{border-bottom:1px solid var(--nr-hair2)}
-  body.dk-ck .ck-tab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
+  body.dk-ck .ck-tab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
   body.dk-ck .ck-tab.on{color:var(--nr-ink);border-bottom-color:var(--nr-ember)}
   body.dk-ck .ck-tab i{background:var(--nr-ember-soft);color:var(--nr-ember)}
   body.dk-ck .ck-grid .card{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));box-shadow:inset 0 0 0 1px var(--nr-hair);border:0}
-  body.dk-ck .ck-grid .card h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--nr-ink3);font-weight:600}
+  body.dk-ck .ck-grid .card h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--nr-ink3);font-weight:600}
   body.dk-ck .ck-sp svg{color:var(--nr-ember)}
   body.dk-ck .hb-bar i,body.dk-ck .hb-bar>span,body.dk-ck .hb-bar>div{background:var(--nr-ember)!important}
   body.dk-ck .ck-sp div b{font-family:var(--nr-num);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
   body.dk-ck .ck-chat{background:rgba(26,27,31,.72);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--nr-hair)}
   body.dk-ck .ck-chat .chat-m.me{background:var(--nr-ember);color:#140700}
 }
-@media (max-width:1499px){.nx-ck-top{gap:22px}.nx-rings{gap:18px}.nx-ring{min-width:72px}.nx-ring .nx-lab{font-size:10px;letter-spacing:.1em}.nx-ring svg{width:72px;height:72px}.nx-ring b{height:72px;font-size:19px}.nx-ck-name{font-size:40px}}
+@media (max-width:1499px){.nx-ck-top{gap:22px}.nx-rings{gap:18px}.nx-ring{min-width:72px}.nx-ring .nx-lab{font-size:12px;letter-spacing:.1em}.nx-ring svg{width:72px;height:72px}.nx-ring b{height:72px;font-size:19px}.nx-ck-name{font-size:40px}}
 
 /* ===================== Schritt 3: Athleten-Startseite ===================== */
 .nx-home{padding:34px 36px 26px;min-height:420px}
@@ -190,7 +190,7 @@ body.dk-team #view>.top h1 .t-ember{color:var(--nr-ink)}
 .nx-mac i em{background:var(--nr-ink2);box-shadow:none}
 .nx-macs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
 .nx-mac b{display:block;font-size:18px;margin:4px 0 6px;color:var(--nr-ink)}
-.nx-mac b small{font-size:11px;color:var(--nr-ink3)}
+.nx-mac b small{font-size:12px;color:var(--nr-ink3)}
 .nx-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
 .nx-day{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
 .nx-day i{width:100%;height:36px;border-radius:8px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--nr-hair)}
@@ -198,7 +198,7 @@ body.dk-team #view>.top h1 .t-ember{color:var(--nr-ink)}
 .nx-day.done i{background:linear-gradient(180deg,var(--nr-ember),rgba(255,84,6,.55));box-shadow:0 0 12px var(--nr-ember-soft)}
 .nx-day.now .nx-lab{color:var(--nr-ink)}
 .nx-day.now i{outline:2px solid var(--nr-ink);outline-offset:2px}
-.nx-day small{font-size:10.5px;color:var(--nr-ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-height:14px}
+.nx-day small{font-size:12px;color:var(--nr-ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-height:14px}
 .nx-ss{display:block;width:100%;height:56px}
 .nx-ss path{fill:none;vector-effect:non-scaling-stroke}
 .nx-ss .s{stroke:var(--nr-ember);stroke-width:1.6;filter:drop-shadow(0 0 4px var(--nr-ember-glow))}
@@ -207,7 +207,7 @@ body.dk-team #view>.top h1 .t-ember{color:var(--nr-ink)}
 .nx-sbars i{flex:1;min-width:0;border-radius:3px;background:color-mix(in srgb,var(--nr-ember) 55%,transparent)}
 .nx-sbars i.now{background:var(--nr-ember);box-shadow:0 0 8px var(--nr-ember-glow)}
 .nx-sbars i.no{background:var(--nr-2)}
-.nx-leg{display:flex;gap:14px;font-size:11px;color:var(--nr-ink3);margin:6px 0 10px}
+.nx-leg{display:flex;gap:14px;font-size:12px;color:var(--nr-ink3);margin:6px 0 10px}
 .nx-leg i{display:inline-block;width:14px;height:0;border-top:2px solid var(--nr-ember);vertical-align:middle;margin-right:6px}
 .nx-leg i.v{border-top:2px dashed var(--nr-ink2)}
 
@@ -251,7 +251,7 @@ body.nx-m #view>.top h1{letter-spacing:-.02em}
 
 /* Training: Übungsname groß und schmal, Zahlen Oswald, erledigt = Ember statt Grün */
 body.nx-m .ex-h .nm{font-family:var(--nr-num);font-weight:500;font-size:22px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
-body.nx-m .sethead span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
+body.nx-m .sethead span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
 body.nx-m .set .n{font-family:var(--nr-num);font-size:16px;font-weight:500}
 body.nx-m .set input{font-family:var(--nr-num);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--nr-hair2);border:0;color:var(--nr-ink)}
 body.nx-m .set input:focus{box-shadow:inset 0 0 0 1.5px var(--nr-ember);outline:0}
@@ -277,10 +277,10 @@ body.nx-m .nr-mh b{font-size:12px;letter-spacing:.16em;text-transform:uppercase;
 body.nx-m.dk-home #view>.top:first-child{--hero:none!important}
 body.nx-m.dk-home #view>.top:first-child::before,body.nx-m.dk-home #view>.top:first-child::after{opacity:0}
 body.nx-m #view>.top h1{font-family:var(--nr-num);font-weight:500;text-transform:uppercase;letter-spacing:.005em;line-height:1}
-body.nx-m .lg-k{text-transform:uppercase;letter-spacing:.12em;font-size:10.5px}
+body.nx-m .lg-k{text-transform:uppercase;letter-spacing:.12em;font-size:12px}
 body.nx-m{--amber:#ff5406}
 body.nx-m .nr-side b{font-family:var(--nr-num);font-weight:500;font-size:22px}
-body.nx-m .nr-side span,body.nx-m .nr-c span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
+body.nx-m .nr-side span,body.nx-m .nr-c span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
 body.nx-m.dk-home #view{--hm-img:none!important}
 
 /* ===================== Schritt 5: ganze App in Noir (html[data-look=noir], Wahl in Einstellungen) =====================
@@ -335,14 +335,14 @@ html[data-look=noir] #view>.top:first-child{filter:none}
 
 /* Training: Namen schmal, Zahlen Oswald, erledigt = Ember-Kreis */
 html[data-look=noir] .ex-h .nm{font-family:var(--nr-num);font-weight:500;font-size:22px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
-html[data-look=noir] .sethead span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
+html[data-look=noir] .sethead span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
 html[data-look=noir] .set .n{font-family:var(--nr-num);font-size:16px;font-weight:500}
 html[data-look=noir] .set input{font-family:var(--nr-num);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
 html[data-look=noir] .chk{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--nr-hair2);border-radius:50%}
 html[data-look=noir] .set.done .chk{background:var(--nr-ember);color:#140700;box-shadow:0 0 12px var(--nr-ember-glow)}
 html[data-look=noir] .set.done input{color:var(--nr-ink2);background:transparent}
 html[data-look=noir] .lg-t{font-family:var(--nr-num);font-weight:500;font-size:26px}
-html[data-look=noir] .lg-k{text-transform:uppercase;letter-spacing:.12em;font-size:10.5px}
+html[data-look=noir] .lg-k{text-transform:uppercase;letter-spacing:.12em;font-size:12px}
 
 /* Essen: ein dünner Ember-Ring, Makros grau mit Protein in Ember */
 html[data-look=noir] .nr-ring circle{stroke-width:6}
@@ -350,7 +350,7 @@ html[data-look=noir] .nr-ring circle:first-child{stroke:rgba(255,255,255,.08)}
 html[data-look=noir] .nr-ring circle+circle{filter:drop-shadow(0 0 6px var(--nr-ember-glow))}
 html[data-look=noir] .nr-hero .nr-c b{font-family:var(--nr-num);font-weight:500;font-size:52px;letter-spacing:0}
 html[data-look=noir] .nr-side b{font-family:var(--nr-num);font-weight:500;font-size:22px}
-html[data-look=noir] .nr-side span,html[data-look=noir] .nr-c span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
+html[data-look=noir] .nr-side span,html[data-look=noir] .nr-c span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
 html[data-look=noir] .nr-ml i,html[data-look=noir] .nr-m .meter>i{background:var(--nr-ink3)!important}
 html[data-look=noir] .nr-m:first-child .nr-ml i,html[data-look=noir] .nr-m:first-child .meter>i{background:var(--nr-ember)!important}
 html[data-look=noir] .nr-mv{font-family:var(--nr-num);font-weight:500;font-size:15px}
@@ -374,4 +374,4 @@ html[data-look=noir] svg [fill="#f97316"],html[data-look=noir] svg [fill="#eab30
 html[data-look=noir] .nx-btn.big,html[data-look=noir] .btn{font-family:var(--f)}
 html[data-look=noir] .timer{background:rgba(22,23,26,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--nr-hair2),0 14px 40px rgba(0,0,0,.6)}
 html[data-look=noir] .tm-t{font-family:var(--nr-num);font-weight:500;color:var(--nr-ember);letter-spacing:0}
-html[data-look=noir] .tm-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}
+html[data-look=noir] .tm-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--nr-ink3)}

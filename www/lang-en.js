@@ -1,5 +1,7 @@
 /* English – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.en = {
+"Bereit ab": "Ready from",
+"Kräftiger = höhere Belastung. Tippe einen Tag an, um die Einheit zu öffnen.": "Stronger colour = higher load. Tap a day to open the session.",
 "Passenden Plan finden": "Find my plan",
 "Sag der App dein Ziel, deine Erfahrung und wie oft du trainierst.": "Tell the app your goal, your experience and how often you train.",
 "Alle {n}": "All {n}",

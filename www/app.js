@@ -1103,6 +1103,9 @@ function render__base(scrollTop) {
   document.querySelectorAll('#tabbar a').forEach(a => a.classList.toggle('on', a.dataset.r === tabName));
   const v = $('#view');
   const y = window.scrollY;
+  /* Zeichnet die App im Hintergrund neu (Sync, Chat), bleibt das Feld aktiv, in dem gerade getippt wird */
+  const ae = document.activeElement;
+  const typing = ae && ae.id && v.contains(ae) && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && v.dataset.hash === location.hash ? { id: ae.id, s: ae.selectionStart } : null;
   const map = {
     planend: () => viewPlanEnd(),
     training: () => (route.arg ? viewSession(route.arg) : viewTraining()),
@@ -1143,6 +1146,16 @@ function render__base(scrollTop) {
       '</p><a class="btn brand" href="#heute">' +
       $t('Zu „Heute“') +
       '</a></div>';
+  }
+  v.dataset.hash = location.hash;
+  if (typing) {
+    const f = document.getElementById(typing.id);
+    if (f) {
+      f.focus({ preventScroll: true });
+      try {
+        if (typing.s != null) f.setSelectionRange(typing.s, typing.s);
+      } catch (e) {}
+    }
   }
   if (route.name === 'training' && route.arg) keepAwake();
   else if ($('#timer').hidden && wakeLock) {
@@ -3438,7 +3451,7 @@ function readinessHistCard() {
           unit: '%',
           dec: 0,
           ref: 67,
-          refLabel: $t('grün ab 67'),
+          refLabel: $t('Bereit ab'),
           noLegend: true,
           zero: true
         })
