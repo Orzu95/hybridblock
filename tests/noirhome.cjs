@@ -62,6 +62,20 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   await ev(() => closeSheet()); await page.waitForTimeout(200);
   await page.setViewportSize({ width: 900, height: 900 }); await page.waitForTimeout(500);
   ok(await ev(() => !document.querySelector('.nx-home') && !document.body.classList.contains('dk-home')), 'unter 1200 px wie bisher');
+  /* Eigenes Training zählt im Wochenband (27.12.) */
+  const wk = await ev(() => {
+    const d = addDays(today(), -((new Date(today() + 'T12:00:00').getDay() + 6) % 7));
+    const isNow = d === today();
+    S.activities.push({ id: 'tfree1', type: 'kraft', date: d, week: curWeek(), src: 'manual', exercises: [{ ex: 'bench', sets: [{ w: 60, r: 8, done: true }] }] });
+    S.activities.push({ id: 'tfree2', type: 'gehen', date: today(), week: curWeek(), src: 'hc', dur: 20 });
+    const h = nxWeek(curWeek());
+    const div = document.createElement('div');
+    div.innerHTML = h;
+    const days = div.querySelectorAll('.nx-day');
+    S.activities = S.activities.filter(a => !/^tfree/.test(a.id));
+    return { mon: days[0].classList.contains('done'), lab: days[0].textContent, isNow, nowDone: [...days].find(x => x.classList.contains('now')).classList.contains('done') };
+  });
+  ok(wk.mon && (wk.isNow || !wk.nowDone), 'Wochenband zählt freies Training, nicht importiertes Gehen', wk);
   ok(!errs.length, 'keine JS-Fehler', errs.slice(0, 3));
   console.log((fails.length ? 'FEHLER ' : 'OK ') + steps + ' Prüfungen' + (fails.length ? '\n - ' + fails.join('\n - ') : ''));
   await browser.close(); server.close(); process.exit(fails.length ? 1 : 0);

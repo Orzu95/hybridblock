@@ -400,6 +400,15 @@ function nxNext() {
   }
   return { k, kind, w, open };
 }
+/* Eigenes Training zählt in der Wochenleiste mit (Wunsch 27.12.): freie Einheiten und Sport, ohne Coach-Einträge
+   und ohne automatisch importiertes Gehen; freies Krafttraining erst mit mindestens einem abgehakten Satz. */
+function nxActCounts(a) {
+  const t = ACT_MAP[a.type];
+  if (!t || a.coachFor) return false;
+  if (a.src === 'hc' && (a.type === 'gehen' || a.type === 'treppen')) return false;
+  if (t.strength) return (a.exercises || []).some(e => (e.sets || []).some(x => x && (x.done || x.r != null))) || num(a.dur) > 0;
+  return true;
+}
 function nxWeek(w) {
   const t = today();
   const mon = addDays(t, -((new Date(t + 'T12:00:00').getDay() + 6) % 7));
@@ -413,8 +422,9 @@ function nxWeek(w) {
     const d = addDays(mon, i),
       dow = (i + 1) % 7;
     const planned = S.settings.mode === 'rotation' ? [] : sessionsOnDow(dow);
-    const done = (byDate[d] || []).filter(x => x.done).length;
-    const n = Math.max(planned.length, (byDate[d] || []).length);
+    const free = (S.activities || []).filter(a => a && a.date === d && nxActCounts(a));
+    const done = (byDate[d] || []).filter(x => x.done).length + free.length;
+    const n = Math.max(planned.length, (byDate[d] || []).length, free.length);
     days.push(
       '<div class="nx-day' +
         (d === t ? ' now' : '') +
@@ -422,7 +432,7 @@ function nxWeek(w) {
         '"><span class="nx-lab">' +
         esc(new Intl.DateTimeFormat(LOCALE, { weekday: 'short' }).format(new Date(d + 'T12:00:00'))) +
         '</span><i></i><small>' +
-        (n ? esc(planned.map(k => (SESS[k] ? SESS[k].title : '')).filter(Boolean)[0] || $t('Training')) : '') +
+        (n ? esc(planned.map(k => (SESS[k] ? SESS[k].title : '')).filter(Boolean)[0] || (free[0] && ACT_MAP[free[0].type] ? ACT_MAP[free[0].type].short : '') || $t('Training')) : '') +
         '</small></div>'
     );
   }
