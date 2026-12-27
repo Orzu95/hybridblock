@@ -71,7 +71,7 @@ const C = '11111111-1111-1111-1111-111111111111';
   const first = await ev(() => document.querySelector('table.tt tbody tr .tt-name b').textContent);
   ok(first !== 'Anna Berg', 'Dringliche zuerst, Anna (auf Kurs) nicht oben', first);
   ok(await ev(() => !!document.querySelector('a[href="#admin/profil"]')), 'Profil-Knopf');
-  ok(await ev(() => /AB12CD/.test(document.querySelector('.tt-extra').textContent)), 'Einladung unter der Tabelle');
+  ok(await ev(() => /AB12CD/.test(document.querySelector('.tt-main .tr-groups').textContent)), 'Einladung unter der Tabelle');
   ok(await ev(() => /überfällig|overdue|просроч/i.test(document.querySelector('table.tt').textContent)), 'Fragebogen überfällig sichtbar');
   await shot('team_table');
   /* Filter */

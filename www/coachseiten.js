@@ -1,9 +1,12 @@
 /* Hybridblock – aufgeräumter Coach-Bereich (hb-v208, Auftrag 27.12.). Gleiche Regel wie seiten.js: Hauptsache oben, der Rest einen Tipp
-   tiefer, unbekannte Karten bleiben sichtbar. Team unter 1024 px, Athletenansicht und Plan-Editor unter 1200 px (darüber gelten
-   Team-Tabelle, Cockpit und breiter Editor); Profil, Vorlagen und die Leiste oben überall.
+   tiefer, unbekannte Karten bleiben sichtbar. Team und Plan-Editor je Breite in eigener Anordnung (Desktop seit hb-v209: Filter in einer Zeile,
+   Einheiten im Raster, Einstellungen rechts); Athletenansicht unter 1200 px (darüber Cockpit); Profil, Vorlagen und die Leiste oben überall.
    Muss nach allen Modulen geladen werden, die viewAdmin oder viewPlan erweitern. */
 'use strict';
-const CS = { uid: null, tab: 'ueber', pe: null, sess: {}, row: {}, n: 0 };
+const CS = { uid: null, tab: 'ueber', pe: null, sess: {}, row: {}, n: 0, all: false };
+try {
+  CS.all = localStorage.getItem('hb_pefull') === '1';
+} catch (e) {}
 const csCard = h => (h.querySelector('h2') || {}).textContent || '';
 const csGo = (href, lab, sub) => '<a class="tr-row go" href="' + href + '"><b>' + esc(lab) + '</b><span>' + esc(sub || '') + '</span>' + EH_CHEV + '</a>';
 /* Karten als aufklappbare Zeile an wrap anhängen */
@@ -136,6 +139,45 @@ function csTeam(html) {
   }
   if (dots) dots.remove();
   body.append(w);
+  return box.innerHTML;
+}
+/* ---------- Team (Desktop): Suche, Betreuungsart und Filter in zwei Zeilen, Nebensachen unter der Tabelle zum Aufklappen ---------- */
+function csTeamDesk(html) {
+  const box = ehEl(html);
+  const main = box.querySelector('.tt-main'),
+    body = box.querySelector('#dash-body');
+  if (!main || !body || !(ADMIN.clients || []).length) return html;
+  const seg = body.querySelector(':scope > .row > .seg'),
+    q = main.querySelector('#dash-q');
+  if (seg && q) {
+    const row = seg.parentElement;
+    q.before(seg);
+    if (!row.querySelector('button')) row.remove();
+  }
+  const w = csWrap();
+  /* Karten unter der Tabelle: .tt-extra (Einladungen, Termine, Benachrichtigungen, Erste Schritte) und Export */
+  const ex = main.querySelector('.tt-extra');
+  const add = (el, open) => {
+    const h = el.querySelector('h2');
+    if (!h) return;
+    const lab = h.textContent.trim();
+    const n = el.classList.contains('co-onb') ? (el.querySelector('.small.muted') || {}).textContent : el.querySelectorAll('.li').length || '';
+    csFold(w, 'cs-' + lab, lab, String(n || ''), [el], open);
+  };
+  main.querySelectorAll('.co-onb').forEach(c => add(c, false));
+  if (ex) {
+    [...ex.children].forEach(c => {
+      const heads = c.classList.contains('stack') ? c.querySelectorAll(':scope > .card, :scope > .section-h') : [];
+      if (heads.length === 1 && heads[0].classList.contains('card')) add(heads[0], false);
+      else add(c, false);
+    });
+    if (![...ex.children].some(c => c.textContent.trim())) ex.remove();
+  }
+  box.querySelectorAll('#cxexp').forEach(c => !w.contains(c) && add(c, false));
+  const leg = body.querySelector(':scope > p.small'),
+    tip = [...main.children].filter(c => c.matches('p.small'));
+  if (leg) csFold(w, 'cs-leg', $t('Erklärung zur Tabelle'), '', [leg, ...tip], false);
+  main.append(w);
   return box.innerHTML;
 }
 /* Zeile: ein Tipp öffnet den Athleten, daneben nur der Chat. Plan und Check-in liegen in der Athletenansicht */
@@ -278,7 +320,7 @@ hbWrap('viewAdmin', 'coachseiten', function (__next, arg) {
   const h = __next.apply(this, Array.prototype.slice.call(arguments, 1));
   if (!adm) return h;
   try {
-    if (!arg) return ttOn() ? h : csTeam(h);
+    if (!arg) return ttOn() ? csTeamDesk(h) : csTeam(h);
     if (arg === 'vorlagen') return csVorlagen(h);
     if (arg === 'profil') return csProfil(h);
     if (ath && !ckOn()) return csAthlete(h, arg);
@@ -292,7 +334,8 @@ window.addEventListener('hashchange', () => {
   if (route.name !== 'admin' || route.arg !== CS.uid) CS.uid = null;
 });
 
-/* ---------- Plan-Editor (unter 1200 px): Einheiten zuerst, jede Einheit und jede Übung eine Zeile ---------- */
+/* ---------- Plan-Editor: Einheiten zuerst, jede Übung eine Zeile. Unter 1200 px ist auch jede Einheit eine Zeile, darüber (planwide.js) klappt
+   der Knopf „⋯“ neben dem Titel Verschieben, Löschen, Entwurf und Untertitel auf ---------- */
 const csSum = r => {
   const v = k => {
     const i = r.querySelector('[data-pe="' + k + '"]');
@@ -301,7 +344,7 @@ const csSum = r => {
   return [v('sets') && v('reps') ? v('sets') + ' × ' + v('reps') : '', v('rpe') ? $t('RPE') + ' ' + v('rpe') : ''].filter(Boolean).join(' · ');
 };
 function csPlan(html) {
-  if (typeof pwOn === 'function' && pwOn()) return html;
+  const wide = typeof pwOn === 'function' && pwOn();
   const box = ehEl(html);
   const st = [...box.children].find(c => c.classList.contains('stack'));
   const ses = st ? [...st.children].filter(c => c.classList.contains('pe-sess')) : [];
@@ -317,22 +360,31 @@ function csPlan(html) {
     const body = document.createElement('div');
     body.className = 'cs-body';
     body.hidden = !on;
-    body.append(...c.childNodes);
-    c.insertAdjacentHTML(
+    if (wide) {
+      const tr = c.querySelector('.pe-tr');
+      body.append(...[...c.children].filter(x => x.matches('.pe-ctl,label.row,.pe-sub')));
+      if (tr && body.children.length) {
+        tr.insertAdjacentHTML('beforeend', '<button type="button" class="eh-dots" data-act="csSess" data-i="' + i + '" aria-expanded="' + on + '" aria-label="' + esc($t('Einheit bearbeiten')) + '">' + EH_DOTS + '</button>');
+        tr.after(body);
+      }
+    } else body.append(...c.childNodes);
+    if (!wide) c.insertAdjacentHTML(
       'afterbegin',
       '<button type="button" class="cs-sess" data-act="csSess" data-i="' + i + '" aria-expanded="' + on + '">' + (badge ? badge.outerHTML : '') + '<b>' + esc(t ? t.value || t.placeholder : '') + '</b><span>' +
         (rows.length ? (rows.length === 1 ? $t('1 Übung') : $tf('{n} Übungen', { n: rows.length })) : '') + '</span>' + EH_CHEV + '</button>'
     );
-    if (badge) badge.remove();
-    c.append(body);
+    if (!wide) {
+      if (badge) badge.remove();
+      c.append(body);
+    }
     rows.forEach(r => {
       const nm = r.querySelector('.nm');
       const inp = r.querySelector('[data-pe][data-slot]');
       if (!nm || !inp) return;
       const key = i + '/' + inp.dataset.slot;
-      const o = !!CS.row[key];
+      const o = key in CS.row ? CS.row[key] : wide && CS.all;
       r.classList.toggle('cs-closed', !o);
-      r.insertAdjacentHTML('afterbegin', '<button type="button" class="cs-ex" data-act="csEx" data-k="' + esc(key) + '" aria-expanded="' + o + '"><b>' + esc(nm.textContent) + '</b><span>' + esc(csSum(r)) + '</span>' + EH_CHEV + '</button>');
+      r.insertAdjacentHTML('afterbegin', '<span class="cs-h" aria-hidden="true">⋮⋮</span><button type="button" class="cs-ex" data-act="csEx" data-k="' + esc(key) + '" aria-expanded="' + o + '"><b>' + esc(nm.textContent) + '</b><span>' + esc(csSum(r)) + '</span>' + EH_CHEV + '</button>');
       nm.textContent = $t('Übung tauschen');
       nm.classList.add('cs-swap');
     });
@@ -349,6 +401,9 @@ function csPlan(html) {
       sub = '',
       on = false,
       id = c.id || lab;
+    /* Desktop: Wochenwahl bleibt über den Einheiten, Plan-Prüfung in der rechten Spalte */
+    if (wide && c.querySelector('[data-act="peWk"]')) return c.classList.add('cs-wk');
+    if (wide && c.classList.contains('chk-card')) return nx && nx.matches('p.small') ? c.append(nx) : null;
     if (c.querySelector('[data-act="peTpl"]')) {
       id = 'name';
       lab = $t('Name und Grundlage');
@@ -369,6 +424,12 @@ function csPlan(html) {
     csFold(w, 'pe-' + id, lab, sub, els, on);
   });
   const at = add || ses[ses.length - 1];
+  w.classList.add('cs-planset');
+  if (wide && ses.length)
+    ses[0].insertAdjacentHTML(
+      'beforebegin',
+      '<div class="cs-bar"><h2>' + $t('Einheiten im Plan') + '</h2><button type="button" class="btn sm" data-act="csAll" aria-pressed="' + CS.all + '">' + (CS.all ? $t('Übungen einklappen') : $t('Alle Felder zeigen')) + '</button></div>'
+    );
   if (w.children.length) at ? at.after(w) : st.prepend(w);
   if (save) st.append(save);
   return box.innerHTML;
@@ -383,7 +444,7 @@ hbFilter('viewPlan', 'coachseiten', h => {
 });
 
 document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-act="csTab"],[data-act="csMenu"],[data-act="csSess"],[data-act="csEx"]');
+  const b = e.target.closest && e.target.closest('[data-act="csTab"],[data-act="csMenu"],[data-act="csSess"],[data-act="csEx"],[data-act="csAll"]');
   if (!b) return;
   const a = b.dataset.act;
   if (a === 'csTab') return csTab(b.dataset.v);
@@ -391,11 +452,19 @@ document.addEventListener('click', e => {
     const c = b.closest('.card');
     return ehSheet(csCard(c), c.querySelector('.eh-more'), c);
   }
+  if (a === 'csAll') {
+    CS.all = !CS.all;
+    CS.row = {};
+    try {
+      localStorage.setItem('hb_pefull', CS.all ? '1' : '');
+    } catch (er) {}
+    return render();
+  }
   const on = b.getAttribute('aria-expanded') !== 'true';
   b.setAttribute('aria-expanded', on);
   if (a === 'csSess') {
     CS.sess[b.dataset.i] = on;
-    b.nextElementSibling.hidden = !on;
+    b.closest('.pe-sess').querySelector('.cs-body').hidden = !on;
   } else {
     CS.row[b.dataset.k] = on;
     b.closest('.pe-row').classList.toggle('cs-closed', !on);

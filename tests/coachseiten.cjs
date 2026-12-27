@@ -115,9 +115,22 @@ const COACH = '11111111-1111-1111-1111-111111111111', A = 'a0000001-0000-0000-00
   ok(await ev(n => PE.draft.sessions.length === n + 1 && [...document.querySelectorAll('.cs-sess')].pop().getAttribute('aria-expanded') === 'true', n), 'neue Einheit ist gleich offen');
   ok(await ev(() => document.documentElement.scrollWidth <= innerWidth + 1), 'nichts läuft über');
   ok(await ev(() => !ERRLOG.list.some(x => /coachseiten/.test(x.ctx + x.msg))), 'kein Fehler protokolliert', await ev(() => ERRLOG.list.map(x => x.ctx + x.msg)));
+  /* Desktop: Plan-Editor kompakt, alles erreichbar */
+  await page.setViewportSize({ width: 1440, height: 900 }); await go('#admin'); await go('#plan/tpl:t1'); await page.waitForTimeout(400); await shot('cs_desk_plan');
+  ok((await vis('.pw-week .cs-ex')) > 10, 'Desktop-Editor: Übungen als Zeilen');
+  ok(await ev(() => [...document.querySelectorAll('.pw-week > .pe-sess')].every(c => { const r = c.getBoundingClientRect(), m = document.querySelector('.pw-main').getBoundingClientRect(); return r.right <= m.right + 1; })), 'keine Einheit abgeschnitten');
+  ok(await ev(() => ['pe-name', 'habedit', 'cfedit', 'pcv-line'].every(i => document.querySelector('.pw-side #' + i)) && !!document.querySelector('.pw-side .chk-card') && !!document.querySelector('.pw-main .cs-wk #pe-weeks')), 'Einstellungen rechts, Wochenwahl über den Einheiten');
+  await page.click('[data-act=csAll]'); await page.waitForTimeout(300);
+  ok((await vis('.pw-week [data-pe=reps]')) > 10, 'Alle Felder zeigen'); await shot('cs_desk_plan_all');
+  await page.click('[data-act=csAll]'); await page.waitForTimeout(300);
+  ok((await vis('.pw-week [data-pe=reps]')) <= 1, 'Übungen einklappen', await vis('.pw-week [data-pe=reps]'));
+  await page.click('.pw-week .pe-sess:last-of-type .eh-dots').catch(() => page.click('.pw-week .eh-dots')); ok((await vis('.pw-week [data-act=peSessDel]')) >= 1, '„⋯“ zeigt Verschieben und Löschen');
+  await page.selectOption('#pw-mus', { index: 2 }); await page.waitForTimeout(150);
+  ok(await ev(() => { const m = document.getElementById('pw-mus').value; const l = [...document.querySelectorAll('.pw-ex')]; return l.length > 0 && l.every(x => LIB[x.dataset.pwex].muscles[m] >= 1); }), 'Muskelfilter als Auswahl');
   /* Desktop: Team-Tabelle ohne abgeschnittene Aktionen */
   await ev(() => { PE.dirty = false; }); await page.setViewportSize({ width: 1440, height: 900 }); await go('#admin'); await page.waitForTimeout(300); await shot('cs_desktop');
   ok(await ev(() => { const a = [...document.querySelectorAll('table.tt .tt-act')]; return a.length > 4 && a.every(x => x.getBoundingClientRect().right <= innerWidth); }), 'Tabelle: Aktionen ganz sichtbar');
+  ok(await ev(() => [...document.querySelectorAll('.tt-main .tr-groups > .tr-row')].length >= 5 && ['coHide', 'inviteShare'].every(a => document.querySelector('.tt-main [data-act=' + a + ']')) && !!document.querySelector('.tt-main #cxexp')), 'Desktop-Team: Nebensachen aufklappbar, nichts verloren');
   ok(!errs.length, 'keine JS-Fehler', errs);
   console.log(fails.length ? 'FEHLER (' + fails.length + '/' + steps + '):\n- ' + fails.join('\n- ') : 'OK coachseiten ' + LANG + ': ' + steps + ' Prüfungen');
   await browser.close(); server.close(); process.exit(fails.length ? 1 : 0);

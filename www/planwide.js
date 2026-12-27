@@ -57,11 +57,13 @@ function pwLib() {
     esc($t('Übung oder Muskel suchen')) +
     '" value="' +
     esc(PW.q) +
-    '" style="width:100%"><div class="pw-mus">' +
+    '" style="width:100%"><select id="pw-mus" aria-label="' +
+    esc($t('Muskelgruppe')) +
+    '">' +
     ['', ...Object.keys(MUSCLES)]
-      .map(k => '<button class="chip-btn' + (PW.m === k ? ' on' : '') + '" data-act="pwMus" data-v="' + k + '" type="button">' + esc(k ? MUSCLES[k] : $t('Alle')) + '</button>')
+      .map(k => '<option value="' + k + '"' + (PW.m === k ? ' selected' : '') + '>' + esc(k ? MUSCLES[k] : $t('Alle Muskeln')) + '</option>')
       .join('') +
-    '</div><p class="small muted" style="margin:8px 0 6px">' +
+    '</select><p class="small muted" style="margin:8px 0 6px">' +
     (s
       ? esc($tf('„+“ fügt zu {s} hinzu. Oder in eine Einheit ziehen.', { s: (s.title ? $t(s.title) : $t('Einheit ') + s.k).trim() }))
       : esc($t('Leg zuerst eine Kraft-Einheit an.'))) +
@@ -258,7 +260,11 @@ function pwArrange() {
   const main = document.createElement('section');
   main.className = 'pw-main';
   main.appendChild(app);
-  week.insertAdjacentHTML('afterend', pwCompare());
+  const cmp = pwCompare();
+  if (cmp) {
+    week.insertAdjacentHTML('afterend', '<div class="tr-groups pw-cmpw">' + seRow('pw-cmp', $t('4 Wochen im Vergleich'), '', SE.open['pw-cmp']) + '</div>');
+    week.nextElementSibling.lastElementChild.innerHTML = cmp;
+  }
   grid.appendChild(main);
   const side = document.createElement('aside');
   side.className = 'pw-side';
@@ -268,6 +274,9 @@ function pwArrange() {
   const nm = document.getElementById('pe-name');
   const nc = nm && nm.closest('.card');
   if (nc && nc.parentNode === app) side.appendChild(nc);
+  /* Name, Cover, Gewohnheiten, Fragebogen, Ernährungsziele als Zeilen (coachseiten.js) */
+  const set = app.querySelector(':scope > .cs-planset');
+  if (set) side.appendChild(set);
   side.insertAdjacentHTML(
     'beforeend',
     '<p class="small muted" style="margin:4px">' + $t('Strg+S speichert, Strg+Z nimmt die letzte Änderung zurück. Ungespeicherte Änderungen bleiben als Entwurf auf diesem Gerät.') + '</p>'
@@ -353,11 +362,6 @@ document.addEventListener('click', e => {
     if (mb) mb.innerHTML = pwMultiBar();
     return;
   }
-  if (b && b.dataset.act === 'pwMus') {
-    PW.m = b.dataset.v;
-    render();
-    return;
-  }
   /* Klick in eine Kraft-Einheit wählt sie als Ziel für „+“ */
   const card = e.target.closest('.pe-sess.pw-drop');
   if (card && +card.dataset.pwi !== pwSel()) {
@@ -368,6 +372,12 @@ document.addEventListener('click', e => {
     const s = PE.draft.sessions[PW.sel];
     if (p && s) p.textContent = $tf('„+“ fügt zu {s} hinzu. Oder in eine Einheit ziehen.', { s: (s.title ? $t(s.title) : $t('Einheit ') + s.k).trim() });
   }
+});
+document.addEventListener('change', e => {
+  if (e.target.id !== 'pw-mus') return;
+  PW.m = e.target.value;
+  const l = document.getElementById('pw-list');
+  if (l) l.innerHTML = pwLibList();
 });
 let pwT = null;
 document.addEventListener('input', e => {

@@ -150,7 +150,7 @@ html[data-look=noir] .cs-why,html[data-look=noir] .cs-whyline{color:var(--nr-emb
 .cs-sess[aria-expanded=true]>svg,.cs-ex[aria-expanded=true]>svg{transform:rotate(180deg)}
 .cs-body{padding-top:14px}
 .pe-row.cs-closed{padding-top:2px;padding-bottom:2px}
-.pe-row.cs-closed>:not(.cs-ex),.pe-row.cs-closed+.ss-link:not(:has(.on)){display:none!important}
+.pe-row.cs-closed>:not(.cs-ex):not(.cs-h),.pe-row.cs-closed+.ss-link:not(:has(.on)){display:none!important}
 .cs-swap{font-size:14px!important;color:var(--muted)!important}
 .cs-sess:focus-visible,.cs-ex:focus-visible,.cs-a:focus-visible,.cs-ic:focus-visible,.cs-chips button:focus-visible{outline:2px solid var(--ember);outline-offset:-2px}
 @media (max-width:767px){.pe-sess{padding:14px 16px}}
@@ -159,3 +159,51 @@ html[data-look=noir] .cs-why,html[data-look=noir] .cs-whyline{color:var(--nr-emb
 .cs-two .btn::after,.cs-two .btn svg{display:none!important}
 .cs-dup{display:none!important}
 .cs-body label.row{flex-wrap:nowrap;align-items:flex-start}
+
+/* Desktop (hb-v209): Plan-Editor und Team */
+.cs-h{display:none}
+.cs-planset h2.cs-dup{display:none}
+@media (min-width:1200px){
+  .pw-week{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));overflow:visible}
+  .pw-week>.pw-addcol{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+  .pw-week>.pe-sess{padding:14px}
+  .pw-week .pe-tr{display:flex;align-items:center;gap:8px}.pw-week .pe-tr input{min-width:0;flex:1}
+  .pw-week .cs-body{padding:4px 0 10px}
+  .pw-week .pe-row.cs-closed{padding:0 8px 0 4px}
+  .pw-week .pe-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:4px}
+  .pw-week .pe-row>:not(.cs-h):not(.cs-ex){grid-column:1/-1}
+  .pw-week .pe-row .cs-ex{grid-column:2;min-height:44px;gap:8px}
+  .pw-week .cs-ex{grid-template-columns:minmax(0,1fr) 20px;row-gap:0!important}
+  .pw-week .cs-ex b{font-size:14px;line-height:1.3;grid-column:1}.pw-week .cs-ex span{font-size:13px;grid-column:1;grid-row:2}
+  .pw-week .cs-ex svg{grid-column:2;grid-row:1/3}
+  .pw-week .pe-tr .pe-title{font-size:15px;padding-left:10px;padding-right:10px}
+  .pw-week .pe-tr .eh-dots{flex:0 0 36px;width:36px;min-width:0}
+  .cs-wk{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;align-items:start}
+  .cs-wk>*{grid-column:1/-1}
+  .cs-wk>.row:first-child{grid-column:1;grid-row:1/3}.cs-wk>.row:first-child>.grow{display:none}
+  .cs-wk>.lbl{grid-column:2;grid-row:1;margin:0!important;font-size:14px}
+  .cs-wk>.wkseg{grid-column:2;grid-row:2;flex-wrap:wrap;overflow:visible;gap:6px}
+  .cs-wk>.wkseg button{min-width:40px;padding-left:10px;padding-right:10px;flex:none}
+  .pw-week .pw-drag>.cs-h{display:block;grid-column:1;color:var(--muted);cursor:grab;letter-spacing:-3px;padding:0 6px 0 2px}
+  .pw-week .pe-row:not(.pw-drag)>.cs-ex{grid-column:1/-1}
+  .pw-week .pw-drag .pe-h::before{display:none}
+  .pw-lib #pw-mus{width:100%;margin-top:8px}
+  .cs-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.cs-bar h2{margin:0;font-size:20px}
+  .pw-side .cs-planset .tr-pan .card{padding:14px}
+  body.dk-team .tt-tiles{display:flex;flex-wrap:wrap;gap:8px}
+  .tt-act{white-space:nowrap}
+}
+@media (min-width:1024px){
+  body.dk-team .tt-tiles{display:flex;flex-wrap:wrap;gap:8px}
+  body.dk-team .tt-tiles .dtile{display:inline-flex!important;flex-direction:row!important;overflow:visible;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;flex:none;width:auto}
+  body.dk-team .tt-tiles .dtile b{font:inherit;font-size:15px;font-weight:700;line-height:1}
+  body.dk-team .tt-tiles .dtile span{font-size:14px;margin:0}
+}
+@media (min-width:1400px){body.dk-team .tt-grid:not(.has-side) .tt-act{position:static;background:none}}
+@media (min-width:1200px){.pw-week .pe-f{grid-template-columns:1fr 1.25fr .75fr 1fr}.pw-week .pe-f .pe-in{padding:7px 5px;text-align:center;-moz-appearance:textfield}.pw-week .pe-f .pe-in::-webkit-inner-spin-button{display:none}}
+/* 1200–1399 px: Bibliothek und Einstellungen untereinander links, damit zwei Einheiten nebeneinander passen */
+@media (min-width:1200px) and (max-width:1399px){
+  .pw-grid{grid-template-columns:260px minmax(0,1fr);grid-template-rows:auto 1fr}
+  .pw-lib{grid-column:1;grid-row:1;position:static;max-height:none}.pw-list{max-height:300px}
+  .pw-side{grid-column:1;grid-row:2}.pw-main{grid-column:2;grid-row:1/3}
+}

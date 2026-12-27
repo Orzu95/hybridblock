@@ -83,13 +83,13 @@ const C = '11111111-1111-1111-1111-111111111111';
   /* Übung von Einheit 1 nach Einheit 2 verschieben */
   const mv = await ev(i => { const it = peItems(i).filter(x => !x.ss).pop(); return { slot: it.slot, ex: it.ex, sets: it.sets }; }, g[0]);
   const a1 = await cnt(g[0]), b1 = await cnt(g[1]);
-  await drag(page.locator('.pe-sess[data-pwi="' + g[0] + '"] .pe-row[data-slot="' + mv.slot + '"] .pe-h'), page.locator('.pe-sess[data-pwi="' + g[1] + '"] .pe-sub'), 10); await page.waitForTimeout(300);
+  await drag(page.locator('.pe-sess[data-pwi="' + g[0] + '"] .pe-row[data-slot="' + mv.slot + '"] .cs-ex'), page.locator('.pe-sess[data-pwi="' + g[1] + '"] .pe-title'), 10); await page.waitForTimeout(300);
   ok((await cnt(g[0])) === a1 - 1 && (await cnt(g[1])) === b1 + 1, 'Übung zwischen Einheiten verschoben', [await cnt(g[0]), await cnt(g[1])]);
   ok(await ev(([i, ex]) => peItems(i).some(x => x.ex === ex), [g[1], mv.ex]), 'Übung ist in Einheit 2');
   /* Sortieren innerhalb: letzte nach oben */
   const ord0 = await ev(i => peItems(i).filter(x => !x.ss).map(x => x.slot), g[1]);
   const last = ord0[ord0.length - 1], first = await ev(i => peItems(i)[0].slot, g[1]);
-  await drag(page.locator('.pe-sess[data-pwi="' + g[1] + '"] .pe-row[data-slot="' + last + '"] .pe-h'), page.locator('.pe-sess[data-pwi="' + g[1] + '"] .pe-row[data-slot="' + first + '"]'), 3); await page.waitForTimeout(300);
+  await drag(page.locator('.pe-sess[data-pwi="' + g[1] + '"] .pe-row[data-slot="' + last + '"] .cs-h'), page.locator('.pe-sess[data-pwi="' + g[1] + '"] .pe-row[data-slot="' + first + '"]'), 3); await page.waitForTimeout(300);
   ok((await ev(i => peItems(i)[0].slot, g[1])) === last, 'innerhalb der Einheit nach oben gezogen');
   await shot('pw_after');
   /* Strg+Z */

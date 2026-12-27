@@ -1,5 +1,13 @@
 /* Русский – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.ru = {
+"Einheiten im Plan": "Тренировки в плане",
+"Erklärung zur Tabelle": "Пояснения к таблице",
+"Einheit bearbeiten": "Изменить тренировку",
+"Übungen einklappen": "Свернуть упражнения",
+"Alle Felder zeigen": "Показать все поля",
+"Alle Muskeln": "Все мышцы",
+"Muskelgruppe": "Группа мышц",
+"4 Wochen im Vergleich": "Сравнение 4 недель",
 "1 Eintrag zu prüfen": "1 запись на проверку",
 "{n} Einträge zu prüfen": "Записей на проверку: {n}",
 "Sortieren und filtern": "Сортировка и фильтры",

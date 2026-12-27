@@ -1,5 +1,13 @@
 /* English – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.en = {
+"Einheiten im Plan": "Sessions in this plan",
+"Erklärung zur Tabelle": "About this table",
+"Einheit bearbeiten": "Edit session",
+"Übungen einklappen": "Collapse exercises",
+"Alle Felder zeigen": "Show all fields",
+"Alle Muskeln": "All muscles",
+"Muskelgruppe": "Muscle group",
+"4 Wochen im Vergleich": "Compare 4 weeks",
 "1 Eintrag zu prüfen": "1 item to review",
 "{n} Einträge zu prüfen": "{n} items to review",
 "Sortieren und filtern": "Sort and filter",
