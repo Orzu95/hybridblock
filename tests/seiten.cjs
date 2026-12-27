@@ -60,6 +60,18 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   await page.click('[data-act=seOpen][data-g=plan]'); ok((await vis('.dp-teaser')) === 1 && (await vis('.rb-links')) === 1, 'Ernährungsplan und Rezepte klappen auf');
   await page.click('[data-act=seOpen][data-g=goals]'); ok((await vis('[data-act=msOpen]')) === 1, 'Makros anpassen erreichbar');
   ok((await vis('[data-act=water]')) === 1 && (await vis('[data-act=nrWeight]')) >= 1, 'Wasser und Gewicht sichtbar');
+
+  /* Verlauf */
+  await ev(() => { for (let i = 0; i < 14; i++) S.health[addDays(today(), -i)] = { sleepMin: 420 + i, steps: 8000 }; for (let n = 0; n < 2; n++) GYM().slice(0, 2).forEach((k, j) => { const s = sess(1 + n, k); s.date = addDays(today(), -8 + n * 3 + j); planFor(1 + n, k).forEach(q => (s.logs[q.slot] = { ex: q.ex, sets: Array.from({ length: q.sets }, () => ({ w: String(50 + n * 5), r: '8', rpe: '8', done: true })) })); }); save(); });
+  await go('#verlauf');
+  const T = await ev(() => ({ w: $t('Gewicht'), k: $t('Kraft (geschätztes 1RM)'), b: $t('Trainingstage'), s: $t('Schlaf'), p: $t('Ruhepuls') }));
+  const seen = () => ev(() => [...document.querySelectorAll('#view .se-vt .card h2')].filter(e => e.getClientRects().length).map(e => e.textContent.trim()));
+  let h = await seen(); ok(h.includes(T.w) && !h.includes(T.b) && !h.includes(T.s), 'Reiter Körper', h);
+  await page.click('[data-act=seTab][data-v=train]'); h = await seen(); ok(h.includes(T.k) && h.includes(T.b) && !h.includes(T.w), 'Reiter Training', h);
+  ok((await vis('.se-ex')) === 0 && (await vis('[data-act=seEx]')) === 1, 'Übungsliste gekürzt'); await page.click('[data-act=seEx]'); ok((await vis('.se-ex')) > 0, 'alle Übungen anzeigen');
+  await page.click('[data-act=seTab][data-v=rec]'); h = await seen(); ok(h.includes(T.s) && !h.includes(T.p), 'Reiter Erholung, Ruhepuls ohne Daten fehlt', h);
+  await ev(() => render()); ok((await vis('.se-vt[data-vt=rec]')) === 1, 'Reiter bleibt nach render()');
+  ok(await ev(() => { const t = document.querySelector('.se-vt[data-vt=rec] .chart .ax'); return t.getBoundingClientRect().height >= 9; }), 'Achsenschrift lesbar');
 /*WEITER*/
   const log = await ev(() => ERRLOG.list.map(x => x.ctx + ': ' + x.msg));
   ok(!log.length, 'Fehlerprotokoll leer', log);

@@ -1,3 +1,5 @@
+:root{--int1:var(--verdant);--int2:var(--sky);--int3:var(--amber);--int4:var(--ember)}
+html[data-look=noir]{--int1:#5b5c61;--int2:#8a3b16;--int3:#c9480c;--int4:#ff7a33}
 /* Aufgeräumte Einheit (einheit.js). Gilt für beide Looks; Farben nur über Tokens. */
 [hidden].eh-pan,[hidden].eh-more,#endcard[hidden],[data-act=ehEnd][hidden]{display:none!important}
 .eh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -75,3 +77,12 @@ body:has(.tr-groups) .wkpause b{text-decoration:none;font-weight:500;font-size:1
 .se-day svg{color:var(--muted)}
 html[data-look=noir] .nr-mh .grow>b{font-family:var(--f);font-size:17px;font-weight:650;letter-spacing:0;text-transform:none;color:var(--nr-ink)}
 html[data-look=noir] .nr-mh .num{font-family:var(--f);font-size:14px;letter-spacing:0}
+.se-vt[hidden]{display:none!important}
+.se-vtb{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+.se-vtb button{min-height:44px;padding-left:4px!important;padding-right:4px!important}
+#view svg .ax{fill:var(--muted);font-size:12px}
+html[data-look=noir] h1 .t-green,html[data-look=noir] .stat .t-green{color:var(--nr-ember)}
+.se-vtb{grid-template-columns:repeat(3,auto)!important}
+.se-vtb button{font-size:14px!important}
+.se-ex[hidden]{display:none!important}
+@media (max-width:639px){.se-vt .stats .stat:last-child:nth-child(odd){grid-column:1/-1}}

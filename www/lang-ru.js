@@ -1,5 +1,10 @@
 /* Русский – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.ru = {
+"Alle {n} anzeigen": "Показать все: {n}",
+" Einheit · ": " тренировка · ",
+"Körper": "Тело",
+"Verbinde deine Uhr, dann siehst du hier Bereitschaft, Schlaf, Ruhepuls und Schritte.": "Подключи часы, и здесь появятся готовность, сон, пульс покоя и шаги.",
+"Zu den Einstellungen": "Открыть настройки",
 "Ernährungsplan und Rezepte": "План питания и рецепты",
 "Ziele und Nährwerte": "Цели и нутриенты",
 "Noch 1 Hinweis": "Ещё 1 подсказка",

@@ -3599,7 +3599,7 @@ function exListCard() {
               esc(LIB[x.id].name) +
               '</b><small>' +
               x.n +
-              $t(' Einheiten · ') +
+              (x.n === 1 ? $t(' Einheit · ') : $t(' Einheiten · ')) +
               (x.m === 'e1' ? $t('e1RM ') + fmt(x.cur, 0) + $t(' kg') : fmt(x.cur, 0) + $t(' Wdh.')) +
               '</small></div>' +
               (x.chg != null
@@ -3823,9 +3823,11 @@ function liftSeries(exId) {
   return out;
 }
 const CHARTS = {};
+/* Zeichenbreite: am Handy 1:1, sonst schrumpft die Achsenschrift auf etwa 6 px */
+const chartW = () => (window.innerWidth < 600 ? 340 : 640);
 function lineChart(id, pts, ser, o) {
-  const W = 640,
-    H = o.height || 200,
+  const W = chartW(),
+    H = W < 640 ? Math.min(150, o.height || 150) : o.height || 200,
     L = 46,
     R = 14,
     T = 14,
@@ -5908,8 +5910,8 @@ const hm = m => {
   return pad(Math.floor(t / 60) % 24) + ':' + pad(t % 60);
 };
 function stackChart(id, pts, keys, o) {
-  const W = 640,
-    H = o.height || 200,
+  const W = chartW(),
+    H = W < 640 ? Math.min(150, o.height || 150) : o.height || 200,
     L = 46,
     R = 14,
     T = 14,

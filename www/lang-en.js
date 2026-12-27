@@ -1,5 +1,10 @@
 /* English – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.en = {
+"Alle {n} anzeigen": "Show all {n}",
+" Einheit · ": " session · ",
+"Körper": "Body",
+"Verbinde deine Uhr, dann siehst du hier Bereitschaft, Schlaf, Ruhepuls und Schritte.": "Connect your watch to see readiness, sleep, resting heart rate and steps here.",
+"Zu den Einstellungen": "Go to settings",
 "Ernährungsplan und Rezepte": "Meal plan and recipes",
 "Ziele und Nährwerte": "Goals and nutrients",
 "Noch 1 Hinweis": "1 more note",

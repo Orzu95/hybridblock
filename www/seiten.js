@@ -39,8 +39,13 @@ function seHeute(html) {
 hbFilter('viewHeute', 'seiten', seHeute);
 
 document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-act="seNotes"],[data-act="seOpen"],[data-act="seTab"]');
+  const b = e.target.closest && e.target.closest('[data-act="seNotes"],[data-act="seOpen"],[data-act="seTab"],[data-act="seEx"]');
   if (!b) return;
+  if (b.dataset.act === 'seEx') {
+    SE.ex = true;
+    document.querySelectorAll('.se-ex').forEach(x => (x.hidden = false));
+    return b.remove();
+  }
   if (b.dataset.act === 'seTab') return seTab(b.dataset.v);
   const on = b.getAttribute('aria-expanded') !== 'true';
   b.setAttribute('aria-expanded', on);
@@ -52,7 +57,79 @@ document.addEventListener('click', e => {
     b.nextElementSibling.hidden = !on;
   }
 });
-function seTab() {}
+/* ---------- Verlauf: Reiter Körper · Training · Erholung, Karten ohne Daten fallen weg ---------- */
+const SE_VT = () => [
+  ['body', $t('Körper')],
+  ['train', $t('Training')],
+  ['rec', $t('Erholung')]
+];
+function seTab(v) {
+  SE.vt = v;
+  document.querySelectorAll('.se-vtb button').forEach(b => {
+    b.classList.toggle('on', b.dataset.v === v);
+    b.setAttribute('aria-selected', b.dataset.v === v);
+  });
+  document.querySelectorAll('.se-vt').forEach(p => (p.hidden = p.dataset.vt !== v));
+}
+function seVerlauf(html) {
+  if (seWide()) return html;
+  const box = ehEl(html);
+  const st = box.querySelector('.stack');
+  if (!st || !st.querySelector('.stats')) return html;
+  const T = {
+    train: ['Kraft (geschätztes 1RM)', 'Alle Übungen', 'Strukturelle Balance', 'Trainingstage', 'Belastung', 'SpoWi-Kennzahlen', 'Wochenbericht'].map(x => $t(x)),
+    rec: ['Bereitschaft', 'Schlaf', 'Ruhepuls', 'Schritte'].map(x => $t(x))
+  };
+  const need = ['Schritte', 'Ruhepuls', 'Schlaf', 'Bereitschaft', 'Belastung'].map(x => $t(x));
+  const out = { body: [], train: [], rec: [] };
+  [...st.children].forEach(c => {
+    const h = c.querySelector('h2') || c.querySelector('b');
+    const t = h ? h.textContent.trim() : '';
+    if (need.includes(t) && !c.querySelector('.chart')) return c.remove();
+    if (t === $t('Kraft (geschätztes 1RM)')) {
+      /* nur Übungen mit Kurve; einzelne Werte stehen in „Alle Übungen“ */
+      [...c.querySelectorAll('.lbl')].forEach(l => {
+        if (!l.parentElement.querySelector('.chart')) l.parentElement.remove();
+      });
+      if (!c.querySelector('.chart')) return c.remove();
+    }
+    if (t === $t('Alle Übungen') && !c.querySelector('a,button,[data-act]')) return c.remove();
+    if (t === $t('Alle Übungen')) {
+      const L = [...c.querySelectorAll('.list > *')];
+      if (L.length > 6) {
+        L.slice(5).forEach(x => (x.hidden = !SE.ex, x.classList.add('se-ex')));
+        if (!SE.ex) c.querySelector('.list').insertAdjacentHTML('beforeend', '<button type="button" class="se-more" data-act="seEx">' + $tf('Alle {n} anzeigen', { n: L.length }) + EH_CHEV + '</button>');
+      }
+    }
+    out[T.train.includes(t) ? 'train' : T.rec.includes(t) ? 'rec' : 'body'].push(c);
+  });
+  /* Reihenfolge im Reiter wie in der Liste oben */
+  ['train', 'rec'].forEach(k => {
+    const pos = c => T[k].indexOf((c.querySelector('h2') || c.querySelector('b')).textContent.trim());
+    out[k].sort((a, b) => pos(a) - pos(b));
+  });
+  st.querySelectorAll('.stats .stat').forEach(s => {
+    const v = s.querySelector('.v');
+    if (v && v.textContent.trim() === '–') s.remove();
+  });
+  const sub = box.querySelector('.top .sub');
+  if (sub) sub.remove();
+  const bar = '<div class="seg se-vtb" role="tablist">' + SE_VT().map(([k, l]) => '<button type="button" role="tab" class="' + (SE.vt === k ? 'on' : '') + '" aria-selected="' + (SE.vt === k) + '" data-act="seTab" data-v="' + k + '">' + esc(l) + '</button>').join('') + '</div>';
+  st.innerHTML = '';
+  st.insertAdjacentHTML('beforeend', bar);
+  SE_VT().forEach(([k]) => {
+    const p = document.createElement('div');
+    p.className = 'se-vt stack';
+    p.dataset.vt = k;
+    p.hidden = SE.vt !== k;
+    p.append(...out[k]);
+    if (k === 'rec' && !out[k].length)
+      p.innerHTML = '<div class="card"><h2>' + $t('Noch keine Daten') + '</h2><p class="small muted">' + $t('Verbinde deine Uhr, dann siehst du hier Bereitschaft, Schlaf, Ruhepuls und Schritte.') + '</p><a class="btn" href="#mehr" style="margin-top:12px">' + $t('Zu den Einstellungen') + '</a></div>';
+    st.append(p);
+  });
+  return box.innerHTML;
+}
+hbFilter('viewProgress', 'seiten', seVerlauf);
 
 /* ---------- Essen: Bilanz, Suche, Mahlzeiten; alles andere darunter ---------- */
 function seEssen(html) {

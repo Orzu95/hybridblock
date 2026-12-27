@@ -46,15 +46,16 @@ function dayUnits(d) {
   return out;
 }
 /* Farbskala nach Intensität (Session-RPE) */
-const RPE_COL = r => (r == null ? 'var(--rule-strong)' : r <= 4 ? 'var(--verdant)' : r <= 6 ? 'var(--sky)' : r <= 8 ? 'var(--amber)' : 'var(--ember)');
+/* Farben über --int1 … 4 (einheit.css): in Noir Orange-Stufen statt vier Mal gleiches Orange */
+const RPE_COL = r => (r == null ? 'var(--rule-strong)' : r <= 4 ? 'var(--int1)' : r <= 6 ? 'var(--int2)' : r <= 8 ? 'var(--int3)' : 'var(--int4)');
 const RPE_LEG = () =>
-  '<div class="clegend"><span><i style="background:var(--verdant)"></i>' +
+  '<div class="clegend"><span><i style="background:var(--int1)"></i>' +
   $t('locker') +
-  '</span><span><i style="background:var(--sky)"></i>' +
+  '</span><span><i style="background:var(--int2)"></i>' +
   $t('mittel') +
-  '</span><span><i style="background:var(--amber)"></i>' +
+  '</span><span><i style="background:var(--int3)"></i>' +
   $t('hart') +
-  '</span><span><i style="background:var(--ember)"></i>' +
+  '</span><span><i style="background:var(--int4)"></i>' +
   $t('sehr hart') +
   '</span><span><i style="background:var(--rule-strong)"></i>' +
   $t('ohne RPE') +
@@ -206,8 +207,8 @@ function loadBars(id) {
   }
   const tot = x => x.us.reduce((a, u) => a + (u.load || (u.dur ? u.dur * 5 : 0)), 0);
   const hiRaw = Math.max(100, ...days.map(tot));
-  const W = 640,
-    H = 200,
+  const W = chartW(),
+    H = W < 640 ? 150 : 200,
     L = 46,
     R = 14,
     T = 14,
@@ -299,7 +300,7 @@ function loadBars(id) {
 }
 hbFilter('loadCard', 'days', function (__v) {
   const h = __v;
-  const i = hbAt(h, '<div class="chart"', 'days');
+  const i = hbAt(h, '<div class="chart"', 'days', true); /* ohne Belastungsdaten gibt es kein Diagramm */
   if (i < 0) return h;
   const j = hbAt(h, '<div class="stats"', 'days', false, i);
   if (j < 0) return h;
