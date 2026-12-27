@@ -1,5 +1,10 @@
 /* Русский – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.ru = {
+"Noch 1 Hinweis": "Ещё 1 подсказка",
+"Noch {n} Hinweise": "Ещё подсказок: {n}",
+"Wie viel Wissenschaft du sehen willst.": "Сколько науки ты хочешь видеть.",
+"Jeden Tag eine kurze, geprüfte Aussage aus der Wissensbasis, passend zu deinem Ziel. Du findest sie unten auf Heute.": "Каждый день короткий проверенный факт из базы знаний под твою цель. Он внизу на экране «Сегодня».",
+"Mein Studio, Uhr verbinden, Ziele, Sprache und wie viel Wissenschaft du siehst (Basis, Plus, Labor). Diese Einführung kannst du dort wiederholen.": "Твой зал, подключение часов, цели, язык и сколько науки ты видишь (базовый вид, плюс, лаборатория). Там же можно повторить это знакомство.",
 "Kein Training geplant": "Тренировка не запланирована",
 "Einheit ansehen": "Посмотреть тренировку",
 "Mehr zur Woche": "Ещё к неделе",

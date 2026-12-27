@@ -101,13 +101,12 @@ function lvSheet() {
         .join('')
   );
 }
-/* Knöpfe oben: Suche, Kolben, (Zahnrad) */
+/* Knöpfe oben: Suche und Einstellungen. Die Ansichtsstufe (Kolben) steht seit hb-v203 nur noch in den Einstellungen */
 function topButtons() {
   const v = document.getElementById('view');
   if (!v || VIEW || route.name === 'start') return;
   const top = v.querySelector('.top');
   if (!top || top.querySelector('.tbtns')) return;
-  const lv = viewLv();
   const box = document.createElement('div');
   box.className = 'tbtns';
   box.innerHTML =
@@ -115,12 +114,6 @@ function topButtons() {
     $t('Suchen') +
     '">' +
     SEARCH_SVG +
-    '</button><button class="iconbtn lvbtn" data-act="lvOpen" type="button" aria-label="' +
-    $t('Ansicht') +
-    ': ' +
-    LV_NAMES()[lv].n +
-    '">' +
-    flaskSvg(lv) +
     '</button>';
   const gear = top.querySelector('a.iconbtn[href="#mehr"]');
   if (gear) {
@@ -340,7 +333,7 @@ function spowiCard() {
     '<div class="card"><h2>' +
     $t('Ansicht') +
     '</h2><p class="small muted">' +
-    $t('Wie viel Wissenschaft du sehen willst. Auch oben über den Kolben umschaltbar.') +
+    $t('Wie viel Wissenschaft du sehen willst.') +
     '</p>' +
     [1, 2, 3]
       .map(

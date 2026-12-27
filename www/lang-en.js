@@ -1,5 +1,10 @@
 /* English – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.en = {
+"Noch 1 Hinweis": "1 more note",
+"Noch {n} Hinweise": "{n} more notes",
+"Wie viel Wissenschaft du sehen willst.": "How much science you want to see.",
+"Jeden Tag eine kurze, geprüfte Aussage aus der Wissensbasis, passend zu deinem Ziel. Du findest sie unten auf Heute.": "A short, verified fact from the knowledge base every day, matched to your goal. You'll find it at the bottom of Today.",
+"Mein Studio, Uhr verbinden, Ziele, Sprache und wie viel Wissenschaft du siehst (Basis, Plus, Labor). Diese Einführung kannst du dort wiederholen.": "My gym, connecting your watch, goals, language and how much science you see (Basic, Plus, Lab). You can replay this intro there.",
 "Kein Training geplant": "No workout planned",
 "Einheit ansehen": "View session",
 "Mehr zur Woche": "More for this week",

@@ -64,3 +64,10 @@ body:has(.tr-groups) .wkpause b{text-decoration:none;font-weight:500;font-size:1
 .tr-pan{padding-bottom:20px}
 .tr-row:focus-visible,.tr-past:focus-visible{outline:2px solid var(--ember);outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){.tr-past svg,.tr-row svg{transition:none}}
+
+/* Heute, Essen, Verlauf, Bibliothek (seiten.js) */
+.se-more{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;width:100%;border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin:-6px 0}
+.se-more svg{transition:transform .18s ease-out}.se-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.se-note[hidden]{display:none!important}
+.tr-row.go svg{transform:rotate(-90deg)}
+.se-foot{margin-top:20px}

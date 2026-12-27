@@ -682,7 +682,7 @@ hbFilter('viewMehr', 'learn', function (__v) {
     '<div class="card"><h2>' +
     $t('Fakt des Tages') +
     '</h2><p class="small muted">' +
-    $t('Jeden Tag eine kurze, geprüfte Aussage aus der Wissensbasis, passend zu deinem Ziel. Öffnen über die Glühbirne oben auf Heute.') +
+    $t('Jeden Tag eine kurze, geprüfte Aussage aus der Wissensbasis, passend zu deinem Ziel. Du findest sie unten auf Heute.') +
     '</p><div class="seg" style="margin-top:10px">' +
     [
       ['card', $t('An')],

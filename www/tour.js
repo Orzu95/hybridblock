@@ -30,12 +30,6 @@ const TOUR = () => [
   },
   { sel: '.tabbar a[data-r=lernen]', t: $t('Quiz und Lernen'), d: $t('Lernkarten und kurze Quizze aus der geprüften Wissensbasis.'), opt: true },
   {
-    sel: '.top [data-act=lvOpen]',
-    route: 'heute',
-    t: $t('Ansicht'),
-    d: $t('Der Kolben zeigt, wie viel Wissenschaft du siehst: Basis, Plus oder Labor. Antippen zum Wechseln.')
-  },
-  {
     sel: '.top [data-act=searchOpen]',
     route: 'heute',
     t: $t('Suche'),
@@ -45,7 +39,7 @@ const TOUR = () => [
     sel: '.top a[href="#mehr"], #dk-set',
     route: 'heute',
     t: $t('Einstellungen'),
-    d: $t('Mein Studio, Uhr verbinden, Ziele, Sprache und diese Einführung zum Wiederholen.')
+    d: $t('Mein Studio, Uhr verbinden, Ziele, Sprache und wie viel Wissenschaft du siehst (Basis, Plus, Labor). Diese Einführung kannst du dort wiederholen.')
   },
   { t: $t('Fertig!'), d: $t('Unterstrichene Begriffe wie RPE oder Deload kannst du überall antippen. Viel Erfolg beim Training.') }
 ];

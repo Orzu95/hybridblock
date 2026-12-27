@@ -3,7 +3,7 @@
    Die bisherige Heute-Ansicht (mit allen Erweiterungen) wird gebaut und in Bausteine zerlegt. Daraus wird eine ruhige Startseite:
    oben Hinweise (Check-in fällig, Coach, Termine …), dann die Widgets in der Reihenfolge, die der Nutzer wählt.
    Neu: „Nächste Einheit“ mit Start-Knopf und die runde Erholungs-Karte (Schlaf · Bereitschaft · Schritte, nach dem Vorbild von Uhren-Apps).
-   Fakt des Tages: Knopf oben im Kopf, öffnet ein Fenster; unter Mehr nur noch an/aus.
+   Fakt des Tages: Zeile unten auf der Seite, öffnet ein Fenster; unter Mehr nur noch an/aus.
    Einstellung: S.settings.home = [[id, an], …] (Reihenfolge = Liste). */
 const HOME_W = () => [
   ['next', $t('Nächste Einheit'), true],
@@ -199,15 +199,7 @@ hbWrap('viewHeute', 'home', function (__next) {
   }
   if (!p) return html;
   HOME_PARTS = p;
-  let top = p.top;
-  if (factMode() !== 'off') {
-    const btn =
-      '<button class="iconbtn hm-fact" data-act="homeFact" type="button" aria-label="' +
-      $t('Fakt des Tages') +
-      '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg></button>';
-    const i = top.lastIndexOf('</div>');
-    top = i < 0 ? top + btn : top.slice(0, i) + btn + top.slice(i);
-  }
+  const top = p.top;
   const W = {
     next: () => homeNext(),
     rings: () => homeRings(),
@@ -227,10 +219,8 @@ hbWrap('viewHeute', 'home', function (__next) {
       logErr('home:' + id, e, 1);
     }
   });
-  body +=
-    '<div class="row" style="justify-content:center;margin:4px 0 0"><button class="btn sm fog" data-act="homeEdit" type="button">' +
-    $t('Startseite anpassen') +
-    '</button></div>';
+  const foot = (act, lab) => '<button type="button" class="tr-row go" data-act="' + act + '"><b>' + lab + '</b><span></span>' + EH_CHEV + '</button>';
+  body += '<div class="tr-groups se-foot">' + (factMode() !== 'off' ? foot('homeFact', $t('Fakt des Tages')) : '') + foot('homeEdit', $t('Startseite anpassen')) + '</div>';
   return top + '<div class="stack hm">' + body + '</div>';
 });
 
