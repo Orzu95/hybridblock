@@ -3,12 +3,14 @@
    die dringendsten Athleten mit Begründung in einem Satz, Umsetzung 4 Wochen als Mini-Balken, Schnellaktionen,
    darunter das Block-Band: alle Trainingsblöcke auf einer Kalenderachse (wessen Block endet bald). Stil in noir.css. */
 'use strict';
-/* Look-Wahl (Wunsch 16.12.: Orzu entscheidet selbst): S.settings.look = 'noir' | 'classic'; ohne Wahl wie bisher
-   (Desktop-Bühnen an, Rest klassisch). 'noir' setzt html[data-look=noir] → ganze App in Noir (noir.css, Abschnitt 5). */
+/* Look-Wahl (Wunsch 16.12.: Orzu entscheidet selbst): S.settings.look = 'noir' | 'classic'; ohne Wahl Noir (seit hb-v201,
+   nur bei hellem Thema oder „System“ klassisch). 'noir' setzt html[data-look=noir] → ganze App in Noir (noir.css, Abschnitt 5). */
 function nxLook() {
   const st = typeof S !== 'undefined' && S && S.settings ? S.settings : {};
   if (st.look === 'noir' || st.look === 'classic') return st.look;
-  return st.noirM ? 'noir' : null;
+  if (st.noirM) return 'noir';
+  /* ohne Wahl ist Noir der Standard (Entscheidung Orzu 27.12.); wer Hell oder System gewählt hat, behält das helle Thema */
+  return !st.theme || st.theme === 'dark' ? 'noir' : null;
 }
 function nxLookApply() {
   const l = nxLook();

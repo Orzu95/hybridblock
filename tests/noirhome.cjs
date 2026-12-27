@@ -64,7 +64,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(await ev(() => !!document.querySelector('#sheet')), 'Bereitschaft öffnet Fenster');
   await ev(() => closeSheet()); await page.waitForTimeout(200);
   await page.setViewportSize({ width: 900, height: 900 }); await page.waitForTimeout(500);
-  ok(await ev(() => !document.querySelector('.nx-home') && !document.body.classList.contains('dk-home')), 'unter 1200 px wie bisher');
+  ok(await ev(() => !!document.querySelector('.nx-home') && document.documentElement.scrollWidth <= innerWidth), 'unter 1200 px: Noir ist Standard, kein seitliches Scrollen');
   /* Eigenes Training zählt im Wochenband (27.12.) */
   const wk = await ev(() => {
     const d = addDays(today(), -((new Date(today() + 'T12:00:00').getDay() + 6) % 7));

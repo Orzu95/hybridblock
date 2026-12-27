@@ -44,9 +44,10 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(sets.length >= 6, 'Einheit zeigt Sätze', sets.length);
   const slot0 = sets[0][0];
   const n0 = sets.filter(s => s[0] === slot0).length;
-  await page.click(`#view [data-act=addSet][data-slot="${slot0}"]`); await page.waitForTimeout(150);
+  const menu = async (slot, act) => { await page.click('#ex-' + slot + ' .ex-h [data-act=ehMenu]'); await page.waitForTimeout(150); await page.evaluate(a => { const i = EH.btns.findIndex(b => b.dataset.act === a); document.querySelector('.eh-menu [data-i="' + i + '"]').click(); }, act); };
+  await page.click(`#ex-${slot0} [data-act=ehAdd]`); await page.waitForTimeout(150);
   ok((await ev(s => document.querySelectorAll(`#view [data-act=done][data-slot="${s}"]`).length, slot0)) === n0 + 1, 'Satz hinzufügen');
-  await page.click(`#view [data-act=remSet][data-slot="${slot0}"]`); await page.waitForTimeout(150);
+  await menu(slot0, 'remSet'); await page.waitForTimeout(150);
   ok((await ev(s => document.querySelectorAll(`#view [data-act=done][data-slot="${s}"]`).length, slot0)) === n0, 'Satz entfernen');
   for (const [slot, i] of sets) {
     for (const [f, v] of [['w', '60'], ['r', '8'], ['rpe', '8']]) {

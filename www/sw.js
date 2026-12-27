@@ -1,5 +1,5 @@
 /* Hybridblock Service Worker: App offline, Schriften gecacht, Open Food Facts immer live */
-const VERSION = 'hb-v200';
+const VERSION = 'hb-v201';
 const SHELL = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const SHELL = [
   './look.css',
   './warmup.css',
   './noir.css',
+  './einheit.css',
   './app.js',
   './icons.js',
   './icons/icon-maskable.png',
@@ -198,6 +199,7 @@ const SHELL = [
   './mobility.css',
   './mobility-data.js',
   './mobility.js',
+  './einheit.js',
   './noir.js',
   './img/noir-box.webp',
   './img/noir-run.webp',

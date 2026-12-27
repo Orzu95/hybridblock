@@ -44,7 +44,10 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
     for (let i = 0; i < 14; i++) { const x = addDays(d, -i); S.health[x] = Object.assign(S.health[x] || {}, { sleepMin: 400 + (i % 5) * 20, hrv: 50 + (i % 4) * 5, rhr: 52 }); }
     S.daily[d] = { energy: 4, soreness: 2 }; save(); });
   await go('#heute'); await page.waitForTimeout(500);
-  ok(await ev(() => !document.querySelector('.nx-home') && !document.body.classList.contains('nx-m')), 'ohne Schalter wie bisher');
+  ok(await ev(() => !!document.querySelector('.nx-home') && document.documentElement.dataset.look === 'noir'), 'ohne Wahl ist Noir der Standard');
+  await ev(() => { S.settings.theme = 'light'; save(); render(); }); await page.waitForTimeout(300);
+  ok(await ev(() => !document.querySelector('.nx-home') && !document.documentElement.dataset.look), 'helles Thema bleibt hell');
+  await ev(() => { delete S.settings.theme; localStorage.removeItem('hb_theme'); themeApply(); save(); render(); }); await page.waitForTimeout(300);
   await go('#mehr'); await page.waitForTimeout(400);
   ok(await ev(() => document.querySelectorAll('[data-act="nxLook"]').length === 2), 'Look-Wahl in den Einstellungen');
   await ev(() => document.querySelector('[data-act="nxLook"][data-v="noir"]').click()); await page.waitForTimeout(400);

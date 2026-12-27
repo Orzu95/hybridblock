@@ -1,5 +1,13 @@
 /* Русский – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.ru = {
+"Mehr zur Übung": "Ещё к упражнению",
+"Mehr zur Einheit": "Ещё к тренировке",
+"Angaben": "Данные",
+"Dauer, Puls, RPE": "Время, пульс, RPE",
+"Andere Übung nehmen": "Заменить упражнение",
+"Heute auslassen": "Пропустить сегодня",
+"Letzten Satz entfernen": "Убрать последний подход",
+"Deine Notiz": "Твоя заметка",
 "1–2 RIR.": "1–2 RIR.",
 "1–2 RIR, letzter Satz optional bis zum Versagen.": "1–2 RIR, последний подход по желанию до отказа.",
 "Hoch explosiv.": "Максимально взрывно.",

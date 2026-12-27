@@ -1,5 +1,13 @@
 /* English – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.en = {
+"Mehr zur Übung": "More for this exercise",
+"Mehr zur Einheit": "More for this session",
+"Angaben": "Details",
+"Dauer, Puls, RPE": "Duration, HR, RPE",
+"Andere Übung nehmen": "Swap exercise",
+"Heute auslassen": "Skip today",
+"Letzten Satz entfernen": "Remove last set",
+"Deine Notiz": "Your note",
 "1–2 RIR.": "1–2 RIR.",
 "1–2 RIR, letzter Satz optional bis zum Versagen.": "1–2 RIR, last set optionally to failure.",
 "Hoch explosiv.": "Highly explosive.",

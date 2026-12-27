@@ -64,7 +64,9 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   if (tgt) {
     await go('#training/w' + w + '-' + tgt.k); await page.waitForTimeout(400);
     ok(await ev(t => !!document.querySelector('#ex-' + t.slot + ' [data-act="g3Stack"]'), tgt), 'Link „Gewichtsstapel“ an Maschinen-Übung');
-    await page.click('#ex-' + tgt.slot + ' [data-act="g3Stack"]'); await page.waitForTimeout(300);
+    const menu = async (slot, act) => { await page.click('#ex-' + slot + ' .ex-h [data-act=ehMenu]'); await page.waitForTimeout(150); await page.evaluate(a => { const i = EH.btns.findIndex(b => b.dataset.act === a); document.querySelector('.eh-menu [data-i="' + i + '"]').click(); }, act); };
+    await ev(s => { EH.open = 'ex-' + s; ehSync(); }, tgt.slot);
+    await menu(tgt.slot, 'g3Stack'); await page.waitForTimeout(300);
     await page.fill('#g3s0', '5'); await page.fill('#g3s1', '7'); await page.fill('#g3s2', '10');
     await page.click('[data-act="g3StackGen"]'); await page.click('[data-act="g3StackSave"]'); await page.waitForTimeout(300);
     ok(await ev(t => JSON.stringify(gymCur().stacks[t.ex].slice(0, 3)) === '[5,12,19]', tgt), 'Stapel per Start/Schritt/Anzahl');

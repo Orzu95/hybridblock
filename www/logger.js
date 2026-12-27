@@ -39,6 +39,8 @@ function lgTick() {
   if (d) d.textContent = t0 ? fmtClock((end - t0) / 1000) : '–:–';
   const on = !$('#timer').hidden && TM.end > 0,
     left = on ? Math.max(0, Math.round((TM.end - Date.now()) / 1000)) : 0;
+  el.classList.toggle('idle', !t0 && !(on && left > 0));
+  document.body.classList.toggle('lgon', !el.classList.contains('idle'));
   const r = document.getElementById('lgRest');
   if (r) r.classList.toggle('on', on && left > 0);
   const rt = document.getElementById('lgRestT');

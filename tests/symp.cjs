@@ -45,9 +45,12 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(await ev(() => !document.querySelector('#ckb')), 'kein Rücken-Feld mehr');
   ok(await ev(() => !document.querySelector('.symr')), 'ohne Meldung keine Abfrage');
   ok(await ev(() => !!document.querySelector('[data-act="symAdd"]')), 'Link „Meldet sich heute etwas?“');
+  await page.click('[data-act="ehPan"][data-pan="ck"]'); /* Abfrage liegt seit hb-v201 unter „Check-in“ */
   await page.click('[data-act="symAdd"]'); await page.waitForTimeout(300);
   await page.click('[data-act="symPick"][data-r="knee"]'); await page.waitForTimeout(300);
   ok(await ev(() => document.querySelectorAll('.symr').length === 1), 'Knie wird abgefragt');
+  await ev(() => { EH.key = null; render(); }); await page.waitForTimeout(200);
+  ok(await ev(() => document.querySelector('.symr').getClientRects().length > 0), 'offene Abfrage zur Einschränkung ist sofort sichtbar');
   await page.click('[data-act="symSet"][data-r="knee"][data-v="bad"]'); await page.waitForTimeout(300);
   ok(await ev(() => /note-card/.test(document.querySelector('#flags').innerHTML) && !!document.querySelector('#flags .dot.red')), 'deutlich → roter Hinweis');
   const hits = await ev(() => document.querySelectorAll('#flags [data-act="swap"]').length);

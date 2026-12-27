@@ -42,7 +42,9 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   const key = await ev(() => 'w' + curWeek() + '-' + ORDER.find(x => isGym(x)));
   await go('#training/' + key); await page.waitForTimeout(400);
   const slot = await ev(() => document.querySelector('.ex [data-act="swap"]').dataset.slot);
-  await page.click('.ex [data-act="swap"][data-slot="' + slot + '"]'); await page.waitForTimeout(300);
+  const menu = async (slot, act) => { await page.click('#ex-' + slot + ' .ex-h [data-act=ehMenu]'); await page.waitForTimeout(150); await page.evaluate(a => { const i = EH.btns.findIndex(b => b.dataset.act === a); document.querySelector('.eh-menu [data-i="' + i + '"]').click(); }, act); };
+  await ev(s => { EH.open = 'ex-' + s; ehSync(); }, slot);
+  await menu(slot, 'swap'); await page.waitForTimeout(300);
   ok(await ev(() => !!document.querySelector('#sheet [data-s="backup"]')), 'Variantenfenster: „Als Ersatz“');
   await page.click('#sheet [data-s="backup"]'); await page.waitForTimeout(100);
   const alt = await ev(() => [...document.querySelectorAll('#sheet [data-act="doswap"]')].map(x => x.dataset.ex).find(x => !document.querySelector('#sheet [data-act="doswap"][data-ex="' + x + '"] .dot')));
