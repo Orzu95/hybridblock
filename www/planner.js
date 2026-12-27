@@ -476,6 +476,7 @@ const planChips = p =>
   esc(SEX_TXT[p.sex || (p.focus === 'lower' ? 'w' : 'both')]) +
   '</span>' +
   (p.module ? $t('<span class="chip on">Modul</span>') : '') +
+  (p.hiVol ? '<span class="chip on">' + $t('Sehr hohes Volumen') + '</span>' : '') +
   '</div>';
 function libCard__base(p, why) {
   return (
@@ -599,7 +600,7 @@ function viewLibrary__base() {
           .map(g => '<li><b>' + g + ':</b> ' + GRADE_TXT[g] + '</li>')
           .join('') +
         $t(
-          '</ul><p class="small muted">Prozent-Vorgaben sind zusätzlich als RPE hinterlegt: Die App rechnet aus deinem geschätzten 1RM die passende Last und passt sie an deine Tagesform an. Veröffentlicht werden nur Pläne mit Bewertung A oder B.</p></div>'
+          '</ul><p class="small muted">Prozent-Vorgaben sind zusätzlich als RPE hinterlegt: Die App rechnet aus deinem geschätzten 1RM die passende Last und passt sie an deine Tagesform an. Pläne mit sehr hohem Volumen können C haben und sind gekennzeichnet.</p></div>'
         )) +
     $t('<button class="btn block" data-act="blankPlan" type="button">Leeren Plan selbst bauen</button></div>')
   );
@@ -682,6 +683,7 @@ function libPreviewHTML(p, plan, actions) {
         esc(factsOf(p)) +
         '</div></div>'
       : '') +
+    (p.notice ? note(p.hiVol ? 'ember' : 'sky', '<b>' + $t('Wichtig') + '</b> ' + esc($t(p.notice))) : '') +
     (p.who
       ? $t('<div class="card"><h3>Für wen</h3><p>') +
         esc($t(p.who)) +

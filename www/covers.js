@@ -125,7 +125,9 @@ function pcPreview(id) {
     esc(DIFF_TXT[planDiff(p)]) +
     '</span><span>' +
     esc(PLACES[p.place] || '') +
-    '</span></div><p class="pcv-d">' +
+    '</span>' +
+    (p.hiVol ? '<span>' + $t('Sehr hohes Volumen') + '</span>' : '') +
+    '</div><p class="pcv-d">' +
     esc($t(p.desc)) +
     '</p><a class="btn brand block" href="#library/' +
     id +

@@ -197,11 +197,15 @@ function toast() {
   return hbRun('toast', this, arguments, toast__base);
 }
 function repRange(r) {
+  const pl = repList(r);
+  if (pl) return { lo: Math.min(...pl), hi: Math.min(...pl) };
   const m = String(r).match(/(\d+)\s*[–-]\s*(\d+)/);
   if (m) return { lo: +m[1], hi: +m[2] };
   const n = parseInt(r, 10);
   return isNaN(n) ? null : { lo: n, hi: n };
 }
+/* „12/10/8“ = eigene Wiederholungszahl je Satz */
+const repList = r => (/^\d+(\/\d+)+$/.test(String(r)) ? String(r).split('/').map(Number) : null);
 const median = a => {
   if (!a.length) return null;
   const s = a.slice().sort((x, y) => x - y);
@@ -267,6 +271,8 @@ function scaleItem(it, w) {
       if (e.sets != null) x.sets = e.sets;
       if (e.reps != null) x.reps = e.reps;
       if (e.rpe !== undefined) x.rpe = e.rpe;
+      if (e.rest != null) x.rest = e.rest;
+      if (e.type) x.type = e.type;
       if (e.note) x.note = it.note ? $t(e.note) + ' ' + $t(it.note) : e.note;
     }
     delete x.wk;
@@ -302,7 +308,7 @@ function planForP__base(plan, w, k) {
 function planForP() {
   return hbRun('planForP', this, arguments, planForP__base);
 }
-const itemOn = (it, w) => (!it.on || (w >= it.on[0] && w <= it.on[1])) && (!it.par || w % 2 === (it.par === 'odd' ? 1 : 0));
+const itemOn = (it, w) => (!it.ws || it.ws.includes(w)) && (!it.on || (w >= it.on[0] && w <= it.on[1])) && (!it.par || w % 2 === (it.par === 'odd' ? 1 : 0));
 function planFor(w, k) {
   const list = planForP(S.plan, w, k);
   return typeof sessAdjust === 'function' ? sessAdjust(w, k, list) : list;
@@ -424,12 +430,13 @@ function countsAsActivity(w, k) {
 function sessProgress__base(w, k) {
   const s = peekSess(w, k);
   if (s && s.skipped) return { done: true, skipped: true, f: 0, t: 0 };
+  if (isCardio(k) && cardioSpec(w, k).off && !countsAsActivity(w, k)) return { done: true, skipped: true, off: true, f: 0, t: 0 };
   if (isCardio(k)) {
     const d = (s && s.cardio && num(s.cardio.dur) != null) || !!countsAsActivity(w, k);
     return { done: d, f: d ? 1 : 0, t: 1 };
   }
   const pl = planFor(w, k);
-  if (!pl.length && SESS[k] && (SESS[k].add || []).some(it => it.on)) return { done: true, skipped: true, off: true, f: 0, t: 0 };
+  if (!pl.length && SESS[k] && (SESS[k].add || []).some(it => it.on || it.ws)) return { done: true, skipped: true, off: true, f: 0, t: 0 };
   let t = 0,
     f = 0;
   pl.forEach(p => {
@@ -693,7 +700,8 @@ function planSuggestion__base(w, k, spec, exId, rd) {
   const top = ws.length ? Math.max(...ws) : null;
   const rpes = sets.map(s => s.rpe).filter(x => x != null);
   const lastRpe = rpes.length ? Math.max(...rpes) : null;
-  const hitTop = rOld && sets.length && sets.every(s => s.r != null && s.r >= rOld.hi);
+  const plOld = repList(lastSpec.reps);
+  const hitTop = rOld && sets.length && sets.every((s, i) => s.r != null && s.r >= (plOld ? plOld[Math.min(i, plOld.length - 1)] : rOld.hi));
   const inc = incFor(exId);
   if (lastRpe != null && tgt != null && lastRpe > tgt + 0.5 && tgt < 9.5)
     return {
@@ -731,6 +739,14 @@ function setSuggestion(w, k, spec, exId, i, base, rd, rawSets) {
       prev = { w: num(x.w), r: num(x.r), rpe: num(x.rpe) };
       break;
     }
+  }
+  const pl = repList(spec.reps);
+  if (pl) {
+    const r = pl[Math.min(i, pl.length - 1)];
+    spec = Object.assign({}, spec, { reps: String(r) });
+    if (spec.type === 'main' && base.est && spec.rpe != null) base = { load: r25(loadFor(base.est, r, spec.rpe + rd.rpeShift)), reps: r };
+    else base = { load: r === Math.min(...pl) ? base.load : null, reps: r };
+    if (spec.type !== 'main') return { load: base.load ?? null, reps: r, why: '' };
   }
   const rng = repRange(spec.reps);
   const tgt = spec.rpe != null ? spec.rpe + (spec.type === 'main' ? rd.rpeShift : 0) : null;

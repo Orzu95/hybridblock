@@ -807,6 +807,9 @@ libNewEx();
 Object.assign(EX_EQ, EX_EQ7);
 Object.assign(LIBRARY, LIB7());
 Object.assign(TPL_DAYMAP, DAYMAP7);
+libNewEx8();
+Object.assign(LIBRARY, LIB8());
+Object.assign(TPL_DAYMAP, DAYMAP8);
 /* Metadaten der eigenen Vorlagen nachtragen und Bibliothek als Vorlagen registrieren */
 Object.keys(LIBRARY).forEach(id => {
   const L2 = LIBRARY[id];
@@ -869,6 +872,8 @@ function scorePlan(p, q) {
     } else if (gd > fr[1]) s -= 8;
   }
   if (p.ev.g === 'A') s += 6;
+  /* sehr hohes Volumen: nur Erfahrenen empfehlen */
+  if (p.hiVol && q.level !== 'advanced') s -= 60;
   return { s, why };
 }
 /* Exklusive Pläne: nur für bestimmte Konten sichtbar (Hybridblock nur für Orzu) */

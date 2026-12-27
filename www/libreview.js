@@ -431,7 +431,7 @@ function planSanitize(p) {
       x.title = s(x.title);
       if (Array.isArray(x.add))
         x.add = x.add
-          .slice(0, 30)
+          .slice(0, 160)
           .filter(i => i && typeof i === 'object')
           .map(i =>
             Object.assign(i, {
