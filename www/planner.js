@@ -1095,6 +1095,17 @@ document.addEventListener('click', e => {
       ui.confirmLib = b.dataset.id;
       render();
       break;
+    case 'planEnd':
+      ui.confirmEnd = !ui.confirmEnd;
+      render();
+      break;
+    case 'planEndYes':
+      ui.confirmEnd = false;
+      endPlan();
+      toast($t('Plan beendet – du trainierst jetzt frei.'));
+      location.hash = '#training';
+      render();
+      break;
     case 'modAdd': {
       const id = b.dataset.id,
         T = PLAN_TPL[id];
@@ -1174,8 +1185,22 @@ function planInfoCard() {
     '</div>' +
     '<div class="row" style="margin-top:12px">' +
     (meta ? '<a class="btn sm" href="#library/' + S.plan.tpl + $t('">Details</a>') : '') +
-    $t('<a class="btn sm" href="#plan/me">Bearbeiten</a><a class="btn sm" href="#library">Plan wechseln</a></div></div>')
+    $t('<a class="btn sm" href="#plan/me">Bearbeiten</a><a class="btn sm" href="#library">Plan wechseln</a>') +
+    (S.plan.by !== 'coach' && !S.plan.noPlan ? '<button class="btn sm" data-act="planEnd" type="button">' + esc($t('Plan beenden')) + '</button>' : '') +
+    '</div>' +
+    (ui.confirmEnd
+      ? note(
+          'amber',
+          $t('Der Plan endet heute. Dein Verlauf bleibt erhalten. Danach trainierst du frei und kannst jederzeit einen neuen Plan wählen.'),
+          '<button class="btn sm dark" data-act="planEndYes" type="button">' + esc($t('Ja, beenden')) + '</button>'
+        )
+      : '') +
+    '</div>'
   );
+}
+/* Plan vorzeitig beenden (Wunsch 27.12.): alter Plan samt Einheiten ins Archiv (switchPlan), danach freies Training (noPlan) */
+function endPlan() {
+  switchPlan({ name: 'Freies Training', sessions: [], free: true, noPlan: true, dayMap: {}, note: '', targets: null, v: 1 });
 }
 
 /* ======================= EINHEIT ABSCHLIESSEN ======================= */
