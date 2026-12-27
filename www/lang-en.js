@@ -1,5 +1,12 @@
 /* English – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.en = {
+"Nach Evidenzgrad filtern": "Filter by evidence grade",
+"1 Thema": "1 topic",
+"{n} Themen": "{n} topics",
+"Quiz einstellen": "Quiz settings",
+"{n} Fragen": "{n} questions",
+"{k} von {n} sitzen": "{k} of {n} learned",
+"Wissen nachschlagen": "Look things up",
 "Einheiten im Plan": "Sessions in this plan",
 "Erklärung zur Tabelle": "About this table",
 "Einheit bearbeiten": "Edit session",

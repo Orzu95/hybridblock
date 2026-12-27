@@ -4,8 +4,8 @@
 let EVID = null,
   EVID_LOADING = null;
 const EV_THEMES = [
-  ['Training', ['HYP', 'KRA', 'PER', 'WAR', 'PLY', 'SPD', 'CON', 'HYB', 'CAR']],
-  ['Ernährung', ['ERN', 'FAT', 'REC', 'BLK', 'NRG', 'SUP']],
+  ['Training', ['HYP', 'KRA', 'PER', 'WAR', 'PLY', 'SPD', 'CON', 'HYB', 'CAR', 'PAC', 'PAU']],
+  ['Ernährung', ['ERN', 'FAT', 'REC', 'BLK', 'NRG', 'SUP', 'KHP', 'FST', 'EPL']],
   ['Steuerung und Erholung', ['LOD', 'TST', 'ALG', 'REG', 'BES']],
   ['Gesundheit und Kopf', ['GES', 'PSY']],
   ['Zielgruppen', ['FRA', 'EIN']]
@@ -159,18 +159,17 @@ function evBtn(ids, label) {
     '</button>'
   );
 }
-function evRow(x) {
+function evRow(x, own) {
   const t = x.sl ? x.sl.h : x.a;
   return (
     '<button class="evrow" data-act="evOpen" data-ids="' +
     x.id +
     '" type="button">' +
-    evIc(x.c, 34) +
+    (own ? '' : evIc(x.c, 34)) +
     '<span class="grow"><span class="t">' +
     esc(t) +
     '</span><span class="small muted">' +
-    esc(evCat(x.c)) +
-    ' · ' +
+    (own ? '' : esc(evCat(x.c)) + ' · ') +
     $t('Grad ') +
     x.e +
     '</span></span></button>'
@@ -204,7 +203,19 @@ function evList(q, cat, g) {
   if (q) it = it.filter(x => evMatch(x, q.toLowerCase()));
   if (!it.length) return '<p class="muted">' + $t('Keine Einträge gefunden.') + '</p>';
   const more = it.length > 80;
-  return it.slice(0, 80).map(evRow).join('') + (more ? '<p class="small muted">' + $t('Die ersten 80 Treffer. Suche genauer für weniger.') + '</p>' : '');
+  return it.slice(0, 80).map(x => evRow(x, !!cat)).join('') + (more ? '<p class="small muted">' + $t('Die ersten 80 Treffer. Suche genauer für weniger.') + '</p>' : '');
+}
+/* Themenblöcke als aufklappbare Zeilen (Wissen und Lernkarten); Kategorien ohne Thema landen unter „Weitere“, damit nichts unauffindbar ist */
+function evThemeRows(key, item, sub) {
+  const seen = EV_THEMES.flatMap(t => t[1]);
+  const rest = Object.keys(EVID.cats).filter(c => !seen.includes(c));
+  return EV_THEMES.concat(rest.length ? [['Weitere', rest]] : [])
+    .map((t, i) => {
+      const cs = t[1].filter(c => EVID.cats[c]);
+      const g = key + i;
+      return seRow(g, $t(t[0]), sub ? sub(cs) : cs.length === 1 ? $t('1 Thema') : $tf('{n} Themen', { n: cs.length }), SE.open[g]).replace(/<\/div>$/, '<div class="ev-cats">' + cs.map(item).join('') + '</div></div>');
+    })
+    .join('');
 }
 function viewWissen__base(arg) {
   if (!EVID) {
@@ -232,57 +243,37 @@ function viewWissen__base(arg) {
       .map(o => '<button class="' + (g === o[0] ? 'on' : '') + '" data-act="evGrade" data-v="' + o[0] + '" type="button">' + o[1] + '</button>')
       .join('') +
     '</div>';
+  /* Evidenzgrad-Filter liegt einen Tipp tiefer, offen solange er wirkt */
   const search =
-    '<div class="card"><input id="ev-q" type="search" value="' +
+    '<input id="ev-q" type="search" value="' +
     esc(q) +
     '" placeholder="' +
     $t('Suchen, z. B. Protein, Deload, Kreatin') +
-    '" style="width:100%">' +
-    seg +
-    '<p class="small muted" style="margin-top:8px">' +
-    $t('Evidenzgrad: A = Meta-Analysen, B = einzelne Studien, C = schwache Daten, D = Konsens oder Lücke.') +
-    '</p></div>';
+    '" style="width:100%"><div class="tr-groups">' +
+    seRow('ev-grade', $t('Nach Evidenzgrad filtern'), g || $t('Alle'), g ? true : SE.open['ev-grade']).replace(
+      /<\/div>$/,
+      '<div>' +
+        seg +
+        '<p class="small muted" style="margin:8px 0 0">' +
+        $t('Evidenzgrad: A = Meta-Analysen, B = einzelne Studien, C = schwache Daten, D = Konsens oder Lücke.') +
+        '</p></div></div>'
+    ) +
+    '</div>';
   let body;
   if (!EVID) body = '<div class="card">' + evWait() + '</div>';
   else if (cat || q || g) body = '<div class="card"><div id="ev-list">' + evList(q, cat, g) + '</div></div>';
   else
     body =
-      '<button class="card" data-act="rulesOpen" type="button" style="display:block;width:100%;text-align:left"><h2>' +
-      $t('So rechnet die App') +
-      '</h2><p class="small muted">' +
-      $t('Alle Zahlen, mit denen die App plant und rechnet, mit Evidenzgrad und Studien dazu.') +
-      '</p></button>' +
-      EV_THEMES.map(
-        t =>
-          '<div class="card"><h2>' +
-          $t(t[0]) +
-          '</h2><div class="evtiles">' +
-          t[1]
-            .filter(c => EVID.cats[c])
-            .map(c => {
-              const n = EVID.items.filter(x => x.c === c);
-              const a = n.filter(x => x.e === 'A').length;
-              return (
-                '<a class="evtile" href="#wissen/' +
-                c +
-                '" style="' +
-                evVars(c) +
-                '">' +
-                evIc(c, 40) +
-                '<b>' +
-                esc(evCat(c)) +
-                '</b><span class="small muted">' +
-                n.length +
-                $t(' Aussagen') +
-                ' · ' +
-                a +
-                $t(' mit Grad A') +
-                '</span></a>'
-              );
-            })
-            .join('') +
-          '</div></div>'
-      ).join('');
+      '<div class="tr-groups">' +
+      evThemeRows('ev-t', c => {
+        const n = EVID.items.filter(x => x.c === c);
+        return (
+          '<a class="evrow" href="#wissen/' + c + '">' + evIc(c, 34) + '<span class="grow"><b class="t">' + esc(evCat(c)) + '</b><span class="small muted">' +
+          n.length + $t(' Aussagen') + ' · ' + n.filter(x => x.e === 'A').length + $t(' mit Grad A') + '</span></span></a>'
+        );
+      }) +
+      '<button type="button" class="tr-row go" data-act="rulesOpen"><b>' + $t('So rechnet die App') + '</b><span></span>' + EH_CHEV + '</button>' +
+      '<a class="tr-row go" href="#lernen"><b>' + $t('Quiz und Lernen') + '</b><span></span>' + EH_CHEV + '</a></div>';
   return (
     back +
     pageTop(cat ? esc(evCat(cat)) : $t('Wissen'), '', cat ? '' : $t('Geprüfte Aussagen aus der Sportwissenschaft, jede mit Quelle')) +
@@ -314,7 +305,7 @@ function evSheet(ids) {
   const xs = ids.map(i => EVID.by[i]).filter(Boolean);
   if (!xs.length) return;
   if (xs.length > 1) {
-    openSheet(sheetHead($t('Studienlage')) + '<div style="margin-top:6px">' + xs.map(evRow).join('') + '</div>');
+    openSheet(sheetHead($t('Studienlage')) + '<div style="margin-top:6px">' + xs.map(x => evRow(x)).join('') + '</div>');
     return;
   }
   const x = xs[0];

@@ -539,43 +539,44 @@ function viewLernen(arg) {
   const tot = Object.values(L.qs).reduce((a, v) => [a[0] + v[0], a[1] + v[1]], [0, 0]);
   const known = Object.values(L.box).filter(v => v >= 3).length;
   const hero =
-    '<div class="card qzhero"><div class="row" style="align-items:center;gap:14px;flex-wrap:nowrap"><div class="qzhf">' +
-    qzFlask(lv === 1 ? 0.25 : lv === 2 ? 0.55 : 1) +
-    '</div><div class="grow"><h2 style="margin:0">' +
-    $t('Quiz') +
-    '</h2><p class="small muted" style="margin:4px 0 0">' +
-    $t('Kurze Runde mit Auswahlfragen. Mehr als die Hälfte aus deinen Karten, der Rest findet neue Lücken.') +
-    '</p></div></div>' +
-    '<p class="small" style="margin:12px 0 6px;font-weight:700">' +
-    $t('Fragen') +
-    '</p><div class="seg">' +
-    [2, 3, 4, 5].map(k => '<button class="' + (k === nDef ? 'on' : '') + '" data-act="qzN" data-v="' + k + '" type="button">' + k + '</button>').join('') +
-    '</div>' +
-    '<button class="btn brand" style="width:100%;margin-top:12px" data-act="qzStart" type="button">' +
+    '<button class="btn brand block qz-go" data-act="qzStart" type="button">' +
     $t('Quiz starten') +
-    '</button>' +
-    '<button class="linkbtn" style="margin-top:10px" data-act="lvOpen" type="button">' +
-    fks +
-    ' ' +
-    $t('Schwierigkeit: ') +
-    esc(LVN.n) +
-    ' · ' +
-    $t('ändern') +
-    '</button></div>';
+    '</button>';
+  /* Anzahl und Schwierigkeit einen Tipp tiefer */
+  const opts = seRow('ln-opt', $t('Quiz einstellen'), $tf('{n} Fragen', { n: nDef }) + ' · ' + esc(LVN.n), SE.open['ln-opt']).replace(
+    /<\/div>$/,
+    '<div><p class="small muted" style="margin:0 0 10px">' +
+      $t('Kurze Runde mit Auswahlfragen. Mehr als die Hälfte aus deinen Karten, der Rest findet neue Lücken.') +
+      '</p><p class="small" style="margin:0 0 6px;font-weight:700">' +
+      $t('Fragen') +
+      '</p><div class="seg">' +
+      [2, 3, 4, 5].map(k => '<button class="' + (k === nDef ? 'on' : '') + '" data-act="qzN" data-v="' + k + '" type="button">' + k + '</button>').join('') +
+      '</div><button class="linkbtn" style="margin-top:10px" data-act="lvOpen" type="button">' +
+      fks +
+      ' ' +
+      $t('Schwierigkeit: ') +
+      esc(LVN.n) +
+      ' · ' +
+      $t('ändern') +
+      '</button></div></div>'
+  );
+  /* Zahlen erst, wenn es welche gibt */
   const stats =
-    '<div class="lrnst"><div><b>' +
-    known +
-    '</b><span>' +
-    $t('Karten sitzen') +
-    '</span></div><div><b>' +
-    (tot[1] ? Math.round((tot[0] / tot[1]) * 100) + ' %' : '–') +
-    '</b><span>' +
-    $t('richtig im Quiz') +
-    '</span></div><div><b>' +
-    L.qn +
-    '</b><span>' +
-    $t('Quizze') +
-    '</span></div></div>';
+    known || L.qn
+      ? '<div class="lrnst"><div><b>' +
+        known +
+        '</b><span>' +
+        $t('Karten sitzen') +
+        '</span></div><div><b>' +
+        (tot[1] ? Math.round((tot[0] / tot[1]) * 100) + ' %' : '–') +
+        '</b><span>' +
+        $t('richtig im Quiz') +
+        '</span></div><div><b>' +
+        L.qn +
+        '</b><span>' +
+        $t('Quizze') +
+        '</span></div></div>'
+      : '';
   const gaps = lrnGaps();
   const gapC = gaps.length
     ? '<div class="card"><h2>' +
@@ -602,46 +603,37 @@ function viewLernen(arg) {
         .join('') +
       '</div>'
     : '';
-  const tiles = EV_THEMES.map(t => t[1].filter(c => EVID.cats[c]))
-    .flat()
-    .map(c => {
-      const [k, n] = lcKnown(c);
-      return (
-        '<button class="evtile" data-act="lcOpen" data-cat="' +
-        c +
-        '" type="button" style="' +
-        evVars(c) +
-        ';border:0;font:inherit;text-align:left;cursor:pointer">' +
-        evIc(c, 36) +
-        '<b>' +
-        esc(evCat(c)) +
-        '</b><span class="lrnbar"><i style="width:' +
-        Math.round((k / n) * 100) +
-        '%"></i></span><span class="small muted">' +
-        k +
-        ' / ' +
-        n +
-        '</span></button>'
-      );
-    })
-    .join('');
   const cards =
-    '<div class="card"><div class="row" style="align-items:center"><h2 class="grow" style="margin:0">' +
+    '<div class="cs-bar"><h2>' +
     $t('Lernkarten') +
-    '</h2><button class="btn sm fog" data-act="lcOpen" data-cat="" type="button">' +
+    '</h2><button class="btn sm" data-act="lcOpen" data-cat="" type="button">' +
     $t('Alle mischen') +
-    '</button></div><p class="small muted" style="margin:4px 0 0">' +
+    '</button></div><p class="small muted" style="margin:-6px 0 0">' +
     $t('Frage lesen, überlegen, umdrehen. Was du schon weißt, kommt seltener.') +
-    '</p><div class="evtiles">' +
-    tiles +
-    '</div></div>';
-  const more =
-    '<a class="card" href="#wissen" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit"><div class="grow"><h2 style="margin:0">' +
-    $t('Wissen') +
-    '</h2><p class="small muted" style="margin:2px 0 0">' +
-    $t('Alle 321 Einträge mit Quellen durchsuchen.') +
-    '</p></div><span class="muted">›</span></a>';
-  return pageTop($t('Quiz und Lernen'), '', $t('Kurz üben, was die Studienlage sagt.')) + '<div class="stack">' + hero + stats + gapC + cards + more + '</div>';
+    '</p><div class="tr-groups">' +
+    evThemeRows(
+      'ln-t',
+      c => {
+        const [k, n] = lcKnown(c);
+        return (
+          '<button class="evrow" data-act="lcOpen" data-cat="' + c + '" type="button">' + evIc(c, 34) + '<span class="grow"><b class="t">' + esc(evCat(c)) + '</b><span class="small muted">' + $tf('{k} von {n} sitzen', { k, n }) + '</span>' +
+          (k ? '<span class="lrnbar" style="' + evVars(c) + '"><i style="width:' + Math.round((k / n) * 100) + '%"></i></span>' : '') +
+          '</span></button>'
+        );
+      },
+      cs => {
+        const v = cs.map(lcKnown).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
+        return v[0] + ' / ' + v[1];
+      }
+    ) +
+    '<a class="tr-row go" href="#wissen"><b>' +
+    $t('Wissen nachschlagen') +
+    '</b><span>' +
+    $tf('{n} Einträge', { n: EVID.items.length }) +
+    '</span>' +
+    EH_CHEV +
+    '</a></div>';
+  return pageTop($t('Quiz und Lernen'), '', $t('Kurz üben, was die Studienlage sagt.')) + '<div class="stack ln-page">' + hero + '<div class="tr-groups">' + opts + '</div>' + stats + gapC + cards + '</div>';
 }
 
 (function () {
@@ -695,19 +687,6 @@ hbFilter('viewMehr', 'learn', function (__v) {
   if (i < 0) return h;
   const j = hbAt(h, '</a>', 'learn', false, i) + 4;
   return h.slice(0, j) + card + h.slice(j);
-});
-hbFilter('viewWissen', 'learn', function (__v, arg) {
-  const h = __v;
-  const btn =
-    '<a class="card" href="#lernen" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><span class="qzhf" style="flex:0 0 44px">' +
-    qzFlask(0.55).replace(/width="120" height="120"/, 'width="44" height="44"') +
-    '</span><div class="grow"><h2 style="margin:0">' +
-    $t('Quiz und Lernen') +
-    '</h2><p class="small muted" style="margin:2px 0 0">' +
-    $t('Lernkarten und kurze Quizze zu diesen Themen.') +
-    '</p></div><span class="muted">›</span></a>';
-  const i = hbAt(h, '<div class="card"><input id="ev-q"', 'learn');
-  return i < 0 ? h : h.slice(0, i) + btn + h.slice(i);
 });
 hbWrap('render', 'learn', function (__next) {
   const r = __next.apply(this, Array.prototype.slice.call(arguments, 1));

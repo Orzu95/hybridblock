@@ -207,3 +207,13 @@ html[data-look=noir] .cs-why,html[data-look=noir] .cs-whyline{color:var(--nr-emb
   .pw-lib{grid-column:1;grid-row:1;position:static;max-height:none}.pw-list{max-height:300px}
   .pw-side{grid-column:1;grid-row:2}.pw-main{grid-column:2;grid-row:1/3}
 }
+
+/* Lernen und Wissen (hb-v210) */
+.cs-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.cs-bar h2{margin:0;font-size:20px}
+.ev-cats .evrow,.evrow{text-decoration:none;align-items:center}
+.ev-cats .evrow .t{display:block;font-weight:600}
+.ev-cats .evrow .small{display:block}
+.ev-cats .lrnbar{margin-top:6px}
+.qz-go{min-height:56px}
+@media (min-width:1024px){.ev-cats{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.ln-page .ev-cats{grid-template-columns:1fr}}
+html[data-look=noir] .ev-cats .evic{background:rgba(255,84,6,.14)!important;color:var(--nr-ember)!important}

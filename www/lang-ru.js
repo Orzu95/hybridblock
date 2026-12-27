@@ -1,5 +1,12 @@
 /* Русский – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.ru = {
+"Nach Evidenzgrad filtern": "Фильтр по уровню доказательности",
+"1 Thema": "1 тема",
+"{n} Themen": "Тем: {n}",
+"Quiz einstellen": "Настройки квиза",
+"{n} Fragen": "Вопросов: {n}",
+"{k} von {n} sitzen": "Выучено {k} из {n}",
+"Wissen nachschlagen": "База знаний",
 "Einheiten im Plan": "Тренировки в плане",
 "Erklärung zur Tabelle": "Пояснения к таблице",
 "Einheit bearbeiten": "Изменить тренировку",
