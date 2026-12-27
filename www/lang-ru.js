@@ -1,5 +1,7 @@
 /* Русский – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.ru = {
+"Ernährungsplan und Rezepte": "План питания и рецепты",
+"Ziele und Nährwerte": "Цели и нутриенты",
 "Noch 1 Hinweis": "Ещё 1 подсказка",
 "Noch {n} Hinweise": "Ещё подсказок: {n}",
 "Wie viel Wissenschaft du sehen willst.": "Сколько науки ты хочешь видеть.",

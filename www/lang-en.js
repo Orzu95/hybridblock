@@ -1,5 +1,7 @@
 /* English – automatisch erzeugt aus den deutschen Quelltexten. Schlüssel = deutscher Text */
 I18N.en = {
+"Ernährungsplan und Rezepte": "Meal plan and recipes",
+"Ziele und Nährwerte": "Goals and nutrients",
 "Noch 1 Hinweis": "1 more note",
 "Noch {n} Hinweise": "{n} more notes",
 "Wie viel Wissenschaft du sehen willst.": "How much science you want to see.",

@@ -53,3 +53,49 @@ document.addEventListener('click', e => {
   }
 });
 function seTab() {}
+
+/* ---------- Essen: Bilanz, Suche, Mahlzeiten; alles andere darunter ---------- */
+function seEssen(html) {
+  if (seWide() || seView() || route.arg) return html;
+  const box = ehEl(html);
+  const st = box.querySelector('.stack');
+  const hero = st && st.querySelector(':scope > .nr-hero'),
+    search = st && st.querySelector(':scope > .nr-search');
+  if (!hero || !search) return html;
+  const q = s => [...st.querySelectorAll(':scope > ' + s)];
+  /* Rückblick (Kalender) hängt am Datum statt oben im Kopf */
+  const cal = box.querySelector('.top a[href="#ernaehrung"]'),
+    day = st.querySelector('.daynav .grow'),
+    sub = box.querySelector('.top .sub');
+  if (cal && day) {
+    cal.remove();
+    day.innerHTML = '<a class="se-day" href="#ernaehrung" aria-label="' + esc(day.textContent + ', ' + $t('Rückblick')) + '">' + NH_ICON + '<span>' + esc(day.textContent) + '</span></a>';
+    if (sub) sub.remove();
+  }
+  /* Suche und Schnellwahl direkt unter die Makros */
+  const mac = st.querySelector(':scope > .nr-macros') || hero;
+  mac.after(search, ...q('.nr-quick'));
+  /* nach den Mahlzeiten: Wasser, Gewicht, dann der Wochen-Check-in */
+  const meals = q('.nr-meal');
+  const last = meals[meals.length - 1] || search;
+  const ck = q('.note-card').filter(n => n.querySelector('[data-act="checkin"]'));
+  last.after(...q('.nr-chips'), ...ck);
+  const goals = [...q('.ms-entry'), ...q('#cbcard'), ...q('.nr-det')];
+  [...st.children].forEach(c => {
+    if (c.querySelector('[data-act="evOpen"]') && !c.matches('.card')) goals.push(c);
+  });
+  const plan = [...q('.dp-teaser:not([data-dpday])'), ...q('.rb-links')];
+  const wrap = document.createElement('div');
+  wrap.className = 'tr-groups';
+  const add = (g, lab, s, els) => {
+    if (!els.length) return;
+    wrap.insertAdjacentHTML('beforeend', seRow(g, lab, s, SE.open[g]));
+    wrap.lastElementChild.append(...els);
+  };
+  add('plan', $t('Ernährungsplan und Rezepte'), '', plan);
+  add('goals', $t('Ziele und Nährwerte'), '', goals);
+  const del = [...st.children].filter(c => c.matches('.btn.block'));
+  st.append(wrap, ...del);
+  return box.innerHTML;
+}
+hbFilter('viewEssen', 'seiten', seEssen);

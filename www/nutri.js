@@ -77,16 +77,16 @@ function nrChips(d) {
     goal = num(S.settings.waterGoal) || 3000;
   const w = num(o.weight);
   return (
-    '<div class="nr-chips"><div class="nr-chip"><button class="nr-cb" data-act="nrWater" type="button">💧 <b class="num">' +
+    '<div class="nr-chips"><div class="nr-chip"><button class="nr-cb" data-act="nrWater" type="button">' + $t('Wasser') + ' <b class="num">' +
     fmt(ml / 1000, 1) +
     ' / ' +
     fmt(goal / 1000, 1) +
     ' l</b></button><button class="nr-plus" data-act="water" data-v="250" type="button" aria-label="' +
     esc($t('250 ml dazu')) +
     '">＋</button></div>' +
-    '<button class="nr-chip nr-cb" data-act="nrWeight" type="button">⚖ <b class="num">' +
+    '<button class="nr-chip nr-cb" data-act="nrWeight" type="button">' + (w ? $t('Gewicht') + ' ' : '') + '<b class="num">' +
     (w ? fmt(w, 1) + ' ' + $t('kg') : $t('Gewicht')) +
-    '</b> ✎</button>' +
+    '</b></button>' +
     (o.complete === false ? '<button class="nr-chip nr-cb t-amber" data-act="nrWeight" type="button">' + $t('Tag unvollständig') + '</button>' : '') +
     '</div>'
   );

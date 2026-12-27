@@ -49,6 +49,17 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(await ev(() => document.querySelector('#view').lastElementChild.classList.contains('se-foot')), 'Nebensachen am Ende');
   await page.click('.se-foot [data-act=homeEdit]'); await page.waitForTimeout(150); ok((await vis('#sheet .hm-ed')) === 1, 'Startseite anpassen öffnet sich'); await ev(() => closeSheet());
   ok(await ev(() => document.documentElement.scrollWidth <= innerWidth), 'kein seitliches Scrollen');
+
+  /* Essen */
+  await go('#essen');
+  const y = q => ev(s => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().top + scrollY : -1; }, q);
+  ok((await y('.nr-macros')) < (await y('.nr-search')) && (await y('.nr-search')) < (await y('.nr-meal')), 'Makros → Suche → Mahlzeiten');
+  ok((await y('.nr-meal')) < 700, 'erste Mahlzeit im ersten Bildschirm', await y('.nr-meal'));
+  ok((await vis('#view .top .iconbtn')) === 2 && (await vis('.daynav a[href="#ernaehrung"]')) === 1, 'Rückblick am Datum');
+  ok((await vis('.dp-teaser')) === 0, 'Ernährungsplan eingeklappt');
+  await page.click('[data-act=seOpen][data-g=plan]'); ok((await vis('.dp-teaser')) === 1 && (await vis('.rb-links')) === 1, 'Ernährungsplan und Rezepte klappen auf');
+  await page.click('[data-act=seOpen][data-g=goals]'); ok((await vis('[data-act=msOpen]')) === 1, 'Makros anpassen erreichbar');
+  ok((await vis('[data-act=water]')) === 1 && (await vis('[data-act=nrWeight]')) >= 1, 'Wasser und Gewicht sichtbar');
 /*WEITER*/
   const log = await ev(() => ERRLOG.list.map(x => x.ctx + ': ' + x.msg));
   ok(!log.length, 'Fehlerprotokoll leer', log);
