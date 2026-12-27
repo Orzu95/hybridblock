@@ -273,6 +273,7 @@ function scaleItem(it, w) {
       if (e.rpe !== undefined) x.rpe = e.rpe;
       if (e.rest != null) x.rest = e.rest;
       if (e.type) x.type = e.type;
+      if (e.ns) x.note = e.ns.map(n => $t(n)).join(' ');
       if (e.note) x.note = it.note ? $t(e.note) + ' ' + $t(it.note) : e.note;
     }
     delete x.wk;

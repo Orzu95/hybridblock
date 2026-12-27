@@ -58,6 +58,10 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(await ev(() => ['beginner', 'intermediate'].every(level => ['muscle', 'strength', 'fat', 'hybrid'].every(goal => recommendPlans({ goal, level, days: 5, minutes: 90, place: 'gym' }).slice(0, 5).every(x => !x.p.hiVol)))), 'sehr hohes Volumen nur für Erfahrene empfohlen');
   ok(await ev(() => { const rd = { rpeShift: 0 }, sp = { slot: 't', sets: 3, reps: '10/8/6', rpe: 8, type: 'main' }; const l = [0, 1, 2].map(i => setSuggestion(1, 'A', sp, 'squat', i, { est: 100, reps: 10 }, rd, [])); return l.map(x => x.reps).join() === '10,8,6' && l[2].load > l[0].load; }), 'eigene Wiederholungen je Satz');
   ok(await ev(async () => (await Promise.all(Object.keys(P8).map(id => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth === 720 && i.naturalHeight === 900); i.onerror = () => r(false); i.src = PLAN_COVER[id] || 'x'; })))).every(Boolean)), 'Cover für alle 32 Pläne');
+  if (LANG !== 'de') {
+    const un = await ev(l => { const D = I18N[l], miss = new Set(), c = t => { if (t && !(t in D)) miss.add(t); }; P8_N.forEach(c); P8_EX.forEach(e => c(e[1])); Object.values(P8).forEach(p => { ['tag', 'desc', 'who', 'prereq', 'struct', 'notice'].forEach(k => c(p[k])); p.ev.pros.concat(p.ev.cons).forEach(c); p.S.forEach(s => { c(s.title); c(s.sub); (s.cardio || []).forEach(w => { c(w.title); c(w.sub); }); }); }); return [...miss]; }, LANG);
+    ok(!un.length, 'alle Texte übersetzt', un.slice(0, 8).concat(un.length));
+  }
   for (const id of IDS) {
     await ev(x => { location.hash = '#library/' + x; }, id); await page.waitForTimeout(60);
     ok(await ev(x => route.arg === x && document.body.textContent.includes(LIBRARY[x].name) && !/undefined|NaN/.test(document.querySelector('main,#app,#view') ? document.querySelector('main,#app,#view').textContent : ''), id), 'Detailseite ' + id);
