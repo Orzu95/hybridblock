@@ -343,7 +343,7 @@ Erledigt: 80 Texte gelesen, 51 neu formuliert, je mit Englisch und Russisch.
 
 ### Paket 6: razor
 
-Erledigt: 80 Texte gelesen, 26 neu formuliert, je mit Englisch und Russisch.
+Erledigt: 80 Texte gelesen, 27 neu formuliert, je mit Englisch und Russisch.
 
 - Beschreibung, Voraussetzungen, Aufbau und zwei Vorteile im Evidenz-Check in kurzen Sätzen.
 - Wochenverlauf: „Z5“ und „Z2“ heißen „Zone 5“ und „Zone 2“, „Mo/Fr“ ist ausgeschrieben.
@@ -366,6 +366,19 @@ Erledigt: 86 Texte gelesen (longhaul 47, irongrip 39), 35 neu formuliert, je mit
 
 Damit sind die 11 Pläne aus `plans7.js` durch.
 
-Offen: 7 ältere Pläne in `library.js`, `covers.js`, `data.js`.
+### Paket 8: die 7 Pläne aus `library.js`
 
-Nächster Schritt: Paket 8 (hybrid, gk3, fatloss, bwrr).
+Erledigt: 121 Texte gelesen (hybrid 17, gk3 15, fatloss 18, bwrr 18, c25k 13, vo2 14, lowerfb 26), 33 neu formuliert, je mit Englisch und Russisch. Zwei davon stehen in `data.js` (Beschreibung von hybrid und gk3).
+
+- Kurzformen wie „3× Kraft, 1× HIIT, 1× Z2“ und „2× pro Woche 4×4 min bei 90–95 % HFmax“ sind ganze Sätze. „Z2“ heißt beim ersten Vorkommen „Zone 2 (Z2)“, „HFmax“ heißt „maximale Herzfrequenz (HFmax)“, „VO₂max“ heißt „maximale Sauerstoffaufnahme (VO₂max)“.
+- „Volumen“ heißt „Sätze“, „doppelte Progression“ heißt „erst die Wiederholungen, dann das Gewicht“, „RPE-Autoregulation“ heißt „Das Gewicht steuerst du über RPE“.
+- Die Hinweise zu Herzbeschwerden (vo2) und zur ärztlichen Abklärung (c25k) sind inhaltlich unverändert, der zweite auch im Wortlaut.
+- c25k: nichts geändert außer einem Nachteil im Evidenz-Check. Die Lauf- und Gehzeiten stimmen mit den Plandaten überein.
+- Die Namen in den Quellenlisten (`src`) sind unverändert.
+- Geprüft: `node --check`, Trainingsdaten unverändert. `tests/plans8.cjs`, `covers`, `plancover`, `libfor`, `planswitch`, `planwide`, `planend`, `flows`, `smoke` und `core` je mit `de`, `en`, `ru` bestanden (30 von 30 Läufen).
+
+Damit sind alle 18 älteren Pläne durch: 883 Texte gelesen, 389 neu formuliert (darin die 71 Zahlenhinweise aus Paket 1).
+
+Offen: `covers.js`, `data.js`, übrige Texte in `plans7.js` und `library.js` (Übungsnamen, Ausrüstung, Ziele).
+
+Nächster Schritt: Paket 9 (`covers.js`).

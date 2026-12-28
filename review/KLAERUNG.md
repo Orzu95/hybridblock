@@ -463,3 +463,4 @@ Fundstelle: `www/plans7.js`, longhaul. Begriffe unverändert übernommen.
 - longhaul, Hinweise „Ab Phase 3: 4 × 4–6 bei RPE 8.“ und „Ab Phase 3 schwerer mit Langhantel.“: Die Plandaten haben keine Wochenwerte, in der App bleiben 3 × 5–8 und der Goblet Squat stehen.
 - longhaul, Evidenz-Check: Als Nachteil steht „Keine Deload-Wochen“, der Plan hat jede 4. Woche eine leichtere Woche (wie K37).
 - irongrip, Wochenverlauf: Die zusätzlichen Sätze ab Woche 3, 5 und 7 und der Deload in Woche 9 stehen nur im Text. Die Plandaten haben keine Wochenwerte, in der App bleiben überall 2 Sätze.
+- hybrid (Hybrid Block), Aufbau: „1 HIIT-Einheit mit 4 × 4 Minuten“. In Phase 1 (Woche 1 bis 3) zeigt die App 4 × 3 Minuten, 4 × 4 erst ab Phase 2.

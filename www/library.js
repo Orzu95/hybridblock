@@ -414,18 +414,18 @@ const LIBRARY = {
       { t: 'Schoenfeld et al. 2017, Dosis-Wirkung Volumen', u: 'https://pubmed.ncbi.nlm.nih.gov/27433992/' },
       { t: 'Helgerud et al. 2007, 4×4-Intervalle', u: 'https://pubmed.ncbi.nlm.nih.gov/17414804/' }
     ],
-    who: 'Für Leute mit Krafterfahrung, die gleichzeitig abnehmen, VO₂max steigern und Kraft halten wollen.',
-    prereq: 'Sicherer Umgang mit Kniebeuge, Kreuzheben und Bankdrücken. Fitnessstudio.',
+    who: 'Für Leute mit Erfahrung im Krafttraining, die gleichzeitig abnehmen, ihre maximale Sauerstoffaufnahme (VO₂max) steigern und ihre Kraft halten wollen.',
+    prereq: 'Du beherrschst Kniebeuge, Kreuzheben und Bankdrücken sicher. Du trainierst im Fitnessstudio.',
     struct:
-      '3 Krafteinheiten (Unterkörper + Zug, Oberkörper, Ganzkörper), 1× HIIT 4×4, 1× Z2. Deine Schwerpunkt-Muskeln bekommen 12–20 Sätze pro Woche. RPE-Autoregulation, Deload in Woche 4 und 8, Testwoche 12.',
+      'Pro Woche 3 Krafteinheiten (Unterkörper und Zug, Oberkörper, Ganzkörper), 1 HIIT-Einheit mit 4 × 4 Minuten und 1 lockere Einheit in Zone 2. Deine Schwerpunkt-Muskeln bekommen 12–20 Sätze pro Woche. Das Gewicht steuerst du über RPE, also nach deiner Tagesform. Woche 4 und 8 sind Deload-Wochen, Woche 12 ist die Testwoche.',
     ev: {
       g: 'A',
       pros: [
-        'Volumen und Nähe zum Versagen nach aktueller Meta-Forschung',
+        'Satzzahl und Nähe zum Muskelversagen folgen aktuellen Meta-Analysen',
         '4×4-Intervalle steigern die VO₂max stärker als moderates Dauertraining',
-        'Kraft und Cardio an getrennten Tagen begrenzt den Interferenzeffekt'
+        'Kraft und Cardio liegen an getrennten Tagen. So stören sie sich gegenseitig weniger (Interferenzeffekt).'
       ],
-      cons: ['5 Einheiten pro Woche brauchen Zeit und Erholung', 'Im Defizit nur moderat Kraftzuwachs']
+      cons: ['5 Einheiten pro Woche brauchen Zeit und Erholung', 'Im Kaloriendefizit wächst die Kraft nur mäßig']
     }
   },
   gk3: {
@@ -438,8 +438,8 @@ const LIBRARY = {
     by: 'hb',
     src: [{ t: 'ACSM Position Stand Progression Models 2009', u: 'https://pubmed.ncbi.nlm.nih.gov/19204579/' }],
     who: 'Für Einsteiger und Wiedereinsteiger im Studio.',
-    prereq: 'Keine. Maschinen und Kurzhanteln, technisch einfach.',
-    struct: '3 Ganzkörper-Einheiten mit je 6 Übungen, 1× Z2. Jede Muskelgruppe 2–3× pro Woche, doppelte Progression (erst Wiederholungen, dann Gewicht).',
+    prereq: 'Keine. Du trainierst an Maschinen und mit Kurzhanteln, die Übungen sind technisch einfach.',
+    struct: 'Pro Woche 3 Ganzkörper-Einheiten mit je 6 Übungen und 1 lockere Einheit in Zone 2. Jede Muskelgruppe ist 2- bis 3-mal pro Woche dran. Du steigerst erst die Wiederholungen, dann das Gewicht.',
     ev: {
       g: 'A',
       pros: ['Ganzkörper 2–3× pro Woche ist für Einsteiger gut belegt', 'Maschinen senken die technische Hürde und das Verletzungsrisiko'],
@@ -448,7 +448,7 @@ const LIBRARY = {
   },
   fatloss: {
     name: 'Fettabbau Basis',
-    desc: 'Krafttraining für den Muskelerhalt, Z2 und Schritte für den Verbrauch, Fokus auf das Kaloriendefizit.',
+    desc: 'Krafttraining erhält deine Muskeln. Lockere Ausdauer in Zone 2 (Z2) und Schritte erhöhen den Verbrauch. Im Mittelpunkt steht das Kaloriendefizit.',
     goals: ['fat', 'health'],
     level: ['beginner', 'intermediate'],
     days: 5,
@@ -462,15 +462,15 @@ const LIBRARY = {
       { t: 'Morton et al. 2018: Protein und Krafttraining', u: 'https://pubmed.ncbi.nlm.nih.gov/28698222/' }
     ],
     who: 'Für alle, deren Hauptziel Abnehmen ist, vom Einsteiger bis zum Fortgeschrittenen.',
-    prereq: 'Keine. Täglich 8.000–10.000 Schritte als Zusatz.',
+    prereq: 'Keine. Dazu gehst du täglich 8.000–10.000 Schritte.',
     struct:
-      '3 Ganzkörper-Einheiten (Kraft erhalten, 3×8–12 bei RPE 8), 2× Z2 30–45 min. Priorität: Ernährung, dann Alltagsbewegung, dann Krafttraining, dann Intervalle, zuletzt Dauerausdauer.',
+      'Pro Woche 3 Ganzkörper-Einheiten, um die Kraft zu erhalten (3 × 8–12 bei RPE 8), und 2 lockere Einheiten in Zone 2 mit 30–45 Minuten. Die Reihenfolge der Prioritäten: erst Ernährung, dann Alltagsbewegung, dann Krafttraining, dann Intervalle, zuletzt lange Ausdauereinheiten.',
     ev: {
       g: 'A',
       pros: [
-        'Defizit ist der Haupthebel, Training bestimmt, ob Muskeln oder Fett verloren gehen',
+        'Das Kaloriendefizit ist der wichtigste Hebel. Das Training bestimmt, ob du Muskeln oder Fett verlierst.',
         'Krafttraining im Defizit erhält Muskelmasse deutlich',
-        'Z2 und Schritte erhöhen den Verbrauch mit wenig Ermüdung'
+        'Zone 2 und Schritte erhöhen den Verbrauch, ohne stark zu ermüden'
       ],
       cons: ['Kraftzuwachs bleibt im Defizit begrenzt']
     },
@@ -530,7 +530,7 @@ const LIBRARY = {
   },
   bwrr: {
     name: 'Bodyweight Base',
-    desc: 'Ganzkörper mit Körpergewicht, Progression über schwerere Varianten statt Gewicht.',
+    desc: 'Ganzkörpertraining mit dem eigenen Körpergewicht. Du steigerst dich über schwerere Varianten statt über mehr Gewicht.',
     goals: ['muscle', 'strength', 'health'],
     level: ['beginner', 'intermediate'],
     days: 3,
@@ -543,14 +543,14 @@ const LIBRARY = {
       { t: 'Recommended Routine (Liftosaur)', u: 'https://www.liftosaur.com/programs/recommended-routine' }
     ],
     who: 'Für Einsteiger bis frühe Fortgeschrittene, die zuhause oder im Park trainieren.',
-    prereq: 'Stange für Klimmzüge und Rudern, idealerweise Barren oder Ringe.',
+    prereq: 'Du brauchst eine Stange für Klimmzüge und Rudern, am besten auch Barren oder Ringe.',
     struct:
-      '3× pro Woche dasselbe Ganzkörper-Training: drei Superset-Paare (Klimmzug + Kniebeuge, Dips + Hüftstreckung, Rudern + Liegestütz), dann Rumpf. 3×5–8, bei 3×8 die nächste schwerere Variante. Varianten findest du bei jeder Übung unter „Varianten“.',
+      'Du machst 3-mal pro Woche dasselbe Ganzkörpertraining: drei Supersets aus je zwei Übungen (Klimmzug und Kniebeuge, Dips und Hüftstreckung, Rudern und Liegestütz), danach Rumpf. Jede Übung 3 × 5–8. Schaffst du 3 × 8, wechselst du zur nächsten schwereren Variante. Die Varianten findest du bei jeder Übung unter „Varianten“.',
     ev: {
       g: 'A',
       pros: [
-        'Ganzkörper 3× pro Woche, ausgewogene Zug-Druck-Balance',
-        'Varianten-Progression funktioniert für Muskelaufbau ähnlich wie Gewicht, solange nah am Versagen trainiert wird'
+        'Ganzkörper 3× pro Woche, Zug- und Druckübungen sind ausgewogen',
+        'Schwerere Varianten bauen ähnlich gut Muskeln auf wie mehr Gewicht, solange du nah am Muskelversagen trainierst'
       ],
       cons: ['Beine bekommen auf Dauer zu wenig Reiz', 'Für maximale Kraft weniger geeignet als Langhantel']
     },
@@ -561,13 +561,13 @@ const LIBRARY = {
         title: 'Ganzkörper ' + s,
         sub: 'Paare, dann Rumpf',
         add: [
-          X(s + '_r1', 'neg_pu', 3, '5–8', 8.5, 90, 'bw', 'Leichter oder schwerer unter „Varianten“.', 'P1'),
+          X(s + '_r1', 'neg_pu', 3, '5–8', 8.5, 90, 'bw', 'Leichtere und schwerere Varianten findest du unter „Varianten“.', 'P1'),
           X(s + '_r2', 'bw_squat', 3, '5–8', 8.5, 90, 'bw', '', 'P1'),
           X(s + '_r3', 'dip_neg', 3, '5–8', 8.5, 90, 'bw', '', 'P2'),
           X(s + '_r4', 'sl_rdl', 3, '5–8', 8.5, 90, 'bw', 'Pro Bein.', 'P2'),
           X(s + '_r5', 'inv_row', 3, '5–8', 8.5, 90, 'bw', '', 'P3'),
           X(s + '_r6', 'pushup', 3, '5–8', 8.5, 90, 'bw', '', 'P3'),
-          X(s + '_r7', 'plank', 3, '20–30', null, 60, 'time', 'Jede Einheit +5 s, ab 30 s: Ab-Wheel.', 'R'),
+          X(s + '_r7', 'plank', 3, '20–30', null, 60, 'time', 'Halte jede Einheit 5 s länger. Schaffst du 30 s, wechsle zum Ab-Wheel.', 'R'),
           X(s + '_r8', 'pallof', 3, '8–12', 8, 60, 'dp', '', 'R'),
           X(s + '_r9', 'hyper45', 3, '8–12', 8, 60, 'dp', 'Ohne Bank: Rückenstrecken am Boden.', 'R')
         ]
@@ -597,7 +597,7 @@ const LIBRARY = {
     ev: {
       g: 'A',
       pros: ['Behutsame Steigerung senkt das Verletzungsrisiko für Einsteiger', 'Millionenfach genutzt, hohe Durchhaltequote'],
-      cons: ['Kein Krafttraining, im Defizit ergänzen', 'Für Trainierte zu leicht']
+      cons: ['Kein Krafttraining. Im Kaloriendefizit solltest du es ergänzen.', 'Für Trainierte zu leicht']
     },
     sessions: () => {
       const wk = run => [
@@ -668,10 +668,10 @@ const LIBRARY = {
     weeks: 12,
     by: 'hb',
     src: [{ t: 'Helgerud et al. 2007, Med Sci Sports Exerc', u: 'https://pubmed.ncbi.nlm.nih.gov/17414804/' }],
-    who: 'Für alle, die ihre VO₂max gezielt steigern wollen. Mit Krafterhalt-Einheit auch für Hybrid-Athleten.',
-    prereq: 'Einigermaßen fit, keine Herzbeschwerden. Laufband, Rad, Rudergerät oder bergauf laufen.',
+    who: 'Für alle, die ihre maximale Sauerstoffaufnahme (VO₂max) gezielt steigern wollen. Mit der Krafteinheit zum Erhalt passt der Plan auch für Hybrid-Athleten.',
+    prereq: 'Du bist einigermaßen fit und hast keine Herzbeschwerden. Du brauchst ein Laufband, ein Rad, ein Rudergerät oder eine Strecke bergauf.',
     struct:
-      '2× pro Woche 4×4 min bei 90–95 % HFmax mit 3 min locker dazwischen, 1× Z2 40–60 min, 1× Ganzkörper-Kraft zum Erhalt. Deload in Woche 4 und 8 mit 3×4.',
+      'Pro Woche 2 Einheiten mit 4 × 4 Minuten bei 90–95 % deiner maximalen Herzfrequenz (HFmax), dazwischen je 3 Minuten locker. Dazu 1 lockere Einheit in Zone 2 mit 40–60 Minuten und 1 Ganzkörper-Krafteinheit zum Erhalt. Woche 4 und 8 sind Deload-Wochen mit 3 × 4 Minuten.',
     ev: {
       g: 'A',
       pros: ['In der Studie stieg die VO₂max mit 4×4 um 7 % mehr als mit Dauerlauf bei gleicher Arbeit', 'Nur 2 harte Einheiten pro Woche'],
@@ -686,7 +686,7 @@ const LIBRARY = {
         warm: 10,
         cool: 5,
         hi: true,
-        sub: '90–95 % HFmax, 3 min locker dazwischen'
+        sub: '90–95 % deiner maximalen Herzfrequenz (HFmax), dazwischen 3 min locker'
       });
       const ws = Array.from({ length: 12 }, (_, i) => int(i + 1));
       const z = [40, 45, 45, 35, 50, 50, 55, 40, 55, 60, 60, 45].map(m => ({ mode: 'z2', min: m }));
@@ -714,7 +714,7 @@ const LIBRARY = {
 /* Pläne mit Schwerpunkt Gesäß und Beine (Ganzkörper, Arme ohne eigene Sätze) */
 LIBRARY.lowerfb = {
   name: 'Ganzkörper Beine & Po',
-  desc: 'Ganzkörper 4× pro Woche. Gesäß und Beine bekommen das meiste Volumen, der Oberkörper genug für Kraft und Form, Arme keine eigenen Sätze.',
+  desc: 'Ganzkörpertraining 4× pro Woche. Gesäß und Beine bekommen die meisten Sätze. Der Oberkörper bekommt genug für Kraft und Form. Die Arme haben keine eigenen Sätze.',
   focus: 'lower',
   goals: ['muscle', 'fat', 'health'],
   level: ['beginner', 'intermediate'],
@@ -728,10 +728,10 @@ LIBRARY.lowerfb = {
     { t: 'Plotkin et al. 2023: Hip Thrust vs. Kniebeuge', u: 'https://pubmed.ncbi.nlm.nih.gov/37877099/' },
     { t: 'Roberts et al. 2020: Krafttraining bei Frauen und Männern', u: 'https://pubmed.ncbi.nlm.nih.gov/32218059/' }
   ],
-  who: 'Für Frauen, die Po und Beine gezielt aufbauen und trotzdem ganzkörperlich trainieren wollen.',
-  prereq: 'Saubere Technik in Kniebeuge, Hip Thrust und Romanian Deadlift, Fitnessstudio.',
+  who: 'Für Frauen, die Po und Beine gezielt aufbauen und trotzdem den ganzen Körper trainieren wollen.',
+  prereq: 'Du hast eine saubere Technik in Kniebeuge, Hip Thrust und Romanian Deadlift. Du trainierst im Fitnessstudio.',
   struct:
-    '4 Ganzkörper-Einheiten. Pro Woche etwa 18–22 Sätze für das Gesäß (Hip Thrust, Kreuzheben-Varianten, Ausfallschritte, Abduktion, Kickback), 10–12 für Oberschenkel vorne und hinten, 9–12 für Rücken, 6–9 für Brust und Schultern. Arme arbeiten bei Zug und Druck mit. RPE-Steuerung, Deload in Woche 4 und 8.',
+    '4 Ganzkörper-Einheiten pro Woche. Das Gesäß bekommt etwa 18–22 Sätze pro Woche (Hip Thrust, Varianten des Kreuzhebens, Ausfallschritte, Abduktion, Kickback). Oberschenkel vorne und hinten bekommen 10–12 Sätze, der Rücken 9–12, Brust und Schultern 6–9. Die Arme arbeiten bei Zug- und Druckübungen mit. Das Gewicht steuerst du über RPE. Woche 4 und 8 sind Deload-Wochen.',
   ev: {
     g: 'B',
     pros: [
@@ -739,7 +739,7 @@ LIBRARY.lowerfb = {
       'Hip Thrust und Kniebeuge zusammen treffen Po und Oberschenkel',
       'Jeder Muskel 2× pro Woche, Einheiten bleiben kurz'
     ],
-    cons: ['Oberkörper nur auf mittlerem Volumen', 'Hohes Bein-Volumen braucht gute Erholung, im starken Defizit eher auf 3 Einheiten reduzieren']
+    cons: ['Der Oberkörper bekommt nur eine mittlere Zahl an Sätzen', 'Die vielen Sätze für die Beine brauchen gute Erholung. Bei starkem Kaloriendefizit besser auf 3 Einheiten reduzieren.']
   },
   sessions: () => [
     {

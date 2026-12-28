@@ -187,9 +187,9 @@ const KIND_LABEL = { gym:'Kraft', hiit:'HIIT', z2:'Z2 Grundlage' };
    Ein Plan ist reine Daten: Einheiten mit Basis-Template (base) und/oder eigenen Übungen (add),
    Anpassungen pro Slot in ov. Deload- und Testwochen werden für eigene Übungen automatisch leichter. */
 const PLAN_TPL = {
-  hybrid: { name:'Hybridblock', desc:'3× Kraft, 1× HIIT, 1× Z2. Schwerpunkt-Muskeln wählst du selbst.',
+  hybrid: { name:'Hybridblock', desc:'Drei Krafteinheiten, eine HIIT-Einheit und eine lockere Ausdauereinheit in Zone 2 (Z2) pro Woche. Deine Schwerpunkt-Muskeln wählst du selbst.',
     sessions: () => [ { k:'A', kind:'gym', base:'A' }, { k:'B', kind:'gym', base:'B' }, { k:'H', kind:'hiit' }, { k:'C', kind:'gym', base:'C' }, { k:'Z', kind:'z2' } ] },
-  gk3: { name:'Ganzkörper 3×', desc:'Einsteigerfreundlich: drei Ganzkörper-Einheiten mit Maschinen und Kurzhanteln, dazu Z2.',
+  gk3: { name:'Ganzkörper 3×', desc:'Einsteigerfreundlich: drei Ganzkörper-Einheiten mit Maschinen und Kurzhanteln, dazu eine lockere Ausdauereinheit in Zone 2 (Z2).',
     sessions: () => [
       { k:'A', kind:'gym', title:'Ganzkörper A', sub:'Beine, Druck, Zug', add:[
         S_('x_a1','legpress',3,'8–12',8,120,'dp'), S_('x_a2','db_bench',3,'8–12',8,120,'dp'), S_('x_a3','latpd',3,'10–12',8,90,'dp'),
