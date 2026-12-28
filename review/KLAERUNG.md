@@ -260,9 +260,127 @@ So gelesen und umformuliert, bitte bestätigen:
 - weekdaywarrior Nr. 1802 „21er-Methode.“: Ich habe ergänzt „21 Wiederholungen in drei Gruppen zu je 7“. Welche Teilbewegungen gemeint sind, steht nicht im Plan.
 - weekdaywarrior Nr. 1798 „1 s unten und 3 s absenken.“ und Nr. 1799 „3 s absenken und 1 s unten halten.“ haben jetzt denselben Wortlaut.
 
+## Teil 3: Sprachen und Übersetzung
+
+### K27 AV-Vertrag auf Russisch
+
+`www/avv.html` hatte den Vertrag auf Deutsch und eine englische Kurzfassung. Ich habe eine russische Kurzfassung ergänzt.
+Sie sagt Satz für Satz dasselbe wie die englische, auch „Die deutsche Fassung ist verbindlich“ und „Entwurf“.
+
+- Der Text ist ein Rechtstext. Bitte von jemandem prüfen lassen, der Russisch und Datenschutzrecht kann.
+- Reicht eine Kurzfassung, oder braucht es den ganzen Vertrag auf Englisch und Russisch?
+
+### K28 Platzhalter in den Rechtstexten
+
+In den öffentlichen Seiten stehen noch Platzhalter. Ich habe keinen gefüllt.
+
+- `privacypolicy.html`: Name, Anschrift und Kontakt-E-Mail des Verantwortlichen, je einmal auf Deutsch, Englisch und Russisch.
+- `konto-loeschen.html`: Kontakt-E-Mail, je einmal pro Sprache.
+- `avv.html`: Name oder Firma, Anschrift und Kontakt-E-Mail des Auftragsverarbeiters.
+
+Geändert habe ich nur die Sprache der Platzhalter: Im russischen Teil der Datenschutzerklärung standen englische, im englischen und russischen Teil von „Konto löschen“ deutsche.
+
+### K29 Plan-Editor: Namen der Einheiten
+
+Im Plan-Editor des Coaches stehen die Namen der Einheiten eines Bibliotheksplans auf Deutsch, auch wenn die App auf Englisch oder Russisch läuft (zum Beispiel „Ganzkörper A“).
+Das Eingabefeld zeigt den gespeicherten Text. Würde der Editor hier die Übersetzung zeigen, würde beim Speichern der übersetzte Text in den Plan geschrieben.
+
+- So lassen, oder soll der Editor beim Öffnen eines Bibliotheksplans die Namen einmal in die Sprache des Coaches übertragen?
+
+Im Test ist die Stelle als Ausnahme eingetragen (`.cs-sess b`).
+
+### K30 Android: zwei feste deutsche Texte im Code
+
+`android/app/src/main/java/de/orzu/hybridblock/HbWorkoutPlugin.kt`, Zeile 51 und 54: Der Benachrichtigungskanal heißt fest „Training“, die Beschreibung lautet fest „Aktuelle Übung und Pause auf dem Sperrbildschirm“.
+Beides sieht man in den Android-Einstellungen der App.
+
+Nicht geändert: Ich kann Kotlin-Code hier nicht bauen und nicht auf einem Gerät prüfen, und der Build läuft nur auf `main` und `dev`.
+Vorschlag: beide Texte nach `strings.xml` verschieben und per `context.getString(...)` holen. Die Übersetzungen wären „Workout“ und „Current exercise and rest on the lock screen“, «Тренировка» und «Текущее упражнение и отдых на экране блокировки».
+
+### K31 Nur auf Deutsch vorhanden (nur Meldung)
+
+- Wissensbasis `evidence.json`: 4.680 gefüllte Felder in 670 Einträgen sind nur deutsch (a 670, p 670, z 665, t 670, f 665, n 670, q 670). Titel und Lernkarten gibt es je Sprache.
+- Neue Wissenskarten `wissen-de.json`: 545 Einträge, nur deutsch. Auf Englisch und Russisch zeigt die App stattdessen die älteren Lernkarten.
+- Übungsvarianten `exvar.js`: 467 Beschreibungen „Unterschied zur Basis“ zeigt die App nur auf Deutsch. Auf Englisch und Russisch blendet sie sie aus.
+- Fehlerprotokoll in den Einstellungen: Die Einträge sind deutsche Diagnosetexte für den Support.
+
+### K32 Ein deutsches Wort, zwei Bedeutungen
+
+Die Wörterbücher nutzen den deutschen Text als Schlüssel. Ein Wort kann deshalb nur eine Übersetzung haben.
+Bei den Gruppen-Bezeichnungen der Übungen hat das nicht gepasst: „Schwer“ heißt dort „Heavy“, sonst in der App „Hard“. „Sandsack“ ist dort der Sandbag, sonst der Boxsack.
+Lösung: Für Gruppen-Bezeichnungen schaut die App zuerst unter „Gruppe: <Wort>“ nach. Das betrifft Schwer, Sandsack, Runde, Abschluss, Zubehör und Zeit.
+
+- Der gleiche Fall war in Teil 1 die Überschrift „Aufbau“. Weitere Fälle suche ich in Teil 2.
+
+### K33 Russisch: zwei Namen für „Strain“
+
+Im Wörterbuch heißt die Kennzahl «Индекс нагрузки (Strain)», im Glossar (`glossary.js`) «Напряжение (strain)». Ich gleiche das in Teil 2 an und trage den Begriff ins Glossar ein.
+
+## Ältere Pläne (Teil 1, Punkt 2)
+
+### K34 hightide: „6 Wdh. mit 3 s Absenken, dann 6 ohne Pause.“
+
+Fundstelle: `www/plans7.js`, hightide, Calf Raise stehend (`hig_a5`), Wiederholungen „6+6“. Text unverändert.
+
+Mögliche Bedeutungen: (a) erst 6 Wiederholungen mit 3 s Absenken, dann direkt 6 weitere ohne Satzpause, (b) dann 6 Wiederholungen ohne das langsame Absenken, (c) dann 6 ohne Halt in der Dehnung.
+
+### K35 hightide: „Als 21er.“
+
+Fundstelle: `www/plans7.js`, hightide, EZ-Curl (`hig_dp4`), Wiederholungen „7/7/7“. Text unverändert.
+
+Der Begriff ist nicht erklärt. Bei den Cable Flys im selben Plan steht die Reihenfolge („7 obere, 7 untere Hälfte, 7 komplett“), hier nicht. Frage: gleiche Reihenfolge, oder erst die untere Hälfte?
+
+### K36 bedrock: Trainingsmaximum der Zusatzübungen
+
+Fundstelle: `www/plans7.js`, bedrock, zweite Übung jedes Tages (enges Bankdrücken, Frontkniebeuge, Schrägbankdrücken, Stiff-Leg Deadlift), Hinweise wie „10 @ 50 %, 60 %, 70 % TM.“
+
+Die Hinweise sind jetzt ausgeschrieben („mit 50 %, 60 % und 70 % deines Trainingsmaximums“). Offen bleibt, von welcher Übung das Trainingsmaximum gemeint ist: von der Zusatzübung selbst oder von der Hauptübung des Tages.
+
+### K37 „Im Original …“ und Nachteile, die der Plan schon ausgleicht
+
+Fundstellen: Evidenz-Check, Liste der Nachteile. hightide: „Im Original zu wenig Waden und hintere Schulter“. bedrock: „Zu wenig Volumen für Quadrizeps, Seitschulter und Waden“. Ähnlich in vier weiteren Plänen („Im Original extremes Volumen für Brust und Arme“, „Im Original keine Progressionsregel“, „Im Original sehr kurze Pausen bei Beinübungen“, „Im Original keine Last-/RPE-Vorgaben“, „Im Original kein Krafttraining“). Texte unverändert.
+
+Zwei Fragen: (1) Wer den Plan liest, kennt kein „Original“. Soll der Hinweis bleiben? (2) Die Pläne enthalten inzwischen Übungen genau für diese Lücken (Hinweis „Diese Übung kam nach dem Evidenz-Check dazu.“). Gilt der Nachteil dann noch, oder soll dort stehen, dass der Plan die Lücke schließt?
+
+### K38 broadside: Trainingsmaximum und „Gegenübung“
+
+Fundstelle: `www/plans7.js`, broadside, Aufbau des Plans und alle Hinweise mit Prozenten.
+
+1. Der Plan rechnet mit dem Trainingsmaximum, sagt aber nicht, wie hoch es ist. bedrock nennt 90 % des 1RM. Gilt das auch hier? Dann kann die Erklärung wie bei bedrock in die Hinweise.
+2. „5 × 10 derselben Übung (oder der Gegenübung)“: In den Plandaten folgt immer dieselbe Übung. Was ist mit „Gegenübung“ gemeint, und wann soll man sie nehmen? Das Wort steht unverändert im Text.
+3. „Das Trainingsmax steigt nach jedem Zyklus um 2,5 bzw. 5 kg“: Bei bedrock heißt es 2,5 kg für den Oberkörper und 5 kg für den Unterkörper. Hier steht jetzt „um 2,5 kg oder 5 kg“, weil der Plan die Zuordnung nicht nennt.
+
+### K39 dualdrive: Hinweise und Wochenwerte nennen verschiedene Satzzahlen
+
+Fundstelle: `www/plans7.js`, dualdrive, sieben Hauptübungen, 64 Wochenwerte. Nichts geändert.
+
+In der App stehen die Sätze aus den Wochenwerten, der Hinweis darunter nennt eine andere Zahl:
+
+- Kraft B, Kniebeuge und Bankdrücken (`dua_c1`, `dua_c2`): in jeder Woche 2 Sätze, Hinweise „3 × 7“ bis „6 × 5“.
+- Zug & Kreuzheben, Kreuzheben (`dua_d1`): in jeder Woche 2 Sätze, Hinweise „3 × 5“, „4 × 4“, „4 × 3“.
+- Kraft C, Kniebeuge und Bankdrücken (`dua_e1`, `dua_e2`), Schultern & Arme, Schulterdrücken (`dua_f1`): ab Woche 5 immer 3 Sätze, Hinweise „4 × 4“ und „4 × 3“.
+- Schultern & Arme, Sumo-Kreuzheben (`dua_f2`): in jeder Woche 3 Sätze, Hinweise „2 × 9“ bis „5 × 7“.
+
+Frage: Was gilt, die Wochenwerte oder die Hinweise? Je nach Antwort müssen die Hinweise oder die Wochenwerte angepasst werden.
+
+### K40 dualdrive: „Sätze steigen bis Woche 3 auf 3.“
+
+Fundstelle: `www/plans7.js`, dualdrive, Kraft A, Kniebeuge (`dua_a1`). Text unverändert.
+
+Die Wochenwerte lauten 2 × 9, 3 × 9, 4 × 9. In Woche 3 sind es also 4 Sätze. Der Wochenverlauf nennt für Woche 3 ebenfalls „Kraft A 3 × 9“.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
 - cleansweep: Die Einheiten heißen nur „Montag“ bis „Samstag“.
 - pressurecooker: Auch hier heißen die Einheiten nur „Montag“ bis „Samstag“. Der Inhalt wechselt jede Woche, ein fester Titel wie „Brust und Rücken“ würde nicht stimmen.
 - milemarker, Woche 16: Laut Text tauschen Freitag und Samstag. In der App bleibt die Krafteinheit aber am Samstag und der lockere Lauf am Freitag stehen. Der Text weist jetzt darauf hin.
+- squatlab, Wochenverlauf Woche 5: Der Text sagt „Nur 2 Beintage“. In den Plandaten stehen in Woche 5 weiter alle vier Unterkörper-Einheiten, drei davon mit Deload-Hinweis. Text und Daten unverändert. Frage: Sollen in Woche 5 zwei Beintage entfallen, oder soll der Satz im Wochenverlauf weg?
+- squatlab, Wochenverlauf Woche 10: Der Text sagt „Donnerstag 2 × 3 mit 80 %, Freitag Test“. In den Plandaten steht der Test in der Donnerstags-Einheit („Unterkörper Volumen“), am Freitag steht die Frontkniebeuge mit 4 × 6. Eine Einheit mit 2 × 3 bei 80 % gibt es in Woche 10 nicht. Text und Daten unverändert.
+- squatlab, Wochenverlauf Woche 6 bis 9: Dort stand „(A)“ und „Tag B“. Gemeint sind die Montags- und die Donnerstags-Einheit, das zeigen die Plandaten (Montag 1 × AMRAP mit 85 %, Donnerstag 5 × 3 mit 80 %). Jetzt steht wie in Woche 1 bis 4 „(Mo)“ und „Donnerstag“.
+- squatlab, „Oberkörper“: Die Übung heißt „Schulterdrücken stehend (LH)“, der Hinweis dazu lautet „Sitzend. Rücken an der Lehne.“ Beides unverändert. Frage: stehend oder sitzend?
+- hightide, Woche 7: Die Phase ist als Deload markiert. Die Plandaten sind in Woche 7 nicht leichter (Kniebeuge 3 × 4 mit 80 %, RPE 7), und laut Evidenz-Check hat der Plan keine feste Deload-Woche.
+- hightide, Wochenverlauf „Zubehör“: Laut Text steigt die Anstrengung der Zusatzübungen in jeder Welle von RPE 7–8 auf 9–10. In den Plandaten hat jede Zusatzübung in allen Wochen denselben RPE-Wert.
+- bedrock, „Kurze Sprints (optional)“: Die Einheit ist als Intervall-Einheit angelegt, die Wochenwerte stehen aber als lockere Ausdauer mit 20 Minuten (Deload-Wochen 12 Minuten). Zahlen unverändert.
+- dualdrive, Wochenverlauf: Die Angaben zu den Muskeltagen (4 × 6, 3 × 8 mit 60 s Pause, 3 × 9, 3 × 5) stimmen nur für einen Teil der Übungen. Je nach Übung sind es 2 bis 4 Sätze und 45 bis 90 s Pause.
+- dualdrive, Woche 4 und 8: Die Wechselwochen sind als Deload-Phase markiert.
