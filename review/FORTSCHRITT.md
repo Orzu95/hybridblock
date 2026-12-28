@@ -37,6 +37,15 @@ Erledigt: Plantexte und Ausdauertexte von deepend, doubledown, evergreen, fastbr
 - Neue Punkte in der Klärungsliste: K8 bis K11.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Offen: Plantexte der übrigen 17 Pläne, danach die 1.803 Hinweise.
+### Paket 6
 
-Nächster Schritt: fullswing, groundfloor, headstart.
+Erledigt: Plantexte und Titel von fullswing, groundfloor, headstart.
+
+- 19 deutsche Texte neu formuliert, je mit Englisch und Russisch.
+- groundfloor nutzt ein eigenes Tempo-Format mit drei Zahlen (Heben, Halten, Ablassen). Der Aufbau-Text erklärt es jetzt mit Beispiel.
+- Die Sicherheitshinweise von fullswing und groundfloor sind geprüft und bleiben unverändert.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Offen: Plantexte der übrigen 14 Pläne, danach die 1.803 Hinweise.
+
+Nächster Schritt: kickoff, launchpad, longfuse, lowrider.
