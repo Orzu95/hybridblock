@@ -240,4 +240,14 @@ Erledigt: 154 Hinweise gelesen, 128 neu formuliert, je mit Englisch und Russisch
 
 Damit sind alle 1 804 Hinweise in `P8_N` gelesen.
 
-Nächster Schritt: Texte unter „Dafür spricht“ und „Dagegen spricht“ (`ev`) und die Überschrift „Aufbau“ auf der Planseite. Danach Teil 3.
+### Paket 13: Evidenz-Check (`ev`) und Überschrift auf der Planseite
+
+Erledigt: 55 verschiedene Texte unter `ev.pros` und `ev.cons` der 32 Pläne gelesen, 3 neu formuliert (23 Stellen), je mit Englisch und Russisch.
+
+- „Lange ohne Entlastung.“ heißt jetzt „Lange Zeit ohne Deload-Woche.“, „Lasten sind in Prozent vom Maximum vorgegeben.“ heißt „Die Gewichte sind in Prozent deines Maximums vorgegeben.“ Damit stehen „Deload-Woche“ und „Gewicht“ überall in den Plantexten gleich.
+- Die Überschrift „Aufbau“ über dem Abschnitt `struct` heißt jetzt „Aufbau des Plans“ (`www/planner.js`). Grund: Der Schlüssel „Aufbau“ ist im Wörterbuch schon für die Trainingsphase vergeben („Build“, «Развитие»). Auf Englisch und Russisch stand deshalb über dem Planaufbau das Wort für die Phase.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert.
+
+Damit ist Teil 1, Punkt 1 fertig: Plantexte, Titel, Cardio-Texte, alle Hinweise und der Evidenz-Check der 32 neuen Pläne.
+
+Nächster Schritt: alle Tests auf diesem Zweig, dann Teil 3 (Zweig `review/3-unuebersetzt`).

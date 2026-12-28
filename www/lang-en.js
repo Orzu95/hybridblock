@@ -3321,8 +3321,10 @@ I18N.en = {
 "Wärm dich gründlich auf und dehn dich, bevor du mit den Übungen beginnst. In Woche 1–2 machst du meist zwei Sätze pro Übung, ab Woche 3 drei. Hör in jedem Satz ein bis zwei Wiederholungen vor dem Versagen auf (1–2 RIR). Ab Woche 7 ändern sich die Reihenfolge und einige Übungen, und im letzten Satz darfst du bis zum Versagen gehen. Mach das höchstens sechs Wochen am Stück. Eine feste Deload-Woche gibt es nicht. Läuft ein Krafttag schlecht, mach trotzdem nach Plan weiter. Eine feste Regel, um wie viel du dann das Gewicht senkst, gibt es nicht. Lockeres Cardio machst du zuerst einmal pro Woche, ab Woche 3 zweimal. Ab Woche 7 kommt ein Tag mit Intervallen dazu.": "Warm up thoroughly and stretch before you start the exercises. In weeks 1–2 you do mostly two sets per exercise, from week 3 three. Stop every set one to two reps short of failure (1–2 RIR). From week 7 the order and some of the exercises change, and you may take the last set to failure. Do that for no more than six weeks in a row. There is no fixed deload week. If a strength day goes badly, carry on as planned anyway. There is no fixed rule for how much to drop the weight. You do easy cardio once a week at first and twice from week 3. From week 7 an interval day is added.",
 "Alle großen Muskelgruppen bekommen mindestens 6 harte Sätze pro Woche.": "All major muscle groups get at least 6 hard sets per week.",
 "Ruhetage sind fest eingeplant.": "Rest days are built in.",
-"Beintag und harte Intervalle direkt hintereinander.": "Leg day and hard intervals back to back.",
-"Lange ohne Entlastung.": "Long stretch without a deload.",
+"Beintag und harte Intervalle direkt hintereinander.": "Leg day and hard intervals are back to back.",
+"Beintag und harte Intervalle liegen direkt hintereinander.": "Leg day and hard intervals are back to back.",
+"Lange ohne Entlastung.": "Long stretch without a deload week.",
+"Lange Zeit ohne Deload-Woche.": "Long stretch without a deload week.",
 "Oberkörper schwer": "Heavy upper body",
 "Frei": "Off",
 "Diese Einheit entfällt in dieser Woche.": "This session is dropped this week.",
@@ -3342,7 +3344,8 @@ I18N.en = {
 "Du beherrschst Zugübungen, Kniebeugen, Drückübungen und das Tragen schwerer Gewichte technisch sicher.": "Your technique is solid in pulls, squats, presses and loaded carries.",
 "Nach drei Wochen wechseln die Übungen und die Schwerpunkte der Dreiergruppen. Bei den schnellen Prozentübungen steigt die Last wöchentlich um fünf Prozentpunkte. Der Mittwoch bleibt optional.": "On each of the four strength days you do three exercises back to back: first 6, then 12, then 25 reps, then rest. After three weeks the exercises and the muscles they target change. On the fast exercises with a percentage, the weight goes up by 5 percentage points every week. You can skip the Wednesday with endurance and core.",
 "An den vier Krafttagen machst du jeweils drei Übungen direkt hintereinander: erst 6, dann 12, dann 25 Wiederholungen, danach Pause. Nach drei Wochen wechseln die Übungen und die Muskeln, um die es dabei geht. Bei den schnellen Übungen mit Prozentangabe steigt das Gewicht jede Woche um 5 Prozentpunkte. Den Mittwoch mit Ausdauer und Rumpf kannst du auslassen.": "On each of the four strength days you do three exercises back to back: first 6, then 12, then 25 reps, then rest. After three weeks the exercises and the muscles they target change. On the fast exercises with a percentage, the weight goes up by 5 percentage points every week. You can skip the Wednesday with endurance and core.",
-"Lasten sind in Prozent vom Maximum vorgegeben.": "Loads are set as a percentage of your max.",
+"Lasten sind in Prozent vom Maximum vorgegeben.": "Weights are set as a percentage of your max.",
+"Die Gewichte sind in Prozent deines Maximums vorgegeben.": "Weights are set as a percentage of your max.",
 "Beine und Hüfte": "Legs and hips",
 "Trizeps und Schultern": "Triceps and shoulders",
 "Ausdauer und Rumpf": "Endurance and core",
@@ -11512,6 +11515,7 @@ I18N.en = {
 "passt zu deinem Training diese Woche": "fits your training this week",
 "sanft, wegen deiner Körperkarte": "gentle, because of your body map",
 "{s} s halten": "hold {s} s",
-"Mit einer Kettlebell.": "With a kettlebell."
+"Mit einer Kettlebell.": "With a kettlebell.",
+"Aufbau des Plans": "How the plan is built"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

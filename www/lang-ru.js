@@ -3322,7 +3322,9 @@ I18N.ru = {
 "Alle großen Muskelgruppen bekommen mindestens 6 harte Sätze pro Woche.": "Все крупные мышечные группы получают минимум 6 тяжёлых подходов в неделю.",
 "Ruhetage sind fest eingeplant.": "Дни отдыха запланированы.",
 "Beintag und harte Intervalle direkt hintereinander.": "День ног и тяжёлые интервалы идут подряд.",
-"Lange ohne Entlastung.": "Долго без разгрузки.",
+"Beintag und harte Intervalle liegen direkt hintereinander.": "День ног и тяжёлые интервалы идут подряд.",
+"Lange ohne Entlastung.": "Долго без разгрузочной недели.",
+"Lange Zeit ohne Deload-Woche.": "Долго без разгрузочной недели.",
 "Oberkörper schwer": "Тяжёлый верх тела",
 "Frei": "Отдых",
 "Diese Einheit entfällt in dieser Woche.": "На этой неделе этой тренировки нет.",
@@ -3342,7 +3344,8 @@ I18N.ru = {
 "Du beherrschst Zugübungen, Kniebeugen, Drückübungen und das Tragen schwerer Gewichte technisch sicher.": "Ты уверенно владеешь техникой тяг, приседаний, жимов и переноски тяжёлых снарядов.",
 "Nach drei Wochen wechseln die Übungen und die Schwerpunkte der Dreiergruppen. Bei den schnellen Prozentübungen steigt die Last wöchentlich um fünf Prozentpunkte. Der Mittwoch bleibt optional.": "В каждый из четырёх силовых дней делаешь три упражнения подряд: сначала 6, потом 12, потом 25 повторений, затем отдых. Через три недели меняются упражнения и мышцы, на которые они направлены. В быстрых упражнениях с процентами вес каждую неделю растёт на 5 процентных пунктов. Среду с выносливостью и кором можно пропустить.",
 "An den vier Krafttagen machst du jeweils drei Übungen direkt hintereinander: erst 6, dann 12, dann 25 Wiederholungen, danach Pause. Nach drei Wochen wechseln die Übungen und die Muskeln, um die es dabei geht. Bei den schnellen Übungen mit Prozentangabe steigt das Gewicht jede Woche um 5 Prozentpunkte. Den Mittwoch mit Ausdauer und Rumpf kannst du auslassen.": "В каждый из четырёх силовых дней делаешь три упражнения подряд: сначала 6, потом 12, потом 25 повторений, затем отдых. Через три недели меняются упражнения и мышцы, на которые они направлены. В быстрых упражнениях с процентами вес каждую неделю растёт на 5 процентных пунктов. Среду с выносливостью и кором можно пропустить.",
-"Lasten sind in Prozent vom Maximum vorgegeben.": "Веса заданы в процентах от максимума.",
+"Lasten sind in Prozent vom Maximum vorgegeben.": "Веса заданы в процентах от твоего максимума.",
+"Die Gewichte sind in Prozent deines Maximums vorgegeben.": "Веса заданы в процентах от твоего максимума.",
 "Beine und Hüfte": "Ноги и бёдра",
 "Trizeps und Schultern": "Трицепс и плечи",
 "Ausdauer und Rumpf": "Выносливость и кор",
@@ -11512,6 +11515,7 @@ I18N.ru = {
 "passt zu deinem Training diese Woche": "подходит к твоим тренировкам на этой неделе",
 "sanft, wegen deiner Körperkarte": "мягко – из-за твоей карты тела",
 "{s} s halten": "удерживай {s} с",
-"Mit einer Kettlebell.": "С гирей."
+"Mit einer Kettlebell.": "С гирей.",
+"Aufbau des Plans": "Как устроен план"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

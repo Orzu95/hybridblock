@@ -689,7 +689,7 @@ function libPreviewHTML(p, plan, actions) {
         esc($t(p.who)) +
         $t('</p><h3 style="margin-top:12px">Voraussetzungen</h3><p>') +
         esc($t(p.prereq)) +
-        $t('</p><h3 style="margin-top:12px">Aufbau</h3><p>') +
+        $t('</p><h3 style="margin-top:12px">Aufbau des Plans</h3><p>') +
         esc($t(p.struct)) +
         '</p></div>'
       : '') +
