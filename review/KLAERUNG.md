@@ -402,6 +402,12 @@ Fundstelle: tripleplay, Y-Raise am Kabel (`tri_ap14`) und Overhead-Kabel-Trizeps
 
 „Als Cluster.“ ist jetzt erklärt („mit kurzen Pausen mitten im Satz“). Wie lang die Pausen sind und nach wie vielen Wiederholungen sie kommen, steht nirgends.
 
+### K46 temposhift: „Tempo 3131“ beim Kreuzheben mit Pausen
+
+Fundstelle: `www/plans7.js`, temposhift, Kreuzheben (`tem_b1`: „Umsetzgriff, mit Pausen. Tempo 3131, Halte unter Knie und am Oberschenkel.“, `tem_bp1`: „Reißgriff, drei Pausen. Tempo 3131.“). Texte unverändert.
+
+Nach der Tempo-Regel hieße 3131: 3 s ablassen, 1 s unten halten, 3 s heben, 1 s oben halten. Die Hinweise nennen aber Halte unter dem Knie und am Oberschenkel, einmal zwei, einmal drei Pausen. Beides zusammen ergibt keine eindeutige Anweisung. Frage: Wo und wie lange wird gehalten, beim Heben, beim Ablassen oder in beiden Richtungen?
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
@@ -418,3 +424,4 @@ Fundstelle: tripleplay, Y-Raise am Kabel (`tri_ap14`) und Overhead-Kabel-Trizeps
 - dualdrive, Wochenverlauf: Die Angaben zu den Muskeltagen (4 × 6, 3 × 8 mit 60 s Pause, 3 × 9, 3 × 5) stimmen nur für einen Teil der Übungen. Je nach Übung sind es 2 bis 4 Sätze und 45 bis 90 s Pause.
 - dualdrive, Woche 4 und 8: Die Wechselwochen sind als Deload-Phase markiert.
 - springloaded, Wochenverlauf: Für Woche 2 und 3 nennt der Text schwerere Top-Sätze (RPE 8,5 und 9) und andere Back-off-Sätze (2 × 5, 2 × 3). Die Plandaten haben keine Wochenwerte, in der App steht in allen drei Wochen 1 × 5 bei RPE 7 und 2 × 7.
+- temposhift, Wochenverlauf: Laut Text ändern sich Sätze und Pausen alle 2 Wochen (3 Sätze mit 75 s, dann 60 s, ab Woche 6 4 Sätze, ab Woche 8 45 s). Die Plandaten haben keine Wochenwerte. In der App stehen in allen Wochen 3 Sätze mit den Pausen aus Woche 1 (60 bis 90 s).

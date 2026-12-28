@@ -331,6 +331,16 @@ Erledigt: 153 Texte gelesen (springloaded 91, tripleplay 62), 49 neu formuliert,
 - Unverändert und in der Klärungsliste: K41 bis K45, dazu eine Beobachtung zum Planinhalt.
 - Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
 
-Offen: 11 ältere Pläne, `covers.js`, `data.js`.
+### Paket 5: temposhift
 
-Nächster Schritt: Paket 5 (temposhift, razor).
+Erledigt: 80 Texte gelesen, 51 neu formuliert, je mit Englisch und Russisch.
+
+- 32 Hinweise mit Tempo-Code: Das Tempo steht jetzt ausgeschrieben da, der Code in Klammern, in derselben Schreibweise wie in den neuen Plänen: „3 s ablassen, 1 s halten, so schnell wie möglich heben (Tempo 31X0).“ Auf Englisch und Russisch war das bei reinen Tempo-Hinweisen schon so, auf Deutsch stand nur der Code. Zusätze wie „oben 1 s halten“ entfallen, wenn das Tempo dasselbe schon sagt.
+- Beschreibung, Voraussetzungen und Aufbau in kurzen Sätzen. „Übungssatz A/B“ und „Satz A/B“ heißen jetzt „Auswahl A/B“, damit „Satz“ nur noch den Trainingssatz meint.
+- Konditionsblöcke: Aufzählungen mit „+“ und Gedankenstrich sind Sätze („Erst Rudern und Handstand-Liegestütze, dann Airbike und GHD-Sit-ups.“). „Air-Bike“ heißt wie überall „Airbike“.
+- Unverändert und in der Klärungsliste: K46, dazu eine Beobachtung zum Planinhalt.
+- Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
+
+Offen: 10 ältere Pläne, `covers.js`, `data.js`.
+
+Nächster Schritt: Paket 6 (razor).
