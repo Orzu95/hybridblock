@@ -96,8 +96,29 @@ Erledigt: Plantexte und Titel von steamroller, throwback, thunderclap, upperhand
 - Neuer Punkt in der Klärungsliste: K14.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Stand Plantexte: 345 deutsche Texte in 11 Paketen neu formuliert (Kurztext, Beschreibung, Für wen, Voraussetzungen, Aufbau, Titel, Ausdauertexte).
+Stand Plantexte: 292 deutsche Texte in 11 Paketen neu formuliert (Kurztext, Beschreibung, Für wen, Voraussetzungen, Aufbau, Titel, Ausdauertexte).
 
 Offen: die 1.803 Hinweise in `P8_N`, die Stichpunkte der Bewertung (`ev`) und die Überschrift „Aufbau“ auf der Planseite.
 
 Nächster Schritt: Hinweise Nr. 0 bis 149.
+
+## Teil 1, Punkt 1: Hinweise in `P8_N`
+
+Regeln für alle Pakete:
+
+- Reihenfolge und Anzahl der Hinweise bleiben gleich, geändert wird nur der Wortlaut.
+- Kurze Angaben wie „Pro Seite.“, „30 min.“ oder „400 m.“ bleiben, sie sind klar.
+- „@ 70 %.“ heißt jetzt „Nimm 70 % deines Maximums.“. Welches Maximum gemeint ist, sagt ein zweiter Hinweis („Gemeint ist dein Maximum im Reißen.“) oder der Aufbau-Text des Plans.
+- Zeiten ab 120 s stehen in Minuten (150 s wird 2:30 min).
+- „Tageswert“ heißt „Tagesmaximum“.
+
+### Hinweise Paket 1 (Nr. 0 bis 149)
+
+Erledigt: 150 Hinweise gelesen, 93 davon neu formuliert. Dazu alle 47 Prozent-Hinweise („@ N %“) aus der ganzen Liste, weil es derselbe Satz mit anderer Zahl ist. Zusammen 140 Texte, je mit Englisch und Russisch.
+
+- cleansweep: 30 Hinweise zu den Starts im festen Abstand folgen jetzt dem Muster aus dem Auftrag („Starte alle 2:30 min einen Satz. Beginn mit 65 % deines Maximums im Reißen und geh bis höchstens 80 %.“).
+- checkpoint: „Zeitfenster“ und „Restzeit“ sind ausgeschrieben („Für diesen Block hast du 7 min.“).
+- Unverändert und in der Klärungsliste: Nr. 2 (K3), Nr. 10 und 19 (K2, K6), Nr. 83 (K15).
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Nächster Schritt: Hinweise Nr. 150 bis 299.

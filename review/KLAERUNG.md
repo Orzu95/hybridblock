@@ -43,6 +43,7 @@ Unklare Texte habe ich nicht umformuliert, außer es steht dabei.
 - Fundstelle: Ausdauertext Dienstag, Woche 6.
 - Mögliche Bedeutungen: (a) 15 cal für Männer, 12 cal für Frauen. (b) eine Spanne von 12 bis 15 cal.
 - Stand: unverändert übernommen.
+- Dazu gehört auch `P8_N` Nr. 19: „Je Runde 20 Energieeinheiten am Display.“ Sind Kalorien gemeint? Unverändert.
 
 ### K7 dawntodusk: Aufwärmübungen ohne Erklärung
 
@@ -97,6 +98,12 @@ Unklare Texte habe ich nicht umformuliert, außer es steht dabei.
 - Fundstelle: `struct` („Zubehör folgt in Paaren und Dropsätzen innerhalb fester Zeitfenster.“).
 - Unklar ist, welche Zeitfenster gemeint sind. In den Plandaten finde ich nur einzelne Hinweise wie „6 min“.
 - Stand: Der neue Text sagt „in festen Zeitfenstern“ und erklärt nichts dazu.
+
+### K15 checkpoint: „Pro-Gewicht“
+
+- Fundstelle: `P8_N` Nr. 83 („Pro-Gewicht rechts, dann links, danach 0–30 s Pause.“), beim Tragen.
+- Mögliche Bedeutungen: (a) das Gewicht der höchsten Wettkampfklasse, (b) ein anderes festes Gewicht.
+- Stand: Der neue Text sagt „Mit dem Pro-Gewicht“ und erklärt es nicht. Im Russischen stand schon „Вес категории Pro“, das habe ich gelassen.
 
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
