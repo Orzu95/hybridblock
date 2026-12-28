@@ -216,6 +216,24 @@ So gelesen und umformuliert, bitte bestätigen:
 - sandstorm Nr. 1490 „bei Bedarf 2–4 Zoll erhöht“: Liegt die Hantel erhöht oder steht man erhöht? Der Text sagt weiter nur „Wenn nötig 2–4 Zoll erhöht.“
 - sandstorm Nr. 1462 bis 1468 und 1480 bis 1486 „ca. 70 % Puls“, „ca. 60 % Puls“: Prozent der maximalen Herzfrequenz? Das Wort steht weiter so im Text.
 
+### K25 steamroller und throwback: offene Punkte aus Paket 11
+
+Unverändert, weil unklar:
+
+- throwback, Tempo mit Schrägstrich: Nr. 1549 „Tempo 1010/2012.“, Nr. 1566 „Tempo 1010/1112.“, Nr. 1573 „Tempo 1010/3011.“, Nr. 1575 „Tempo 3011/1010.“ Alle vier stehen bei Übungen mit Dropsets („12+10“). Mögliche Bedeutungen: erstes Tempo für die Wiederholungen vor dem Plus, zweites für die danach. Oder ein Wechsel von Satz zu Satz. Oder von Woche zu Woche.
+- throwback Nr. 1645 „Einschließlich Abwürfen 15, 12+15, 10+15, 8+15, Pausen in s 45–60/1–1,5/60–90/90.“: Die zweite Pause „1–1,5“ passt nicht zu Sekunden. Vermutlich sind Minuten gemeint, also 60–90 s.
+- steamroller Nr. 1523 „Pulsierend.“ bei Kniebeuge und Front Squat: unten nachfedern? Wie oft?
+
+So gelesen und umformuliert, bitte bestätigen:
+
+- throwback „Pausen in s a/b/c“: Ich lese die Werte als Pause nach Satz 1, 2, 3. Die Anzahl stimmt überall mit der Satzzahl überein.
+- throwback „Einschließlich Abwürfen 15, 12+10“: Ich lese „12+10“ als 12 Wiederholungen, dann weniger Gewicht und noch einmal 10.
+- steamroller Nr. 1517 „Teilbewegung.“: Welcher Teil der Bewegung? Der Text sagt jetzt nur „Nur Teilwiederholungen, also nicht der ganze Bewegungsweg.“
+- steamroller Nr. 1535 „Tiefe Zuglinie.“ beim Chest-Supported Row: Ich habe „Zieh in einer tiefen Linie.“ geschrieben. Gemeint ist vermutlich: zum Bauch ziehen statt zur Brust.
+- steamroller Nr. 1528 „Mit Haltephase.“: Wo wird gehalten, und wie lange? Unverändert.
+- steamroller Nr. 1516 „Squeeze Press.“: Ich habe ergänzt, dass man die Kurzhanteln zusammendrückt.
+- sandstorm Nr. 1501 „Band, schulterbreit explosiv alle 30 s.“: Band als Widerstand oder als Hilfe? Der Text sagt weiter nur „Mit Band.“
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.

@@ -218,4 +218,14 @@ Erledigt: 150 Hinweise gelesen, 134 neu formuliert, je mit Englisch und Russisch
 - Unverändert und in der Klärungsliste (K24): Nr. 1394, 1442, 1461, 1463.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Nächster Schritt: Hinweise Nr. 1500 bis 1649.
+### Hinweise Paket 11 (Nr. 1500 bis 1649)
+
+Erledigt: 150 Hinweise gelesen, 130 neu formuliert, je mit Englisch und Russisch (sandstorm, steamroller, throwback).
+
+- throwback: „Pausen in s 60/60–90/60–90/90.“ heißt jetzt „Pausen nach den Sätzen: 60 s, 60–90 s, 60–90 s, 90 s.“ Sind alle Werte gleich, steht „Nach jedem Satz 60 s Pause.“ Eine 0 heißt „keine“. Ab 120 s stehen Minuten.
+- throwback: „Einschließlich Abwürfen 15, 12+10, 10+10“ heißt jetzt „Mit Dropsets. Wiederholungen pro Satz: 15, 12+10, 10+10. Nach jedem Plus nimmst du weniger Gewicht.“ Die Zahlen übernimmt das Hilfsskript aus dem alten Text, damit sich keine vertippt.
+- steamroller: Kurzangaben wie „4 s ab, 2 s unten, explosiv hoch.“, „Last reduzieren.“, „Partnerhilfe.“, „Täglicher Bauchblock.“ sind ausgeschrieben.
+- Unverändert und in der Klärungsliste (K25): die vier Tempoangaben mit Schrägstrich (Nr. 1549, 1566, 1573, 1575), Nr. 1645 und Nr. 1523.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Nächster Schritt: Hinweise Nr. 1650 bis 1803.
