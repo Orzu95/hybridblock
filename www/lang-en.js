@@ -11572,6 +11572,7 @@ I18N.en = {
 "Letzter Sync": "Last sync",
 "Tage mit Gewicht": "Days with weight",
 "Tage mit Essen": "Days with food",
-"Strg K": "Ctrl K"
+"Strg K": "Ctrl K",
+"Laden fehlgeschlagen": "Loading failed"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

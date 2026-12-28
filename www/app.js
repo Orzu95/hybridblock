@@ -2836,7 +2836,7 @@ function loadScript(src) {
     const s = document.createElement('script');
     s.src = src;
     s.onload = res;
-    s.onerror = () => rej(new Error('Laden fehlgeschlagen'));
+    s.onerror = () => rej(new Error($t('Laden fehlgeschlagen')));
     document.head.appendChild(s);
   });
 }

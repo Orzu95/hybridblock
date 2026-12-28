@@ -245,7 +245,7 @@ function spowiProgressCard() {
           )
     ) +
     swR($t('Monotonie'), lm.mono != null ? fmt(lm.mono, 2) : '–', mSt, $t('Wie gleich deine Tage sind. Unter 1,5: genug leichte und harte Tage im Wechsel.')) +
-    swR('Strain', lm.strain != null ? fmt(lm.strain, 0) : '–', '', $t('Wochenlast × Monotonie. Nur im Verlauf aussagekräftig: plötzliche Sprünge beachten.')) +
+    swR($t('Strain'), lm.strain != null ? fmt(lm.strain, 0) : '–', '', $t('Wochenlast × Monotonie. Nur im Verlauf aussagekräftig: plötzliche Sprünge beachten.')) +
     '</div>';
   const g2 =
     hv || base

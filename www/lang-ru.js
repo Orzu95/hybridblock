@@ -11572,6 +11572,7 @@ I18N.ru = {
 "Letzter Sync": "Последняя синхронизация",
 "Tage mit Gewicht": "Дней с весом",
 "Tage mit Essen": "Дней с едой",
-"Strg K": "Ctrl K"
+"Strg K": "Ctrl K",
+"Laden fehlgeschlagen": "Не удалось загрузить"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });
