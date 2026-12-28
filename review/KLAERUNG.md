@@ -408,6 +408,24 @@ Fundstelle: `www/plans7.js`, temposhift, Kreuzheben (`tem_b1`: „Umsetzgriff, m
 
 Nach der Tempo-Regel hieße 3131: 3 s ablassen, 1 s unten halten, 3 s heben, 1 s oben halten. Die Hinweise nennen aber Halte unter dem Knie und am Oberschenkel, einmal zwei, einmal drei Pausen. Beides zusammen ergibt keine eindeutige Anweisung. Frage: Wo und wie lange wird gehalten, beim Heben, beim Ablassen oder in beiden Richtungen?
 
+### K47 razor: „Kombi-Cardio“
+
+Fundstelle: `www/plans7.js`, razor, Wochenverlauf Woche 3 bis 8 („Kombi-Cardio 10 Runden“, „12 Runden“, dann „Kombi-Cardio 14“, „15“, „16“, „17“). Begriff und Zahlen unverändert.
+
+Keine Einheit im Plan heißt so. Mögliche Bedeutungen: (a) die Zone-4-Intervalle am Mittwoch (dort stehen aber fest „10–12 × 1 Minute“), (b) ein eigener Block, der im Plan fehlt. Ab Woche 5 steht hinter der Zahl keine Einheit mehr (Runden oder Minuten).
+
+### K48 razor: Medball-Scoop-Toss „5+20“
+
+Fundstelle: razor, `raz_a1` und `raz_a21`, 3 Sätze, Wiederholungen „5+20“, Hinweis „Einsteiger: nur Würfe.“ Text unverändert.
+
+Wofür die 20 stehen, sagt der Plan nicht (Sprünge, Sekunden, Meter?). Der Untertitel der Einheit nennt „Kontrastsprünge“.
+
+### K49 razor: „Anti-Rotation in drei Varianten.“
+
+Fundstelle: razor, Pallof Press in Phase 2 (`raz_kp5`, `raz_k2p5`, `raz_k3p5`), 3 × 6. Text unverändert.
+
+Welche drei Varianten gemeint sind und wie sie auf die 3 Sätze verteilt werden, steht nirgends.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
@@ -425,3 +443,7 @@ Nach der Tempo-Regel hieße 3131: 3 s ablassen, 1 s unten halten, 3 s heben, 1 s
 - dualdrive, Woche 4 und 8: Die Wechselwochen sind als Deload-Phase markiert.
 - springloaded, Wochenverlauf: Für Woche 2 und 3 nennt der Text schwerere Top-Sätze (RPE 8,5 und 9) und andere Back-off-Sätze (2 × 5, 2 × 3). Die Plandaten haben keine Wochenwerte, in der App steht in allen drei Wochen 1 × 5 bei RPE 7 und 2 × 7.
 - temposhift, Wochenverlauf: Laut Text ändern sich Sätze und Pausen alle 2 Wochen (3 Sätze mit 75 s, dann 60 s, ab Woche 6 4 Sätze, ab Woche 8 45 s). Die Plandaten haben keine Wochenwerte. In der App stehen in allen Wochen 3 Sätze mit den Pausen aus Woche 1 (60 bis 90 s).
+- razor, Wochenverlauf und Zone 2: Der Text nennt 3 × 20, 25, 30 und 35 Minuten (Woche 1 bis 4). In der App stehen 20, 22, 24, 26, 29, 31, 33 und 35 Minuten (Woche 1 bis 8).
+- razor, Wochenverlauf und Zone 5: Der Text steigert von 10 × 15 s auf 15 × 20 s. Die Einheit „Zone-5-Sprints“ zeigt in allen Wochen „10–12 × 15 s“ und 12 Minuten.
+- razor, Woche 2: „Rudern mit 10 Wiederholungen, Curls mit 15“. Die Plandaten haben keine Wochenwerte, in der App bleiben 3 × 8 und 3 × 12 stehen.
+- razor, Phase 3 (ab Woche 5): Der Wochenverlauf nennt eine Aufteilung in Unterkörper- und Oberkörpertage. Die Einheiten heißen weiter „Ganzkörperkraft A/B“ und „Rumpf & Beweglichkeit“.

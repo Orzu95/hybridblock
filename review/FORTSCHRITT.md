@@ -341,6 +341,19 @@ Erledigt: 80 Texte gelesen, 51 neu formuliert, je mit Englisch und Russisch.
 - Unverändert und in der Klärungsliste: K46, dazu eine Beobachtung zum Planinhalt.
 - Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
 
-Offen: 10 ältere Pläne, `covers.js`, `data.js`.
+### Paket 6: razor
 
-Nächster Schritt: Paket 6 (razor).
+Erledigt: 80 Texte gelesen, 26 neu formuliert, je mit Englisch und Russisch.
+
+- Beschreibung, Voraussetzungen, Aufbau und zwei Vorteile im Evidenz-Check in kurzen Sätzen.
+- Wochenverlauf: „Z5“ und „Z2“ heißen „Zone 5“ und „Zone 2“, „Mo/Fr“ ist ausgeschrieben.
+- Cardio-Untertitel: „20 → 35 min über die Phasen“ heißt „Die Dauer steigt über die Phasen von 20 auf 35 Minuten.“
+- „Optional.“ heißt wie in den anderen Plänen „Kannst du weglassen.“
+- „Als 21er.“ ist in razor erklärt („7 Wiederholungen in der unteren Hälfte, 7 in der oberen, 7 ganze“). Die Reihenfolge steht bei derselben Übung im selben Plan. In hightide bleibt der Text offen (K35).
+- Der Hinweis zum Kurzhantel-Komplex nennt jetzt, was ein Komplex ist: drei Übungen direkt hintereinander, ohne abzusetzen.
+- Unverändert und in der Klärungsliste: K47 bis K49, dazu vier Beobachtungen zum Planinhalt.
+- Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
+
+Offen: 9 ältere Pläne, `covers.js`, `data.js`.
+
+Nächster Schritt: Paket 7 (longhaul, irongrip).
