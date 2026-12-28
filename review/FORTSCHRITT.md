@@ -144,4 +144,14 @@ Erledigt: 150 Hinweise gelesen, 129 neu formuliert. Dazu alle 49 reinen Tempo-Hi
 
 Für Teil 3 und 4 vorgemerkt: Die Gruppenbezeichnungen der Übungen (`sup`, zum Beispiel „Fortlaufend“, „0–10 min“, „Start“) zeigt `app.js` ohne Übersetzung an.
 
-Nächster Schritt: Hinweise Nr. 450 bis 599.
+### Hinweise Paket 4 (Nr. 450 bis 599)
+
+Erledigt: 150 Hinweise gelesen, 112 neu formuliert, je mit Englisch und Russisch. Alle gehören zu dawntodusk.
+
+- Abkürzungen sind ausgeschrieben: KH, KB, „Halb supiniert“, „optional Last“, „Seitenwechsel“.
+- Die beiden wiederkehrenden Bausteine heißen jetzt „6–8 Runden bei 75–80 %. Pass die Belastung an.“ und „Steigere von 75 auf 85 %. Pass die Belastung an. Danach gehst du.“
+- Zusammengesetzte Tempi sind erklärt („Drei Tempi nacheinander: erst 4 s ablassen und 4 s heben, dann je 3 s, dann je 2 s (4040+3030+2020).“).
+- Unverändert und in der Klärungsliste (K17): Nr. 450, 458, 467, 486, 506, 554, 562, 567. „RNT“ steht weiter ohne Erklärung in Nr. 490 bis 492.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Nächster Schritt: Hinweise Nr. 600 bis 749.

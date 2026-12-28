@@ -121,7 +121,13 @@ Unverändert gelassen, weil die Bedeutung nicht sicher ist:
 - Nr. 404 „2–3 Runden Trap 3 mit isometrischer KH leicht langsam.“ beim Y-Raise. Hält die andere Hand eine Kurzhantel still?
 - Nr. 407 „Diagonal.“ beim halbknienden Drücken, beim Landmine Press und beim Kreuzheben mit Kurzhantel. Arm und Bein über Kreuz?
 - Nr. 425 „Elbowing Row.“ beim Kurzhantelrudern. Welche Variante ist gemeint?
-- Nr. 448 „Maximal auch Pike assistiert.“ bei Klimmzügen 3×20. Höchstens 20 oder so viele wie möglich?
+- Nr. 448 „Maximal auch Pike assistiert.“ bei Klimmzügen 3×20, Nr. 450 „Maximal auch Pike.“ bei Handstand-Liegestützen 3×20, Nr. 458 „Maximal.“ bei Liegestützen 3×20 (auch in groundfloor und pressurecooker). Höchstens 20 oder so viele wie möglich?
+- Nr. 467 „Zwischen Beinen.“ beim Hip Thrust und beim Good Morning im B-Stance. Wo ist das Gewicht?
+- Nr. 486 „Einarmig diagonal.“ beim Kreuzheben mit Kurzhantel (siehe Nr. 407).
+- Nr. 490 bis 492 „RNT“ bei Ausfallschritten rückwärts. Ist ein Band gemeint, das das Knie nach innen zieht? Die Abkürzung steht weiter ohne Erklärung im Text.
+- Nr. 506 „Kontralateral halten.“ beim einarmigen Ringrudern.
+- Nr. 554 „Chainsaw Row.“ beim Kurzhantelrudern. Welche Variante ist gemeint?
+- Nr. 562 „41A1.“ und Nr. 567 „61A1.“ beim Kurzhantel-Curl. Vermutlich ein Tempo, bei dem „A“ für „mit Hilfe nach oben“ steht, der Hinweis daneben nennt den Hang Muscle Clean. Bitte bestätigen.
 - Nr. 360 „Locker 50 %.“ und Nr. 362/363 „bei 70–75 %“: Prozent wovon (siehe K5)?
 - Nr. 415 hieß „Oben laut Erläuterung 1 s.“. Die Erläuterung gibt es in der App nicht, der Hinweis heißt jetzt „Oben 1 s halten.“. Das Tempo daneben ist 21X0, also ohne Halten oben. Was gilt?
 
