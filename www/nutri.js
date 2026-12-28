@@ -122,7 +122,9 @@ function nrMeal__base(m, es) {
           $t(e.unit) +
           '</div></div><div class="k num">' +
           fmt(e.kcal, 0) +
-          ' kcal<small>' +
+          ' ' +
+          $t('kcal') +
+          '<small>' +
           fmt(e.p, 0) +
           ' ' + $t('g') + ' ' +
           $t('Protein') +
@@ -225,7 +227,9 @@ function nrWeightSheet() {
       d +
       '" data-f="weight" value="' +
       esc(o.weight) +
-      '" placeholder="kg"></div></div>' +
+      '" placeholder="' +
+      $t('kg') +
+      '"></div></div>' +
       '<label class="row" style="gap:10px;margin-top:12px"><input type="checkbox" id="complete" data-day="' +
       d +
       '" data-f="complete"' +
@@ -552,7 +556,7 @@ function nhTrends() {
   const md = S.settings.trackMode || 'full';
   const bar = (lab, v, t, color) =>
     '<div style="margin-top:10px"><div class="row small" style="justify-content:space-between"><b>' +
-    esc(lab) +
+    esc(lab === 'kcal' ? $t('kcal') : lab) +
     '</b><span class="num">' +
     fmt(v, 0) +
     ' / ' +

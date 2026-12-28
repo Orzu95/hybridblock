@@ -358,7 +358,9 @@ function viewRecipes() {
               dpMacTxt(tot) +
               ' · ' +
               r.t +
-              ' min</span></span><span class="rb-go">›</span></button>'
+              ' ' +
+              $t('min') +
+              '</span></span><span class="rb-go">›</span></button>'
             );
           })
           .join('') +

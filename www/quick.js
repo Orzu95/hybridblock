@@ -30,7 +30,9 @@ hbFilter('nrMeal', 'quick', function (__v, m, es) {
     esc(when.charAt(0).toUpperCase() + when.slice(1)) +
     ' · ' +
     fmt(k, 0) +
-    ' kcal</b><small>' +
+    ' ' +
+    $t('kcal') +
+    '</b><small>' +
     esc(names.length > 70 ? names.slice(0, 68) + '…' : names) +
     '</small></span></button></div>'
   );

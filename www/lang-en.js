@@ -11555,6 +11555,15 @@ I18N.en = {
 "Gruppe: Runde": "Round",
 "Gruppe: Abschluss": "Finisher",
 "Gruppe: Zubehör": "Accessory work",
-"Gruppe: Zeit": "For time"
+"Gruppe: Zeit": "For time",
+"Geschafft.": "Done.",
+"freigeben": "unlock",
+"Keine Stange": "No barbell available",
+"Abstand": "Distance",
+"Vorsicht": "Caution",
+"schlechter": "worse",
+"Aktiv": "Active",
+"5 km": "5 km",
+"10 km": "10 km"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

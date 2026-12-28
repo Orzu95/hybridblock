@@ -121,7 +121,9 @@ function pcPreview(id) {
     $t('× pro Woche') +
     '</span><span>~' +
     p.minutes +
-    ' min</span><span>' +
+    ' ' +
+    $t('min') +
+    '</span><span>' +
     esc(DIFF_TXT[planDiff(p)]) +
     '</span><span>' +
     esc(PLACES[p.place] || '') +

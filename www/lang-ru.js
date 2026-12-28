@@ -11555,6 +11555,15 @@ I18N.ru = {
 "Gruppe: Runde": "Круг",
 "Gruppe: Abschluss": "Финиш",
 "Gruppe: Zubehör": "Подсобка",
-"Gruppe: Zeit": "На время"
+"Gruppe: Zeit": "На время",
+"Geschafft.": "Готово.",
+"freigeben": "разблокировать",
+"Keine Stange": "Нет грифа",
+"Abstand": "Расстояние",
+"Vorsicht": "Осторожно",
+"schlechter": "хуже",
+"Aktiv": "Активная",
+"5 km": "5 км",
+"10 km": "10 км"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

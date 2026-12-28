@@ -445,7 +445,9 @@ function dpMealCard(d, slot) {
     $t('Fett') +
     ' · ' +
     r.t +
-    ' min</div></div></div><div class="dp-zl small">' +
+    ' ' +
+    $t('min') +
+    '</div></div></div><div class="dp-zl small">' +
     sc.z.map(x => '<span>' + esc(dpQtyTxt(r.pl, x.k, x.g)) + ' ' + esc(foodName(DP_FB[x.k])) + '</span>').join('') +
     '</div><div class="dp-act">' +
     (eaten
@@ -604,7 +606,7 @@ function dpRecSheet(id, d, slot, ctx) {
       '</div><div class="dp-meta small">' +
       '<span>' + hbIco('timer', 14) + ' ' +
       r.t +
-      ' min</span><span>' +
+      ' ' + $t('min') + '</span><span>' +
       '€'.repeat(r.k) +
       '</span>' +
       (r.mp ? '<span>' + $t('Meal-Prep geeignet') + '</span>' : '') +
