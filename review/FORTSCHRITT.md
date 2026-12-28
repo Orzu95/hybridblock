@@ -379,6 +379,16 @@ Erledigt: 121 Texte gelesen (hybrid 17, gk3 15, fatloss 18, bwrr 18, c25k 13, vo
 
 Damit sind alle 18 älteren Pläne durch: 883 Texte gelesen, 389 neu formuliert (darin die 71 Zahlenhinweise aus Paket 1).
 
-Offen: `covers.js`, `data.js`, übrige Texte in `plans7.js` und `library.js` (Übungsnamen, Ausrüstung, Ziele).
+### Paket 9: `covers.js`, `data.js` und die Schreibweise „Air-Bike“
 
-Nächster Schritt: Paket 9 (`covers.js`).
+Erledigt:
+
+- `covers.js`: 33 sichtbare Texte gelesen (18 Einzeiler der älteren Pläne, Namen, Beschriftungen), 4 Einzeiler neu formuliert: zwei ohne Gedankenstrich, zwei mit erklärter Welle („in drei Wellen von je 3 Wochen“). Diese Texte werden nicht in begonnenen Plänen gespeichert, deshalb sind die alten Schlüssel entfernt.
+- `data.js`: 233 Texte gelesen (Muskeln, Übungen, Hinweise im Plan Hybrid Block, Aktivitäten, Lebensmittel), 19 Hinweise neu formuliert, je mit Englisch und Russisch. „3RM“ ist erklärt, „Top-Set“ heißt wie in den Plänen „Top-Satz“, „Reps“ heißt „Wiederholungen“, „Zusatzgewicht als kg.“ heißt „Trag das Zusatzgewicht in kg ein.“ Die alten Schlüssel bleiben.
+- Schreibweise: In den Plantexten stand nach Teil 1.1 „Airbike“, in der Oberfläche „Air-Bike“. Die Oberfläche speichert den Gerätenamen in den Nutzerdaten und vergleicht ihn später, sie bleibt deshalb unverändert. Die Plantexte heißen jetzt auch „Air-Bike“: 20 Stellen in `plans8.js` und `plans7.js`, dazu der Übungsname „Air-Bike-Intervall“ in `exvar.js`. Die 21 Wörterbuchschlüssel sind umbenannt, die Übersetzungen unverändert.
+- Unverändert und in der Klärungsliste: K51.
+- Geprüft: `node --check`, Trainingsdaten unverändert, Wörterbücher mit je 12 014 Schlüsseln. `tests/plans8.cjs`, `covers`, `plancover`, `exscan`, `core`, `flows`, `smoke`, `training` und `einheit` je mit `de`, `en`, `ru` bestanden.
+
+Offen: übrige Texte in `plans7.js` und `library.js` (Übungsnamen, Übungshinweise, Ausrüstung, Ziele), danach Teil 1 Punkt 3.
+
+Nächster Schritt: Paket 10 (Übungen und Ausrüstung in `library.js` und `plans7.js`).

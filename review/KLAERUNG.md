@@ -435,6 +435,12 @@ Fundstelle: `www/plans7.js`, longhaul. Begriffe unverändert übernommen.
 3. Wochenverlauf Woche 13: „Fahrtspiel 30/30“. Vermutlich 30 s schnell und 30 s locker. Die Sportart (Lauf oder Rad) und die Dauer stehen nicht da.
 4. Wochenverlauf Woche 23: „Sa 3 h + 20 min“. In Woche 17 und 21 steht hinter dem Plus ein Koppellauf. Hier fehlt das Wort, und die App zeigt für diesen Samstag 200 Minuten Rad. Sind die 20 Minuten ein Koppellauf?
 
+### K51 Dips: „Ellbogen bis knapp unter Schulterhöhe.“
+
+Fundstelle: `www/data.js`, Übung „Dips mit Zusatzgewicht“ (`dip_w`), Hinweis zur Übung. Der Satz ist unverändert, davor steht jetzt „Trag das Zusatzgewicht in kg ein.“
+
+Üblich ist die umgekehrte Angabe (Schultern bis knapp unter Ellbogenhöhe). Mögliche Bedeutungen: (a) so gemeint wie geschrieben, also eine geringere Tiefe, (b) Schulter und Ellbogen sind vertauscht.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
