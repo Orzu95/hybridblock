@@ -163,6 +163,16 @@ Dazu unklare Mengenangaben in frontrunner:
 - Nr. 828 und 832 „bis schwerer Einzelwdh. mit Dreierlast“: Was ist die Dreierlast? Das Wort steht weiter im Text.
 - Nr. 846 „Bei jeder Unterbrechung.“ bei 10 Klimmzügen und 20 Liegestützen: Unterbrechung welcher Übung?
 
+### K21 frontrunner und fullswing: unklare Kurzhinweise
+
+- frontrunner Nr. 951 „Lasten addieren.“ beim Front Rack Hold 4×15: Welche Lasten werden addiert?
+- frontrunner Nr. 933 „Meilentest 90 % mit Reserve.“: 90 % wovon (siehe K11)? Ich habe nur den Satzbau geändert.
+- frontrunner Nr. 953, 955, 956 „Rennlast“: Ich habe „Wettkampfgewicht“ geschrieben. Welcher Wettkampf gemeint ist, sagt der Plan nicht.
+- fullswing Nr. 989 „Versetzt auf Kettlebell, Rechts laut Tabelle.“: Die Tabelle gibt es in der App nicht.
+- fullswing Nr. 1043 und 1046 „Druckgriff“: Ist der Griff gemeint, bei dem die Kettlebell mit dem Boden nach oben steht, oder ein anderer?
+- fullswing Nr. 961 „Nach innen.“ und Nr. 962 „Nach außen.“ beim Dip: Was zeigt nach innen oder außen, die Hände oder die Ellenbogen?
+- fullswing Nr. 967, 968, 1032, 1033, 1039 „Geräteeinheiten“: Sind Kalorien gemeint? Das Wort steht weiter als „Einheiten laut Anzeige am Gerät“ im Text.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.

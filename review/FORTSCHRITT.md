@@ -176,4 +176,14 @@ Erledigt: 150 Hinweise gelesen, 118 neu formuliert, je mit Englisch und Russisch
 - Unverändert und in der Klärungsliste (K20): Nr. 787, 824, 873, 875 sowie „Dreierlast“ in Nr. 828 und 832.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Nächster Schritt: Hinweise Nr. 900 bis 1049.
+### Hinweise Paket 7 (Nr. 900 bis 1049)
+
+Erledigt: 150 Hinweise gelesen, 112 neu formuliert, je mit Englisch und Russisch (frontrunner, fullswing).
+
+- Zusammengezogene Angaben wie „Start alle 4 min 50/35 lb maximal bis 150 s.“ sind in einzelne Sätze getrennt.
+- Die acht langen Cardio-Hinweise von fullswing („Optional, Zehnmal 30 s Rudern …“) sind in nummerierte Teile oder Blöcke gegliedert. Inhalt und Zahlen sind gleich.
+- „Geräteeinheiten, Zeit geschätzt“ heißt „Einheiten laut Anzeige am Gerät. Die angegebene Zeit ist geschätzt.“
+- Unverändert und in der Klärungsliste (K21): Nr. 951, 989, 1043, 1046, 961, 962.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Nächster Schritt: Hinweise Nr. 1050 bis 1199.
