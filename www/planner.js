@@ -637,11 +637,11 @@ function planSessionsHTML(plan) {
               esc(it.sets) +
               ' × ' +
               esc(it.reps) +
-              (it.type === 'time' ? ' ' + $t('s') : it.type === 'carry' ? ' m' : '') +
+              (it.type === 'time' ? ' ' + $t('s') : it.type === 'carry' ? ' ' + $t('m') : '') +
               '</b> ' +
               esc(LIB[it.ex] ? LIB[it.ex].name : it.ex) +
               (it.rpe != null && it.type !== 'time' ? ' <span class="muted">@' + fmt(it.rpe) + '</span>' : '') +
-              (it.sup ? ' <span class="sup">' + esc(it.sup) + '</span>' : '') +
+              (it.sup ? ' <span class="sup">' + esc(supTxt(it.sup)) + '</span>' : '') +
               '</li>'
           )
           .join('');

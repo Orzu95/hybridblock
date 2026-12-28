@@ -264,6 +264,13 @@ const isLite = w => {
   const p = phase(w);
   return p === 'dl' || p === 'test';
 };
+/* Gruppen-Label einer Übung (z. B. „Paar“, „Runde 1“) in der gewählten Sprache. Kürzel wie A1, S oder Z1R1 bleiben, wie sie sind.
+   Hat ein Wort als Label eine andere Bedeutung als sonst in der App (z. B. „Schwer“), steht es im Wörterbuch unter „Gruppe: <Wort>“. */
+function supTxt(s) {
+  if (LANG === 'de' || typeof s !== 'string' || !s || /^[A-Z]\d{0,2}(R\d)?$/.test(s)) return s;
+  const v = (I18N[LANG] || {})['Gruppe: ' + s];
+  return v != null ? v : $t(s);
+}
 function scaleItem(it, w) {
   const x = Object.assign({ note: '', sup: '', type: 'dp', rest: 90 }, it);
   if (it.wk && it.wk.length) {
@@ -1970,7 +1977,7 @@ function exCard__base(w, k, spec0) {
     '<div class="grow"><button class="nm exlink" type="button" data-act="exInfo" data-ex="' +
     exId +
     '">' +
-    (spec.sup ? '<span class="sup">' + spec.sup + '</span>' : '') +
+    (spec.sup ? '<span class="sup">' + esc(supTxt(spec.sup)) + '</span>' : '') +
     esc(ex.name) +
     '</button>' +
     (isPrio(exId) ? $t('<span class="prio">Schwerpunkt</span>') : '') +

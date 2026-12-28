@@ -1531,7 +1531,7 @@ function viewPlan__base(arg) {
             '" data-slot="' +
             it.slot +
             '">' +
-            (it.sup ? '<span class="sup">' + esc(it.sup) + '</span>' : '') +
+            (it.sup ? '<span class="sup">' + esc(supTxt(it.sup)) + '</span>' : '') +
             esc(ex ? ex.name : it.ex) +
             '</button>' +
             '<span class="small muted">' +
