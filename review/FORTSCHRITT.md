@@ -389,6 +389,16 @@ Erledigt:
 - Unverändert und in der Klärungsliste: K51.
 - Geprüft: `node --check`, Trainingsdaten unverändert, Wörterbücher mit je 12 014 Schlüsseln. `tests/plans8.cjs`, `covers`, `plancover`, `exscan`, `core`, `flows`, `smoke`, `training` und `einheit` je mit `de`, `en`, `ru` bestanden.
 
-Offen: übrige Texte in `plans7.js` und `library.js` (Übungsnamen, Übungshinweise, Ausrüstung, Ziele), danach Teil 1 Punkt 3.
+### Paket 10: Übungen, Ausrüstung und Beschriftungen in `library.js` und `plans7.js`
 
-Nächster Schritt: Paket 10 (Übungen und Ausrüstung in `library.js` und `plans7.js`).
+Erledigt: 246 Texte gelesen (`library.js`: 59 Übungsnamen und Übungshinweise, 44 Geräte und Gruppen, 26 Ziele, Stufen, Orte, Körperregionen und Einheitentitel; `plans7.js`: 117 Übungsnamen). 3 Übungshinweise neu formuliert, je mit Englisch und Russisch.
+
+- Übungs- und Gerätenamen bleiben, wie sie sind. Sie stehen in Protokollen und Auswertungen.
+- „BWS“ (Brustwirbelsäule) steht in zwei Übungsnamen und an weiteren Stellen der App (Mobility, Hinweise). Das kläre ich in Punkt 3 für die ganze App.
+- Geprüft: `node --check`, Trainingsdaten unverändert.
+
+Damit ist Teil 1 Punkt 2 fertig.
+
+## Teil 1, Punkt 3: alle übrigen sichtbaren Texte in `www/`
+
+Nächster Schritt: Bestandsaufnahme der Texte je Datei, dann Pakete zu höchstens 150 Texten.

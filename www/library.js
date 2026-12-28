@@ -29,7 +29,7 @@ L('diamond', $t('Diamant-Liegestütz'), { t: 1, ch: 0.5 }, ['pushup', 'cg_bench'
 L('pp_pushup', $t('Pseudo-Planche-Liegestütz'), { ch: 1, fd: 1, t: 0.5 }, ['pushup']);
 L('dip_neg', $t('Negative Dips'), { ch: 1, t: 1, fd: 0.5 }, ['dip_assist', 'dip'], $t('Oben starten, 3–5 s ablassen.'));
 L('support_hold', $t('Stütz am Barren'), { t: 0.5, ch: 0.25 }, ['dip_neg'], $t('Arme gestreckt, Schultern tief. Zeit in Sekunden.'));
-L('bench_dip', $t('Dips an der Bank'), { t: 1, ch: 0.25 }, ['dip_neg'], $t('Füße weiter vorne = schwerer.'));
+L('bench_dip', $t('Dips an der Bank'), { t: 1, ch: 0.25 }, ['dip_neg'], $t('Je weiter vorn die Füße stehen, desto schwerer.'));
 L('skull', $t('Skull Crusher (SZ)'), { t: 1 }, ['tri_oh', 'db_oh_ext']);
 L('pecdeck', $t('Butterfly-Maschine'), { ch: 1 }, ['cable_fly']);
 L('cable_fly', $t('Cable Flys'), { ch: 1 }, ['pecdeck']);
@@ -38,7 +38,7 @@ L('ab_wheel', $t('Ab-Wheel Rollout'), { ab: 1 }, ['plank', 'crunch']);
 L('pallof', $t('Pallof Press'), { ab: 0.5 }, ['carry'], $t('Kabel oder Band seitlich, Arme strecken, nicht verdrehen lassen.'));
 L('sled_push', $t('Sled Push'), { q: 1, g: 0.5 }, ['farmer'], $t('Strecke in Metern.'));
 L('row_erg', $t('Rudergerät-Intervall'), {}, ['bike_int'], $t('Strecke in Metern, gleichmäßig hart.'));
-L('bike_int', $t('Rad- oder Seil-Intervall'), {}, ['row_erg'], $t('Zeit in Sekunden, etwa 80 % HFmax.'));
+L('bike_int', $t('Rad- oder Seil-Intervall'), {}, ['row_erg'], $t('Zeit in Sekunden, bei etwa 80 % deiner maximalen Herzfrequenz (HFmax).'));
 L('jump_rope', $t('Seilspringen'), { c: 0.5 }, ['bike_int'], $t('Zeit in Sekunden.'));
 /* Gesäß und Beine */
 L('ht_db', $t('Hip Thrust (Kurzhantel)'), { g: 1, h: 0.25 }, ['ht', 'glute_bridge'], $t('Schultern auf der Bank, oben 1 s halten, Becken leicht einrollen.'));
@@ -62,7 +62,7 @@ L(
   $t('Romanian Deadlift B-Stance'),
   { h: 1, g: 1 },
   ['sl_rdl', 'rdl_db'],
-  $t('Hinterer Fuß nur zur Balance auf der Spitze, Last auf dem vorderen Bein.')
+  $t('Der hintere Fuß steht nur für die Balance auf der Spitze. Das Gewicht liegt auf dem vorderen Bein.')
 );
 
 Object.assign(REPDB, {
