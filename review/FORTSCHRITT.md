@@ -121,4 +121,15 @@ Erledigt: 150 Hinweise gelesen, 93 davon neu formuliert. Dazu alle 47 Prozent-Hi
 - Unverändert und in der Klärungsliste: Nr. 2 (K3), Nr. 10 und 19 (K2, K6), Nr. 83 (K15).
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Nächster Schritt: Hinweise Nr. 150 bis 299.
+### Hinweise Paket 2 (Nr. 150 bis 299)
+
+Erledigt: 150 Hinweise gelesen, 128 neu formuliert, je mit Englisch und Russisch.
+
+- cleansweep: restliche Hinweise zu Starts im festen Abstand und zum Bezug der Prozentwerte („Beginn mit 65 % deines Maximums im Stoßen und geh bis höchstens 78 %.“).
+- countdown: Die beiden Schlusssätze sind ausgeschrieben („Nach dem letzten Satz 15 s Pause, dann noch einmal so viele Wiederholungen, wie du schaffst.“). Sie passen zum Aufbau-Text des Plans.
+- dailybread: „Bis 1RM“ heißt „Steigere bis zum Tagesmaximum.“, „x % unter Tageswert“ heißt „x % unter dem Tagesmaximum“. EMOM ist im Hinweis erklärt.
+- Unverändert, weil klar: kurze Angaben wie „10–15 s Pause.“, „5 s halten.“, „Aufwärmsatz.“.
+- Unverändert und in der Klärungsliste: Nr. 210 (K2), Nr. 259 (K16).
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Nächster Schritt: Hinweise Nr. 300 bis 449.

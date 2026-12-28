@@ -16,6 +16,7 @@ Unklare Texte habe ich nicht umformuliert, außer es steht dabei.
 
 - Fundstelle: `www/plans8.js`, Hinweise zu dailybread (z. B. „25–50 lb Ketten“, „Griff 4–6 Zoll enger“, „2-Zoll-Blöcke“) und Ausdauertext zu dawntodusk („20 Fuß Inchworm“).
 - Frage: Sollen lb, Zoll und Fuß in kg, cm und m umgerechnet werden? Die Zahlen habe ich nicht angefasst.
+- Weitere Stellen: cleansweep „Hohe Box 30/24 Zoll.“ (Nr. 210), dailybread „Richtwert: 95/65 lb“ (Nr. 279). Bei beiden steht nicht dabei, wofür die zwei Werte gelten.
 
 ## Einzelne Texte
 
@@ -104,6 +105,12 @@ Unklare Texte habe ich nicht umformuliert, außer es steht dabei.
 - Fundstelle: `P8_N` Nr. 83 („Pro-Gewicht rechts, dann links, danach 0–30 s Pause.“), beim Tragen.
 - Mögliche Bedeutungen: (a) das Gewicht der höchsten Wettkampfklasse, (b) ein anderes festes Gewicht.
 - Stand: Der neue Text sagt „Mit dem Pro-Gewicht“ und erklärt es nicht. Im Russischen stand schon „Вес категории Pro“, das habe ich gelassen.
+
+### K16 dailybread: „Ohne Gürtel, Ketten oder Halt bis 90 %.“
+
+- Fundstelle: `P8_N` Nr. 259, Kniebeuge 1×1 mit 90 %.
+- Mögliche Bedeutungen: (a) ohne Gürtel, ohne Ketten und ohne Halt, bis 90 %, (b) ohne Gürtel, dafür mit Ketten oder mit Halt, bis 90 %.
+- Stand: unverändert.
 
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
