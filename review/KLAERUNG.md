@@ -322,3 +322,7 @@ Im Wörterbuch heißt die Kennzahl «Индекс нагрузки (Strain)», i
 - cleansweep: Die Einheiten heißen nur „Montag“ bis „Samstag“.
 - pressurecooker: Auch hier heißen die Einheiten nur „Montag“ bis „Samstag“. Der Inhalt wechselt jede Woche, ein fester Titel wie „Brust und Rücken“ würde nicht stimmen.
 - milemarker, Woche 16: Laut Text tauschen Freitag und Samstag. In der App bleibt die Krafteinheit aber am Samstag und der lockere Lauf am Freitag stehen. Der Text weist jetzt darauf hin.
+- squatlab, Wochenverlauf Woche 5: Der Text sagt „Nur 2 Beintage“. In den Plandaten stehen in Woche 5 weiter alle vier Unterkörper-Einheiten, drei davon mit Deload-Hinweis. Text und Daten unverändert. Frage: Sollen in Woche 5 zwei Beintage entfallen, oder soll der Satz im Wochenverlauf weg?
+- squatlab, Wochenverlauf Woche 10: Der Text sagt „Donnerstag 2 × 3 mit 80 %, Freitag Test“. In den Plandaten steht der Test in der Donnerstags-Einheit („Unterkörper Volumen“), am Freitag steht die Frontkniebeuge mit 4 × 6. Eine Einheit mit 2 × 3 bei 80 % gibt es in Woche 10 nicht. Text und Daten unverändert.
+- squatlab, Wochenverlauf Woche 6 bis 9: Dort stand „(A)“ und „Tag B“. Gemeint sind die Montags- und die Donnerstags-Einheit, das zeigen die Plandaten (Montag 1 × AMRAP mit 85 %, Donnerstag 5 × 3 mit 80 %). Jetzt steht wie in Woche 1 bis 4 „(Mo)“ und „Donnerstag“.
+- squatlab, „Oberkörper“: Die Übung heißt „Schulterdrücken stehend (LH)“, der Hinweis dazu lautet „Sitzend. Rücken an der Lehne.“ Beides unverändert. Frage: stehend oder sitzend?

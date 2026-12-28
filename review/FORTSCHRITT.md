@@ -250,4 +250,25 @@ Erledigt: 55 verschiedene Texte unter `ev.pros` und `ev.cons` der 32 Pläne gele
 
 Damit ist Teil 1, Punkt 1 fertig: Plantexte, Titel, Cardio-Texte, alle Hinweise und der Evidenz-Check der 32 neuen Pläne.
 
-Nächster Schritt: alle Tests auf diesem Zweig, dann Teil 3 (Zweig `review/3-unuebersetzt`).
+Alle Tests auf diesem Zweig (Stand `db5da6e`): 165 von 165 Läufen bestanden, 3 184 Prüfungen. Das sind dieselben Zahlen wie auf `main`.
+
+## Teil 1, Punkt 2: ältere Pläne (`plans7.js`, `library.js`), `covers.js`, `data.js`
+
+Umfang: 1 516 verschiedene Texte in den vier Dateien. 1 349 davon standen schon im Wörterbuch, 167 nicht (vor allem reine Zahlenhinweise wie „4 × 2 @ 85 %.“, die auf Englisch und Russisch bisher mit deutschem Komma erschienen).
+
+Arbeitsweise wie bei den 32 neuen Plänen: Plan für Plan lesen, jede Aussage gegen die Plandaten prüfen, nur ändern, was unklar ist oder anders heißt als im Rest der App. Der alte deutsche Text bleibt als Schlüssel im Wörterbuch, damit begonnene Pläne übersetzt bleiben. Prüfung nach jedem Paket: Übungen, Sätze, Wiederholungen, RPE, Pausen, Wochen und Reihenfolge aller 18 älteren Pläne gegen den Stand vor Punkt 2 (`.work`-Hilfsskript, vergleicht 80 195 Zeichen Trainingsdaten).
+
+### Paket 1: squatlab und alle reinen Prozent-Hinweise
+
+Erledigt: 98 Texte neu formuliert, je mit Englisch und Russisch. squatlab ganz gelesen (92 Texte), 27 davon geändert. Dazu 71 Zahlenhinweise der Form „4 × 2 @ 85 %.“ in allen Plänen aus `plans7.js` (222 Stellen).
+
+- „4 × 2 @ 85 %.“ heißt jetzt „4 × 2 mit 85 % deines Maximums.“ Die Zahlen übernimmt das Hilfsskript aus dem alten Text.
+- AMRAP und 1RM sind beim ersten Vorkommen erklärt: „so viele Wiederholungen wie möglich (AMRAP)“, „dein Maximum für eine Wiederholung (1RM)“.
+- squatlab, Aufbau des Plans: in kurze Sätze zerlegt, „Last“ heißt „Gewicht“, „Woche 10 spitzt zu“ heißt „In Woche 10 trainierst du leichter und machst am Ende den Test“. Das zeigen die Plandaten (Montag 3 × 5 mit 70 %, Hinweis „Testwoche: locker“).
+- squatlab, Wochenverlauf: „@“, „Wo“ und Pfeile sind ausgeschrieben, die Zahlen stehen unverändert da. „(A)“ und „Tag B“ in Woche 6 bis 9 heißen jetzt „(Mo)“ und „Donnerstag“.
+- Drei Widersprüche zwischen Text und Plandaten stehen in der Klärungsliste unter „Beobachtungen zum Planinhalt“ (Woche 5, Woche 10, Schulterdrücken stehend oder sitzend). Dort ist nichts geändert.
+- Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs`, `tests/covers.cjs`, `tests/flows.cjs` je mit `de`, `en`, `ru` bestanden.
+
+Offen: 17 ältere Pläne, `covers.js`, `data.js`.
+
+Nächster Schritt: Paket 2 (hightide, bedrock).
