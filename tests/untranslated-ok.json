@@ -1,0 +1,57 @@
+{
+  "_": "Ausnahmen für tests/untranslated.cjs. gleich: Texte, die in jeder Sprache bewusst gleich sind. technisch: Klassen, Farben und Dateiendungen, die im Code durch $t() laufen. woerter: einzelne Wörter, die in fremdsprachigen Texten vorkommen dürfen. muster: Texte, die übersprungen werden (reguläre Ausdrücke). bereiche: Teile der Seite, die bekannt nur deutsch sind (CSS-Selektoren).",
+  "gleich": [
+    "RPE",
+    "RPE ?",
+    "REM",
+    "VO2max",
+    "Open Food Facts",
+    "RepDB (repdb.co)",
+    "MuscleMap",
+    "Deutsch",
+    "English",
+    "HB-XXXXXX",
+    "Chicken köfte (own recipe)",
+    "Hybrid Block",
+    "Glute Lab",
+    "Squat Lab",
+    "Dual Drive",
+    "Triple Play",
+    "Tempo Shift",
+    "Spring Loaded",
+    "Iron Grip"
+  ],
+  "technisch": [
+    "four",
+    "two",
+    "on",
+    "off",
+    "cur",
+    "done",
+    "sel",
+    "disabled",
+    "reqopen",
+    "24px",
+    "inset(0",
+    ".json",
+    "exercises.json",
+    "var(--signal)",
+    "var(--plum)",
+    "var(--sky)",
+    "var(--verdant)",
+    "var(--mist)",
+    "var(--ember)",
+    "var(--amber)",
+    "var(--iris)",
+    "var(--sunset)",
+    "var(--rule-strong)"
+  ],
+  "woerter": [],
+  "muster": [
+    "Zzseed|Zzathlet|zzathlet|zzcoach"
+  ],
+  "bereiche": [
+    "#errcard pre",
+    ".cs-sess b"
+  ]
+}
