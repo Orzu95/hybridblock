@@ -29,8 +29,8 @@ Dieselbe Sache heißt in der ganzen App gleich. Die Liste wächst mit der Durchs
 | Superset | superset | суперсет | |
 | Dropset | drop set | дропсет | |
 | Rudergerät | rowing machine | гребной тренажёр | |
-| Skiergometer | ski erg | лыжный эргометр | |
-| Assault Bike | assault bike | эйрбайк | |
+| Skiergometer | ski erg | лыжный эргометр | Neutraler Gerätename. |
+| Airbike | air bike | эйрбайк | Neutraler Gerätename, wie im Übungsnamen „Airbike-Intervall“. |
 | Sandsack | sandbag | сэндбэг | |
 | Fitness-Wettkampf | fitness race | фитнес-соревнование | |
 

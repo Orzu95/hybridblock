@@ -194,6 +194,28 @@ Dazu unklare Mengenangaben in frontrunner:
 - lowrider Nr. 1193, 1200, 1204, 1210 „1A“ und „1B“: Ich lese das als zwei Teile der Einheit (erst 85 %, dann 80 %) und habe „Teil 1A“ und „Teil 1B“ geschrieben.
 - pressurecooker Nr. 1348 „Ca. 50 % des strikten Drückmaximums.“ beim Push Press: Ich habe „deines Maximums im strikten Schulterdrücken“ geschrieben.
 
+### K24 pressurecooker und sandstorm: offene Punkte aus Paket 10
+
+Unverändert, weil unklar:
+
+- pressurecooker Nr. 1394 „8 min maximale Runden breit 115/75 lb im Wechsel oder gleiche Pause danach nach Bedarf.“ beim Hang High Pull 1×5: Was heißt „im Wechsel oder gleiche Pause“? Mit einer zweiten Person abwechseln oder so lange pausieren, wie die Runde gedauert hat?
+- sandstorm Nr. 1442 „Zweiphasig.“ bei den Dehnübungen: erst bewegen, dann halten?
+- sandstorm Nr. 1461 und 1463 „Rundenziel bei 70–75 % Herzfrequenz“: 70–75 % der maximalen Herzfrequenz? Und was ist das Rundenziel?
+
+So gelesen und umformuliert, bitte bestätigen:
+
+- pressurecooker Montag Woche 5 (Nr. 1345, 1351, 1352, 1358): 50 Wiederholungen Bankdrücken mit etwa fünf Unterbrechungen. In jeder Unterbrechung Klimmzüge. Danach dasselbe mit Rudern und Double Unders.
+- pressurecooker Dienstag Woche 2 (Nr. 1367, 1373, 1375, 1379, 1380, 1383): Fünf Drückübungen zu je 20 Wiederholungen. Die erste am Stück, ab der zweiten darf man aufteilen. „10 % mehr“ bezieht sich jeweils auf die Drückübung davor.
+- pressurecooker Freitag Woche 3 (Nr. 1401, 1404, 1408, 1410): „Minute 1“ bis „Minute 4“ lese ich als Minuten einer Runde von vier Minuten, zehn Runden.
+- pressurecooker Nr. 1363 „Etwas enger als schulterbreit oder KH Sit-up.“ beim Liegestütz: Sind Sit-ups mit Kurzhantel wirklich die Alternative zum Liegestütz? Das klingt nach einer verrutschten Zeile.
+- pressurecooker Nr. 1360 „Langhantel Beine gestreckt“ beim Reverse Crunch: Wozu dient die Langhantel?
+- pressurecooker Nr. 1423 „bei nur einer offenen Station entfällt die Blockpause“: Ich lese es so, dass die Pause wegfällt, sobald nur noch eine der beiden Übungen offen ist.
+- pressurecooker Nr. 1426 und 1428 „ab 50 % Einsatz“: Ich habe „bei etwa halber Anstrengung“ geschrieben.
+- sandstorm Nr. 1453 „Jefferson-Haltung“: Ich habe „mit der Hantel zwischen den Beinen“ ergänzt.
+- sandstorm Nr. 1495 „Hamburger Squats“: Den Namen kenne ich nicht. Er steht weiter im Text.
+- sandstorm Nr. 1490 „bei Bedarf 2–4 Zoll erhöht“: Liegt die Hantel erhöht oder steht man erhöht? Der Text sagt weiter nur „Wenn nötig 2–4 Zoll erhöht.“
+- sandstorm Nr. 1462 bis 1468 und 1480 bis 1486 „ca. 70 % Puls“, „ca. 60 % Puls“: Prozent der maximalen Herzfrequenz? Das Wort steht weiter so im Text.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.

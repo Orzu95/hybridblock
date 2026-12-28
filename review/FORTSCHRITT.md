@@ -208,4 +208,14 @@ Erledigt: 158 Hinweise gelesen, 135 neu formuliert, je mit Englisch und Russisch
 - Unverändert und in der Klärungsliste: Nr. 1208 (K20), Nr. 1310 und 1323 (K23).
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Nächster Schritt: Hinweise Nr. 1350 bis 1499.
+### Hinweise Paket 10 (Nr. 1350 bis 1499)
+
+Erledigt: 150 Hinweise gelesen, 134 neu formuliert, je mit Englisch und Russisch (pressurecooker, sandstorm).
+
+- pressurecooker: Viele Hinweise waren aus mehreren Tabellenzellen zusammengezogen („Etwa fünf Unterbrechungen je 50, danach Bedarfspause strikt je Drückpause.“). Ich habe sie anhand der Einheit in einzelne Sätze getrennt. „Tag 5“, „Tag 10“ und „Tag 17“ sind als Wochentag und Woche ausgeschrieben (Freitag Woche 1, Mittwoch Woche 2, Mittwoch Woche 3). Das passt zu den Kreuzheben-Terminen im Plan und zum Text unter „Aufbau“.
+- sandstorm: „Ketten optional ca. 25 % 1RM“, „alternativ 5RM“, „Bandhilfe“, „submaximal“ sind ausgeschrieben.
+- Gerätenamen: In neu geschriebenen Texten steht einheitlich „Airbike“ und „Skiergometer“, so wie die App die Übungen nennt. Das betrifft auch zehn Cardio-Texte von dawntodusk aus einem früheren Paket und den Titel „Airbike locker“. Glossar angepasst.
+- Unverändert und in der Klärungsliste (K24): Nr. 1394, 1442, 1461, 1463.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Nächster Schritt: Hinweise Nr. 1500 bis 1649.
