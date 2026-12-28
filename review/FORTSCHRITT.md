@@ -55,6 +55,14 @@ Erledigt: Plantexte und Titel von kickoff, launchpad, longfuse.
 - Neuer Punkt in der Klärungsliste: K12.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Offen: Plantexte der übrigen 11 Pläne, danach die 1.803 Hinweise.
+### Paket 8
 
-Nächster Schritt: lowrider, milemarker, nobrakes.
+Erledigt: Plantexte und Titel von lowrider und nobrakes.
+
+- 13 deutsche Texte neu formuliert, je mit Englisch und Russisch.
+- Der Hinweis von lowrider (`notice`) ist geprüft und bleibt unverändert.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Offen: Plantexte der übrigen 9 Pläne, danach die 1.803 Hinweise.
+
+Nächster Schritt: milemarker (45 Lauftexte), dann overland, pressurecooker, sandstorm.
