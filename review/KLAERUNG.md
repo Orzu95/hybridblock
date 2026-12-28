@@ -342,6 +342,33 @@ Fundstellen: Evidenz-Check, Liste der Nachteile. hightide: „Im Original zu wen
 
 Zwei Fragen: (1) Wer den Plan liest, kennt kein „Original“. Soll der Hinweis bleiben? (2) Die Pläne enthalten inzwischen Übungen genau für diese Lücken (Hinweis „Diese Übung kam nach dem Evidenz-Check dazu.“). Gilt der Nachteil dann noch, oder soll dort stehen, dass der Plan die Lücke schließt?
 
+### K38 broadside: Trainingsmaximum und „Gegenübung“
+
+Fundstelle: `www/plans7.js`, broadside, Aufbau des Plans und alle Hinweise mit Prozenten.
+
+1. Der Plan rechnet mit dem Trainingsmaximum, sagt aber nicht, wie hoch es ist. bedrock nennt 90 % des 1RM. Gilt das auch hier? Dann kann die Erklärung wie bei bedrock in die Hinweise.
+2. „5 × 10 derselben Übung (oder der Gegenübung)“: In den Plandaten folgt immer dieselbe Übung. Was ist mit „Gegenübung“ gemeint, und wann soll man sie nehmen? Das Wort steht unverändert im Text.
+3. „Das Trainingsmax steigt nach jedem Zyklus um 2,5 bzw. 5 kg“: Bei bedrock heißt es 2,5 kg für den Oberkörper und 5 kg für den Unterkörper. Hier steht jetzt „um 2,5 kg oder 5 kg“, weil der Plan die Zuordnung nicht nennt.
+
+### K39 dualdrive: Hinweise und Wochenwerte nennen verschiedene Satzzahlen
+
+Fundstelle: `www/plans7.js`, dualdrive, sieben Hauptübungen, 64 Wochenwerte. Nichts geändert.
+
+In der App stehen die Sätze aus den Wochenwerten, der Hinweis darunter nennt eine andere Zahl:
+
+- Kraft B, Kniebeuge und Bankdrücken (`dua_c1`, `dua_c2`): in jeder Woche 2 Sätze, Hinweise „3 × 7“ bis „6 × 5“.
+- Zug & Kreuzheben, Kreuzheben (`dua_d1`): in jeder Woche 2 Sätze, Hinweise „3 × 5“, „4 × 4“, „4 × 3“.
+- Kraft C, Kniebeuge und Bankdrücken (`dua_e1`, `dua_e2`), Schultern & Arme, Schulterdrücken (`dua_f1`): ab Woche 5 immer 3 Sätze, Hinweise „4 × 4“ und „4 × 3“.
+- Schultern & Arme, Sumo-Kreuzheben (`dua_f2`): in jeder Woche 3 Sätze, Hinweise „2 × 9“ bis „5 × 7“.
+
+Frage: Was gilt, die Wochenwerte oder die Hinweise? Je nach Antwort müssen die Hinweise oder die Wochenwerte angepasst werden.
+
+### K40 dualdrive: „Sätze steigen bis Woche 3 auf 3.“
+
+Fundstelle: `www/plans7.js`, dualdrive, Kraft A, Kniebeuge (`dua_a1`). Text unverändert.
+
+Die Wochenwerte lauten 2 × 9, 3 × 9, 4 × 9. In Woche 3 sind es also 4 Sätze. Der Wochenverlauf nennt für Woche 3 ebenfalls „Kraft A 3 × 9“.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
@@ -355,3 +382,5 @@ Zwei Fragen: (1) Wer den Plan liest, kennt kein „Original“. Soll der Hinweis
 - hightide, Woche 7: Die Phase ist als Deload markiert. Die Plandaten sind in Woche 7 nicht leichter (Kniebeuge 3 × 4 mit 80 %, RPE 7), und laut Evidenz-Check hat der Plan keine feste Deload-Woche.
 - hightide, Wochenverlauf „Zubehör“: Laut Text steigt die Anstrengung der Zusatzübungen in jeder Welle von RPE 7–8 auf 9–10. In den Plandaten hat jede Zusatzübung in allen Wochen denselben RPE-Wert.
 - bedrock, „Kurze Sprints (optional)“: Die Einheit ist als Intervall-Einheit angelegt, die Wochenwerte stehen aber als lockere Ausdauer mit 20 Minuten (Deload-Wochen 12 Minuten). Zahlen unverändert.
+- dualdrive, Wochenverlauf: Die Angaben zu den Muskeltagen (4 × 6, 3 × 8 mit 60 s Pause, 3 × 9, 3 × 5) stimmen nur für einen Teil der Übungen. Je nach Übung sind es 2 bis 4 Sätze und 45 bis 90 s Pause.
+- dualdrive, Woche 4 und 8: Die Wechselwochen sind als Deload-Phase markiert.

@@ -250,7 +250,34 @@ Erledigt: 55 verschiedene Texte unter `ev.pros` und `ev.cons` der 32 Pläne gele
 
 Damit ist Teil 1, Punkt 1 fertig: Plantexte, Titel, Cardio-Texte, alle Hinweise und der Evidenz-Check der 32 neuen Pläne.
 
-Alle Tests auf diesem Zweig (Stand `db5da6e`): 165 von 165 Läufen bestanden, 3 184 Prüfungen. Das sind dieselben Zahlen wie auf `main`.
+Alle Tests auf diesem Zweig (Stand `db5da6e`): 165 von 165 Läufen bestanden. 138 Läufe geben eine Prüfzahl aus, zusammen 3 550 Prüfungen. Das sind dieselben Zahlen wie auf `main`.
+
+## Teil 3: unübersetzte Stellen (Zweig `review/3-unuebersetzt`)
+
+Der Zweig baut auf `review/1-deutsch` auf (Stand `db5da6e`). 11 Commits, 36 Dateien: 26 Dateien in `www/*.js`, 4 statische Seiten, 3 Android-Dateien, 3 Testdateien.
+
+Gefunden und behoben:
+
+- Gruppen-Bezeichnungen der Übungen („Paar“, „Runde 1“, „Zirkel“ …) erschienen in EN und RU auf Deutsch. Die Daten bleiben unverändert, die Anzeige läuft jetzt über das Wörterbuch (`supTxt` in `www/app.js`, dazu `planner.js`, `cloud.js`). Sechs Wörter haben als Gruppe eine andere Bedeutung als sonst in der App und stehen deshalb unter „Gruppe: …“ im Wörterbuch (K32).
+- Einheiten im Russischen: „min“, „kcal“, „kg“, „km“, „cm“, „kJ“, „km/h“ und „Wo.“ standen an 30 Stellen fest im Code. Sie laufen jetzt über `$t()` (17 Dateien).
+- Trainer-Export: Die Spaltenköpfe der drei CSV-Dateien waren fest deutsch (`coachexp.js`).
+- Einzelne feste Texte: „Strg K“, Sitzungstitel in `shift.js`, „Strain“ in `levels.js`, eine Fehlermeldung in `app.js`.
+- Statische Seiten: `datenquellen.html` hat jetzt einen russischen Abschnitt, `avv.html` eine russische Kurzfassung (K27), die Platzhalter in `privacypolicy.html` und `konto-loeschen.html` stehen in der jeweiligen Sprache (K28).
+- Android: `values-en/strings.xml` und `values-ru/strings.xml` für den Namen des Benachrichtigungskanals, technische Einträge sind als nicht übersetzbar markiert. Geprüft mit `aapt2 compile`.
+- Wörterbuch: 57 neue Einträge je Sprache (11 543 auf 11 600), kein bestehender Wert geändert.
+
+Neuer Test `tests/untranslated.cjs` mit Ausnahmeliste `tests/untranslated-ok.json`:
+
+- Teil A (alle Sprachen): jeder feste Text in `$t()`, `$tf()`, `$tp()` hat einen Eintrag in beiden Wörterbüchern, beide Wörterbücher haben dieselben Schlüssel, Objekte der Form `{de, en, ru}` sind vollständig.
+- Teil B (`en`, `ru`, im Browser): erster Start, 14 Ansichten in 3 Stufen, alle Schaltflächen aller Ansichten, Unterseiten, alle Plan-Detailseiten und Vorschaukarten, Einheiten aller 32 neuen Pläne in der ersten, mittleren und letzten Woche, Trainer-Ansichten. Geprüft werden sichtbare Texte und die Attribute `aria-label`, `title`, `placeholder`, `alt`.
+- Ergebnis auf diesem Zweig: `de` 9, `en` 47, `ru` 47 Prüfungen bestanden. Gegenprobe auf dem Stand davor (`db5da6e`): `de` schlägt fehl (7 Texte ohne Eintrag je Sprache), `en` findet 23 deutsche Reste in 8 084 Texten, `ru` 49 in 8 149.
+- Angepasster Test: `tests/gaps4.cjs` erwartet die Kilometer-Angabe jetzt als „km“ oder «км».
+
+Nur gemeldet, nicht geändert (K27 bis K33): Wissensdatenbank mit 4 680 nur deutschen Feldern (a 670, p 670, z 665, t 670, f 665, n 670, q 670), 545 Karten in `wissen-de.json`, 467 Übungsvarianten in `exvar.js`, zwei feste Texte im Android-Code, Sitzungstitel im Plan-Editor.
+
+`VERSION` in `www/sw.js`: hb-v213.
+
+Alle Tests auf dem Zweig (Stand `19c1280`): 168 von 168 Läufen bestanden. 141 Läufe geben eine Prüfzahl aus, zusammen 3 653 Prüfungen.
 
 ## Teil 1, Punkt 2: ältere Pläne (`plans7.js`, `library.js`), `covers.js`, `data.js`
 
@@ -281,6 +308,19 @@ Erledigt: 162 Texte gelesen (hightide 94, bedrock 68), 52 neu formuliert, je mit
 - Unverändert und in der Klärungsliste: K34 bis K37, dazu drei Beobachtungen zum Planinhalt.
 - Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
 
-Offen: 15 ältere Pläne, `covers.js`, `data.js`.
+### Paket 3: broadside und dualdrive
 
-Nächster Schritt: Paket 3 (broadside, dualdrive).
+Erledigt: 109 Texte gelesen (broadside 51, dualdrive 58), 44 neu formuliert, je mit Englisch und Russisch.
+
+- broadside: Kurztext, Beschreibung, Voraussetzungen und Aufbau stehen in kurzen Sätzen. „5 × 10 mit voller Wucht“ heißt jetzt „danach 5 × 10 mit derselben Übung“: Die 5 × 10 laufen mit 50 bis 70 % des Trainingsmaximums, das zeigen die Plandaten.
+- broadside, Hinweise zu den 5 × 10: „Letzter Satz höchstens 4 Wdh. Reserve, sonst nächste Woche +5 % TM.“ ist in drei Sätze zerlegt.
+- dualdrive, Aufbau des Plans: Die Wochentage und die drei Stufen (viele Wiederholungen, mittelschwer, schwer) stehen als Sätze da, geprüft gegen den Wochenplan (Montag Kraft A, Mittwoch Kraft B, Freitag Kraft C).
+- dualdrive, Wochenverlauf: „A“, „B“, „C“ heißen jetzt wie die Einheiten („Kraft A“ …), „@“ ist ausgeschrieben, „Tempo 3-1-1-0“ ist erklärt.
+- „Formtest“ hieß auf Russisch «Проверка техники» (Technikprüfung). Gemeint ist ein Test der aktuellen Form, jetzt «Тест формы».
+- Neu: Ein Hilfsskript vergleicht jeden Hinweis, der mit „A × B“ beginnt, mit den Wochenwerten der Übung. Bei 17 Plänen passt alles. Bei dualdrive weichen 64 Wochenwerte ab (K39).
+- Unverändert und in der Klärungsliste: K38 bis K40, dazu zwei Beobachtungen zum Planinhalt.
+- Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
+
+Offen: 13 ältere Pläne, `covers.js`, `data.js`.
+
+Nächster Schritt: Paket 4 (springloaded, tripleplay).
