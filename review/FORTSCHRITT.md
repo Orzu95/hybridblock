@@ -321,6 +321,16 @@ Erledigt: 109 Texte gelesen (broadside 51, dualdrive 58), 44 neu formuliert, je 
 - Unverändert und in der Klärungsliste: K38 bis K40, dazu zwei Beobachtungen zum Planinhalt.
 - Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
 
-Offen: 13 ältere Pläne, `covers.js`, `data.js`.
+### Paket 4: springloaded und tripleplay
 
-Nächster Schritt: Paket 4 (springloaded, tripleplay).
+Erledigt: 153 Texte gelesen (springloaded 91, tripleplay 62), 49 neu formuliert, je mit Englisch und Russisch.
+
+- springloaded: Top-Satz, Back-off-Sätze und Komplex sind beim ersten Vorkommen erklärt. „@ 68 %.“ heißt „Nimm 68 % deines Maximums.“, „Zusatzlast“ heißt wie in den neuen Plänen „Zusatzgewicht“.
+- springloaded, Wochenverlauf: Kurzformen wie „1×5 @ RPE 7 + 2×7 @ −20 % + AMRAP“ stehen als Sätze da.
+- tripleplay: Beschreibung, Zielgruppe, Voraussetzungen und Aufbau in kurzen Sätzen, ohne Gedankenstriche. „Rampe“ heißt „Du steigerst das Gewicht von Satz zu Satz“, „Partner“ heißt „zweite Übung“. Cluster und 1¼-Wiederholungen sind erklärt wie in den neuen Plänen.
+- Unverändert und in der Klärungsliste: K41 bis K45, dazu eine Beobachtung zum Planinhalt.
+- Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
+
+Offen: 11 ältere Pläne, `covers.js`, `data.js`.
+
+Nächster Schritt: Paket 5 (temposhift, razor).

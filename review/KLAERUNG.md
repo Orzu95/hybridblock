@@ -369,6 +369,39 @@ Fundstelle: `www/plans7.js`, dualdrive, Kraft A, Kniebeuge (`dua_a1`). Text unve
 
 Die Wochenwerte lauten 2 × 9, 3 × 9, 4 × 9. In Woche 3 sind es also 4 Sätze. Der Wochenverlauf nennt für Woche 3 ebenfalls „Kraft A 3 × 9“.
 
+### K41 springloaded: Deload-Woche und Woche 7
+
+Fundstelle: `www/plans7.js`, springloaded. Nichts geändert.
+
+Drei Aussagen passen nicht zusammen: (1) Der Wochenverlauf nennt Woche 7 „Pflicht-Deload“, und Woche 7 ist als Deload-Phase markiert. (2) Der Evidenz-Check nennt als Nachteil „Deload nur optional“. (3) Die Hinweise der Phase 3 geben für Woche 7 einen schweren Satz vor („in Woche 7 drei Wiederholungen, in Woche 8 zwei, in Woche 9 eine“). Laut Aufbau hat der Plan drei Phasen von je 3 Wochen, also Phase 3 in Woche 7 bis 9.
+
+Frage: Ist Woche 7 Deload-Woche oder die erste Woche von Phase 3?
+
+### K42 springloaded: „Top-Sätze bis RPE 10“
+
+Fundstelle: Evidenz-Check, Nachteile. Text unverändert.
+
+Im Aufbau, im Wochenverlauf und in den Hinweisen steht höchstens RPE 9. Frage: Gilt RPE 10 oder RPE 9?
+
+### K43 springloaded: „2+2 → 2+1 → 1+1, jede Runde schwerer.“
+
+Fundstelle: `www/plans7.js`, springloaded, Reißen-Komplex (`spr_ap8`), 4 Sätze, Wiederholungen „2+2“. Text unverändert.
+
+Mögliche Bedeutungen: (a) von Satz zu Satz weniger Wiederholungen und mehr Gewicht, (b) von Woche zu Woche (Woche 7, 8, 9). „Runde“ kommt in der Übung sonst nicht vor.
+
+### K44 tripleplay: 45 oder 50 Minuten, 90 s oder 2 Minuten
+
+Fundstelle: `www/plans7.js`, tripleplay. Zahlen unverändert.
+
+1. Kurztext und Beschreibung nennen 45 Minuten, die Plandaten 50 Minuten.
+2. Wochenverlauf ab Woche 9: „Hauptübung 5 × 5, alle 2 Minuten ein Satz“. Die Hinweise der drei Hauptübungen sagen „Alle 90 s ein Satz.“, die Pause steht auf 90 s.
+
+### K45 tripleplay: Cluster ohne Angaben
+
+Fundstelle: tripleplay, Y-Raise am Kabel (`tri_ap14`) und Overhead-Kabel-Trizeps (`tri_ap16`), je 2 × 10–15.
+
+„Als Cluster.“ ist jetzt erklärt („mit kurzen Pausen mitten im Satz“). Wie lang die Pausen sind und nach wie vielen Wiederholungen sie kommen, steht nirgends.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
@@ -384,3 +417,4 @@ Die Wochenwerte lauten 2 × 9, 3 × 9, 4 × 9. In Woche 3 sind es also 4 Sätze.
 - bedrock, „Kurze Sprints (optional)“: Die Einheit ist als Intervall-Einheit angelegt, die Wochenwerte stehen aber als lockere Ausdauer mit 20 Minuten (Deload-Wochen 12 Minuten). Zahlen unverändert.
 - dualdrive, Wochenverlauf: Die Angaben zu den Muskeltagen (4 × 6, 3 × 8 mit 60 s Pause, 3 × 9, 3 × 5) stimmen nur für einen Teil der Übungen. Je nach Übung sind es 2 bis 4 Sätze und 45 bis 90 s Pause.
 - dualdrive, Woche 4 und 8: Die Wechselwochen sind als Deload-Phase markiert.
+- springloaded, Wochenverlauf: Für Woche 2 und 3 nennt der Text schwerere Top-Sätze (RPE 8,5 und 9) und andere Back-off-Sätze (2 × 5, 2 × 3). Die Plandaten haben keine Wochenwerte, in der App steht in allen drei Wochen 1 × 5 bei RPE 7 und 2 × 7.
