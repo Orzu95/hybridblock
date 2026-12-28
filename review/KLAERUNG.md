@@ -139,6 +139,15 @@ Meine Lesart von „Fortlaufend“: Die Übungen eines Blocks laufen ohne Pause 
 - Nr. 313, 314 „grünes oder violettes Band“: Farben stehen je nach Hersteller für andere Stärken. Soll eine Stärke dazu?
 - Nr. 324 hieß „bei guter Form bis 1RM“. Technik oder Tagesform? Jetzt: „Wenn es gut läuft, geh weiter bis zum Tagesmaximum.“
 
+### K19 doubledown und evergreen: einzelne Hinweise
+
+- doubledown Nr. 711 „Abschlussserie geschätzt.“ bei den Curls am Kabel. Was ist geschätzt, die Wiederholungszahl? Unverändert.
+- doubledown Nr. 712 „Mit Blutflussrestriktion.“ Das ist ein Gesundheitsthema: Der Plan sagt nicht, wie stark und wie lange abgebunden wird. Unverändert, bitte entscheiden, ob ein Warnhinweis oder eine Anleitung dazu soll.
+- doubledown Nr. 659 „Laufband auf Stufe 12“: Steigung 12 % oder Stufe 12 am Gerät? Wortlaut behalten.
+- evergreen Nr. 746 „Vorfuß erhöht“: Fußballen erhöht oder vorderer Fuß erhöht? Wortlaut behalten.
+- evergreen Nr. 730 „Abwechselnd mit Halt“: Hält der andere Arm oben, während ein Arm arbeitet? Jetzt: „Im Wechsel links und rechts, mit Halten.“
+- evergreen Nr. 721 „Winkelgriff“: Ist eine Stange mit schrägen Griffen gemeint? Wortlaut behalten.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.

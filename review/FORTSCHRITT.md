@@ -154,4 +154,16 @@ Erledigt: 150 Hinweise gelesen, 112 neu formuliert, je mit Englisch und Russisch
 - Unverändert und in der Klärungsliste (K17): Nr. 450, 458, 467, 486, 506, 554, 562, 567. „RNT“ steht weiter ohne Erklärung in Nr. 490 bis 492.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Nächster Schritt: Hinweise Nr. 600 bis 749.
+### Hinweise Paket 5 (Nr. 600 bis 749)
+
+Erledigt: 150 Hinweise gelesen, 85 neu formuliert, je mit Englisch und Russisch (dawntodusk, deepend, doubledown, evergreen).
+
+- „Abwurf“ und „Lastabwurf“ heißen jetzt „Dropset: Nimm danach weniger Gewicht …“. „bis zum Limit“ heißt „bis zum Muskelversagen“.
+- „1¼.“ ist erklärt („1¼ Wiederholungen: ganz runter, ein Viertel hoch, wieder runter, dann ganz hoch.“).
+- Mengenangaben wie „1×21“ sind mit dem Hinweis abgeglichen (evergreen Nr. 729: 1 bis 6 Wiederholungen pro Seite ergeben 21).
+- deepend Nr. 629: Die 15 Minuten gehen auf (3 min leicht, dreimal 1 min hart mit 3 min leicht danach).
+- Unverändert, weil klar: die Intervallangaben („12 × 20 s, dazwischen 75 s Pause.“), kurze Angaben zu Griff und Stand.
+- Unverändert und in der Klärungsliste (K19): Nr. 613, 711, 712.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Nächster Schritt: Hinweise Nr. 750 bis 899.
