@@ -28,6 +28,15 @@ afterglow, cutglass, chainreaction, checkpoint, countdown, cleansweep, crosswind
 - Kopfzeile von `plans8.js` angepasst, `VERSION` in `sw.js` auf hb-v212.
 - Geprüft: `node --check` auf allen geänderten Dateien, Trainingsdaten gegen `main` unverändert (Satzvorgaben, Übungen, Wochen, IDs), `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden (586, 587, 587 Prüfungen).
 
-Offen: Plantexte der übrigen 23 Pläne, danach die 1.803 Hinweise.
+### Paket 4 und 5
 
-Nächster Schritt: deepend, doubledown, evergreen.
+Erledigt: Plantexte und Ausdauertexte von deepend, doubledown, evergreen, fastbreak, firstdown, frontrunner.
+
+- 56 deutsche Texte neu formuliert, je mit Englisch und Russisch.
+- Der Sicherheitshinweis von doubledown (`notice`) ist geprüft und bleibt unverändert.
+- Neue Punkte in der Klärungsliste: K8 bis K11.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Offen: Plantexte der übrigen 17 Pläne, danach die 1.803 Hinweise.
+
+Nächster Schritt: fullswing, groundfloor, headstart.

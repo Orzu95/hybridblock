@@ -51,6 +51,32 @@ Unklare Texte habe ich nicht umformuliert, außer es steht dabei.
 - Problem: Die App erklärt diese Übungen nirgends. Wer sie nicht kennt, weiß nicht, was zu tun ist.
 - Stand: Namen übernommen, nur der Satzbau ist neu.
 
+### K8 deepend: „Rad- oder Seil-Intervall“
+
+- Fundstelle: Übungsname und `struct`.
+- Mögliche Bedeutungen von „Seil“: (a) Springseil, so steht es heute im Russischen. (b) Battle Rope.
+- Stand: Im Deutschen steht weiter „Seil“.
+
+### K9 fastbreak: Ballspiel und Laufaufgaben
+
+- Fundstelle: `struct`.
+- Text 1: „Zwei bis drei optionale Ballspieltermine von zusammen zwei bis drei Stunden sind möglich.“ Unklar ist, ob das für jede Woche gilt oder nur für die Erholungswoche 8.
+- Text 2: „Die Laufaufgaben werden innerhalb der jeweiligen Kategorie nach Schwierigkeit gewählt.“ Unklar ist, wer wählt und welche Kategorien es gibt. In den Hinweisen steht nur „Intervallstufe 1“.
+- Stand: Beide Sätze sind sprachlich geglättet, der Inhalt ist gleich geblieben.
+
+### K10 firstdown: Supersets mit eigenen Pausen
+
+- Fundstelle: `struct` („Gleiche Nummern im Wechsel mit den angegebenen Einzelpausen ausführen“).
+- Problem: Die Nummern sieht man in der App nicht. Dort stehen die Übungen als „Superset A“ mit dem Zusatz „im Wechsel ohne Pause, Pause danach“. Der Plan meint aber: nach jeder Übung die eigene Pause.
+- Stand: Der Text sagt jetzt, dass man nach jeder Übung so lange pausiert, wie bei ihr steht. Die Überschrift des Supersets in der App widerspricht dem weiter. Das ist ein Verhalten der App und nur gemeldet.
+
+### K11 frontrunner: Prozent, Meilentempo und „voll auslaufen“
+
+- Fundstelle: Ausdauertexte.
+- Text 1: „60–70 %“, „90 %“. Nirgends steht, wovon. Möglich sind Maximalpuls oder gefühlte Anstrengung. Unverändert.
+- Text 2: „30–60 s langsamer als Meilentempo“. Unklar ist, ob pro Meile oder pro Kilometer gemeint ist. Unverändert.
+- Text 3: „Meilentest mindestens 90 %, voll auslaufen“ (Woche 12). Ich lese das als „gib alles“, im Gegensatz zu „Reserve lassen“ in Woche 8. So steht es auch schon im Englischen und Russischen. Bitte bestätigen.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
