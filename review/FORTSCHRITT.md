@@ -1,0 +1,33 @@
+# Fortschritt
+
+Hier steht nach jedem Paket: was erledigt ist, was offen ist und was als Nächstes kommt.
+Nach einer Unterbrechung geht es beim letzten Eintrag weiter.
+
+## Ausgangsstand
+
+- Basis: `main` bei hb-v211 (Commit 3f9b423).
+- Alle Tests des Builds vor der ersten Änderung gelaufen: 165 Läufe, 165 bestanden
+  (`rules_check.py`, `globals_check.mjs`, `smoke.cjs`, dazu 54 `tests/*.cjs` je mit `de`, `en`, `ru`, ohne `dpsim.cjs`).
+- Lokal mit Playwright 1.65.1 getestet. Der Build installiert `playwright@1` ohne feste Version.
+- Umfang `plans8.js`: rund 2.450 verschiedene Texte, davon 1.803 Hinweise (`P8_N`).
+
+## Reihenfolge
+
+1. Teil 1, Punkt 1: die 32 neuen Pläne (`plans8.js`). Erst die Plantexte, dann alle Hinweise in `P8_N`.
+2. Teil 3: unübersetzte Stellen und Test.
+3. Rest von Teil 1, dann Teil 2 und Teil 4.
+
+## Pakete
+
+### Paket 1 bis 3 (Zweig `review/1-deutsch`)
+
+Erledigt: Plantexte (`tag`, `desc`, `who`, `prereq`, `struct`), Titel und Ausdauertexte von 9 Plänen:
+afterglow, cutglass, chainreaction, checkpoint, countdown, cleansweep, crosswind, dailybread, dawntodusk.
+
+- 85 deutsche Texte neu formuliert, je mit Englisch und Russisch. Die alten Schlüssel bleiben in beiden Wörterbüchern erhalten und zeigen auf die neue Übersetzung.
+- Kopfzeile von `plans8.js` angepasst, `VERSION` in `sw.js` auf hb-v212.
+- Geprüft: `node --check` auf allen geänderten Dateien, Trainingsdaten gegen `main` unverändert (Satzvorgaben, Übungen, Wochen, IDs), `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden (586, 587, 587 Prüfungen).
+
+Offen: Plantexte der übrigen 23 Pläne, danach die 1.803 Hinweise.
+
+Nächster Schritt: deepend, doubledown, evergreen.
