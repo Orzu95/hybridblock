@@ -44,6 +44,7 @@ Unklare Texte habe ich nicht umformuliert, außer es steht dabei.
 - Fundstelle: Ausdauertext Dienstag, Woche 6.
 - Mögliche Bedeutungen: (a) 15 cal für Männer, 12 cal für Frauen. (b) eine Spanne von 12 bis 15 cal.
 - Stand: unverändert übernommen.
+- Dieselbe Frage bei den Hinweisen zu dawntodusk: „800 oder 700 m“, „500 oder 420 m“, „300 oder 250 m“, „1 oder 0,8 Meilen“, „21/16 cal“, „60/40 lb“, „53/35 lb“, „70/53 lb“, „24/20 Zoll“. Alle unverändert übernommen.
 - Dazu gehört auch `P8_N` Nr. 19: „Je Runde 20 Energieeinheiten am Display.“ Sind Kalorien gemeint? Unverändert.
 
 ### K7 dawntodusk: Aufwärmübungen ohne Erklärung
@@ -111,6 +112,26 @@ Unklare Texte habe ich nicht umformuliert, außer es steht dabei.
 - Fundstelle: `P8_N` Nr. 259, Kniebeuge 1×1 mit 90 %.
 - Mögliche Bedeutungen: (a) ohne Gürtel, ohne Ketten und ohne Halt, bis 90 %, (b) ohne Gürtel, dafür mit Ketten oder mit Halt, bis 90 %.
 - Stand: unverändert.
+
+### K17 dawntodusk: unklare Kurzhinweise
+
+Unverändert gelassen, weil die Bedeutung nicht sicher ist:
+
+- Nr. 399 „Fortlaufend lang.“ beim Plank über 15 s. Lange Hebel, lange Strecke oder lange Haltezeit?
+- Nr. 404 „2–3 Runden Trap 3 mit isometrischer KH leicht langsam.“ beim Y-Raise. Hält die andere Hand eine Kurzhantel still?
+- Nr. 407 „Diagonal.“ beim halbknienden Drücken, beim Landmine Press und beim Kreuzheben mit Kurzhantel. Arm und Bein über Kreuz?
+- Nr. 425 „Elbowing Row.“ beim Kurzhantelrudern. Welche Variante ist gemeint?
+- Nr. 448 „Maximal auch Pike assistiert.“ bei Klimmzügen 3×20. Höchstens 20 oder so viele wie möglich?
+- Nr. 360 „Locker 50 %.“ und Nr. 362/363 „bei 70–75 %“: Prozent wovon (siehe K5)?
+- Nr. 415 hieß „Oben laut Erläuterung 1 s.“. Die Erläuterung gibt es in der App nicht, der Hinweis heißt jetzt „Oben 1 s halten.“. Das Tempo daneben ist 21X0, also ohne Halten oben. Was gilt?
+
+Meine Lesart von „Fortlaufend“: Die Übungen eines Blocks laufen ohne Pause im Kreis, bis die Runden oder die Zeit des Blocks um sind. Bitte prüfen.
+
+### K18 dailybread: „Cluster“ und Bandfarben
+
+- Nr. 354, 355, 357, 358 („Alternativ Cluster“, „Auch als Cluster“) beim Thruster. Mögliche Bedeutungen: (a) die Übung Cluster, also Umsetzen und Thruster in einem, (b) Cluster-Sätze mit kurzen Pausen im Satz. Unverändert, die Übersetzungen sind jetzt neutral („cluster“, «кластер»).
+- Nr. 313, 314 „grünes oder violettes Band“: Farben stehen je nach Hersteller für andere Stärken. Soll eine Stärke dazu?
+- Nr. 324 hieß „bei guter Form bis 1RM“. Technik oder Tagesform? Jetzt: „Wenn es gut läuft, geh weiter bis zum Tagesmaximum.“
 
 ## Beobachtungen zum Planinhalt (nicht geändert)
 

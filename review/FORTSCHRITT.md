@@ -132,4 +132,16 @@ Erledigt: 150 Hinweise gelesen, 128 neu formuliert, je mit Englisch und Russisch
 - Unverändert und in der Klärungsliste: Nr. 210 (K2), Nr. 259 (K16).
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Nächster Schritt: Hinweise Nr. 300 bis 449.
+### Hinweise Paket 3 (Nr. 300 bis 449)
+
+Erledigt: 150 Hinweise gelesen, 129 neu formuliert. Dazu alle 49 reinen Tempo-Hinweise aus der ganzen Liste. Zusammen 167 Texte, je mit Englisch und Russisch.
+
+- Tempo: „Tempo 21X1.“ heißt jetzt „2 s ablassen, 1 s halten, so schnell wie möglich heben, 1 s halten (Tempo 21X1).“ Die Reihenfolge der Schritte zeigt, wann gehalten wird. Das passt auch für Zugübungen und Übungen am Kabel, bei denen „oben“ und „unten“ missverständlich wären.
+- dailybread: „Bis 3RM“ heißt „Steigere bis zum schwersten Satz mit 3 Wiederholungen.“, „Brettlagen“ sind „Bretter auf der Brust“, „ohne Halt“ ist „ohne Halten unten“.
+- dawntodusk: „Fortlaufend“ heißt „Ohne Pause, Runde für Runde.“ Kurzformen wie „6s-ab.“ sind ausgeschrieben („6 s ablassen.“).
+- Unverändert und in der Klärungsliste: Nr. 399, 404, 407, 425, 448 (K17), die Angaben mit zwei Werten (K6), „Cluster“ und die Bandfarben (K18).
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Für Teil 3 und 4 vorgemerkt: Die Gruppenbezeichnungen der Übungen (`sup`, zum Beispiel „Fortlaufend“, „0–10 min“, „Start“) zeigt `app.js` ohne Übersetzung an.
+
+Nächster Schritt: Hinweise Nr. 450 bis 599.
