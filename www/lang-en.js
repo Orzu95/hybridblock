@@ -11564,6 +11564,14 @@ I18N.en = {
 "schlechter": "worse",
 "Aktiv": "Active",
 "5 km": "5 km",
-"10 km": "10 km"
+"10 km": "10 km",
+"Gewicht kg": "Weight kg",
+"Protein g": "Protein g",
+"Kohlenhydrate g": "Carbs g",
+"Fett g": "Fat g",
+"Letzter Sync": "Last sync",
+"Tage mit Gewicht": "Days with weight",
+"Tage mit Essen": "Days with food",
+"Strg K": "Ctrl K"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });

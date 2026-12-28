@@ -26,7 +26,7 @@ function dkSync() {
         '<span>' +
         esc($t('Suchen')) +
         '</span><kbd>' +
-        (/Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘K' : 'Strg K') +
+        (/Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘K' : $t('Strg K')) +
         '</kbd></button><a class="dk-l" href="#mehr" id="dk-set">' +
         ICON.gear +
         '<span>' +

@@ -151,7 +151,7 @@ function ttPanel(all) {
     esc(s.plan ? $t(s.plan) : $t('noch kein Plan')) +
     (s.week ? ' · ' + $t('Woche ') + esc(s.week) + (s.nw ? '/' + esc(s.nw) : '') : '') +
     '</p>' +
-    kv($t('Gewicht (Trend)'), s.trend != null ? esc(fmt(s.trend, 1)) + ' ' + $t('kg') + (s.rate != null ? ' · ' + esc((s.rate > 0 ? '+' : '') + fmt(s.rate, 2)) + ' kg/' + $t('Wo.') : '') : null) +
+    kv($t('Gewicht (Trend)'), s.trend != null ? esc(fmt(s.trend, 1)) + ' ' + $t('kg') + (s.rate != null ? ' · ' + esc((s.rate > 0 ? '+' : '') + fmt(s.rate, 2)) + ' ' + $t('kg') + '/' + $t('Wo.') : '') : null) +
     kv($t('Bereitschaft'), s.ready != null ? esc(s.ready) : null) +
     kv($t('Schlaf Ø 7 Tage'), s.sleep7 != null ? esc(Math.floor(s.sleep7 / 60) + ' ' + $t('h') + ' ' + String(s.sleep7 % 60).padStart(2, '0')) : null) +
     kv($t('Ruhepuls Ø 7 Tage'), s.rhr7 != null ? esc(s.rhr7) : null) +

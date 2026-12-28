@@ -92,7 +92,7 @@ function shCard(p) {
             ' sm">' +
             esc(o.k) +
             '</span><span class="grow small">' +
-            esc(s.title || $t('Einheit')) +
+            esc($t(s.title || 'Einheit')) +
             '<br><span class="muted">' +
             $tf('geplant {d}', { d: fmtDay(o.d) }) +
             '</span></span><input type="date" data-shmove="' +
@@ -132,7 +132,7 @@ function shCard(p) {
         ' sm">' +
         esc(s.k) +
         '</span><span class="grow small">' +
-        esc(s.title || $t('Einheit')) +
+        esc($t(s.title || 'Einheit')) +
         '</span><select data-shfix="' +
         esc(s.k) +
         '" aria-label="' +

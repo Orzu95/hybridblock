@@ -11564,6 +11564,14 @@ I18N.ru = {
 "schlechter": "хуже",
 "Aktiv": "Активная",
 "5 km": "5 км",
-"10 km": "10 км"
+"10 km": "10 км",
+"Gewicht kg": "Вес, кг",
+"Protein g": "Белок, г",
+"Kohlenhydrate g": "Углеводы, г",
+"Fett g": "Жиры, г",
+"Letzter Sync": "Последняя синхронизация",
+"Tage mit Gewicht": "Дней с весом",
+"Tage mit Essen": "Дней с едой",
+"Strg K": "Ctrl K"
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

@@ -13,7 +13,7 @@ const cxSafe = s =>
     .slice(0, 40) || 'athlet';
 const cxExName = ex => (typeof LIB !== 'undefined' && LIB[ex] && LIB[ex].name) || ex || '';
 function cxTraining(st) {
-  const rows = [['Datum', 'Einheit', 'Übung', 'Satz', 'kg', 'Wdh.', 'RPE']];
+  const rows = [['Datum', 'Einheit', 'Übung', 'Satz', 'kg', 'Wdh.', 'RPE'].map(x => $t(x))];
   const sess = (st && st.sessions) || {};
   Object.keys(sess)
     .sort()
@@ -39,7 +39,7 @@ function cxTraining(st) {
   return rows;
 }
 function cxBody(st) {
-  const rows = [['Datum', 'Gewicht kg', 'kcal', 'Protein g', 'Kohlenhydrate g', 'Fett g', 'Schritte']];
+  const rows = [['Datum', 'Gewicht kg', 'kcal', 'Protein g', 'Kohlenhydrate g', 'Fett g', 'Schritte'].map(x => $t(x))];
   const days = (st && st.days) || {};
   Object.keys(days)
     .sort()
@@ -105,7 +105,7 @@ async function cxExport() {
     const pl = (await cxFetch('/rest/v1/plans?user_id=in.(' + ids.join(',') + ')&select=user_id,plan,updated_at')) || [];
     const files = {};
     const enc = s => fflate.strToU8('﻿' + s);
-    const over = [['Name', 'Benutzername', 'Letzter Sync', 'Trainings', 'Tage mit Gewicht', 'Tage mit Essen', 'Ordner']];
+    const over = [['Name', 'Benutzername', 'Letzter Sync', 'Trainings', 'Tage mit Gewicht', 'Tage mit Essen', 'Ordner'].map(x => $t(x))];
     const used = {};
     cl.forEach(c => {
       const s = st.find(x => x.user_id === c.id) || {};

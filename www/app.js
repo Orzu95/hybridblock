@@ -5487,7 +5487,9 @@ document.addEventListener('click', async e => {
         sheetHead($t('Gewicht')) +
           '<div class="field" style="margin-top:12px"><label for="wSheet">' +
           $t('Gewicht heute') +
-          ' (kg)</label><input id="wSheet" type="number" inputmode="decimal" step="0.1" data-day="' +
+          ' (' +
+          $t('kg') +
+          ')</label><input id="wSheet" type="number" inputmode="decimal" step="0.1" data-day="' +
           td +
           '" data-f="weight" value="' +
           esc(cur) +
