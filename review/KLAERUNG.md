@@ -316,6 +316,32 @@ Lösung: Für Gruppen-Bezeichnungen schaut die App zuerst unter „Gruppe: <Wort
 
 Im Wörterbuch heißt die Kennzahl «Индекс нагрузки (Strain)», im Glossar (`glossary.js`) «Напряжение (strain)». Ich gleiche das in Teil 2 an und trage den Begriff ins Glossar ein.
 
+## Ältere Pläne (Teil 1, Punkt 2)
+
+### K34 hightide: „6 Wdh. mit 3 s Absenken, dann 6 ohne Pause.“
+
+Fundstelle: `www/plans7.js`, hightide, Calf Raise stehend (`hig_a5`), Wiederholungen „6+6“. Text unverändert.
+
+Mögliche Bedeutungen: (a) erst 6 Wiederholungen mit 3 s Absenken, dann direkt 6 weitere ohne Satzpause, (b) dann 6 Wiederholungen ohne das langsame Absenken, (c) dann 6 ohne Halt in der Dehnung.
+
+### K35 hightide: „Als 21er.“
+
+Fundstelle: `www/plans7.js`, hightide, EZ-Curl (`hig_dp4`), Wiederholungen „7/7/7“. Text unverändert.
+
+Der Begriff ist nicht erklärt. Bei den Cable Flys im selben Plan steht die Reihenfolge („7 obere, 7 untere Hälfte, 7 komplett“), hier nicht. Frage: gleiche Reihenfolge, oder erst die untere Hälfte?
+
+### K36 bedrock: Trainingsmaximum der Zusatzübungen
+
+Fundstelle: `www/plans7.js`, bedrock, zweite Übung jedes Tages (enges Bankdrücken, Frontkniebeuge, Schrägbankdrücken, Stiff-Leg Deadlift), Hinweise wie „10 @ 50 %, 60 %, 70 % TM.“
+
+Die Hinweise sind jetzt ausgeschrieben („mit 50 %, 60 % und 70 % deines Trainingsmaximums“). Offen bleibt, von welcher Übung das Trainingsmaximum gemeint ist: von der Zusatzübung selbst oder von der Hauptübung des Tages.
+
+### K37 „Im Original …“ und Nachteile, die der Plan schon ausgleicht
+
+Fundstellen: Evidenz-Check, Liste der Nachteile. hightide: „Im Original zu wenig Waden und hintere Schulter“. bedrock: „Zu wenig Volumen für Quadrizeps, Seitschulter und Waden“. Ähnlich in vier weiteren Plänen („Im Original extremes Volumen für Brust und Arme“, „Im Original keine Progressionsregel“, „Im Original sehr kurze Pausen bei Beinübungen“, „Im Original keine Last-/RPE-Vorgaben“, „Im Original kein Krafttraining“). Texte unverändert.
+
+Zwei Fragen: (1) Wer den Plan liest, kennt kein „Original“. Soll der Hinweis bleiben? (2) Die Pläne enthalten inzwischen Übungen genau für diese Lücken (Hinweis „Diese Übung kam nach dem Evidenz-Check dazu.“). Gilt der Nachteil dann noch, oder soll dort stehen, dass der Plan die Lücke schließt?
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
@@ -326,3 +352,6 @@ Im Wörterbuch heißt die Kennzahl «Индекс нагрузки (Strain)», i
 - squatlab, Wochenverlauf Woche 10: Der Text sagt „Donnerstag 2 × 3 mit 80 %, Freitag Test“. In den Plandaten steht der Test in der Donnerstags-Einheit („Unterkörper Volumen“), am Freitag steht die Frontkniebeuge mit 4 × 6. Eine Einheit mit 2 × 3 bei 80 % gibt es in Woche 10 nicht. Text und Daten unverändert.
 - squatlab, Wochenverlauf Woche 6 bis 9: Dort stand „(A)“ und „Tag B“. Gemeint sind die Montags- und die Donnerstags-Einheit, das zeigen die Plandaten (Montag 1 × AMRAP mit 85 %, Donnerstag 5 × 3 mit 80 %). Jetzt steht wie in Woche 1 bis 4 „(Mo)“ und „Donnerstag“.
 - squatlab, „Oberkörper“: Die Übung heißt „Schulterdrücken stehend (LH)“, der Hinweis dazu lautet „Sitzend. Rücken an der Lehne.“ Beides unverändert. Frage: stehend oder sitzend?
+- hightide, Woche 7: Die Phase ist als Deload markiert. Die Plandaten sind in Woche 7 nicht leichter (Kniebeuge 3 × 4 mit 80 %, RPE 7), und laut Evidenz-Check hat der Plan keine feste Deload-Woche.
+- hightide, Wochenverlauf „Zubehör“: Laut Text steigt die Anstrengung der Zusatzübungen in jeder Welle von RPE 7–8 auf 9–10. In den Plandaten hat jede Zusatzübung in allen Wochen denselben RPE-Wert.
+- bedrock, „Kurze Sprints (optional)“: Die Einheit ist als Intervall-Einheit angelegt, die Wochenwerte stehen aber als lockere Ausdauer mit 20 Minuten (Deload-Wochen 12 Minuten). Zahlen unverändert.

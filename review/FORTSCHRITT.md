@@ -269,6 +269,18 @@ Erledigt: 98 Texte neu formuliert, je mit Englisch und Russisch. squatlab ganz g
 - Drei Widersprüche zwischen Text und Plandaten stehen in der Klärungsliste unter „Beobachtungen zum Planinhalt“ (Woche 5, Woche 10, Schulterdrücken stehend oder sitzend). Dort ist nichts geändert.
 - Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs`, `tests/covers.cjs`, `tests/flows.cjs` je mit `de`, `en`, `ru` bestanden.
 
-Offen: 17 ältere Pläne, `covers.js`, `data.js`.
+### Paket 2: hightide und bedrock
 
-Nächster Schritt: Paket 2 (hightide, bedrock).
+Erledigt: 162 Texte gelesen (hightide 94, bedrock 68), 52 neu formuliert, je mit Englisch und Russisch.
+
+- „TM“ und „Trainingsmax“ heißen jetzt „Trainingsmaximum“. Bei bedrock steht in jedem Hinweis dazu, was das ist: „90 % deines Maximums“. So legt es der Plan selbst fest. broadside nutzt dieselben Hinweise, nennt aber keinen Wert. Dort steht die Klammer deshalb nicht (Frage K38).
+- bedrock, Hinweise wie „5 @ 65 %, 5 @ 75 %, 5+ @ 85 % TM. Letzter Satz AMRAP mit 1 Wdh. Reserve.“ stehen jetzt Satz für Satz da: „Satz 1: 5 Wiederholungen mit 65 % … Satz 3: mit 85 % so viele Wiederholungen wie möglich (AMRAP), mindestens 5.“ Alle Zahlen unverändert.
+- hightide und bedrock, Wochenverlauf: „@“, „Wo“ und Pfeile sind ausgeschrieben („Woche 1 bis 3: 3 × 6, 3 × 7, 3 × 8 mit 70 % des Maximums“). Jede Zeile ist gegen die Wochenwerte der Übung geprüft.
+- Arbeitsnotizen in den Übungshinweisen sind ausgeschrieben, in allen Plänen gleich: „Ergänzt nach Evidenz-Check.“ heißt „Diese Übung kam nach dem Evidenz-Check dazu.“, „Schwachstellen-Slot …“ heißt „Zusatzübung für eine Schwachstelle …“ (22 Stellen).
+- Planbeschreibung, Voraussetzungen und Aufbau beider Pläne stehen in kurzen Sätzen, 1RM und e1RM sind erklärt.
+- Unverändert und in der Klärungsliste: K34 bis K37, dazu drei Beobachtungen zum Planinhalt.
+- Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
+
+Offen: 15 ältere Pläne, `covers.js`, `data.js`.
+
+Nächster Schritt: Paket 3 (broadside, dualdrive).
