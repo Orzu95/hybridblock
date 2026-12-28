@@ -138,6 +138,7 @@ function undoSwitch() {
   S.sessions = ar.sessions || {};
   S.block = ar.block || { week: 1, startedOn: null };
   if (ar.dayMap) S.settings.dayMap = ar.dayMap;
+  reattachOldActs((S.archive[S.archive.length - 1] || {}).until);
   S.meta.daysSet = ar.daysSet != null ? ar.daysSet : true;
   applyPlan();
   ui.week = null;

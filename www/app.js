@@ -255,6 +255,7 @@ function applyPlan__base() {
   S.plan.sessions.forEach(x => {
     if (!(x.k in S.settings.dayMap)) S.settings.dayMap[x.k] = '';
   });
+  detachOldActs();
 }
 function applyPlan() {
   return hbRun('applyPlan', this, arguments, applyPlan__base);
@@ -424,6 +425,31 @@ function sessionsOnDow__base(dow) {
 }
 function sessionsOnDow() {
   return hbRun('sessionsOnDow', this, arguments, sessionsOnDow__base);
+}
+/* Nach einem Planwechsel gehören frühere Aktivitäten zum alten Plan: Verknüpfung und Planwoche lösen
+   (a.old merkt sich beides), sonst zeigen sie auf Einheiten, die es nicht gibt, oder haken gleichnamige neue ab. */
+function detachOldActs() {
+  if (typeof VIEW !== 'undefined' && VIEW) return;
+  const ar = S.archive[S.archive.length - 1];
+  if (!ar || !ar.until) return;
+  (S.activities || []).forEach(a => {
+    if (!a.date || a.date > ar.until || !(a.countsAs || a.week)) return;
+    const s = a.countsAs ? peekSess(a.week, a.countsAs) : null;
+    if (s && s.date === a.date) return;
+    if (a.date === ar.until && !a.countsAs) return;
+    a.old = { k: a.countsAs || null, w: a.week || null };
+    delete a.countsAs;
+    a.week = null;
+  });
+}
+/* Planwechsel rückgängig: Verknüpfungen zum wiederhergestellten Plan zurückholen */
+function reattachOldActs(since) {
+  (S.activities || []).forEach(a => {
+    if (!a.old || a.countsAs || a.week || (since && a.date <= since)) return;
+    if (a.old.k && peekSess(a.old.w, a.old.k)) a.countsAs = a.old.k;
+    a.week = a.old.w;
+    delete a.old;
+  });
 }
 function countsAsActivity(w, k) {
   return S.activities.find(a => a.countsAs === k && a.week === w);
@@ -1484,7 +1510,7 @@ function actRow(a) {
     esc(a.title || t.name) +
     '</b><small>' +
     esc(fmtDay(a.date) + (bits.length ? ' · ' + bits.join(' · ') : '')) +
-    (a.countsAs ? $t(' · zählt als ') + SESS[a.countsAs].title : '') +
+    (a.countsAs && SESS[a.countsAs] ? $t(' · zählt als ') + SESS[a.countsAs].title : '') +
     (a.src && a.src !== 'manual' ? ' · ' + esc(srcLabel(a)) : '') +
     '</small></div><span class="chev">›</span></a>'
   );
