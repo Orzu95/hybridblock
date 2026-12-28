@@ -58,7 +58,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   await page.click('[data-act="shoeSave"]'); await page.waitForTimeout(200);
   await ev(() => { S.activities.push({ id: 'r1', type: 'joggen', date: addDays(today(), -2), dist: 10.5, dur: 55 }, { id: 'r2', type: 'joggen', date: addDays(today(), -30), dist: 8, dur: 40 }, { id: 'r3', type: 'rad', date: today(), dist: 40, dur: 80 }); save(); render(); });
   await page.waitForTimeout(300);
-  ok(/10[.,]?\d?\s*\/\s*300 km|11 \/ 300 km|10 \/ 300 km/.test(await ev(() => document.getElementById('shoecard').textContent)), 'Kilometer nur ab Datum und nur Läufe', await ev(() => document.getElementById('shoecard').textContent));
+  ok(/(10[.,]?\d?|11)\s*\/\s*300 (km|км)/.test(await ev(() => document.getElementById('shoecard').textContent)), 'Kilometer nur ab Datum und nur Läufe', await ev(() => document.getElementById('shoecard').textContent));
   await go('#frei/r1'); await page.waitForTimeout(300);
   ok(await ev(() => !!document.getElementById('sh-pick')), 'Schuh im Lauf wählbar');
   /* K6: zweiter Schuh als Standard fürs Laufband */
