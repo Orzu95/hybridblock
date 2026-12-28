@@ -74,6 +74,16 @@ Erledigt: Plantexte, ein Titel und alle Lauftexte von milemarker.
 - Neuer Punkt in der Klärungsliste: K13.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Offen: Plantexte der übrigen 8 Pläne, danach die 1.803 Hinweise.
+### Paket 10
 
-Nächster Schritt: overland, pressurecooker, sandstorm.
+Erledigt: Plantexte, Titel und Radtexte von overland, pressurecooker und sandstorm.
+
+- 26 deutsche Texte neu formuliert, je mit Englisch und Russisch.
+- pressurecooker: Die Tagesnummern im Aufbau-Text („Tag 4, 7, 11 …“, „Tag 10 und 16“) sind jetzt Wochentage und Wochen. Geprüft gegen die Plandaten: frei sind Donnerstag und Sonntag, die beiden Steigerungen betreffen das Kreuzheben und betragen laut Hinweis je 5 %.
+- overland: „Schwelle“ ist im Intervalltext in einem Satz erklärt.
+- Titel genauer: „Heben“ heißt „Kreuzheben“, „Schwere Beuge“ heißt „Schwere Frontkniebeuge“, „Schnelles Heben“ heißt „Schnelles Kreuzheben“, „Grundlagenfahrt“ heißt „Ausdauerfahrt“.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Offen: Plantexte der übrigen 5 Pläne, danach die 1.803 Hinweise.
+
+Nächster Schritt: steamroller, throwback, thunderclap, upperhand, weekdaywarrior.

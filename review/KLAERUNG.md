@@ -96,3 +96,5 @@ Unklare Texte habe ich nicht umformuliert, außer es steht dabei.
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
 - cleansweep: Die Einheiten heißen nur „Montag“ bis „Samstag“.
+- pressurecooker: Auch hier heißen die Einheiten nur „Montag“ bis „Samstag“. Der Inhalt wechselt jede Woche, ein fester Titel wie „Brust und Rücken“ würde nicht stimmen.
+- milemarker, Woche 16: Laut Text tauschen Freitag und Samstag. In der App bleibt die Krafteinheit aber am Samstag und der lockere Lauf am Freitag stehen. Der Text weist jetzt darauf hin.
