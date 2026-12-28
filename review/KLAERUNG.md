@@ -185,6 +185,15 @@ Dazu unklare Mengenangaben in frontrunner:
 - kickoff Nr. 1149 „entfällt vor Kreuzheben“: in derselben Einheit oder am Tag davor? Der Text sagt weiter nur „Vor dem Kreuzheben fällt die Übung weg.“
 - groundfloor Nr. 1088 „Duck Stance“: Ich habe „Fersen zusammen, Zehen nach außen“ ergänzt. Bitte bestätigen.
 
+### K23 lowrider, milemarker, pressurecooker: offene Punkte aus Paket 9
+
+- milemarker Nr. 1310 „Auf 1–2 Scheiben mit Pause oben und unten, Ziel über zwölf, RPE 8 laut Tabelle mit zugleich einer angegebenen Reserve, 120–180 s Pause.“: Der Teil mit der Tabelle ist eine Arbeitsnotiz. Was gilt, RPE 8 oder eine Wiederholung Reserve?
+- milemarker Nr. 1323 „Je 2,3–4,5 kg mehr.“ beim Goblet Squat 3×20: je Woche oder je Satz?
+- milemarker Nr. 1248 „ab Woche 12 steigern“: Gewicht oder Boxhöhe? Der Text sagt nur „Steigere ab Woche 12.“
+- milemarker Nr. 1272 „Startlast“: Ich habe „Leg hier dein Startgewicht fest.“ geschrieben. Bitte bestätigen.
+- lowrider Nr. 1193, 1200, 1204, 1210 „1A“ und „1B“: Ich lese das als zwei Teile der Einheit (erst 85 %, dann 80 %) und habe „Teil 1A“ und „Teil 1B“ geschrieben.
+- pressurecooker Nr. 1348 „Ca. 50 % des strikten Drückmaximums.“ beim Push Press: Ich habe „deines Maximums im strikten Schulterdrücken“ geschrieben.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.

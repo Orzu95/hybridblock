@@ -198,4 +198,14 @@ Erledigt: 142 Hinweise gelesen, 107 neu formuliert, je mit Englisch und Russisch
 - Unverändert und in der Klärungsliste (K22): Nr. 1053, 1054, 1107.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert bis auf den einen Verweis auf Nr. 1803, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Nächster Schritt: Hinweise Nr. 1192 bis 1349.
+### Hinweise Paket 9 (Nr. 1192 bis 1349)
+
+Erledigt: 158 Hinweise gelesen, 135 neu formuliert, je mit Englisch und Russisch (lowrider, milemarker, nobrakes, overland, pressurecooker).
+
+- lowrider: Neben „Nimm 85 % deines Maximums.“ steht jetzt „Gemeint ist dein Trainingsmaximum in der Kniebeuge, nicht dein echtes Maximum.“ In der Testwoche heißt es umgekehrt „Gemeint ist jetzt dein echtes Maximum“. „1A“ und „1B“ heißen „Teil 1A“ und „Teil 1B“.
+- milemarker: Kurzformen wie „Last halten“, „Vorwochenlast“, „schwerer Fünfer“ oder „80 % des Sechsers“ sind ganze Sätze. „120–180 s Pause“ heißt „2–3 min Pause“.
+- nobrakes: „60 s intensive Bewegung statt Pause“ und die Verlängerung des letzten Satzes sind ausgeschrieben, passend zum Text unter „Aufbau“.
+- Unverändert und in der Klärungsliste: Nr. 1208 (K20), Nr. 1310 und 1323 (K23).
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Nächster Schritt: Hinweise Nr. 1350 bis 1499.
