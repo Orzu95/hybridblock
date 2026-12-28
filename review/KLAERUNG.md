@@ -260,6 +260,62 @@ So gelesen und umformuliert, bitte bestätigen:
 - weekdaywarrior Nr. 1802 „21er-Methode.“: Ich habe ergänzt „21 Wiederholungen in drei Gruppen zu je 7“. Welche Teilbewegungen gemeint sind, steht nicht im Plan.
 - weekdaywarrior Nr. 1798 „1 s unten und 3 s absenken.“ und Nr. 1799 „3 s absenken und 1 s unten halten.“ haben jetzt denselben Wortlaut.
 
+## Teil 3: Sprachen und Übersetzung
+
+### K27 AV-Vertrag auf Russisch
+
+`www/avv.html` hatte den Vertrag auf Deutsch und eine englische Kurzfassung. Ich habe eine russische Kurzfassung ergänzt.
+Sie sagt Satz für Satz dasselbe wie die englische, auch „Die deutsche Fassung ist verbindlich“ und „Entwurf“.
+
+- Der Text ist ein Rechtstext. Bitte von jemandem prüfen lassen, der Russisch und Datenschutzrecht kann.
+- Reicht eine Kurzfassung, oder braucht es den ganzen Vertrag auf Englisch und Russisch?
+
+### K28 Platzhalter in den Rechtstexten
+
+In den öffentlichen Seiten stehen noch Platzhalter. Ich habe keinen gefüllt.
+
+- `privacypolicy.html`: Name, Anschrift und Kontakt-E-Mail des Verantwortlichen, je einmal auf Deutsch, Englisch und Russisch.
+- `konto-loeschen.html`: Kontakt-E-Mail, je einmal pro Sprache.
+- `avv.html`: Name oder Firma, Anschrift und Kontakt-E-Mail des Auftragsverarbeiters.
+
+Geändert habe ich nur die Sprache der Platzhalter: Im russischen Teil der Datenschutzerklärung standen englische, im englischen und russischen Teil von „Konto löschen“ deutsche.
+
+### K29 Plan-Editor: Namen der Einheiten
+
+Im Plan-Editor des Coaches stehen die Namen der Einheiten eines Bibliotheksplans auf Deutsch, auch wenn die App auf Englisch oder Russisch läuft (zum Beispiel „Ganzkörper A“).
+Das Eingabefeld zeigt den gespeicherten Text. Würde der Editor hier die Übersetzung zeigen, würde beim Speichern der übersetzte Text in den Plan geschrieben.
+
+- So lassen, oder soll der Editor beim Öffnen eines Bibliotheksplans die Namen einmal in die Sprache des Coaches übertragen?
+
+Im Test ist die Stelle als Ausnahme eingetragen (`.cs-sess b`).
+
+### K30 Android: zwei feste deutsche Texte im Code
+
+`android/app/src/main/java/de/orzu/hybridblock/HbWorkoutPlugin.kt`, Zeile 51 und 54: Der Benachrichtigungskanal heißt fest „Training“, die Beschreibung lautet fest „Aktuelle Übung und Pause auf dem Sperrbildschirm“.
+Beides sieht man in den Android-Einstellungen der App.
+
+Nicht geändert: Ich kann Kotlin-Code hier nicht bauen und nicht auf einem Gerät prüfen, und der Build läuft nur auf `main` und `dev`.
+Vorschlag: beide Texte nach `strings.xml` verschieben und per `context.getString(...)` holen. Die Übersetzungen wären „Workout“ und „Current exercise and rest on the lock screen“, «Тренировка» und «Текущее упражнение и отдых на экране блокировки».
+
+### K31 Nur auf Deutsch vorhanden (nur Meldung)
+
+- Wissensbasis `evidence.json`: 4.680 gefüllte Felder in 670 Einträgen sind nur deutsch (a 670, p 670, z 665, t 670, f 665, n 670, q 670). Titel und Lernkarten gibt es je Sprache.
+- Neue Wissenskarten `wissen-de.json`: 545 Einträge, nur deutsch. Auf Englisch und Russisch zeigt die App stattdessen die älteren Lernkarten.
+- Übungsvarianten `exvar.js`: 467 Beschreibungen „Unterschied zur Basis“ zeigt die App nur auf Deutsch. Auf Englisch und Russisch blendet sie sie aus.
+- Fehlerprotokoll in den Einstellungen: Die Einträge sind deutsche Diagnosetexte für den Support.
+
+### K32 Ein deutsches Wort, zwei Bedeutungen
+
+Die Wörterbücher nutzen den deutschen Text als Schlüssel. Ein Wort kann deshalb nur eine Übersetzung haben.
+Bei den Gruppen-Bezeichnungen der Übungen hat das nicht gepasst: „Schwer“ heißt dort „Heavy“, sonst in der App „Hard“. „Sandsack“ ist dort der Sandbag, sonst der Boxsack.
+Lösung: Für Gruppen-Bezeichnungen schaut die App zuerst unter „Gruppe: <Wort>“ nach. Das betrifft Schwer, Sandsack, Runde, Abschluss, Zubehör und Zeit.
+
+- Der gleiche Fall war in Teil 1 die Überschrift „Aufbau“. Weitere Fälle suche ich in Teil 2.
+
+### K33 Russisch: zwei Namen für „Strain“
+
+Im Wörterbuch heißt die Kennzahl «Индекс нагрузки (Strain)», im Glossar (`glossary.js`) «Напряжение (strain)». Ich gleiche das in Teil 2 an und trage den Begriff ins Glossar ein.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
