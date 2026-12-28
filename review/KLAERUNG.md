@@ -234,6 +234,32 @@ So gelesen und umformuliert, bitte bestätigen:
 - steamroller Nr. 1516 „Squeeze Press.“: Ich habe ergänzt, dass man die Kurzhanteln zusammendrückt.
 - sandstorm Nr. 1501 „Band, schulterbreit explosiv alle 30 s.“: Band als Widerstand oder als Hilfe? Der Text sagt weiter nur „Mit Band.“
 
+### K26 throwback, thunderclap, upperhand, weekdaywarrior: offene Punkte aus Paket 12
+
+Unverändert, weil unklar:
+
+- throwback Nr. 1669 „Tempo 2011/1010.“: wie die vier Angaben in K25.
+- upperhand Nr. 1700 „21er Version 2, Aufteilung und Gerät offen.“ beim Langhantel-Curl 1×21: Was ist Version 2?
+
+Im Plan steht „offen“. Ich habe „ist nicht vorgegeben“ geschrieben. Bitte ergänzen, was dort gelten soll:
+
+- upperhand Nr. 1709 „Je Teil zehn, Bewegungen offen.“ (3-Way Shoulder Shocker): Welche drei Bewegungen?
+- upperhand Nr. 1715 und 1719 „Fangtiefe offen“ beim Hang Clean.
+- upperhand Nr. 1762 „Umfang der Miniserien und Pausen offen“ beim Latzug mit Rest-Pause.
+- upperhand Nr. 1768 „Modifizierte Rotation, genauer Ablauf offen.“ beim Arnold Press.
+
+So gelesen und umformuliert, bitte bestätigen:
+
+- upperhand Nr. 1760, 1764, 1769 „(20–25 / 10–20)“: Ich lese das als Wiederholungen im ersten und im zweiten Satz. Dazu passt Nr. 1695 „zunächst etwa 20–25 Wiederholungen“.
+- upperhand Nr. 1690: „Stange×10“ lese ich als zehn Wiederholungen mit der leeren Stange, „vorher“ als die Sätze vor dem Test.
+- upperhand Nr. 1759 „ersatzweise 2–4 × 3–5 negative Klimmzüge“: Gilt der Ersatz für alle, die noch keinen Klimmzug schaffen? Der Text sagt nur „Als Ersatz gehen …“.
+- upperhand Nr. 1753 „Haltehänge“: mit gebeugten Armen oder gestreckt?
+- upperhand Nr. 1771 „Im Stand seitlich drücken.“: unverändert. Zur Seite drücken oder seitlich stehen?
+- upperhand Nr. 1786 und 1790 „Füße aufgestellt“ und „Beine bei 90°“ beim Weighted Crunch: Beides zugleich?
+- thunderclap Nr. 1681 „Erste Lochhöhe.“: Ist das erste Loch das unterste?
+- weekdaywarrior Nr. 1802 „21er-Methode.“: Ich habe ergänzt „21 Wiederholungen in drei Gruppen zu je 7“. Welche Teilbewegungen gemeint sind, steht nicht im Plan.
+- weekdaywarrior Nr. 1798 „1 s unten und 3 s absenken.“ und Nr. 1799 „3 s absenken und 1 s unten halten.“ haben jetzt denselben Wortlaut.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.

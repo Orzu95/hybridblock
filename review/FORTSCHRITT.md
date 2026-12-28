@@ -228,4 +228,16 @@ Erledigt: 150 Hinweise gelesen, 130 neu formuliert, je mit Englisch und Russisch
 - Unverändert und in der Klärungsliste (K25): die vier Tempoangaben mit Schrägstrich (Nr. 1549, 1566, 1573, 1575), Nr. 1645 und Nr. 1523.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Nächster Schritt: Hinweise Nr. 1650 bis 1803.
+### Hinweise Paket 12 (Nr. 1650 bis 1803)
+
+Erledigt: 154 Hinweise gelesen, 128 neu formuliert, je mit Englisch und Russisch (throwback, thunderclap, upperhand, weekdaywarrior).
+
+- throwback: Pausen und Dropsets wie in Paket 11.
+- thunderclap: „Box oberhalb der Parallelen.“, „Unter Parallelhöhe.“, „Erste Lochhöhe.“ sind als Sätze ausgeschrieben.
+- upperhand: Die Testanweisung fürs Bankdrücken (Nr. 1690) ist in drei Sätze zerlegt, alle Gewichte unverändert. „Fangtiefe offen“, „Bewegungen offen“ und ähnliche Stellen heißen jetzt „ist nicht vorgegeben“. Was dort stehen soll, entscheidet Orzu (K26).
+- Unverändert und in der Klärungsliste (K26): Nr. 1669 (Tempo mit Schrägstrich), Nr. 1700.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Damit sind alle 1 804 Hinweise in `P8_N` gelesen.
+
+Nächster Schritt: Texte unter „Dafür spricht“ und „Dagegen spricht“ (`ev`) und die Überschrift „Aufbau“ auf der Planseite. Danach Teil 3.
