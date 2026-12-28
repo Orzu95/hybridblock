@@ -354,6 +354,18 @@ Erledigt: 80 Texte gelesen, 26 neu formuliert, je mit Englisch und Russisch.
 - Unverändert und in der Klärungsliste: K47 bis K49, dazu vier Beobachtungen zum Planinhalt.
 - Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
 
-Offen: 9 ältere Pläne, `covers.js`, `data.js`.
+### Paket 7: longhaul und irongrip
 
-Nächster Schritt: Paket 7 (longhaul, irongrip).
+Erledigt: 86 Texte gelesen (longhaul 47, irongrip 39), 35 neu formuliert, je mit Englisch und Russisch.
+
+- longhaul: Beschreibung, Zielgruppe, Voraussetzungen und Aufbau in kurzen Sätzen. Koppeleinheit und Taper sind erklärt. Der Hinweis auf die ärztliche Abklärung ist inhaltlich unverändert.
+- longhaul, Wochenverlauf: Wochentage und Einheiten sind ausgeschrieben („Samstag 4:30–5:00 Stunden und direkt danach 20–30 Minuten Koppellauf“), „@ 50 U/min“ heißt „bei 50 Umdrehungen pro Minute“.
+- irongrip: Aufbau und Evidenz-Check ohne Fachwörter wie „doppelte Progression“, „Volumenstufen“ und „Hypertrophie“. Der Brachioradialis hat jetzt seinen deutschen Namen dabei.
+- Unverändert und in der Klärungsliste: K50, dazu sieben Beobachtungen zum Planinhalt.
+- Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
+
+Damit sind die 11 Pläne aus `plans7.js` durch.
+
+Offen: 7 ältere Pläne in `library.js`, `covers.js`, `data.js`.
+
+Nächster Schritt: Paket 8 (hybrid, gk3, fatloss, bwrr).

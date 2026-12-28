@@ -426,6 +426,15 @@ Fundstelle: razor, Pallof Press in Phase 2 (`raz_kp5`, `raz_k2p5`, `raz_k3p5`), 
 
 Welche drei Varianten gemeint sind und wie sie auf die 3 Sätze verteilt werden, steht nirgends.
 
+### K50 longhaul: „Aufwärm-Test“, „Pyramiden“, „Fahrtspiel 30/30“
+
+Fundstelle: `www/plans7.js`, longhaul. Begriffe unverändert übernommen.
+
+1. Aufbau: „Ruhetage flexibel nach Aufwärm-Test.“ Der Test ist nirgends beschrieben. Was wird getestet, und ab welchem Ergebnis ist Ruhetag?
+2. Wochenverlauf Woche 5: „Pyramiden im Wasser“. Strecken und Pausen fehlen.
+3. Wochenverlauf Woche 13: „Fahrtspiel 30/30“. Vermutlich 30 s schnell und 30 s locker. Die Sportart (Lauf oder Rad) und die Dauer stehen nicht da.
+4. Wochenverlauf Woche 23: „Sa 3 h + 20 min“. In Woche 17 und 21 steht hinter dem Plus ein Koppellauf. Hier fehlt das Wort, und die App zeigt für diesen Samstag 200 Minuten Rad. Sind die 20 Minuten ein Koppellauf?
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
@@ -447,3 +456,10 @@ Welche drei Varianten gemeint sind und wie sie auf die 3 Sätze verteilt werden,
 - razor, Wochenverlauf und Zone 5: Der Text steigert von 10 × 15 s auf 15 × 20 s. Die Einheit „Zone-5-Sprints“ zeigt in allen Wochen „10–12 × 15 s“ und 12 Minuten.
 - razor, Woche 2: „Rudern mit 10 Wiederholungen, Curls mit 15“. Die Plandaten haben keine Wochenwerte, in der App bleiben 3 × 8 und 3 × 12 stehen.
 - razor, Phase 3 (ab Woche 5): Der Wochenverlauf nennt eine Aufteilung in Unterkörper- und Oberkörpertage. Die Einheiten heißen weiter „Ganzkörperkraft A/B“ und „Rumpf & Beweglichkeit“.
+- longhaul: Der Plan ist mit 6 Tagen pro Woche angegeben. Die Einheiten liegen auf 7 Tagen (Montag bis Sonntag, am Donnerstag nur Kraft A).
+- longhaul, Wochenverlauf Woche 5: „Donnerstag Rad 1 Stunde“. Am Donnerstag liegt laut Plan nur Kraft A, die Radeinheiten liegen am Dienstag und Samstag.
+- longhaul, Wochenverlauf Woche 17 und 23: „Kraft nur 1-mal“ und „Kein Krafttraining“. In der App stehen in allen Wochen beide Krafteinheiten.
+- longhaul, Untertitel der Ausdauereinheiten: Die Zeiten gelten nur für die ersten Wochen („Rad lang: 1:30–1:45 h“, „Lauf lang: 1:00–1:15 h“, „Laufen locker: 30–45 min“). Die App zeigt später bis zu 300, 135 und 65 Minuten, der Untertitel bleibt gleich.
+- longhaul, Hinweise „Ab Phase 3: 4 × 4–6 bei RPE 8.“ und „Ab Phase 3 schwerer mit Langhantel.“: Die Plandaten haben keine Wochenwerte, in der App bleiben 3 × 5–8 und der Goblet Squat stehen.
+- longhaul, Evidenz-Check: Als Nachteil steht „Keine Deload-Wochen“, der Plan hat jede 4. Woche eine leichtere Woche (wie K37).
+- irongrip, Wochenverlauf: Die zusätzlichen Sätze ab Woche 3, 5 und 7 und der Deload in Woche 9 stehen nur im Text. Die Plandaten haben keine Wochenwerte, in der App bleiben überall 2 Sätze.
