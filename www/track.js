@@ -1064,7 +1064,9 @@ function trStopSheet() {
       (TR.dist > 20
         ? '<div class="fin-tile"><b>' +
           fmt(TR.dist / 1000, 2) +
-          '</b><span>km</span></div><div class="fin-tile"><b>' +
+          '</b><span>' +
+          $t('km') +
+          '</span></div><div class="fin-tile"><b>' +
           speedTxt(TR.type, TR.dist / Math.max(1, sec)) +
           '</b><span>' +
           (t.m === 'speed' ? $t('Ø km/h') : $t('Ø ') + speedUnit(TR.type)) +

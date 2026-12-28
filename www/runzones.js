@@ -182,7 +182,7 @@ function rzSheet(type) {
                 fmt(num(a.dist), 1) +
                 ' ' + $t('km') + ' · ' +
                 fmt(num(a.dur), 0) +
-                ' min</button>'
+                ' ' + $t('min') + '</button>'
             )
             .join('') +
           '</div>'

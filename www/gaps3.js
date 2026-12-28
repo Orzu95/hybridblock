@@ -410,7 +410,9 @@ function g3PrintWeek(w) {
         $t('Sätze') +
         '</th><th>' +
         $t('Wdh.') +
-        '</th><th>RPE</th><th>kg</th><th>' +
+        '</th><th>RPE</th><th>' +
+        $t('kg') +
+        '</th><th>' +
         $t('Notiz') +
         '</th></tr></thead><tbody>' +
         list

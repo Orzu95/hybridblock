@@ -117,7 +117,7 @@ const AF = () => ({
     t: 'sel',
     o: [
       ['int', $t('Intervalle')],
-      ['44', '4 × 4 min'],
+      ['44', $t('4 × 4 min')],
       ['3030', '30/30'],
       ['tabata', 'Tabata'],
       ['emom', 'EMOM'],
@@ -296,7 +296,7 @@ function actKey(a) {
   const k = atOf(a).k;
   if (!km || !d) return null;
   if (k === 'pace') return { l: $t('Ø Pace'), v: fmtPc((d * 60) / km), u: $t('/km') };
-  if (k === 'speed') return { l: $t('Ø Tempo'), v: fmt(km / (d / 60), 1), u: 'km/h' };
+  if (k === 'speed') return { l: $t('Ø Tempo'), v: fmt(km / (d / 60), 1), u: $t('km/h') };
   if (k === 'p500') return { l: $t('Ø pro 500 m'), v: fmtPc((d * 60) / (km * 2)), u: '' };
   if (k === 'p100') return { l: $t('Ø pro 100 m'), v: fmtPc((d * 60) / (km * 10)), u: '' };
   return null;
@@ -613,7 +613,7 @@ function viewSessResult(w, k) {
             '<div style="margin-top:12px"><div class="row"><b class="grow">' +
             esc(ex.name || spec.ex) +
             '</b>' +
-            (best ? '<span class="small muted">e1RM ' + fmt(best, 0) + ' kg</span>' : '') +
+            (best ? '<span class="small muted">e1RM ' + fmt(best, 0) + ' ' + $t('kg') + '</span>' : '') +
             '</div><div class="rset">' +
             (ds.length
               ? ds.map(x => '<span>' + (x.w > 0 ? fmt(x.w) + ' × ' : '') + (x.r ?? '–') + (x.rpe != null ? ' @' + fmt(x.rpe) : '') + '</span>').join('')

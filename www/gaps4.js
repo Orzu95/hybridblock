@@ -122,7 +122,9 @@ function shoeCard() {
       fmt(km, 0) +
       ' / ' +
       fmt(mx, 0) +
-      ' km</span></div><div class="meter" style="margin-top:6px;background:var(--paper)"><i style="width:' +
+      ' ' +
+      $t('km') +
+      '</span></div><div class="meter" style="margin-top:6px;background:var(--paper)"><i style="width:' +
       p +
       '%;background:' +
       (km >= mx ? 'var(--amber,#d89a2b)' : 'var(--ember)') +
@@ -222,9 +224,13 @@ hbFilter('viewMehr', 'gaps4', function (h) {
     $t('Gilt für die Essen-Seite. Ziele und Daten bleiben in kcal gespeichert (1 kcal = 4,184 kJ).') +
     '</p></div><div class="seg"><button class="' +
     (kjOn() ? '' : 'on') +
-    '" data-act="kjSet" data-v="0" type="button">kcal</button><button class="' +
+    '" data-act="kjSet" data-v="0" type="button">' +
+    $t('kcal') +
+    '</button><button class="' +
     (kjOn() ? 'on' : '') +
-    '" data-act="kjSet" data-v="1" type="button">kJ</button></div></div></div>';
+    '" data-act="kjSet" data-v="1" type="button">' +
+    $t('kJ') +
+    '</button></div></div></div>';
   let out = h;
   const i = out.indexOf('<div class="card" id="modcard">');
   out = i < 0 ? out + unit + shoeCard() : out.slice(0, i) + unit + shoeCard() + out.slice(i);
