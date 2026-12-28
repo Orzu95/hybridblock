@@ -166,4 +166,14 @@ Erledigt: 150 Hinweise gelesen, 85 neu formuliert, je mit Englisch und Russisch 
 - Unverändert und in der Klärungsliste (K19): Nr. 613, 711, 712.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Nächster Schritt: Hinweise Nr. 750 bis 899.
+### Hinweise Paket 6 (Nr. 750 bis 899)
+
+Erledigt: 150 Hinweise gelesen, 118 neu formuliert, je mit Englisch und Russisch (evergreen, fastbreak, firstdown, frontrunner).
+
+- „12–15RM“ heißt „Nimm ein Gewicht, mit dem du 12–15 Wiederholungen schaffst.“
+- „Minutenwechsel“ heißt „Wechsle jede Minute die Übung.“, „submaximal“ heißt „mit Reserve“, „Gesamtzeit halten“ ist ausgeschrieben.
+- frontrunner: „Tempo für zwei Stunden“ heißt „in einem Tempo, das du zwei Stunden halten könntest“.
+- Unverändert und in der Klärungsliste (K20): Nr. 787, 824, 873, 875 sowie „Dreierlast“ in Nr. 828 und 832.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Nächster Schritt: Hinweise Nr. 900 bis 1049.

@@ -148,6 +148,21 @@ Meine Lesart von „Fortlaufend“: Die Übungen eines Blocks laufen ohne Pause 
 - evergreen Nr. 730 „Abwechselnd mit Halt“: Hält der andere Arm oben, während ein Arm arbeitet? Jetzt: „Im Wechsel links und rechts, mit Halten.“
 - evergreen Nr. 721 „Winkelgriff“: Ist eine Stange mit schrägen Griffen gemeint? Wortlaut behalten.
 
+### K20 Hinweise, die wie Arbeitsnotizen klingen
+
+Diese Texte sehen Nutzer im Plan. Sie lesen sich wie Notizen aus der Umwandlung der Vorlage. Ich habe sie nicht geändert, weil ich den gemeinten Inhalt nicht kenne. Bitte zuerst entscheiden:
+
+- evergreen Nr. 787 „Nicht erklärte 3-2-1-Folge.“ bei Liegestützen 5×5–10.
+- fastbreak Nr. 824 „Test Testmodus offen.“ bei Bankdrücken 1×1 und Klimmzug 1×1 in der Testwoche.
+- lowrider Nr. 1208 „Trainingsmaximum Kniebeuge, Fußnote nennt Ziel 5.“
+- doubledown Nr. 711 „Abschlussserie geschätzt.“ (siehe K19).
+
+Dazu unklare Mengenangaben in frontrunner:
+
+- Nr. 873 „5–6 Runden maximal.“ beim Burpee Pull-Up 5×30 und Nr. 875 „Maximal 95/65 lb.“ beim Power Snatch 6×30: höchstens oder so viele wie möglich?
+- Nr. 828 und 832 „bis schwerer Einzelwdh. mit Dreierlast“: Was ist die Dreierlast? Das Wort steht weiter im Text.
+- Nr. 846 „Bei jeder Unterbrechung.“ bei 10 Klimmzügen und 20 Liegestützen: Unterbrechung welcher Übung?
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
