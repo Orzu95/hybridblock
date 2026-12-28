@@ -84,6 +84,20 @@ Erledigt: Plantexte, Titel und Radtexte von overland, pressurecooker und sandsto
 - Titel genauer: „Heben“ heißt „Kreuzheben“, „Schwere Beuge“ heißt „Schwere Frontkniebeuge“, „Schnelles Heben“ heißt „Schnelles Kreuzheben“, „Grundlagenfahrt“ heißt „Ausdauerfahrt“.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Offen: Plantexte der übrigen 5 Pläne, danach die 1.803 Hinweise.
+### Paket 11
 
-Nächster Schritt: steamroller, throwback, thunderclap, upperhand, weekdaywarrior.
+Erledigt: Plantexte und Titel von steamroller, throwback, thunderclap, upperhand und weekdaywarrior. Damit sind die Plantexte aller 32 Pläne durch.
+
+- 27 deutsche Texte neu formuliert, je mit Englisch und Russisch.
+- Die Warnhinweise „Sehr hohes Volumen …“ (steamroller, throwback, weekdaywarrior) sind geprüft und bleiben unverändert.
+- Der Hinweis von thunderclap sagt jetzt „Zusatzübungen“ statt „Zubehörübungen“, sonst gleich.
+- upperhand: Der Satz zur Aufsicht bei schweren Tests steht mit allen Bedingungen weiter in den Voraussetzungen.
+- throwback: Tempo 1010 ist im Aufbau-Text erklärt.
+- Neuer Punkt in der Klärungsliste: K14.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Stand Plantexte: 345 deutsche Texte in 11 Paketen neu formuliert (Kurztext, Beschreibung, Für wen, Voraussetzungen, Aufbau, Titel, Ausdauertexte).
+
+Offen: die 1.803 Hinweise in `P8_N`, die Stichpunkte der Bewertung (`ev`) und die Überschrift „Aufbau“ auf der Planseite.
+
+Nächster Schritt: Hinweise Nr. 0 bis 149.

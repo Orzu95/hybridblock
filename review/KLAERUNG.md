@@ -92,6 +92,12 @@ Unklare Texte habe ich nicht umformuliert, außer es steht dabei.
 - Punkt 4: Woche 2, Freitag: Als einziger Lauftext nennt er kein Einlaufen. Ich habe keins ergänzt.
 - Punkt 5: Sollen die Meilen in Kilometer umgerechnet werden? Siehe auch K2.
 
+### K14 steamroller: „innerhalb fester Zeitfenster“
+
+- Fundstelle: `struct` („Zubehör folgt in Paaren und Dropsätzen innerhalb fester Zeitfenster.“).
+- Unklar ist, welche Zeitfenster gemeint sind. In den Plandaten finde ich nur einzelne Hinweise wie „6 min“.
+- Stand: Der neue Text sagt „in festen Zeitfenstern“ und erklärt nichts dazu.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
