@@ -186,4 +186,16 @@ Erledigt: 150 Hinweise gelesen, 112 neu formuliert, je mit Englisch und Russisch
 - Unverändert und in der Klärungsliste (K21): Nr. 951, 989, 1043, 1046, 961, 962.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Nächster Schritt: Hinweise Nr. 1050 bis 1199.
+### Hinweise Paket 8 (Nr. 1050 bis 1191)
+
+Erledigt: 142 Hinweise gelesen, 107 neu formuliert, je mit Englisch und Russisch (fullswing, groundfloor, headstart, kickoff, launchpad, longfuse).
+
+- groundfloor: Die elf Tempo-Hinweise mit drei Zahlen sind ausgeschrieben. Der Plan legt die Reihenfolge selbst fest (Heben, Halten, Ablassen): „1 s heben, 1 s halten, 3 s ablassen (Tempo 1–1–3).“
+- Eigener Hinweis für sandstorm: „Tempo 3–1–1.“ nutzten groundfloor und sandstorm gemeinsam. sandstorm legt die Reihenfolge nicht fest. Deshalb hat sandstorm den neuen Hinweis Nr. 1803 mit dem alten Text bekommen (hinten angehängt), und die eine Vorgabe von sandstorm zeigt jetzt darauf. An Sätzen, Wiederholungen, RPE und Pausen ändert das nichts.
+- Korrektur an eigenen Texten: Bei „1¼“ hatte ich in Paket 5 und 7 beschrieben, wo die Viertelbewegung liegt. Das steht nicht im Plan. Die fünf Hinweise (Nr. 655, 657, 1024, 1042, 1091) sagen jetzt nur noch: „Auf jede ganze Wiederholung folgt eine Viertelwiederholung.“ Die Frage steht in K22.
+- launchpad: „1+1“ heißt „Zwei einzelne Wiederholungen (1+1): Setz nach der ersten neu an.“, „Bezug Kniebeuge 1RM“ heißt „Die Prozente beziehen sich auf dein Maximum in der Kniebeuge.“
+- headstart: „bis 1RM“ heißt „Steigere bis zum Tagesmaximum.“, „Aufbau geschätzt“ heißt „Die Sätze bis dahin sind ein Richtwert.“
+- Unverändert und in der Klärungsliste (K22): Nr. 1053, 1054, 1107.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert bis auf den einen Verweis auf Nr. 1803, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Nächster Schritt: Hinweise Nr. 1192 bis 1349.

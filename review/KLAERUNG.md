@@ -173,6 +173,18 @@ Dazu unklare Mengenangaben in frontrunner:
 - fullswing Nr. 961 „Nach innen.“ und Nr. 962 „Nach außen.“ beim Dip: Was zeigt nach innen oder außen, die Hände oder die Ellenbogen?
 - fullswing Nr. 967, 968, 1032, 1033, 1039 „Geräteeinheiten“: Sind Kalorien gemeint? Das Wort steht weiter als „Einheiten laut Anzeige am Gerät“ im Text.
 
+### K22 fullswing, groundfloor, headstart, kickoff: offene Punkte aus Paket 8
+
+- „1¼“ (doubledown Nr. 655 und 657, fullswing Nr. 1024 und 1042, groundfloor Nr. 1091): Wo liegt die Viertelbewegung, unten oder oben? Beim Hip Thrust und beim Seitheben ist das nicht dasselbe wie bei der Kniebeuge. Der Text sagt jetzt nur, dass auf jede ganze Wiederholung eine Viertelwiederholung folgt.
+- sandstorm Nr. 1803 „Tempo 3–1–1.“ beim Goblet Squat: Welche Reihenfolge gilt, Ablassen–Halten–Heben oder wie bei groundfloor Heben–Halten–Ablassen? Der Text ist unverändert.
+- fullswing Nr. 1053 „Tief mit Griffwechsel.“: Welcher Griff wechselt?
+- fullswing Nr. 1054 „Tief mit Griffwechsel, Zusatzangabe 5–6 je Bein.“ bei 4×8–10: Was gilt, 8–10 oder 5–6 je Bein?
+- groundfloor Nr. 1107 „Letzter Satz einzeln.“ beim Schulterdrücken: einarmig oder ohne die zweite Übung des Supersets?
+- groundfloor Nr. 1101 „20-kg-Scheibe.“ bei Goblet Squat mit erhöhten Fersen und beim Kreuzheben im Defizit: Ich lese die Scheibe als Unterlage. Geschrieben habe ich nur „Mit einer 20-kg-Scheibe.“
+- headstart Nr. 1117 und 1123 „Aufbau geschätzt“: Ich habe „Die Sätze bis dahin sind ein Richtwert.“ geschrieben. Bitte bestätigen.
+- kickoff Nr. 1149 „entfällt vor Kreuzheben“: in derselben Einheit oder am Tag davor? Der Text sagt weiter nur „Vor dem Kreuzheben fällt die Übung weg.“
+- groundfloor Nr. 1088 „Duck Stance“: Ich habe „Fersen zusammen, Zehen nach außen“ ergänzt. Bitte bestätigen.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
