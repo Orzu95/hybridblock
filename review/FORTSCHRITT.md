@@ -63,6 +63,17 @@ Erledigt: Plantexte und Titel von lowrider und nobrakes.
 - Der Hinweis von lowrider (`notice`) ist geprüft und bleibt unverändert.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Offen: Plantexte der übrigen 9 Pläne, danach die 1.803 Hinweise.
+### Paket 9
 
-Nächster Schritt: milemarker (45 Lauftexte), dann overland, pressurecooker, sandstorm.
+Erledigt: Plantexte, ein Titel und alle Lauftexte von milemarker.
+
+- 49 deutsche Texte neu formuliert, je mit Englisch und Russisch. Sie stehen an 55 Stellen im Plan.
+- Die Kürzel H, K und S sind ausgeschrieben („im Halbmarathon-Tempo“, „im 10-km-Tempo“).
+- Meilen bleiben Meilen, in jedem Text steht einmal „1 Meile = 1,6 km“. Keine Strecke ist umgerechnet.
+- Gehpausen von 0,5, 1,5 und 2,5 Minuten heißen jetzt 30 s, 90 s und 2:30 min.
+- Neuer Punkt in der Klärungsliste: K13.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Offen: Plantexte der übrigen 8 Pläne, danach die 1.803 Hinweise.
+
+Nächster Schritt: overland, pressurecooker, sandstorm.

@@ -83,6 +83,15 @@ Unklare Texte habe ich nicht umformuliert, außer es steht dabei.
 - Mögliche Bedeutungen: (a) Die Technik wurde mit einem Trainer gelernt. (b) Beim Training schaut jemand zu.
 - Stand: Der neue Text sagt „achtet jemand mit Erfahrung auf deine Technik“. Das passt zu (b). Bitte bestätigen.
 
+### K13 milemarker: Tempoangaben in den Lauftexten
+
+- Fundstelle: Ausdauertexte am Dienstag und Freitag.
+- Punkt 1: Die Aufschläge stehen mal pro Meile, mal pro Kilometer („10 s/mi schneller“ in Woche 2 und 3, „10 s/km schneller“ in Woche 4, „10–15 s/km“ in Woche 5, „10–15 s/mi“ in Woche 8). In Woche 6 fehlt die Einheit ganz („10 s schneller als K“). Ich habe jede Angabe so gelassen, wie sie dasteht. Bitte prüfen, ob das Absicht ist.
+- Punkt 2: Am Freitag steht „4 × 1 je 10–15 s/mi schneller“. Mögliche Bedeutungen: (a) alle vier Läufe so viel schneller als das Halbmarathon-Tempo, (b) jeder Lauf so viel schneller als der davor. Der neue Text sagt „jeweils 10–15 s pro Meile schneller“ und lässt das offen.
+- Punkt 3: Woche 16, Dienstag: „6–8 mi H je nach Erholung, gewählt 6 mi“. Ich lese „gewählt“ als „der Plan rechnet mit 6 Meilen“, das passt zur hinterlegten Dauer von 48 Minuten.
+- Punkt 4: Woche 2, Freitag: Als einziger Lauftext nennt er kein Einlaufen. Ich habe keins ergänzt.
+- Punkt 5: Sollen die Meilen in Kilometer umgerechnet werden? Siehe auch K2.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
