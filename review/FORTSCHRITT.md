@@ -46,6 +46,15 @@ Erledigt: Plantexte und Titel von fullswing, groundfloor, headstart.
 - Die Sicherheitshinweise von fullswing und groundfloor sind geprüft und bleiben unverändert.
 - Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
 
-Offen: Plantexte der übrigen 14 Pläne, danach die 1.803 Hinweise.
+### Paket 7
 
-Nächster Schritt: kickoff, launchpad, longfuse, lowrider.
+Erledigt: Plantexte und Titel von kickoff, launchpad, longfuse.
+
+- 17 deutsche Texte neu formuliert, je mit Englisch und Russisch.
+- kickoff gilt für alle drei Stufen, die Beschreibung sagt jetzt „Einsteiger bis Erfahrene“.
+- Neuer Punkt in der Klärungsliste: K12.
+- Geprüft: `node --check`, Trainingsdaten gegen `main` unverändert, `tests/plans8.cjs` mit `de`, `en`, `ru` bestanden.
+
+Offen: Plantexte der übrigen 11 Pläne, danach die 1.803 Hinweise.
+
+Nächster Schritt: lowrider, milemarker, nobrakes.

@@ -77,6 +77,12 @@ Unklare Texte habe ich nicht umformuliert, außer es steht dabei.
 - Text 2: „30–60 s langsamer als Meilentempo“. Unklar ist, ob pro Meile oder pro Kilometer gemeint ist. Unverändert.
 - Text 3: „Meilentest mindestens 90 %, voll auslaufen“ (Woche 12). Ich lese das als „gib alles“, im Gegensatz zu „Reserve lassen“ in Woche 8. So steht es auch schon im Englischen und Russischen. Bitte bestätigen.
 
+### K12 longfuse: „betreute Technik“
+
+- Fundstelle: `prereq` („Sichere Landungen und betreute Technik im Reißen, Umsetzen und Ausstoßen.“).
+- Mögliche Bedeutungen: (a) Die Technik wurde mit einem Trainer gelernt. (b) Beim Training schaut jemand zu.
+- Stand: Der neue Text sagt „achtet jemand mit Erfahrung auf deine Technik“. Das passt zu (b). Bitte bestätigen.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
