@@ -184,7 +184,7 @@ function viewOnDemand(arg) {
     chip('odEq', '', !OD.eq, $t('Alle')) +
     Object.entries(OD_EQ()).map(([k, l]) => chip('odEq', k, OD.eq === k, l)).join('') +
     '</div><div class="row" style="gap:6px;flex-wrap:wrap">' +
-    [[0, $t('Jede Dauer')], [1, '≤ 15 min'], [2, '15–30 min'], [3, '> 30 min']].map(([v, l]) => chip('odDur', v, OD.dur === v, l)).join('') +
+    [[0, $t('Jede Dauer')], [1, '≤ 15 ' + $t('min')], [2, '15–30 ' + $t('min')], [3, '> 30 ' + $t('min')]].map(([v, l]) => chip('odDur', v, OD.dur === v, l)).join('') +
     '</div>' +
     (own.length ? '<div class="card"><h2>' + $t('Meine Workouts') + '</h2><div class="odlist">' + own.map(odTile).join('') + '</div></div>' : '') +
     OD_COLL()

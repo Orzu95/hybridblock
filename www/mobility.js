@@ -217,7 +217,7 @@ function mobChange(k, now, prev) {
 const mobFmtVal = (k, v) => {
   if (v == null || v === '') return '–';
   const t = MOB_TST[k];
-  if (t.unit === 'cm') return fmt(v, 1) + ' cm';
+  if (t.unit === 'cm') return fmt(v, 1) + ' ' + $t('cm');
   if (t.unit === 'deg') return Math.round(v) + '°';
   return (mobT(t.i18n).lv || [])[v] || '–';
 };
@@ -474,7 +474,7 @@ function mobTestRender() {
             '" value="' +
             (cur[s] != null ? cur[s] : '') +
             '"><em>' +
-            (t.unit === 'cm' ? 'cm' : '°') +
+            (t.unit === 'cm' ? $t('cm') : '°') +
             '</em></label>'
         )
         .join('') +

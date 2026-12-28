@@ -448,7 +448,7 @@ function mdOfferHTML(w, k) {
     '</div><b>' +
     esc($tf('Noch Kraft für {m}?', { m: mdName(x.id) })) +
     '</b><p class="small muted" style="margin-top:2px">' +
-    esc(mdUnitLbl(x.u) + ' · ~' + mdMin(x.id) + ' min') +
+    esc(mdUnitLbl(x.u) + ' · ~' + mdMin(x.id) + ' ' + $t('min')) +
     '</p>' +
     rec +
     '<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn sm ' +

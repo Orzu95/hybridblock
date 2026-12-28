@@ -350,10 +350,10 @@ function wuOptsSheet(w, k) {
       '" data-act="wuSet" data-f="preset" data-v="0">' +
       esc($t('Automatisch')) +
       '</button>' +
-      seg(5, '5 min') +
-      seg(8, '8 min') +
-      seg(12, '12 min') +
-      seg(15, '15 min') +
+      seg(5, '5 ' + $t('min')) +
+      seg(8, '8 ' + $t('min')) +
+      seg(12, '12 ' + $t('min')) +
+      seg(15, '15 ' + $t('min')) +
       '</div><div class="wu-sub">' +
       esc($t('Art für diese Einheit')) +
       '</div><div class="wu-chips">' +
@@ -497,7 +497,7 @@ function wuRender() {
             '<div class="wu-rs"><span class="wu-n">' +
             (j + 1) +
             '</span><b class="num">' +
-            (s.kg != null ? fmt(s.kg, 1) + ' kg' : s.pct + ' %') +
+            (s.kg != null ? fmt(s.kg, 1) + ' ' + $t('kg') : s.pct + ' %') +
             '</b><span>× ' +
             s.reps +
             '</span><small>' +

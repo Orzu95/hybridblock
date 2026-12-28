@@ -17,7 +17,7 @@ function fpSets(w, k, slot) {
   }
 }
 const fpSetTxt = sets =>
-  (sets || []).map(x => fmt(x.w) + ' kg × ' + x.r + (x.rpe != null ? ' @' + fmt(x.rpe) : '')).join(' · ');
+  (sets || []).map(x => fmt(x.w) + ' ' + $t('kg') + ' × ' + x.r + (x.rpe != null ? ' @' + fmt(x.rpe) : '')).join(' · ');
 window.addEventListener(
   'click',
   e => {
