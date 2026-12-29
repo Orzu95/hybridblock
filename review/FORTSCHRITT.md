@@ -516,5 +516,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 52: Einträge 6135 bis 6284 (`coach.js`, `coachcfg.js`, `coachctx.js`, `coachexp.js`, Beginn `coachmedia.js`). Gelesen DE, EN, RU. EN: „PR“ in zwei Texten, ein Gedankenstrich. RU: Hinweis zu Vorlagen genauer („nie“, „nur wenn ausdrücklich“), vier Gedankenstriche, ein Jargonwort, zwei Angleichungen.
 - Paket 53: Einträge 6285 bis 6434 (`coachmedia.js`, `coachonb.js`, `coachplan.js`, Beginn `coachpro2.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: Einwilligung zum Teilen der Fotos genau am Deutschen, Coach überall „тренер“ (3 Texte hatten „коуч“), Mobility überall „мобильность“, eine Zahlform, sieben kleinere Korrekturen.
 - Paket 54: Einträge 6435 bis 6584 (`coachpro2.js`, `coachseiten.js`, `coachtabs.js`, `cockpit.js`, Beginn `community.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: fünf Korrekturen (ein Zusatz gestrichen, ein Gedankenstrich, drei Formulierungen).
+- Paket 55: Einträge 6585 bis 6734 (`community.js`, `confirm.js`, `connect.js`, `consent3.js`, `csp.js`, `csvio.js`, Beginn `cues.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: Einwilligungstexte zu Standort und Coach-Freigabe (ein Sinnfehler „nie sonst“, drei geschlechtsneutrale Formen, „eigener Verantwortlicher“), drei kleinere Korrekturen. Notiert: Schlüssel „Band“ steht für Laufband und für Widerstandsband.
 
-Nächster Schritt: Paket 55, ab Eintrag 6585 (`community.js`).
+Nächster Schritt: Paket 56, ab Eintrag 6735 (`cues.js`).
