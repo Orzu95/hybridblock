@@ -70,6 +70,32 @@ const CSV_ALIAS = {
   'romanian deadlift': 'rdl',
   'hip thrust': 'ht'
 };
+/* Frühere deutsche Namen: Wird eine Übung umbenannt, bleibt der alte Text als Schlüssel im Wörterbuch.
+   Alle deutschen Schlüssel mit derselben englischen Übersetzung zeigen auf dieselbe Übung, damit ältere Exporte weiter passen. */
+let CSV_OLD = null;
+function csvOldNames() {
+  if (CSV_OLD) return CSV_OLD;
+  const en = (typeof I18N !== 'undefined' && I18N.en) || {};
+  const byEn = {};
+  for (const id in LIB) {
+    const n = LIB[id].name;
+    const e = en[n] || n;
+    if (!byEn[e]) byEn[e] = id;
+  }
+  const old = {};
+  let cnt = 0;
+  /* Namen ohne Klammerzusatz zuerst: csvNorm streicht Klammern, sonst gewinnt je nach Reihenfolge eine Variante wie „(KH)“ */
+  const keys = Object.keys(en).sort((a, b) => (a.indexOf('(') >= 0) - (b.indexOf('(') >= 0));
+  for (const k of keys) {
+    const id = byEn[en[k]];
+    const key = csvNorm(k);
+    if (id && key && !old[key]) {
+      old[key] = id;
+      cnt++;
+    }
+  }
+  return cnt ? (CSV_OLD = old) : old;
+}
 function csvMatch(name) {
   const n = csvNorm(name);
   if (!n) return null;
@@ -77,6 +103,8 @@ function csvMatch(name) {
   const idx = csvIndex();
   const ex = idx.find(x => x[1] === n);
   if (ex) return ex[0];
+  const was = csvOldNames()[n];
+  if (was) return was;
   const tk = new Set(n.split(' '));
   let best = null,
     bs = 0;
@@ -263,6 +291,7 @@ document.addEventListener('click', e => {
       rd.onload = async () => {
         await loadLangFile('en');
         CSV_IDX = null;
+        CSV_OLD = null;
         const r = csvImport(rd.result, lb);
         csvSheet(r);
         render();
