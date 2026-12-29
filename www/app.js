@@ -700,7 +700,7 @@ function planSuggestion__base(w, k, spec, exId, rd) {
       load,
       reps,
       est,
-      txt: fmt(load) + $t(' kg × ') + reps + $t(' bei RPE ') + fmt(tgt) + (rd.rpeShift ? $t(' (Readiness −1)') : '') + $t(' · e1RM ') + fmt(est, 0),
+      txt: fmt(load) + $t(' kg × ') + reps + $t(' bei RPE ') + fmt(tgt) + (rd.rpeShift ? $t(' (Bereitschaft −1)') : '') + $t(' · e1RM ') + fmt(est, 0),
       cls: ''
     };
   }
@@ -1840,7 +1840,7 @@ function flagsHTML(w, k) {
         esc(ACT_MAP[r.runPrev.type].name) +
         ' ' +
         (r.runPrev.date === today() ? $t('heute') : $t('gestern')) +
-        $t('.</b> Laufen belastet die Beine stärker als Rad oder Rudern. Die Hauptübung nach RPE steuern, nicht nach der Plan-Last.')
+        $t('.</b> Laufen belastet die Beine stärker als Rad oder Rudern. Steuere die Hauptübung nach RPE, nicht nach dem Gewicht aus dem Plan.')
     );
   return '<div id="flags" class="stack">' + h + '</div>';
 }
@@ -2502,7 +2502,7 @@ function addSheet__base() {
           )
           .join('') +
         '</div>'
-      : $t('<p class="muted">Noch keine Vorlagen. Im Tagebuch beim Stern neben einer Mahlzeit speichern.</p>');
+      : $t('<p class="muted">Noch keine Vorlagen. Tipp im Tagebuch auf den Stern neben einer Mahlzeit, dann ist sie als Vorlage gespeichert.</p>');
   else if (ui.foodTab === 'recent')
     body = S.recent.length
       ? '<div class="plist">' + S.recent.map(getFood).filter(Boolean).map(foodRow).join('') + '</div>'
