@@ -468,5 +468,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 4: Einträge 450 bis 599 (`plans8.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: 4 Einträge sprachlich berichtigt (unklares „навесь“, „упор для плеч“ für Oberarmstütze, „Число указано всего“, „сжимай друг к другу“).
 - Paket 5: Einträge 600 bis 715 (`plans8.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: Lehnübersetzungen berichtigt („Это общее время/число“ statt „указано всего“, „число кругов любое“, „прижимай гантели друг к другу“, „поднимайся до“), gleiche Muster im ganzen Wörterbuch mitgezogen.
 - Paket 6: Einträge 716 bis 852 (`plans8.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: 16 Einträge (Zahlwort-Grammatik „53 фунта“, „2 единицы“; „в разножке“ für Schrittstand; einheitlicher Wortlaut für gleiche deutsche Sätze; „1–2 веса тела“). Zusätzlich alle russischen Einträge mit einem Skript auf Zahl-Nomen-Kongruenz durchsucht (6 Treffer, 4 echte Fehler behoben).
+- Paket 7: Einträge 853 bis 959 (`plans8.js`). Gelesen DE, EN, RU. EN: „cross trainer“ einheitlich (vorher auch „elliptical“ und „cross-trainer“). RU: „эллипсоид“ einheitlich (vorher auch „эллипс“), 2 Einträge sprachlich berichtigt.
 
-Nächster Schritt: Paket 7, ab Eintrag 853 (`plans8.js`).
+Nächster Schritt: Paket 8, ab Eintrag 960 (`plans8.js`).
