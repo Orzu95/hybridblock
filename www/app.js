@@ -4122,6 +4122,9 @@ function viewMehr__base() {
       esc(b[k]) +
       '" placeholder="' +
       ph +
+      /* Name für Screenreader: ohne ihn hieß das Feld nur „cm“ oder gar nicht */
+      '" aria-label="' +
+      esc((k === 'vo2' ? 'VO₂max' : $t(MEAS_L[k])) + ', ' + $t('Woche') + ' ' + w) +
       '"></td>';
     rows += '<tr><td>' + $t('Woche') + ' ' + w + '</td>' + MEAS_F().map(k => c(k, k === 'vo2' ? '' : $t('cm'))).join('') + '</tr>';
   }

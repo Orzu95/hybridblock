@@ -63,6 +63,11 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
     ok(/2026 года/.test(pv) && !/2026 лет/.test(pv), 'Datenschutztext: Datum bleibt „2026 года“', (pv.match(/.{20}2026 .{8}/) || [''])[0]);
   }
 
+  /* 4. Körpermaße: jedes Feld der Tabelle hat einen Namen für Screenreader (Maß und Woche) */
+  await page.goto(base + '#mehr'); await page.waitForTimeout(500);
+  const bm = await ev(() => [...document.querySelectorAll('input[data-bw]')].map(e => e.getAttribute('aria-label') || ''));
+  ok(bm.length >= 20 && bm.every(x => /\S, \S+ \d+$/.test(x)) && new Set(bm).size === bm.length, 'Körpermaß-Felder haben eindeutige Namen', [bm.length, bm.slice(0, 2), bm.filter(x => !x).length]);
+
   await browser.close(); server.close();
   if (errs.length) fails.push('Seitenfehler: ' + errs.slice(0, 3).join(' | '));
   if (fails.length) { console.log('FEHLER (' + LANG + '):\n- ' + fails.join('\n- ')); process.exit(1); }
