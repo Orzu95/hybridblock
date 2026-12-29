@@ -705,8 +705,10 @@ function planSuggestion__base(w, k, spec, exId, rd) {
     };
   if (spec.type === 'main') {
     const est = bestE1rm(h);
-    if (!est) return { txt: $t('Kein Gewicht im Verlauf. Nach RPE ') + fmt(tgt) + $t(' wählen.'), cls: 'first' };
     const reps = parseInt(spec.reps, 10) || 5;
+    /* Hauptübung ohne Ziel-RPE (z. B. „15–20 % leichter als das Top-Set“): nichts hochrechnen. Früher wurde hier mit RPE 0 gerechnet, das Gewicht war viel zu leicht und im Text stand „bei RPE –“. */
+    if (tgt == null) return est ? { est, reps, txt: 'e1RM ' + fmt(est, 0), cls: 'first' } : { txt: $t('Gewicht eintragen'), cls: 'first', reps };
+    if (!est) return { txt: $t('Kein Gewicht im Verlauf. Nach RPE ') + fmt(tgt) + $t(' wählen.'), cls: 'first' };
     const load = r25(loadFor(est, reps, tgt));
     return {
       load,
@@ -798,7 +800,7 @@ function setSuggestion(w, k, spec, exId, i, base, rd, rawSets) {
     const reps = parseInt(spec.reps, 10) || prev.r;
     return { load, reps, why: load > prev.w ? $t('Weit weg vom Muskelversagen ist die Einschätzung ungenau, also nur ein kleiner Schritt mehr') : '' };
   }
-  if (spec.type === 'main' && prev.rpe != null) {
+  if (spec.type === 'main' && prev.rpe != null && tgt != null) {
     const reps = parseInt(spec.reps, 10) || prev.r;
     const load = r25(loadFor(e1rm(prev.w, prev.r, prev.rpe), reps, tgt));
     return {

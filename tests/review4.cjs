@@ -38,6 +38,20 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   const fm = await ev(() => [419.4, 419.6, 59.5, 360, null].map(m => fmtMin(m)));
   ok(/^6:59/.test(fm[0]) && /^7:00/.test(fm[1]) && /^1:00/.test(fm[2]) && /^6:00/.test(fm[3]) && fm[4] === '–', 'fmtMin rundet erst auf ganze Minuten', fm);
 
+  /* 2. Hauptübung ohne Ziel-RPE: kein Gewicht aus einer RPE-Rechnung, kein „RPE –“ im Text */
+  const nr = await ev(() => {
+    S.plan = makePlan('springloaded'); S.sessions = {}; S.block.week = 2; applyPlan();
+    const x = planFor(1, 'A').find(p => p.type === 'main' && p.rpe == null);
+    if (!x) return null;
+    sess(1, 'A').logs[x.slot] = { ex: x.ex, sets: [{ w: 100, r: 5, rpe: 8, done: true }] }; sess(1, 'A').date = addDays(today(), -7);
+    const y = planFor(2, 'A').find(p => p.slot === x.slot), rd = { rpeShift: 0 };
+    const ps = planSuggestion(2, 'A', y, y.ex, rd);
+    return { load: ps.load, txt: ps.txt, s0: setSuggestion(2, 'A', y, y.ex, 0, ps, rd, []), s1: setSuggestion(2, 'A', y, y.ex, 1, ps, rd, [{ w: 100, r: 5, rpe: 8, done: true }]), card: exCard(2, 'A', y, rd) };
+  });
+  ok(nr && nr.load == null && !/RPE\s*[–-](\s|$|·)/.test(nr.txt) && /e1RM/.test(nr.txt), 'ohne Ziel-RPE kein hochgerechnetes Gewicht', nr && { load: nr.load, txt: nr.txt });
+  ok(nr && nr.s0.load == null && nr.s1.load === 100 && nr.s1.why === '', 'ohne Ziel-RPE bleibt der Folgesatz beim Gewicht davor', nr && [nr.s0, nr.s1]);
+  ok(nr && !/NaN|undefined/.test(nr.card), 'Übungskarte ohne NaN', null);
+
   await browser.close(); server.close();
   if (errs.length) fails.push('Seitenfehler: ' + errs.slice(0, 3).join(' | '));
   if (fails.length) { console.log('FEHLER (' + LANG + '):\n- ' + fails.join('\n- ')); process.exit(1); }
