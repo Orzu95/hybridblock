@@ -413,5 +413,6 @@ Pakete:
 - Paket 15: `app.js`, Texte 601–750 (Einstellungen, Regeln und Evidenz, Aufwärmen, Plus-Menü). 150 gelesen, 2 geändert. Dazu für die ganze App: „Setzung der App“ heißt „von der App festgelegt“ (3 weitere Texte in `rules.js`, `plancheck.js`), und der Wert auf „Heute“ heißt überall „Bereitschaft“ statt einmal „Tagesform“ und einmal „Readiness“ (3 Texte in `rules.js`). Tests `smoke`, `core` in de, en, ru bestanden.
 - Paket 16: `app.js`, Texte 751–900 (Plus-Menü, RPE-Skala, Meldungen, Bereitschaft, Zonen, Scheibenrechner). 150 gelesen, 1 geändert. Dazu für die ganze App: „Zubehör“ für Übungen heißt „Zusatzübungen“ (2 weitere Texte in `week.js`). Test `smoke` in de, en, ru bestanden.
 - Paket 17: `app.js`, Texte 901–999 (Muskelkarte, Übungsanleitung, Fotos, Erinnerungen, Rezepte). 99 gelesen, 1 geändert. Tests `smoke`, `flows` in de, en, ru bestanden. Damit ist `app.js` durch: 999 Texte gelesen, 32 geändert.
+- Paket 18: `exvar.js`, Varianten 1–120. Die Datei hat 467 Hinweise („Unterschied zur Basisübung“), die nur auf Deutsch erscheinen. Sie waren durchgehend im Nominalstil mit Fachwörtern geschrieben („Anti-Extensions-Kraft“, „Dehnungs-Verkürzungs-Zyklus“, „Sticking Point“). 120 gelesen, 120 neu formuliert: kurze Sätze, erst was du machst, dann was es bringt. Aussagen und Einschränkungen („kaum belegt“) sind gleich geblieben. Die Namen der Varianten bleiben. Tests `exscan`, `smoke` in de, en, ru bestanden.
 
-Nächster Schritt: Paket 18 (`exvar.js`, Texte 1–150).
+Nächster Schritt: Paket 19 (`exvar.js`, Varianten 121–240).
