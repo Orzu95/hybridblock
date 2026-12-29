@@ -5717,7 +5717,7 @@ function dailyReadiness(d) {
         ? $t('Normal trainieren, die RPE-Ziele ernst nehmen.')
         : score >= 34
           ? $t('Top-Sätze eine RPE-Stufe leichter.')
-          : $t('Hauptübungen eine RPE-Stufe leichter, Zubehör einen Satz weniger, HIIT als lockere Z2-Einheit.');
+          : $t('Hauptübungen eine RPE-Stufe leichter, Zusatzübungen einen Satz weniger, HIIT als lockere Z2-Einheit.');
   return { score, level, comps, rec, leg };
 }
 /* Schweres Beintraining in den letzten 48 h (ALG-121): HRV erholt sich schneller als die Muskeln */

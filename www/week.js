@@ -300,7 +300,7 @@ function wkDecisionCard__base(w) {
   if (W.mode === 'compact')
     return note(
       'sky',
-      '<b>' + $t('Woche kompakt geplant.') + '</b> ' + $t('Hauptübungen und Schwerpunkt bleiben, Zubehör ist gekürzt.'),
+      '<b>' + $t('Woche kompakt geplant.') + '</b> ' + $t('Hauptübungen und Schwerpunkt bleiben, die Zusatzübungen sind gekürzt.'),
       '<button class="btn sm" data-act="wkUndo" type="button">' + $t('Rückgängig') + '</button>'
     );
   if (!pl.over || W.mode) return '';
@@ -353,7 +353,7 @@ function wkDecisionCard__base(w) {
       ? '<div class="wkopt"><p class="wkoh">' +
         $t('Kompakt abschließen') +
         '</p><p class="small muted" style="margin:2px 0 6px">' +
-        $t('Hauptübungen und Schwerpunkt-Übungen bleiben, gekürzt wird nur beim Zubehör.') +
+        $t('Hauptübungen und Schwerpunkt-Übungen bleiben, gekürzt wird nur bei den Zusatzübungen.') +
         '</p>' +
         prev +
         '<button class="btn brand sm" data-act="wkCompact" type="button">' +
