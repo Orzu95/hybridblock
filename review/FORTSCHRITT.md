@@ -420,5 +420,6 @@ Pakete:
 - Paket 22: `cloud.js`, Texte 1–150. 150 gelesen, 1 geändert (Einstiegssatz ohne „Autoregulation“ und „adaptiv“). Tests `smoke`, `flows` in de, en, ru bestanden.
 - Paket 23: `cloud.js`, Texte 151–277. 127 gelesen, 2 geändert (Gedankenstriche raus, „adaptive Anpassung“ erklärt). Tests `smoke`, `coach` in de, en, ru bestanden.
 - Paket 24: `rules.js`. 119 gelesen, 3 geändert („Gewicht senken“ statt „Last senken“, „Verhältnis“ statt „Quotient“, Regel zur Erhaltungsphase nach dem Code in `app.js` `effRate` klar formuliert). Tests `smoke`, `review` in de, en, ru und `rules_check.py` bestanden.
+- Paket 25: `equipment.js`. 111 gelesen, 4 geändert („isoliert“ und „exzentrische Belastung“ ersetzt). Test `smoke` in de, en, ru bestanden.
 
-Nächster Schritt: Paket 25 (`equipment.js`).
+Nächster Schritt: Paket 26 (`results.js`).

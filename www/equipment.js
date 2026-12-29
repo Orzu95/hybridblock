@@ -331,11 +331,11 @@ const EQ_INFO = {
   ],
   legext: [
     'Leg Extension, Beinstreckmaschine',
-    'Sitz mit Rolle vor den Schienbeinen. Du streckst die Knie gegen den Widerstand, isoliert die vorderen Oberschenkel.'
+    'Sitz mit Rolle vor den Schienbeinen. Du streckst die Knie gegen den Widerstand. Das trainiert gezielt die vorderen Oberschenkel.'
   ],
   legcurl_s: [
     'Seated Leg Curl, sitzender Beinbeuger',
-    'Sitz, Polster über den Oberschenkeln, Rolle hinter den Waden. Du beugst die Knie nach unten. Sitzend dehnt die Beinbeuger stärker als liegend.'
+    'Sitz, Polster über den Oberschenkeln, Rolle hinter den Waden. Du beugst die Knie nach unten. Im Sitzen werden die Beinbeuger stärker gedehnt als im Liegen.'
   ],
   legcurl_l: ['Lying Leg Curl, liegender Beinbeuger', 'Du liegst bäuchlings, die Rolle sitzt an den Fersen. Du ziehst die Fersen Richtung Po.'],
   calfm: ['Wadenmaschine stehend oder sitzend', 'Schulterpolster oder Kniepolster und eine Stufe für die Fußballen. Du drückst dich auf die Zehenspitzen.'],
@@ -344,7 +344,7 @@ const EQ_INFO = {
   chestpress: ['Chest Press, Brustpresse sitzend', 'Sitz mit Rückenlehne und Griffen auf Brusthöhe. Du drückst nach vorn, wie Bankdrücken im Sitzen.'],
   inclm: ['Incline Press Machine', 'Wie die Brustpresse, aber die Griffe laufen schräg nach oben. Fokus auf die obere Brust.'],
   shoulderm: ['Shoulder Press, Schulterdrückmaschine', 'Sitz mit Griffen auf Schulterhöhe. Du drückst nach oben über den Kopf.'],
-  latm: ['Lateral Raise Machine', 'Sitz mit Polstern an den Oberarmen. Du hebst die Arme seitlich an, isoliert die seitliche Schulter.'],
+  latm: ['Lateral Raise Machine', 'Sitz mit Polstern an den Oberarmen. Du hebst die Arme seitlich an. Das trainiert gezielt die seitliche Schulter.'],
   latpd: [
     'Lat Pulldown, Latziehturm',
     'Sitz mit Knierolle und langer Stange an einem Seil von oben. Du ziehst die Stange zur Brust, Alternative zu Klimmzügen.'
@@ -377,7 +377,7 @@ const EQ_INFO = {
   abwheel: ['Bauchroller, Ab Roller', 'Rad mit zwei Griffen. Du rollst kniend oder stehend nach vorn und zurück, trainiert den gesamten Rumpf.'],
   sled: [
     'Prowler, Gewichtsschlitten',
-    'Schlitten mit Scheiben, den du schiebst oder ziehst. Kraft und Kondition ohne exzentrische Belastung, schont die Gelenke.'
+    'Schlitten mit Scheiben, den du schiebst oder ziehst. Trainiert Kraft und Kondition. Du musst dabei kein Gewicht abbremsen, das schont die Gelenke.'
   ],
   rower: ['Ruderergometer, Concept2', 'Ausdauergerät mit Rollsitz und Griff an einem Seil. Ganzkörper-Cardio für Zone 2 und Intervalle.'],
   bike: [
