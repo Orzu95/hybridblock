@@ -472,5 +472,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 8: Einträge 960 bis 1085 (`plans8.js`). Gelesen DE, EN, RU. EN: 3 Einträge („with the barbell“, „120–180 s rest“ wie im Deutschen). RU: „со штангой“ statt „на грифе“, „Stand“ einheitlich „постановка ног“, „заново прими исходное положение“ statt „встань заново“, weitere Lehnübersetzungen und 2 Grammatikfehler.
 - Paket 9: Einträge 1086 bis 1174 (`plans8.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: „длится в сумме 3 мин“ statt „длится всего 3 мин“ (hieß „nur 3 min“, gemeint ist „insgesamt“).
 - Paket 10: Einträge 1175 bis 1266 (`plans8.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: „Runde“ in den Plantexten einheitlich „круг“ (17 Einträge, vorher teils „раунд“), 1 Passivsatz aktiv formuliert.
+- Paket 11: Einträge 1267 bis 1380 (`plans8.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: „(дефицит)“ in 3 Einträgen ergänzt (fehlte gegenüber dem Deutschen), „с лентой в помощь“, „squeeze press“ einheitlich, eine Lehnübersetzung.
 
-Nächster Schritt: Paket 11, ab Eintrag 1267 (`plans8.js`).
+Nächster Schritt: Paket 12, ab Eintrag 1381 (`plans8.js`).
