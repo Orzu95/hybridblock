@@ -438,7 +438,7 @@ function coBanner(a) {
           '"' +
           (a.withLoads ? ' checked' : '') +
           '> <span>' +
-          $t('Gewichte als Startgewichte beim Athleten verbuchen') +
+          $t('Gewichte als Startgewichte beim Athleten eintragen') +
           '</span></label>'
         : '')
   );
@@ -461,7 +461,7 @@ function coFinishSheet(a) {
           'block" data-act="coSend" data-aid="' +
           a.id +
           '" type="button">' +
-          (a.build ? $t('Startgewichte beim Athleten verbuchen') : $t('Ins Konto des Athleten übertragen')) +
+          (a.build ? $t('Startgewichte beim Athleten eintragen') : $t('Ins Konto des Athleten übertragen')) +
           '</button>'
         : '') +
       '<button class="btn block" data-act="coTpl" data-aid="' +

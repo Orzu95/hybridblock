@@ -461,6 +461,12 @@ Fundstelle: „Maximalpuls“ in den Einstellungen und in `rules.js`, `cloud.js`
 
 Gemeint ist immer derselbe Wert. Vorschlag: überall „Maximalpuls“ als Wort und „HFmax“ nur als Abkürzung dahinter, also „Maximalpuls (HFmax)“. Das würde auch die Plantexte noch einmal ändern. Bis zur Entscheidung unverändert.
 
+### K55 „Eiweiß“ und „Protein“
+
+Fundstelle: „Protein“ in 26 Texten (Ziele, Check-in, Regeln, Coach-Bereich: `app.js`, `nutri.js`, `macro.js`, `rules.js`, `cloud.js` und weitere). „Eiweiß“ in 15 Texten (Rezepte, Essensplan, KI-Erkennung, Fasten: `dietplan.js`, `shop.js`, `aifood.js`, `fasting.js`, `carbs.js`, `zeit.js`).
+
+Beides ist richtig und üblich, es sind aber zwei Wörter für denselben Nährstoff. Mögliche Lösungen: (a) überall „Protein“, weil das Tagesziel so heißt, (b) überall „Eiweiß“, (c) so lassen. Nicht geändert.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
