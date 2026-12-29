@@ -3387,7 +3387,7 @@ function viewProgress__base() {
           ],
           { unit: 'kcal', dec: 0 }
         )
-      : empty($t('Der Bedarf wird ab 14 Tagen mit Gewicht und vollständigem Essens-Log geschätzt. Bis dahin gilt dein Startwert.'))) +
+      : empty($t('Der Bedarf wird ab 14 Tagen mit Gewicht und vollständig eingetragenem Essen geschätzt. Bis dahin gilt dein Startwert.'))) +
     '<div style="margin-top:8px">' +
     ruleBtn(['tdee_adapt', 'watch_kcal', 'loss_rate', 'fat_min', 'older_protein_meal']) +
     '</div>' +
@@ -3489,7 +3489,7 @@ function readinessHistCard() {
       '<p class="small muted sw-only">Gewichtet aus Schlaf gegen deinen Bedarf (30 %), Ruhepuls gegen deine Basis (25 %), HRV gegen dein 7-Tage-Mittel (20 %) und deinem Gefühl (25 %). Fehlt ein Wert, zählen die anderen anteilig.</p>'
     ) +
     $t(
-      '<p class="small muted sw-only">Die Gewichtung ist eine Setzung der App, keine Studienlage (Grad D). Nach schwerem Krafttraining hinkt die Erholung der Muskeln der HRV hinterher, dann zählt dein Gefühl besonders.</p></div>'
+      '<p class="small muted sw-only">Die Gewichtung hat die App festgelegt, sie stammt nicht aus Studien (Grad D). Nach schwerem Krafttraining hinkt die Erholung der Muskeln der HRV hinterher, dann zählt dein Gefühl besonders.</p></div>'
     )
   );
 }
@@ -3796,7 +3796,7 @@ function exHistSheet(exId, metric, period) {
       (metric === 'e1' ? ruleBtn(['e1rm_maxreps', 'autoreg']) : '') +
       (metric === 'e1'
         ? $t(
-            '<p class="small muted">e1RM = Mittel aus den Formeln von Epley, Brzycki und Wathen, mit Wiederholungen im Tank (RIR). Nur Sätze bis 10 Wiederholungen zählen, darüber ist die Schätzung zu ungenau. Ohne RPE-Eintrag wird die Plan-RPE angenommen. Beim Kreuzheben liegt die Schätzung oft 9–14 % unter dem echten Maximum.</p>'
+            '<p class="small muted">e1RM = Mittel aus den Formeln von Epley, Brzycki und Wathen, mit Wiederholungen in Reserve (RIR). Nur Sätze bis 10 Wiederholungen zählen, darüber ist die Schätzung zu ungenau. Ohne RPE-Eintrag wird die Plan-RPE angenommen. Beim Kreuzheben liegt die Schätzung oft 9–14 % unter dem echten Maximum.</p>'
           )
         : '') +
       (rows ? $t('<h3 style="margin:16px 0 4px">Alle Einheiten</h3><div class="plist">') + rows + '</div>' : '')
@@ -5172,7 +5172,7 @@ document.addEventListener('click', async e => {
           [
             ['10', $t('Maximal, keine Wiederholung mehr möglich')],
             ['9,5', $t('Vielleicht noch eine, eher nicht')],
-            ['9', $t('Noch 1 Wiederholung im Tank')],
+            ['9', $t('Noch 1 Wiederholung in Reserve')],
             ['8,5', $t('Sicher 1, vielleicht 2')],
             ['8', $t('Noch 2 Wiederholungen')],
             ['7', $t('Noch 3 Wiederholungen, Tempo bleibt schnell')],

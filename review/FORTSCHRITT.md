@@ -409,5 +409,6 @@ Pakete:
 - Paket 11: `app.js`, Texte 1–150 (Tagesansicht, Empfehlung für das nächste Gewicht). 150 gelesen, 6 geändert. Dazu ein Begriff für die ganze App: „loggen“ heißt jetzt überall „eintragen“ (12 Texte in `app.js`, `nutri.js`, `planend.js`, `planner.js`, `cloud.js`, `msgs3.js`, `rules.js`), „Top-Set“ heißt „Top-Satz“. Tests `smoke`, `flows`, `core` in de, en, ru bestanden.
 - Paket 12: `app.js`, Texte 151–300 (Ernährungsziel, Heute, Gesundheit, Wochenabschluss). 150 gelesen, nichts geändert.
 - Paket 13: `app.js`, Texte 301–450 (Einheit, Cardio, Aktivitäten, Essen). 150 gelesen, 3 geändert, darunter „(Bereitschaft −1)“ statt „(Readiness −1)“. Test `smoke` in de, en, ru bestanden.
+- Paket 14: `app.js`, Texte 451–600 (Lebensmittelsuche, Barcode, Import, Auswertung). 150 gelesen, 4 geändert: „Essens-Log“ heißt „eingetragenes Essen“, „Wiederholungen im Tank“ heißt wie überall „in Reserve“, „Setzung der App“ ist ausgeschrieben. Test `smoke` in de, en, ru bestanden.
 
-Nächster Schritt: Paket 14 (`app.js`, Texte 451–600).
+Nächster Schritt: Paket 15 (`app.js`, Texte 601–750).
