@@ -22,7 +22,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   await new Promise(r => server.listen(0, r));
   const base = 'http://localhost:' + server.address().port + '/';
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 420, height: 900 } });
+  const ctx = await browser.newContext({ viewport: { width: 420, height: 900 }, timezoneId: 'Europe/Berlin' });
   await ctx.route('**/*supabase.co/**', r => r.abort());
   await ctx.route(/openfoodfacts|openfreemap|exercise-dataset/, r => r.abort());
   await ctx.addInitScript(l => { if (!sessionStorage.getItem('lci')) { localStorage.clear(); localStorage.setItem('hb_notour', '1'); localStorage.setItem('hb_lang', l); sessionStorage.setItem('lci', '1'); } }, LANG);
@@ -82,6 +82,10 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   });
   ok(ci.a[0] === 1 && ci.a[1] === 3 && ci.b[0] === 0 && ci.b[1] === 0 && ci.n === 1 && ci.n2 === 1, 'zweiter Import derselben Datei zählt nichts', ci);
   ok(ci.ex.join() === 'bench:2,rdl_db:1', 'Import ordnet Grundübung und Variante richtig zu', ci.ex);
+
+  /* 7. Coach-Export: Datum eines Satzes ohne Einheitsdatum in Ortszeit (Europe/Berlin, 00:30 Uhr) */
+  const cx = await ev(() => cxTraining({ sessions: { '1:A': { logs: { s1: { ex: 'squat', sets: [{ w: 100, r: 5, t: new Date(2026, 10, 14, 0, 30).getTime() }] } } } } })[1][0]);
+  ok(cx === '2026-11-14', 'Coach-Export nimmt das Datum in Ortszeit', cx);
 
   await browser.close(); server.close();
   if (errs.length) fails.push('Seitenfehler: ' + errs.slice(0, 3).join(' | '));

@@ -25,7 +25,8 @@ function cxTraining(st) {
         const ex = lg.ex || (extra.find(x => x.slot === slot) || {}).ex || slot;
         (lg.sets || []).forEach((x, i) => {
           if (!x) return;
-          const d = s.date || (x.t ? new Date(x.t).toISOString().slice(0, 10) : '');
+          /* Ortszeit wie überall in der App: toISOString() rechnete in UTC, ein Satz um 00:30 Uhr stand so am Vortag */
+          const d = s.date || (x.t ? iso(new Date(x.t)) : '');
           rows.push([d, k, cxExName(ex), i + 1, x.w, x.r, x.rpe]);
         });
       });
