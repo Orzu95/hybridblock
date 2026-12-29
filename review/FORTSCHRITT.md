@@ -518,5 +518,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 54: Einträge 6435 bis 6584 (`coachpro2.js`, `coachseiten.js`, `coachtabs.js`, `cockpit.js`, Beginn `community.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: fünf Korrekturen (ein Zusatz gestrichen, ein Gedankenstrich, drei Formulierungen).
 - Paket 55: Einträge 6585 bis 6734 (`community.js`, `confirm.js`, `connect.js`, `consent3.js`, `csp.js`, `csvio.js`, Beginn `cues.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: Einwilligungstexte zu Standort und Coach-Freigabe (ein Sinnfehler „nie sonst“, drei geschlechtsneutrale Formen, „eigener Verantwortlicher“), drei kleinere Korrekturen. Notiert: Schlüssel „Band“ steht für Laufband und für Widerstandsband.
 - Paket 56: Einträge 6735 bis 6884 (`cues.js`, `cycle.js`, `d7b.js`, `dashboard.js`, `datenquellen.html`, `days.js`, `desktop.js`, Beginn `dietplan.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: Zyklus-Hinweis im Aufbau des Deutschen, „offene Einheiten“ richtig, zwei Kurznamen für Sportarten, vier kleinere Korrekturen.
+- Paket 57: Einträge 6885 bis 7034 (`dietplan.js`, `einheit.js`, `energy.js`, Beginn `equipment.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: Hinweis zur Energieverfügbarkeit wieder wie im Deutschen, eine abgeschwächte Aussage korrigiert, drei Gedankenstriche, fünf kleinere Korrekturen.
 
-Nächster Schritt: Paket 57, ab Eintrag 6885 (`dietplan.js`).
+Nächster Schritt: Paket 58, ab Eintrag 7035 (`equipment.js`).
