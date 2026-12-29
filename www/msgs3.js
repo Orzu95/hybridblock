@@ -226,7 +226,7 @@ function m3Side(uid) {
     kv('Trendgewicht', s.trend != null ? esc(fmt(s.trend, 1)) + esc($t(' kg')) + (s.target != null ? ' → ' + esc(fmt(s.target, 1)) + esc($t(' kg')) : '') : null) +
     kv('Kalorien Ø 7 Tage', of(s.kcal7, s.kcalT, 'kcal')) +
     kv('Protein Ø 7 Tage', of(s.prot7, s.protT, 'g')) +
-    kv('Tage geloggt', s.logged7 != null ? esc(s.logged7) + ' / 7' : null) +
+    kv('Tage eingetragen', s.logged7 != null ? esc(s.logged7) + ' / 7' : null) +
     kv('Schlaf Ø', s.sleep7 != null ? esc(fmtMin(s.sleep7)) : null) +
     kv('Schritte Ø', s.steps7 != null ? esc(fmt(s.steps7, 0)) : null) +
     kv('Readiness', s.ready != null ? esc(s.ready) : null) +

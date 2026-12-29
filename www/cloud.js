@@ -1252,7 +1252,7 @@ function viewClient__base(uid) {
     st(
       $t('Ø Kalorien 7 Tage'),
       s.kcal7 != null ? fmt(s.kcal7, 0) : '–',
-      $t('Ziel ') + (s.kcalT != null ? fmt(s.kcalT, 0) : '–') + ' · ' + (s.logged7 || 0) + $t(' Tage geloggt')
+      $t('Ziel ') + (s.kcalT != null ? fmt(s.kcalT, 0) : '–') + ' · ' + (s.logged7 || 0) + $t(' Tage eingetragen')
     ) +
     st($t('Ø Protein'), s.prot7 != null ? fmt(s.prot7, 0) + $t(' g') : '–', $t('Ziel ') + (s.protT != null ? fmt(s.protT, 0) + $t(' g') : '–')) +
     st($t('Ø Schritte'), s.steps7 != null ? fmt(s.steps7, 0) : '–', s.sleep7 != null ? $t('Schlaf ') + fmtMin(s.sleep7) : '') +

@@ -173,7 +173,7 @@ function noPlanCard() {
     (waiting ? $t('Dein Plan kommt') : $t('Freies Training')) +
     '</h2></div><p>' +
     (waiting
-      ? $t('Dein Coach erstellt gerade deinen Plan. Bis dahin kannst du frei trainieren, Aktivitäten eintragen und Essen loggen.')
+      ? $t('Dein Coach erstellt gerade deinen Plan. Bis dahin kannst du frei trainieren und Aktivitäten und Essen eintragen.')
       : $t('Du trainierst ohne festen Plan. Plane einzelne Trainings oder wähle einen Plan, wann immer du willst.')) +
     '</p>' +
     '<div class="row" style="margin-top:12px">' +

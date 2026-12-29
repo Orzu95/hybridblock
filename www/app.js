@@ -682,8 +682,8 @@ function planSuggestion__base(w, k, spec, exId, rd) {
   if (spec.type === 'bo') {
     const top = (sess(w, k).logs.bench_top ? loggedSets(sess(w, k).logs.bench_top) : []).find(s => s.w);
     const pct = phase(w) === 'b3' ? 0.85 : 0.9;
-    if (!top) return { txt: $t('Erst das Top-Set loggen, dann ') + Math.round(pct * 100) + $t(' % davon.'), cls: 'first' };
-    return { load: r25(top.w * pct), reps: rng && rng.lo, txt: fmt(r25(top.w * pct)) + $t(' kg, ') + Math.round(pct * 100) + $t(' % vom Top-Set'), cls: '' };
+    if (!top) return { txt: $t('Trag erst deinen Top-Satz ein, dann ') + Math.round(pct * 100) + $t(' % davon.'), cls: 'first' };
+    return { load: r25(top.w * pct), reps: rng && rng.lo, txt: fmt(r25(top.w * pct)) + $t(' kg, ') + Math.round(pct * 100) + $t(' % vom Top-Satz'), cls: '' };
   }
   if (!h)
     return {
@@ -711,7 +711,7 @@ function planSuggestion__base(w, k, spec, exId, rd) {
     if (spec.slot === 'pu_vol') {
       const per = sets.map(s => s.r || 0);
       if (per.length >= 5 && per.every(r => r >= 7)) return { txt: $t('5×7 geschafft. Ab jetzt 5×5 mit +2,5 kg.'), cls: '', reps: 5 };
-      return { txt: $t('Letztes Mal ') + tot + $t(' Reps gesamt. Heute ') + (tot + 1) + $t(' anpeilen.'), cls: '', reps: rng && rng.lo };
+      return { txt: $t('Letztes Mal ') + tot + $t(' Wiederholungen gesamt. Heute ') + (tot + 1) + $t(' anpeilen.'), cls: '', reps: rng && rng.lo };
     }
     if (spec.reps === 'AMRAP') return { txt: $t('Test: so viele saubere Wiederholungen wie möglich.'), cls: '' };
     return { txt: $t('Letztes Mal ') + sets.map(s => s.r ?? '–').join('/') + $t('. Bewusst leicht halten.'), cls: 'hold', reps: rng && rng.lo };
@@ -740,7 +740,7 @@ function planSuggestion__base(w, k, spec, exId, rd) {
   if (top == null)
     return {
       reps: rng && (hitTop ? rng.lo : rng.hi),
-      txt: hitTop ? $t('Oberes Rep-Ziel erreicht: Zusatzgewicht oder schwerere Variante.') : $t('Ein Rep mehr pro Satz anpeilen.'),
+      txt: hitTop ? $t('Obere Wiederholungszahl erreicht: Nimm Zusatzgewicht oder eine schwerere Variante.') : $t('Peil eine Wiederholung mehr pro Satz an.'),
       cls: hitTop ? '' : 'hold'
     };
   if (hitTop)
@@ -751,7 +751,7 @@ function planSuggestion__base(w, k, spec, exId, rd) {
       cls: ''
     };
   const minR = Math.min(...sets.map(s => s.r || 0));
-  return { load: top, reps: Math.min(rng ? rng.hi : minR + 1, minR + 1), txt: fmt(top) + $t(' kg halten, ein Rep mehr pro Satz'), cls: 'hold' };
+  return { load: top, reps: Math.min(rng ? rng.hi : minR + 1, minR + 1), txt: fmt(top) + $t(' kg halten, eine Wiederholung mehr pro Satz'), cls: 'hold' };
 }
 function planSuggestion() {
   return hbRun('planSuggestion', this, arguments, planSuggestion__base);
@@ -2506,7 +2506,7 @@ function addSheet__base() {
   else if (ui.foodTab === 'recent')
     body = S.recent.length
       ? '<div class="plist">' + S.recent.map(getFood).filter(Boolean).map(foodRow).join('') + '</div>'
-      : $t('<p class="muted">Noch nichts geloggt.</p>');
+      : $t('<p class="muted">Noch nichts eingetragen.</p>');
   else if (ui.foodTab === 'search')
     body = $t(
       '<div class="row on-white"><input id="q" type="search" placeholder="z. B. Skyr, Lachs, Haferflocken" class="grow" enterkeyhint="search"><button class="btn brand" data-act="search" type="button">Suchen</button></div><div id="results" class="plist" style="margin-top:8px"><p class="small muted">Daten von Open Food Facts, Werte pro 100 g.</p></div>'
@@ -3426,7 +3426,7 @@ function viewProgress__base() {
             : empty(
                 l.pts.length
                   ? $t('Ab der zweiten Einheit gibt es eine Kurve. Aktuell ') + fmt(l.pts[0].v, 0) + $t(' kg.')
-                  : $t('Noch keine Sätze mit RPE geloggt.')
+                  : $t('Noch keine Sätze mit RPE eingetragen.')
               )) +
           '</div>'
       )
@@ -3648,7 +3648,7 @@ function exListCard() {
           )
           .join('') +
         '</div>'
-      : $t('<p class="small muted" style="padding:0 20px 18px">Sobald du Sätze loggst, erscheint hier jede Übung mit ihrem Verlauf.</p>')) +
+      : $t('<p class="small muted" style="padding:0 20px 18px">Sobald du Sätze einträgst, erscheint hier jede Übung mit ihrem Verlauf.</p>')) +
     '</div>'
   );
 }
@@ -3737,7 +3737,7 @@ function exHistSheet(exId, metric, period) {
   const chart =
     pts.filter(o => o[metric] != null).length > 1
       ? lineChart('exh', pts, [{ key: metric, label: mLab, color: $t('var(--ember)') }], { unit: mUnit, dec: mDec, noLegend: true, height: 210 })
-      : '<p class="muted">' + (pts.length ? $t('Ab der zweiten Einheit erscheint hier die Kurve.') : $t('Für diese Übung ist noch nichts geloggt.')) + '</p>';
+      : '<p class="muted">' + (pts.length ? $t('Ab der zweiten Einheit erscheint hier die Kurve.') : $t('Für diese Übung ist noch nichts eingetragen.')) + '</p>';
   const rows = pts
     .slice()
     .reverse()
@@ -6975,7 +6975,7 @@ async function rescheduleReminders() {
     });
   const mt = hm2(st.remMeal);
   if (mt)
-    list.push({ id: 120, title: $t('Essen eintragen'), body: $t('Noch nicht alles geloggt? Kurz nachtragen.'), schedule: { on: mt, allowWhileIdle: true } });
+    list.push({ id: 120, title: $t('Essen eintragen'), body: $t('Noch nicht alles eingetragen? Trag es kurz nach.'), schedule: { on: mt, allowWhileIdle: true } });
   if (list.length) {
     try {
       await N.schedule({ notifications: list });

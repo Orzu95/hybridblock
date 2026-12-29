@@ -20,7 +20,7 @@ const RULES = /*RULES*/{
   "sleep_tst": {"chg": "2026-11-07", "n": "Schlaf zählt als", "v": "Gesamtschlafzeit, keine Schlafphasen", "u": "", "ev": ["ALG-117"], "g": "B", "s": "Tagesform und Schlafkarte"},
   "vo2_watch": {"chg": "2026-11-07", "n": "VO₂max der Uhr", "v": "Trend mit etwa ±7 % Fehler", "u": "", "ev": ["ALG-118"], "g": "C", "s": "Verlauf: VO₂max nur als Entwicklung, für Pace-Zonen besser ein Feldtest"},
   "hrv_ln": {"n": "HRV als", "v": "LnRMSSD, 7-Tage-Mittel gegen 30 Tage", "u": "", "ev": ["ALG-116", "ALG-120"], "g": "A", "s": "HRV-Anteil der Bereitschaft"},
-  "tdee_adapt": {"n": "Kalorienbedarf aus echten Daten ab", "v": {"days": 14, "minDays": 9}, "d": "14 Tagen", "u": "mind. 9 davon vollständig geloggt", "ev": ["ALG-111", "ALG-112"], "g": "A", "s": "Davor gilt die Startformel (Mifflin-St Jeor)"},
+  "tdee_adapt": {"n": "Kalorienbedarf aus echten Daten ab", "v": {"days": 14, "minDays": 9}, "d": "14 Tagen", "u": "mind. 9 davon vollständig eingetragen", "ev": ["ALG-111", "ALG-112"], "g": "A", "s": "Davor gilt die Startformel (Mifflin-St Jeor)"},
   "watch_kcal": {"n": "Kalorien der Uhr", "v": "fließen nicht ins Tagesziel", "u": "", "ev": ["ALG-113", "ALG-114"], "g": "A", "s": "Das Ziel kommt nur aus Essen und Gewichtstrend"},
   "fat_min": {"n": "Fett mindestens", "v": 20, "u": "% der Kalorien", "ev": ["ERN-109"], "g": "C", "s": "Untergrenze für das Fettziel", "chk": [{"id": "ERN-109", "lo": 20}]},
   "protein": {"n": "Protein", "v": 2, "u": "g pro kg Zielgewicht", "ev": ["BLK-108", "NRG-115"], "g": "A", "s": "Startwert im Onboarding", "chk": [{"id": "BLK-108", "lo": 1.62, "hi": 2.2}]},

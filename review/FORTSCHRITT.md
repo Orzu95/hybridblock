@@ -401,4 +401,11 @@ Damit ist Teil 1 Punkt 2 fertig.
 
 ## Teil 1, Punkt 3: alle übrigen sichtbaren Texte in `www/`
 
-Nächster Schritt: Bestandsaufnahme der Texte je Datei, dann Pakete zu höchstens 150 Texten.
+Bestandsaufnahme: Die Wörterbücher haben 12 036 Schlüssel. 3 792 gehören zu den Plandateien aus Punkt 1 und 2, 2 152 sind alte Schlüssel für begonnene Pläne. Für Punkt 3 bleiben rund 5 500 Texte in 138 Dateien, dazu 573 Texte, die erst zur Laufzeit zusammengesetzt werden, und die HTML-Seiten. Reihenfolge: `app.js` (998 Texte), dann die übrigen Dateien nach Größe.
+
+Arbeitsregel für diesen Punkt: Ich ändere einen Text nur, wenn er beim ersten Lesen nicht klar ist, wenn er ein Wort benutzt, das die App an anderer Stelle anders nennt, oder wenn er gegen den Stil aus dem Auftrag verstößt. Kurze Beschriftungen bleiben. Die alten Schlüssel entfallen hier, weil diese Texte nicht in begonnenen Plänen gespeichert sind.
+
+Pakete:
+- Paket 11: `app.js`, Texte 1–150 (Tagesansicht, Empfehlung für das nächste Gewicht). 150 gelesen, 6 geändert. Dazu ein Begriff für die ganze App: „loggen“ heißt jetzt überall „eintragen“ (12 Texte in `app.js`, `nutri.js`, `planend.js`, `planner.js`, `cloud.js`, `msgs3.js`, `rules.js`), „Top-Set“ heißt „Top-Satz“. Tests `smoke`, `flows`, `core` in de, en, ru bestanden.
+
+Nächster Schritt: Paket 12 (`app.js`, Texte 151–300).
