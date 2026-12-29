@@ -9978,7 +9978,7 @@ I18N.en = {
 "min Z2": "min Z2",
 "min Z2 statt Intervalle.": "min Z2 instead of intervals.",
 "min am Stück laufen": "min running non-stop",
-"min aufgezeichnet.": "min today.",
+"min aufgezeichnet.": "min.",
 "min gehen dazwischen, 5 min zügig gehen für Warm-up und Cool-down": "min walking in between, 5 min brisk walking to warm up and cool down",
 "min laufen": "min running",
 "min locker zwischen den Intervallen": "min easy between the intervals",

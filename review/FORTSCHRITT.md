@@ -508,5 +508,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 44: Einträge 4935 bis 5084 (`app.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: „PR“ nach dem Nachschlagewerk überall „личный рекорд“ (13 Texte, auch in anderen Dateien); die schmale Kachel „PR“ bleibt „Рекорд“. Dazu „live“ beim Aufzeichnen ergänzt, „egal an welchem Tag“ ergänzt, vier kleinere Angleichungen. „e1RM“ bleibt, weil es ein Glossarbegriff mit Erklärung ist.
 - Paket 45: Einträge 5085 bis 5234 (`app.js`). Gelesen DE, EN, RU. EN: drei kleine Angleichungen. RU: „Schulter“ nach dem Nachschlagewerk „Плечи“, Schwierigkeitsstufen in einer Form (Лёгкий, Средний, Сложный), „Zubehör“ nicht mehr als Szenejargon, drei kleine Angleichungen.
 - Paket 46: Einträge 5235 bis 5384 (`app.js`). Gelesen DE, EN, RU. EN: „Zusatzübung“ überall „accessory exercise“ (6 Texte, vorher auch „supplemental lift“ und „extra exercise“). RU: „Zusatzübung“ überall „вспомогательное упражнение“ (11 Texte, vorher auch „дополнительное“), RPE-Stufe überall „балл“, zwei Einzelkorrekturen.
+- Paket 47: Einträge 5385 bis 5534 (`app.js`, viele Satzteile). Gelesen DE, EN, RU. EN: ein doppeltes „today“ in einem zusammengesetzten Satz. RU: eine dazuerfundene Zahl entfernt, Formeltext mit dem Glossarbegriff „e1RM“, drei kleine Korrekturen.
 
-Nächster Schritt: Paket 47, ab Eintrag 5385 (`app.js`).
+Nächster Schritt: Paket 48, ab Eintrag 5535 (`app.js`).
