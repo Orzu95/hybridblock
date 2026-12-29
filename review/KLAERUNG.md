@@ -441,6 +441,26 @@ Fundstelle: `www/data.js`, Übung „Dips mit Zusatzgewicht“ (`dip_w`), Hinwei
 
 Üblich ist die umgekehrte Angabe (Schultern bis knapp unter Ellbogenhöhe). Mögliche Bedeutungen: (a) so gemeint wie geschrieben, also eine geringere Tiefe, (b) Schulter und Ellbogen sind vertauscht.
 
+## Oberfläche (Teil 1, Punkt 3)
+
+### K52 Gruppenname „Zubehör“ bei Übungen
+
+Fundstelle: `www/plans8.js`, Gruppenfeld bei 53 Übungen der neuen Pläne, dazu `www/plans7.js`, hightide, Wochenverlauf (dort als Überschrift). Text: „Zubehör“.
+
+In allen Sätzen der App heißen diese Übungen „Zusatzübungen“. „Zubehör“ liest man im Deutschen als Ausrüstung. In `plans8.js` ist das Feld zugleich die Kennung der Gruppe (`superset.js` fasst Übungen mit gleichem Wert zusammen), deshalb habe ich es nicht umbenannt. Mögliche Lösungen: (a) „Zusatz“ als Gruppenname, der alte Schlüssel bleibt für begonnene Pläne, (b) so lassen.
+
+### K53 „Reps“ und „Wdh.“ für dasselbe
+
+Fundstelle: `www/app.js` Zeile 1854 und 1919 (Eingabefeld und Spaltenkopf im Training), `www/settypes.js` Zeile 116, 148, 152: „Reps“. Überall sonst steht „Wdh.“ (Schlüssel „Wdh.“ in 16 Dateien), in Sätzen „Wiederholungen“.
+
+Beides ist verständlich, aber es sind zwei Wörter für dieselbe Sache. Mögliche Lösungen: (a) im Training auch „Wdh.“, (b) „Reps“ bleibt als kurzer Gym-Begriff im Eingabefeld. Nicht geändert, weil die Breite der Spalte davon abhängt.
+
+### K54 „Maximalpuls“, „HFmax“ und „maximale Herzfrequenz“
+
+Fundstelle: „Maximalpuls“ in den Einstellungen und in `rules.js`, `cloud.js`, `runzones.js`, `glossary.js`. „HFmax“ ohne Erklärung in `app.js` („90 % HFmax“, „Zonen in % von HFmax“), `results.js`, `zeit.js`, `spowi.js`. In den Plantexten steht seit Teil 1 beim ersten Vorkommen „maximale Herzfrequenz (HFmax)“.
+
+Gemeint ist immer derselbe Wert. Vorschlag: überall „Maximalpuls“ als Wort und „HFmax“ nur als Abkürzung dahinter, also „Maximalpuls (HFmax)“. Das würde auch die Plantexte noch einmal ändern. Bis zur Entscheidung unverändert.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
@@ -452,7 +472,7 @@ Fundstelle: `www/data.js`, Übung „Dips mit Zusatzgewicht“ (`dip_w`), Hinwei
 - squatlab, Wochenverlauf Woche 6 bis 9: Dort stand „(A)“ und „Tag B“. Gemeint sind die Montags- und die Donnerstags-Einheit, das zeigen die Plandaten (Montag 1 × AMRAP mit 85 %, Donnerstag 5 × 3 mit 80 %). Jetzt steht wie in Woche 1 bis 4 „(Mo)“ und „Donnerstag“.
 - squatlab, „Oberkörper“: Die Übung heißt „Schulterdrücken stehend (LH)“, der Hinweis dazu lautet „Sitzend. Rücken an der Lehne.“ Beides unverändert. Frage: stehend oder sitzend?
 - hightide, Woche 7: Die Phase ist als Deload markiert. Die Plandaten sind in Woche 7 nicht leichter (Kniebeuge 3 × 4 mit 80 %, RPE 7), und laut Evidenz-Check hat der Plan keine feste Deload-Woche.
-- hightide, Wochenverlauf „Zubehör“: Laut Text steigt die Anstrengung der Zusatzübungen in jeder Welle von RPE 7–8 auf 9–10. In den Plandaten hat jede Zusatzübung in allen Wochen denselben RPE-Wert.
+- hightide, Wochenverlauf „Zubehör“ (siehe K52): Laut Text steigt die Anstrengung der Zusatzübungen in jeder Welle von RPE 7–8 auf 9–10. In den Plandaten hat jede Zusatzübung in allen Wochen denselben RPE-Wert.
 - bedrock, „Kurze Sprints (optional)“: Die Einheit ist als Intervall-Einheit angelegt, die Wochenwerte stehen aber als lockere Ausdauer mit 20 Minuten (Deload-Wochen 12 Minuten). Zahlen unverändert.
 - dualdrive, Wochenverlauf: Die Angaben zu den Muskeltagen (4 × 6, 3 × 8 mit 60 s Pause, 3 × 9, 3 × 5) stimmen nur für einen Teil der Übungen. Je nach Übung sind es 2 bis 4 Sätze und 45 bis 90 s Pause.
 - dualdrive, Woche 4 und 8: Die Wechselwochen sind als Deload-Phase markiert.

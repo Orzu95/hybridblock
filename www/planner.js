@@ -600,7 +600,7 @@ function viewLibrary__base() {
           .map(g => '<li><b>' + g + ':</b> ' + GRADE_TXT[g] + '</li>')
           .join('') +
         $t(
-          '</ul><p class="small muted">Prozent-Vorgaben sind zusätzlich als RPE hinterlegt: Die App rechnet aus deinem geschätzten 1RM die passende Last und passt sie an deine Tagesform an. Pläne mit sehr hohem Volumen können C haben und sind gekennzeichnet.</p></div>'
+          '</ul><p class="small muted">Prozent-Vorgaben sind zusätzlich als RPE hinterlegt: Die App rechnet aus deinem geschätzten 1RM das passende Gewicht und passt es an deine Tagesform an. Pläne mit sehr hohem Volumen können C haben und sind gekennzeichnet.</p></div>'
         )) +
     $t('<button class="btn block" data-act="blankPlan" type="button">Leeren Plan selbst bauen</button></div>')
   );
@@ -831,7 +831,7 @@ function viewGenPlan() {
     '<a href="#library" class="back">' +
     ICON.back +
     $t('Bibliothek</a>') +
-    pageTop(...$tp('Dein', 'Vorschlag'), $t('Regelbasiert erstellt, alles anpassbar')) +
+    pageTop(...$tp('Dein', 'Vorschlag'), $t('Nach festen Regeln erstellt, alles anpassbar')) +
     '<div class="stack"><div class="card"><p style="margin:0">' +
     esc(meta.desc) +
     $t('</p><p class="small muted">Sätze, Wiederholungen und RPE richten sich nach deinem Ziel. Deload- und Testwochen rechnet die App automatisch ein.</p>') +
@@ -1102,7 +1102,7 @@ document.addEventListener('click', e => {
     case 'planEndYes':
       ui.confirmEnd = false;
       endPlan();
-      toast($t('Plan beendet – du trainierst jetzt frei.'));
+      toast($t('Plan beendet. Du trainierst jetzt frei.'));
       location.hash = '#training';
       render();
       break;

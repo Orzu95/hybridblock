@@ -423,5 +423,6 @@ Pakete:
 - Paket 25: `equipment.js`. 111 gelesen, 4 geändert („isoliert“ und „exzentrische Belastung“ ersetzt). Test `smoke` in de, en, ru bestanden.
 - Paket 26: `results.js`. 107 gelesen, keine Änderung nötig (fast nur Feldnamen).
 - Paket 27: `account.js`. 100 gelesen, keine Änderung nötig.
+- Paket 28: `planner.js`. 96 gelesen, 3 geändert („Gewicht“ statt „Last“, Gedankenstrich raus, „Nach festen Regeln“ statt „Regelbasiert“). Neue Fragen K52 bis K54 in `KLAERUNG.md` (Gruppenname „Zubehör“, „Reps“ und „Wdh.“, „Maximalpuls“ und „HFmax“). Tests `smoke`, `planend`, `planswitch` in de, en, ru bestanden.
 
-Nächster Schritt: Paket 28 (`planner.js`, `week.js` Anfang).
+Nächster Schritt: Paket 29 (`week.js`).
