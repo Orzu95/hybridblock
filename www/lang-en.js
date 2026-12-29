@@ -7380,7 +7380,7 @@ I18N.en = {
 "Lade Daten …": "Loading data …",
 "Lade Plan …": "Loading plan …",
 "Lade Pulskurve …": "Loading heart-rate curve …",
-"Lade deine Athleten und schick Einladungen.": "Load your athletes and send invites.",
+"Lade deine Athleten und schick Einladungen.": "Add your athletes and send invites.",
 "Lade die Angaben von {n} …": "Loading {n}'s details …",
 "Lade …": "Loading …",
 "Laden": "Load",
