@@ -10962,7 +10962,7 @@ I18N.ru = {
 "SkiErg-Intervall": "Интервалы на лыжном тренажёре SkiErg",
 "Einarmiges KH-Bankdrücken Neutralgriff": "Жим гантели одной рукой нейтральным хватом",
 "Latzug einarmig halbkniend": "Тяга верхнего блока одной рукой с колена",
-"Iliac Lat Pulldown einarmig": "Тяга блока одной рукой под 45° на низ широчайших",
+"Iliac Lat Pulldown einarmig": "Тяга верхнего блока одной рукой на низ широчайших",
 "Straight-Arm Pulldown mit Seil": "Пуловер в верхнем блоке с канатом",
 "Straight-Arm Pulldown einarmig": "Пуловер в верхнем блоке одной рукой",
 "Straight-Arm Pulldown mit Band": "Пуловер с резинкой стоя",
