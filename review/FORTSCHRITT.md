@@ -514,5 +514,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 50: Einträge 5835 bis 5984 (`cloud.js`). Gelesen DE, EN, RU. EN: „Load your athletes“ korrigiert (deutscher Satz geht in die Klärungsliste). RU: Formelhinweis mit „× Alltagsfaktor“ wie im Deutschen, drei kleinere Korrekturen.
 - Paket 51: Einträge 5985 bis 6134 (Ende `cloud.js`, Beginn `coach.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: „Athlet“ als betreute Person überall „атлет“ (8 Texte hatten „спортсмен“), ein Wort aus der Stoppliste, drei kleine Korrekturen.
 - Paket 52: Einträge 6135 bis 6284 (`coach.js`, `coachcfg.js`, `coachctx.js`, `coachexp.js`, Beginn `coachmedia.js`). Gelesen DE, EN, RU. EN: „PR“ in zwei Texten, ein Gedankenstrich. RU: Hinweis zu Vorlagen genauer („nie“, „nur wenn ausdrücklich“), vier Gedankenstriche, ein Jargonwort, zwei Angleichungen.
+- Paket 53: Einträge 6285 bis 6434 (`coachmedia.js`, `coachonb.js`, `coachplan.js`, Beginn `coachpro2.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: Einwilligung zum Teilen der Fotos genau am Deutschen, Coach überall „тренер“ (3 Texte hatten „коуч“), Mobility überall „мобильность“, eine Zahlform, sieben kleinere Korrekturen.
 
-Nächster Schritt: Paket 53, ab Eintrag 6285 (`coachmedia.js`).
+Nächster Schritt: Paket 54, ab Eintrag 6435 (`coachpro2.js`).
