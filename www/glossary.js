@@ -25,7 +25,7 @@ const GLOSS = [
     d: {
       de: 'Reps in Reserve: wie viele Wiederholungen du noch geschafft hättest. RIR 2 entspricht RPE 8.',
       en: 'Reps in reserve: how many more reps you could have done. RIR 2 equals RPE 8.',
-      ru: 'Сколько повторений ты ещё мог бы сделать. RIR 2 соответствует RPE 8.'
+      ru: 'Сколько повторений у тебя ещё оставалось в запасе. RIR 2 соответствует RPE 8.'
     },
     ev: ['HYP-103', 'PER-107']
   },
@@ -36,7 +36,7 @@ const GLOSS = [
     d: {
       de: 'Wie anstrengend die ganze Einheit war, gefragt etwa 30 Minuten danach, von 0 bis 10. Mal die Dauer in Minuten ergibt die Belastung.',
       en: 'How hard the whole session felt, asked about 30 minutes afterwards, from 0 to 10. Multiplied by the minutes it gives the load.',
-      ru: 'Насколько тяжёлой была вся тренировка — оценка через 30 минут после неё, от 0 до 10. Умноженная на минуты, она даёт нагрузку.'
+      ru: 'Насколько тяжёлой была вся тренировка: оценка примерно через 30 минут после неё, от 0 до 10. Умноженная на минуты, она даёт нагрузку.'
     },
     ev: ['LOD-107']
   },
@@ -63,7 +63,7 @@ const GLOSS = [
     d: {
       de: 'Wie gleichförmig deine Tage sind: Mittelwert der Tagesbelastung geteilt durch ihre Streuung. Über 2 heißt: kaum leichte Tage, das Überlastungsrisiko steigt.',
       en: 'How uniform your days are: mean daily load divided by its spread. Above 2 means hardly any easy days, and overload risk rises.',
-      ru: 'Насколько однообразны твои дни: средняя дневная нагрузка, делённая на её разброс. Выше 2 — почти нет лёгких дней, риск перегрузки растёт.'
+      ru: 'Насколько однообразны твои дни: средняя дневная нагрузка, делённая на её разброс. Выше 2 значит: лёгких дней почти нет, риск перегрузки растёт.'
     },
     ev: ['LOD-108']
   },
@@ -74,7 +74,7 @@ const GLOSS = [
     d: {
       de: 'Wochenbelastung × Monotonie. Hoch, wenn du viel und gleichförmig trainierst. Nach Foster ein Warnsignal für Infekte und Übertraining.',
       en: 'Weekly load × monotony. High when you train a lot and uniformly. Foster saw it as a warning sign for illness and overtraining.',
-      ru: 'Недельная нагрузка × монотонность. Высокая, если тренируешься много и однообразно. По Фостеру — сигнал риска болезни и перетренированности.'
+      ru: 'Недельная нагрузка × монотонность. Высокая, если тренируешься много и однообразно. По Фостеру это сигнал риска инфекций и перетренированности.'
     },
     ev: ['LOD-108']
   },
@@ -96,7 +96,7 @@ const GLOSS = [
     d: {
       de: 'Summe deiner Belastung der letzten 7 Tage. Sie zeigt, wie müde du gerade sein dürftest.',
       en: 'Sum of your load over the last 7 days. It shows how fatigued you are likely to be right now.',
-      ru: 'Сумма нагрузки за последние 7 дней. Показывает, насколько ты сейчас, скорее всего, устал.'
+      ru: 'Сумма нагрузки за последние 7 дней. Показывает, какая у тебя сейчас, скорее всего, усталость.'
     },
     ev: ['LOD-109']
   },
@@ -107,7 +107,7 @@ const GLOSS = [
     d: {
       de: 'Deine durchschnittliche Wochenbelastung über 28 Tage. Sie steht für deine Fitness: was du gewohnt bist.',
       en: 'Your average weekly load over 28 days. It stands for your fitness: what you are used to.',
-      ru: 'Средняя недельная нагрузка за 28 дней. Отражает твою форму — то, к чему ты привык.'
+      ru: 'Средняя недельная нагрузка за 28 дней. Отражает твою форму: привычный для тебя уровень.'
     },
     ev: ['LOD-109']
   },
@@ -118,7 +118,7 @@ const GLOSS = [
     d: {
       de: 'Das Gewicht, das du einmal schaffen würdest, geschätzt aus einem schweren Satz (Epley-Formel mit RPE-Korrektur). So siehst du Fortschritt, ohne Maximalversuche.',
       en: 'The weight you could lift once, estimated from a hard set (Epley formula with RPE correction). You see progress without max attempts.',
-      ru: 'Вес, который ты поднял бы один раз, рассчитанный по тяжёлому подходу (формула Эпли с поправкой на RPE). Прогресс виден без проходок на максимум.'
+      ru: 'Вес, который у тебя получилось бы поднять один раз, рассчитанный по тяжёлому подходу (формула Эпли с поправкой на RPE). Прогресс виден без проходок на максимум.'
     },
     ev: ['KRA-116']
   },
@@ -129,7 +129,7 @@ const GLOSS = [
     d: {
       de: 'Wie unterschiedlich die Abstände zwischen deinen Herzschlägen sind, meist nachts gemessen. Liegt sie deutlich unter deinem 7-Tage-Schnitt, ist dein Körper oft noch im Stress.',
       en: 'How much the gaps between heartbeats vary, usually measured at night. Clearly below your 7-day average often means your body is still stressed.',
-      ru: 'Насколько различаются интервалы между ударами сердца, обычно ночью. Заметно ниже твоего среднего за 7 дней — организм часто ещё в стрессе.'
+      ru: 'Насколько различаются интервалы между ударами сердца, обычно ночью. Если ВСР заметно ниже твоего среднего за 7 дней, организм часто ещё в стрессе.'
     },
     ev: ['LOD-101', 'LOD-103']
   },
@@ -151,7 +151,7 @@ const GLOSS = [
     d: {
       de: 'Der höchste Puls, den du erreichen kannst. Geschätzt mit 208 − 0,7 × Alter (Tanaka). Hat deine Uhr schon einen höheren Wert gemessen, nimm den.',
       en: 'The highest heart rate you can reach. Estimated as 208 − 0.7 × age (Tanaka). If your watch has measured higher, use that.',
-      ru: 'Самый высокий пульс, которого ты можешь достичь. Оценка: 208 − 0,7 × возраст (Танака). Если часы уже фиксировали больше — бери это значение.'
+      ru: 'Самый высокий пульс, которого ты можешь достичь. Оценка: 208 − 0,7 × возраст (Танака). Если часы уже фиксировали больше, бери это значение.'
     },
     ev: ['CAR-110']
   },
@@ -260,7 +260,7 @@ const GLOSS = [
     d: {
       de: 'Wie gut du heute erholt bist, aus Schlaf (30 %), Ruhepuls (25 %), HRV (20 %) und deinem Gefühl (25 %). Fehlt ein Wert, zählen die anderen mehr.',
       en: 'How recovered you are today, from sleep (30 %), resting HR (25 %), HRV (20 %) and how you feel (25 %). Missing values are made up by the others.',
-      ru: 'Насколько ты сегодня восстановлен: сон (30 %), пульс покоя (25 %), ВСР (20 %) и самочувствие (25 %). Если чего-то нет, остальное весит больше.'
+      ru: 'Насколько тело сегодня восстановилось: сон (30 %), пульс покоя (25 %), ВСР (20 %) и самочувствие (25 %). Если чего-то нет, остальное весит больше.'
     },
     ev: ['LOD-112', 'LOD-104']
   },

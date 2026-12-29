@@ -174,7 +174,7 @@ function ehPrep(html, free) {
     const zt = z && z.querySelector('.num');
     add('z', z, $t('Zeit'), zt ? zt.textContent : '');
   }
-  /* freies Krafttraining: nur ein Abschluss. „Fertig – speichern“ erst, wenn nach „Training beenden“ noch die Dauer fehlt */
+  /* freies Krafttraining: nur ein Abschluss. „Fertig, speichern“ erst, wenn nach „Training beenden“ noch die Dauer fehlt */
   const gf = free && st.querySelector('[data-act="gymFinish"]'),
     ad = free && st.querySelector('[data-act="actDone"]');
   if (gf && ad) {

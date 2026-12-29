@@ -1,9 +1,9 @@
-/* Hybridblock – Satztypen pro Satz: Drop-Set, Myo-Reps, Teilwiederholungen in der Dehnung, links/rechts getrennt.
+/* Hybridblock – Satztypen pro Satz: Dropset, Myo-Reps, Teilwiederholungen in der Dehnung, links/rechts getrennt.
    Tippen auf die Satznummer öffnet die Auswahl. Gespeichert am Satz: st, drops [{w,r}], myo [r], lp, rl/rr. */
 'use strict';
 const ST_TYPES = {
   '': ['Normal', ''],
-  drop: ['Drop-Set', 'D'],
+  drop: ['Dropset', 'D'],
   myo: ['Myo-Reps', 'M'],
   lp: ['Teilwiederholungen in der Dehnung', 'T'],
   lr: ['Links und rechts getrennt', 'L/R']
@@ -13,7 +13,7 @@ function stSummary(v) {
   const f = x => (x == null || x === '' ? '–' : fmt(num(x)));
   if (v.st === 'drop') {
     const d = (v.drops || []).filter(x => x && (x.w || x.r));
-    return $t('Drop-Set') + (d.length ? ': ' + d.map(x => f(x.w) + ' × ' + f(x.r)).join(' → ') : '');
+    return $t('Dropset') + (d.length ? ': ' + d.map(x => f(x.w) + ' × ' + f(x.r)).join(' → ') : '');
   }
   if (v.st === 'myo') {
     const m = (v.myo || []).filter(x => x !== '' && x != null);

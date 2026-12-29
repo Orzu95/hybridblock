@@ -124,7 +124,7 @@ hbWrap('viewFree', 'confirm', function (__next, id) {
     '<button class="btn brand block" data-act="actDone" data-aid="' +
     a.id +
     '" type="button">' +
-    (a.done ? $t('Änderungen speichern') : $t('Fertig – speichern')) +
+    (a.done ? $t('Änderungen speichern') : $t('Fertig, speichern')) +
     '</button>';
   const i = h.lastIndexOf(ui.confirmDel === a.id ? '<div class="row"><span class="grow small">' : '<button class="btn block danger"');
   return i < 0 ? h + btn : h.slice(0, i) + btn + h.slice(i);

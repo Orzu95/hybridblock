@@ -134,7 +134,7 @@ async function cxExport() {
     });
     files['uebersicht.csv'] = enc(cxCsv(over));
     files['LIESMICH.txt'] = fflate.strToU8(
-      $t('Hybridblock – Export aller Athletendaten') +
+      $t('Hybridblock: Export aller Athletendaten') +
         '\n' +
         new Date().toISOString() +
         '\n\n' +
