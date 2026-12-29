@@ -530,7 +530,7 @@ function mobTestPainSheet() {
       '</button><button class="wu-chip" type="button" data-act="mobTPainT" data-t="strong">' +
       esc($t('Dumpf, aber stark (4 von 10 oder mehr)')) +
       '</button><button class="wu-chip" type="button" data-act="mobTPainT" data-t="none">' +
-      esc($t('Nur normales Dehngefühl – weiter')) +
+      esc($t('Nur normales Dehngefühl, weiter')) +
       '</button></div></div>'
   );
   MOBT.painK = k;
@@ -596,7 +596,7 @@ function mobResult(id) {
       if (ev.big) hint = 1;
       if ((ev.light === 'red' || ev.light === 'yellow') && !recs.includes(t.rt)) recs.push(t.rt);
       const ch = prev ? mobChange(k, r, (prev.r || {})[k]) : 0;
-      const val = r.pain ? $t('Schmerz – übersprungen') : t.sides ? $t('L') + ' ' + mobFmtVal(k, r.l) + ' · ' + $t('R') + ' ' + mobFmtVal(k, r.r) : mobFmtVal(k, r.v);
+      const val = r.pain ? $t('Schmerz, übersprungen') : t.sides ? $t('L') + ' ' + mobFmtVal(k, r.l) + ' · ' + $t('R') + ' ' + mobFmtVal(k, r.r) : mobFmtVal(k, r.v);
       return (
         '<div class="mob-row"><span class="mob-dot ' +
         ev.light +

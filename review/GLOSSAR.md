@@ -25,11 +25,11 @@ Dieselbe Sache heißt in der ganzen App gleich. Grundlage sind der Auftrag, die 
 | Top-Set | top set | топ-подход | |
 | Back-off, Back-off-Sätze | back-off, back-off sets | бэк-офф | leichtere Sätze nach dem Top-Set |
 | Füllsatz | filler set | подход в паузе | |
-| Muskelversagen | failure | отказ | |
+| Muskelversagen | failure | отказ | als Gruppenname im Plan „Muskelversagen“, „To failure“, „До отказа“ |
 | RPE, RIR, AMRAP, EMOM | unverändert | unverändert | RPE-Stufe im Russischen „балл“, „auf RPE 8“ = „на RPE 8“ |
 | Session-RPE | session RPE | RPE тренировки | |
 | Superset | superset | суперсет | nicht „Supersatz“ |
-| Dropset, Drop | drop set, drop | дроп-сет, дроп | Russisch mit Bindestrich |
+| Dropset, Drop | drop set, drop | дроп-сет, дроп | Deutsch in einem Wort, Russisch mit Bindestrich |
 | Zirkel | circuit | круговая | |
 | Runde | round (Zirkel), lap (Laufen) | круг | auch in den Ergebnisfeldern |
 | Hauptübung | main lift | основное упражнение | |
@@ -55,10 +55,10 @@ Dieselbe Sache heißt in der ganzen App gleich. Grundlage sind der Auftrag, die 
 | Romanian Deadlift, RDL | Romanian deadlift, RDL | румынская тяга | nicht „Rumänisches Kreuzheben“ |
 | Defizit (Kreuzheben, RDL, Split Squat) | deficit | с возвышения | |
 | Hip Thrust | hip thrust | Hip Thrust | auch in allen Varianten; Alternative siehe KLAERUNG |
-| Glute Bridge | glute bridge | ягодичный мост | nicht „мостик“ |
+| Glute Bridge | glute bridge | ягодичный мост | nicht „мостик“; auch die Brücke beim Bankdrücken ist „мост“ |
 | Good Morning | good morning | гуд-морнинг | |
 | Klimmzug, Klimmzüge | pull-up | подтягивания | nicht „Pull-Up“ |
-| Beinbeuger (liegend, sitzend) | leg curl | сгибание ног | „Beinbeuger“ ist auch der Muskel |
+| Beinbeuger (liegend, sitzend, stehend) | leg curl | сгибание ног | „Beinbeuger“ ist auch der Muskel; nicht „Beincurl“ |
 | Beinstrecker | leg extension | разгибание ног | |
 | Wadenheben | calf raise | подъём на носки | |
 | Schulterdrücken | overhead press, shoulder press | жим вверх; stehend mit Langhantel „жим штанги стоя“ | |
@@ -68,6 +68,8 @@ Dieselbe Sache heißt in der ganzen App gleich. Grundlage sind der Auftrag, die 
 | Dips | dips | отжимания на брусьях | |
 | Langhantel-Curl, EZ-Curl | barbell curl, EZ-bar curl | сгибания со штангой, сгибания с EZ-грифом | |
 | Hammer Curl | hammer curl | молотковые сгибания | |
+| Neutralgriff, Hammergriff | neutral grip | нейтральный хват | |
+| Außenrotation | external rotation | наружная ротация | nicht „внешняя“ |
 | Nordic Curl | Nordic curl | скандинавские сгибания | |
 | Umsetzen | clean | взятие на грудь | Power-Varianten: „в полуприсед“ |
 | Reißen | snatch | рывок | |
@@ -94,6 +96,8 @@ Dieselbe Sache heißt in der ganzen App gleich. Grundlage sind der Auftrag, die 
 | Blöcke | blocks | плинты | |
 | Box | box | тумба (Springen, Steigen), ящик (Box Squat) | |
 | Zughilfen | lifting straps | лямки | |
+| Griffe (Gerät, Kabelzug) | handles | рукояти | nicht „ручки“ |
+| Faszienrolle | foam roller | ролл | |
 | Spotter | spotter | страхующий | |
 | Landmine | landmine | лендмайн | |
 | Rudergerät | rowing machine | гребной тренажёр | |
@@ -133,6 +137,9 @@ Dieselbe Sache heißt in der ganzen App gleich. Grundlage sind der Auftrag, die 
 | Makros | macros | БЖУ | |
 | Essenspause | eating break | пауза в еде | |
 | Meal-Prep | meal prep | заготовки | |
+| Heidelbeeren | blueberries | голубика | nicht „черника“ |
+| Hüttenkäse | cottage cheese | зернёный творог | |
+| Rucola | arugula | руккола | |
 | Leitlinien | guidelines | клинические рекомендации | |
 | „Studienlage zu …“ | “Research on …” | «Исследования о …» | allein stehend „Научные данные“ |
 
@@ -158,6 +165,6 @@ Dieselbe Sache heißt in der ganzen App gleich. Grundlage sind der Auftrag, die 
 
 - Deutsch: Du-Form. Zeitangaben ab 120 s in Minuten („2 min“, „2:30 min“). Keine Gedankenstriche als Stilmittel.
 - Englisch: britische Schreibweise (colour, programme, litres), Dezimalpunkt, „75%“ ohne Leerzeichen, typografische Anführungszeichen.
-- Russisch: ты-Form, geschlechtsneutral, Dezimalkomma, „75 %“ mit Leerzeichen, 1RM = 1ПМ, Anführungszeichen «…». Gedankenstrich nur, wo die Grammatik ihn verlangt. Die App spricht nicht in der ersten Person, wenn der deutsche Text es nicht tut.
+- Russisch: ты-Form, geschlechtsneutral, Dezimalkomma, „75 %“ mit Leerzeichen, 1RM = 1ПМ, Anführungszeichen «…». Gedankenstrich nur, wo die Grammatik ihn verlangt. Der Buchstabe «ё» wird geschrieben (мёд, ещё, зернёный). Die App spricht nicht in der ersten Person, wenn der deutsche Text es nicht tut.
 - Platzhalter wie `{n}` und HTML bleiben in allen Sprachen unverändert.
 - Plan-Namen bleiben in allen Sprachen gleich.

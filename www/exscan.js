@@ -116,7 +116,7 @@ const xsMus = e =>
 function xsCompare(image, r, p, aid) {
   const e = LIB[p.id],
     src = xsImg(p.id);
-  const lvl = p.conf >= 0.8 ? ['verdant', $t('Sicher erkannt')] : p.conf >= 0.6 ? ['sky', $t('Wahrscheinlich')] : ['ember', $t('Unsicher – bitte vergleichen')];
+  const lvl = p.conf >= 0.8 ? ['verdant', $t('Sicher erkannt')] : p.conf >= 0.6 ? ['sky', $t('Wahrscheinlich')] : ['ember', $t('Unsicher, bitte vergleichen')];
   const box = 'flex:1;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--fog);display:grid;place-items:center';
   return (
     (r.seen ? '<p class="small muted" style="margin:6px 0 8px">' + $t('Auf deinem Foto:') + ' <b>' + esc(r.seen) + '</b></p>' : '') +
