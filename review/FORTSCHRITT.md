@@ -434,6 +434,7 @@ Pakete:
 - Paket 36: `recipes.js` (69, Zutaten) und `runzones.js` (68). 137 gelesen, keine Änderung nötig. Der Hinweis zum Maximaltest bleibt wörtlich.
 - Paket 37: `zeit.js` (65) und `coachmedia.js` (65). 130 gelesen, keine Änderung nötig. Texte zu Krankheit, Verletzung, Warnzeichen und Gesundheits-Check bleiben wörtlich.
 - Paket 38: `coachplan.js` (61) und `coach.js` (60). 121 gelesen, keine Änderung nötig.
+- Paket 39: `challenges.js` (60) und `evidence.js` (54). 114 gelesen, 4 geändert („Bestenliste nach Übung“ statt „nach Lift“; „Wissensbank“ statt „Wissensbasis“ in `evidence.js`, `learn.js`, `tour.js`, weil die App sie an 8 anderen Stellen so nennt). Der Einwilligungstext zur Bestenliste bleibt wörtlich. Die Änderungen stehen im Commit von Paket 40. Tests `smoke`, `challenges`, `wissen2` in de, en, ru bestanden. Beobachtung für Teil 4: `tests/wissen2.cjs` Zeile 74 („Erklärung mit Quelle“) schlug in 1 von 8 Läufen fehl, ohne dass sich etwas geändert hatte. Das Quiz zieht die Fragen zufällig.
 - Paket 40: `ondemand.js` (52) und `coachpro2.js` (53). 105 gelesen, keine Änderung nötig.
 - Paket 41: `plancheck.js` (52) und `review.js` (51). 103 gelesen, 4 geändert in `review.js` („Gewicht“ statt „Last“, „Trag … ein“ statt „Logge“, „Verhältnis akut zu chronisch“ ausgeschrieben). Tests `smoke`, `review`, `review1` in de, en, ru bestanden.
 - Paket 42: `libtabs.js` (49) und `fasting.js` (46). 95 gelesen, keine Änderung nötig. Die Sicherheitsfragen und Warnzeichen zum Essenspausen-Timer bleiben wörtlich.
