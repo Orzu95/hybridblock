@@ -493,5 +493,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 29: Einträge 2886 bis 3011 (`plans7.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: „Kondition“ einheitlich „выносливость“, „Evidenz-Check“ als „проверка доказательности“ (auch in `planner.js`), fehlender Begriff Back-off-Sätze ergänzt, Übungsnamen statt Jargon, zwei Gedankenstriche entfernt.
 - Paket 30: Einträge 3012 bis 3138 (`plans7.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: „Fortgeschrittene“ nach dem Nachschlagewerk als „средний уровень“ (auch in `library.js`, `planend.js` und vier alten Planschlüsseln), PR als „личный рекорд“, vier Hinweise näher am Deutschen.
 - Paket 31: Einträge 3139 bis 3257 (`plans7.js`). Gelesen DE, EN, RU. EN: einmal „advanced lifters“ zu „intermediates“. RU: Tagesnamen mit ausgeschriebenem Übungsnamen, „Beinbeuger“ als Muskel wie im Englischen, „средний уровень“, Pin-Kniebeuge einheitlich, zwei Gedankenstriche entfernt.
+- Paket 32: Einträge 3258 bis 3375 (`plans7.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: „Rennwoche“ einheitlich „неделя старта“, „N раза в неделю“ statt „N×“ (auch in `library.js` und `cloud.js`), Split Squat nach dem Nachschlagewerk, Übungsnamen ausgeschrieben, Pins und Box-Kniebeuge einheitlich.
 
-Nächster Schritt: Paket 32, ab Eintrag 3258 (`plans7.js`).
+Nächster Schritt: Paket 33, ab Eintrag 3376 (`plans7.js`, danach `library.js`).
