@@ -1702,7 +1702,7 @@ function viewPlan__base(arg) {
     '<div class="card"><label class="row" style="gap:10px"><input type="checkbox" data-pep="targetsOn"' +
     (tgOn ? ' checked' : '') +
     $t(
-      '> <h2 style="margin:0">Ernährungsziele vorgeben</h2></label><p class="small muted">Leer gelassene Felder bleiben beim Athleten wie sie sind. Die adaptive Anpassung beim wöchentlichen Check-in läuft danach weiter.</p>'
+      '> <h2 style="margin:0">Ernährungsziele vorgeben</h2></label><p class="small muted">Leere Felder bleiben beim Athleten, wie sie sind. Der wöchentliche Check-in passt die Ziele danach weiter an.</p>'
     ) +
     '<div class="fields" style="margin-top:12px">' +
     tgf('kcal', $t('Kalorien')) +
@@ -2370,7 +2370,7 @@ document.addEventListener('click', async e => {
       openSheet(
         sheetHead($t('Passwort zurücksetzen')) +
           '<p class="muted">' +
-          esc($t('Aus Sicherheitsgründen kann nur dein Athlet sein Passwort ändern. Auf dem Anmeldebildschirm unter „Passwort vergessen?“ geht das mit seinem Wiederherstellungscode oder – falls hinterlegt – per E-Mail-Link.')) +
+          esc($t('Aus Sicherheitsgründen kann nur dein Athlet sein Passwort ändern. Auf dem Anmeldebildschirm unter „Passwort vergessen?“ geht das mit seinem Wiederherstellungscode. Hat er eine E-Mail-Adresse hinterlegt, geht es auch per E-Mail-Link.')) +
           '</p>'
       );
       break;
