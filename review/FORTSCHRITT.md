@@ -416,5 +416,6 @@ Pakete:
 - Paket 18: `exvar.js`, Varianten 1–120. Die Datei hat 467 Hinweise („Unterschied zur Basisübung“), die nur auf Deutsch erscheinen. Sie waren durchgehend im Nominalstil mit Fachwörtern geschrieben („Anti-Extensions-Kraft“, „Dehnungs-Verkürzungs-Zyklus“, „Sticking Point“). 120 gelesen, 120 neu formuliert: kurze Sätze, erst was du machst, dann was es bringt. Aussagen und Einschränkungen („kaum belegt“) sind gleich geblieben. Die Namen der Varianten bleiben. Tests `exscan`, `smoke` in de, en, ru bestanden.
 - Paket 19: `exvar.js`, Varianten 121–240. 120 gelesen, 120 neu formuliert. Tests `exscan`, `smoke` in de, en, ru bestanden.
 - Paket 20: `exvar.js`, Varianten 241–360. 120 gelesen, 120 neu formuliert. Tests `exscan`, `smoke` in de, en, ru bestanden.
+- Paket 21: `exvar.js`, Varianten 361–467. 107 gelesen, 107 neu formuliert. „BWS“ ist in den Hinweisen als Brustwirbelsäule ausgeschrieben. Tests `exscan`, `smoke`, `core` in de, en, ru bestanden. Damit sind alle 467 Varianten-Hinweise neu geschrieben. Die 603 Namen in `exvar.js` sind gelesen und bleiben.
 
-Nächster Schritt: Paket 21 (`exvar.js`, Varianten 361–467).
+Nächster Schritt: Paket 22 (`cloud.js`, Texte 1–150).
