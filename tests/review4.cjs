@@ -52,6 +52,17 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(nr && nr.s0.load == null && nr.s1.load === 100 && nr.s1.why === '', 'ohne Ziel-RPE bleibt der Folgesatz beim Gewicht davor', nr && [nr.s0, nr.s1]);
   ok(nr && !/NaN|undefined/.test(nr.card), 'Übungskarte ohne NaN', null);
 
+  /* 3. Russische Zahlformen: Genitiv nach „в течение“ und Jahreszahlen bleiben, echte Fehler werden weiter korrigiert */
+  const rp = await ev(() => ['охлаждай в течение 2 часов', '13 ноября 2026 года', '5 дня', '21 дней', 'из 3 подходов'].map(ruPlural));
+  ok(rp[0] === 'охлаждай в течение 2 часов' && rp[1] === '13 ноября 2026 года' && rp[2] === '5 дней' && rp[3] === '21 день' && rp[4] === 'из 3 подходов', 'ruPlural lässt Genitiv und Jahreszahl stehen', rp);
+  if (LANG === 'ru') {
+    const stab = await ev(() => ['4 Wochen im Vergleich', '{s}: 4 Wochen im Vergleich'].map(k => [$t(k), ruPlural($t(k))]).concat([[$t(LIBRARY.groundfloor.struct || ''), ruPlural($t(LIBRARY.groundfloor.struct || ''))]]));
+    ok(stab.every(x => x[0] && x[0] === x[1]), 'Wörterbuchtexte bleiben unter ruPlural unverändert', stab.filter(x => x[0] !== x[1]).map(x => x[0].slice(0, 60)));
+    await page.goto(base + '#datenschutz'); await page.waitForTimeout(900);
+    const pv = await ev(() => document.querySelector('#view').textContent);
+    ok(/2026 года/.test(pv) && !/2026 лет/.test(pv), 'Datenschutztext: Datum bleibt „2026 года“', (pv.match(/.{20}2026 .{8}/) || [''])[0]);
+  }
+
   await browser.close(); server.close();
   if (errs.length) fails.push('Seitenfehler: ' + errs.slice(0, 3).join(' | '));
   if (fails.length) { console.log('FEHLER (' + LANG + '):\n- ' + fails.join('\n- ')); process.exit(1); }

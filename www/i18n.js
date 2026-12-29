@@ -172,7 +172,7 @@ const RU_PL_RE = new RegExp(
     ')(?![а-яё])',
   'g'
 );
-const RU_GEN = /(?:^|[\s(«„])(из|до|от|с|со|около|больше|меньше|более|менее|после|свыше|кроме|для|без|у|не менее|не более|не меньше|не больше)\s*$/i;
+const RU_GEN = /(?:^|[\s(«„])(из|до|от|с|со|около|больше|меньше|более|менее|после|свыше|кроме|для|без|у|не менее|не более|не меньше|не больше|в течение)\s*$/i;
 function ruForm(num, f) {
   if (/[.,]/.test(num)) return f[1];
   const n = +num,
@@ -181,7 +181,10 @@ function ruForm(num, f) {
   return a === 1 && b !== 11 ? f[0] : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? f[1] : f[2];
 }
 function ruPlural(s) {
-  return s.replace(RU_PL_RE, (m0, pre, num, sp, w, off, all) => (RU_GEN.test(all.slice(0, off) + pre) ? m0 : pre + num + sp + ruForm(num, RU_PL_MAP[w])));
+  /* Jahreszahlen bleiben stehen: „13 ноября 2026 года“ ist ein Datum, keine Menge */
+  return s.replace(RU_PL_RE, (m0, pre, num, sp, w, off, all) =>
+    RU_GEN.test(all.slice(0, off) + pre) || (RU_PL_MAP[w][0] === 'год' && /^(19|20)\d\d$/.test(num)) ? m0 : pre + num + sp + ruForm(num, RU_PL_MAP[w])
+  );
 }
 function ruFixTree(root) {
   if (!root) return;
