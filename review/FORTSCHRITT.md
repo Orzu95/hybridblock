@@ -566,4 +566,21 @@ Geprüft nach dem Abschnitt „Prüfauftrag für das andere Modell“. Jede Änd
 - Nur per Mustersuche geprüft, nicht vollständig gelesen: `evidence-ru.json` (russische Wissensbasis) und die deutsche Wissensbasis (`evidence.json`, `wissen-de.json`). Das Nachschlagewerk verlangt dort nur Begriffe und grobe Fehler.
 - Kontrolle: `node --check` für alle geänderten Dateien, JSON-Prüfung der drei Wissensdateien, Schlüsselmengen EN und RU gleich (12.184), Trainingsdaten gegen den Stand davor verglichen (nur die drei Gruppennamen weichen ab), Tests siehe Bericht.
 
-Nächster Schritt: alle Tests auf dem Endstand, dann `review/BERICHT.md` und die vier Pull Requests.
+## Abgabe
+
+Alle Tests auf dem Endstand jedes Zweigs gelaufen (`rules_check.py`, `globals_check.mjs`, jede `tests/*.cjs` außer `dpsim.cjs` mit `de`, `en`, `ru`):
+
+- `review/1-deutsch` (Stand `f1a74df`): 170 von 170 Läufen bestanden.
+- `review/3-unuebersetzt` (Stand `7e3523b`): 173 von 173.
+- `review/2-uebersetzung` (Stand `f3a75a8`): 173 von 173.
+- `review/4-code` (Stand `49d569b`): 176 von 176.
+
+Danach sind auf allen Zweigen nur noch Dateien in `review/` dazugekommen.
+
+- `review/BERICHT.md` geschrieben, in allen vier Zweigen gleich.
+- `review/KLAERUNG.md` neu gefasst: 72 Fragen, jede mit Vorschlag. K32, K33 und K53 sind erledigt und entfernt. Die 27 Beobachtungen zu Plandaten stehen jetzt zusammen unter K74.
+- `review/GLOSSAR.md` in allen vier Zweigen auf dem Stand nach dem Nachschlagewerk.
+
+Korrektur zu den früheren Einträgen: Die Summen „3 550 Prüfungen“ und „3 653 Prüfungen“ weiter oben zählten nur einen Teil der Tests mit. Einige Tests melden ihr Ergebnis in anderer Form („20/20“ oder mit vorangestelltem Namen) und fehlten in der Summe. Die Zahl der Läufe stimmte. Mit der Zählweise des Berichts sind es auf `main` 4.465 Prüfungen in 162 Läufen mit Prüfzahl, auf den Zweigen 4.496, 4.599, 4.599 und 4.666.
+
+Offen: die Punkte in `review/KLAERUNG.md` und die nur gemeldeten Funde in `review/CODE-STAND.md`.
