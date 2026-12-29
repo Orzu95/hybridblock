@@ -407,5 +407,6 @@ Arbeitsregel für diesen Punkt: Ich ändere einen Text nur, wenn er beim ersten 
 
 Pakete:
 - Paket 11: `app.js`, Texte 1–150 (Tagesansicht, Empfehlung für das nächste Gewicht). 150 gelesen, 6 geändert. Dazu ein Begriff für die ganze App: „loggen“ heißt jetzt überall „eintragen“ (12 Texte in `app.js`, `nutri.js`, `planend.js`, `planner.js`, `cloud.js`, `msgs3.js`, `rules.js`), „Top-Set“ heißt „Top-Satz“. Tests `smoke`, `flows`, `core` in de, en, ru bestanden.
+- Paket 12: `app.js`, Texte 151–300 (Ernährungsziel, Heute, Gesundheit, Wochenabschluss). 150 gelesen, nichts geändert.
 
-Nächster Schritt: Paket 12 (`app.js`, Texte 151–300).
+Nächster Schritt: Paket 13 (`app.js`, Texte 301–450).
