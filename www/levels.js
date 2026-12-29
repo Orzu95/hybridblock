@@ -224,7 +224,7 @@ function spowiProgressCard() {
     $t('Belastung') +
     '</h3>' +
     swR(
-      $t('Akute Last'),
+      $t('Akute Belastung'),
       fmt(lm.acute, 0),
       lm.chronic
         ? pill(

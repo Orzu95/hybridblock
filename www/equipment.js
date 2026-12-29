@@ -319,7 +319,7 @@ const EQ_INFO = {
   ],
   legpress: [
     'Leg Press, 45°-Beinpresse',
-    'Du liegst schräg und drückst eine Plattform mit den Füßen weg. Trainiert Oberschenkel und Po ohne Last auf dem Rücken.'
+    'Du liegst schräg und drückst eine Plattform mit den Füßen weg. Trainiert Oberschenkel und Po ohne Gewicht auf dem Rücken.'
   ],
   hack: [
     'Hack Squat, Hackenschmidt-Maschine',

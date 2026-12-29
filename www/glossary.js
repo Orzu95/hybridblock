@@ -91,8 +91,8 @@ const GLOSS = [
   },
   {
     id: 'acute',
-    p: { de: 'Akute Last', en: 'Acute load', ru: 'Острая нагрузка' },
-    t: { de: 'Akute Last', en: 'Acute load', ru: 'Острая нагрузка' },
+    p: { de: 'Akute Belastung', en: 'Acute load', ru: 'Острая нагрузка' },
+    t: { de: 'Akute Belastung', en: 'Acute load', ru: 'Острая нагрузка' },
     d: {
       de: 'Summe deiner Belastung der letzten 7 Tage. Sie zeigt, wie müde du gerade sein dürftest.',
       en: 'Sum of your load over the last 7 days. It shows how fatigued you are likely to be right now.',
@@ -102,8 +102,8 @@ const GLOSS = [
   },
   {
     id: 'chronic',
-    p: { de: 'Chronische Last', en: 'Chronic load', ru: 'Хроническая нагрузка' },
-    t: { de: 'Chronische Last', en: 'Chronic load', ru: 'Хроническая нагрузка' },
+    p: { de: 'Chronische Belastung', en: 'Chronic load', ru: 'Хроническая нагрузка' },
+    t: { de: 'Chronische Belastung', en: 'Chronic load', ru: 'Хроническая нагрузка' },
     d: {
       de: 'Deine durchschnittliche Wochenbelastung über 28 Tage. Sie steht für deine Fitness: was du gewohnt bist.',
       en: 'Your average weekly load over 28 days. It stands for your fitness: what you are used to.',
