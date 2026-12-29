@@ -110,7 +110,7 @@ function reNote(w, k) {
     'sky',
     head +
       $tf(
-        'Starte mit etwa {l} % deiner Gewichte von vor der Pause. Die App hat die Sätze auf etwa {s} % gekürzt und hält {r} RIR mehr Abstand zum Versagen. Das steigert sich jede Woche bis zum normalen Plan.',
+        'Starte mit etwa {l} % deiner Gewichte von vor der Pause. Die App hat die Sätze auf etwa {s} % gekürzt und hält {r} RIR mehr Abstand zum Muskelversagen. Das steigert sich jede Woche bis zum normalen Plan.',
         { l: R.lp, s: Math.round(R.sf * 100), r: R.ra }
       ) +
       (R.why === 'injury'
@@ -202,7 +202,7 @@ const P_TIP = () => ({
     'Trainiere, was nicht weh tut: andere Körperteile, Ausdauer ohne die betroffene Stelle. Wer die gesunde Seite trainiert, verliert auf der verletzten Seite weniger Kraft. Schmerz-Ampel: 0–3 von 10 ist in Ordnung, 4–5 nur, wenn es am nächsten Morgen nicht schlimmer ist, ab 6 abbrechen.'
   ),
   away: $t(
-    'Zum Erhalten reichen 2 kurze Einheiten pro Woche, solange sie fordernd sind. Kraft: Bulgarian Split Squats, einbeinige Glute Bridges, Liegestütze und Rudern am Tisch oder mit Handtuch, je 2 Sätze bis kurz vors Versagen, langsam ablassen (ca. 18 min). Ausdauer: 5 min einlaufen, dann 12–15 min zügig oder 4 × 2 min schnell mit 1 min Gehpause.'
+    'Zum Erhalten reichen 2 kurze Einheiten pro Woche, solange sie fordernd sind. Kraft: Bulgarian Split Squats, einbeinige Glute Bridges, Liegestütze und Rudern am Tisch oder mit Handtuch, je 2 Sätze bis kurz vors Muskelversagen, langsam ablassen (ca. 18 min). Ausdauer: 5 min einlaufen, dann 12–15 min zügig oder 4 × 2 min schnell mit 1 min Gehpause.'
   )
 });
 const P_FLAGS = () => [

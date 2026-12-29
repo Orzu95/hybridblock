@@ -654,7 +654,7 @@ function dpEssenCard(d) {
       '<a class="card dp-teaser" href="#essen/plan" style="background-image:linear-gradient(90deg,rgba(10,10,12,.92) 0,rgba(10,10,12,.65) 55%,rgba(10,10,12,.15) 100%),url(img/diet-mix.webp)"><b>' +
       $t('Ernährungsplan') +
       '</b><span>' +
-      $t('Fertige Rezepte für 7 Tage, passend zu deinen Zielen – mit Einkaufsliste.') +
+      $t('Fertige Rezepte für 7 Tage, passend zu deinen Zielen, mit Einkaufsliste.') +
       '</span><small>' +
       $t('Plan wählen') +
       ' ›</small></a>'

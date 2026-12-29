@@ -13,10 +13,10 @@ function coSteps() {
   const m = typeof ccMine === 'function' ? ccMine() : {};
   const tp = ADMIN.tpls || [];
   return [
-    ['profile', $t('Coaching-Profil anlegen'), $t('Name, Logo und Farbe – so erscheinst du bei deinen Athleten.'), !!(m.brand && (m.brand.name || m.brand.logo)), '#admin/profil', ''],
+    ['profile', $t('Coaching-Profil anlegen'), $t('Name, Logo und Farbe: So erscheinst du bei deinen Athleten.'), !!(m.brand && (m.brand.name || m.brand.logo)), '#admin/profil', ''],
     ['invite', $t('Ersten Athleten einladen'), $t('Code erstellen und per WhatsApp oder E-Mail schicken.'), (ADMIN.clients || []).length > 0 || (ADMIN.invites || []).length > 0, '', 'inviteNew'],
     ['tpl', $t('Plan-Vorlage anlegen'), $t('Einen eigenen Plan bauen oder einen aus der Bibliothek übernehmen.'), tp.length > 0, '#admin/vorlagen', ''],
-    ['assign', $t('Vorlage zuweisen'), $t('Mit Startdatum an einen Athleten geben – der Plan erscheint sofort in seiner App.'), tp.some(t => (t.assigned || []).length > 0), '#admin/vorlagen', ''],
+    ['assign', $t('Vorlage zuweisen'), $t('Mit Startdatum an einen Athleten geben. Der Plan erscheint sofort in seiner App.'), tp.some(t => (t.assigned || []).length > 0), '#admin/vorlagen', ''],
     ['welcome', $t('Begrüßung automatisch schicken'), $t('Nachricht, sobald ein Athlet deinen Code einlöst.'), !!(m.auto && m.auto.welcome && m.auto.welcome.on), '#admin/profil', '']
   ];
 }

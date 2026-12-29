@@ -1,7 +1,7 @@
 {
   "name": "Hybridblock",
   "short_name": "Hybridblock",
-  "description": "Training mit Autoregulation, Ernährung mit adaptivem Bedarf und Zepp-Gesundheitsdaten.",
+  "description": "Dein Training richtet sich nach deiner Tagesform, dein Kalorienziel nach deinem Gewichtstrend. Die Gesundheitsdaten deiner Uhr fließen mit ein.",
   "lang": "de",
   "start_url": "./#heute",
   "scope": "./",

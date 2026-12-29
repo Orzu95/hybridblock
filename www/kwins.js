@@ -226,7 +226,7 @@ function repRecCard(exId) {
   if (!ks.length) return '';
   return (
     '<div class="card" id="reprec" style="margin-top:12px;padding:16px"><h3 style="margin:0 0 6px">' +
-    $t('Rekorde je Wiederholungszahl') +
+    $t('PRs je Wiederholungszahl') +
     '</h3><div class="tbl"><table><thead><tr><th>' +
     $t('Wdh.') +
     '</th><th>' +
@@ -284,8 +284,8 @@ prCheck = function (exId, w, k, set) {
   /* auch höhere Wiederholungszahlen mit gleichem oder mehr Gewicht zählen als schon geschafft */
   const prevAt = Math.max(0, ...Object.keys(rep).filter(q => +q >= x.r).map(q => rep[q].w));
   let msg = '';
-  if (x.w > prevAt) msg = $tf('Neuer Rekord: {r} Wdh. mit {w} kg (vorher {p} kg)', { r: x.r, w: fmt(x.w), p: prevAt ? fmt(prevAt) : '–' });
-  else if (best.set && x.w * x.r > best.set.v) msg = $tf('Neuer Rekord: schwerster Satz nach Volumen, {v} kg', { v: fmt(x.w * x.r, 0) });
+  if (x.w > prevAt) msg = $tf('Neuer PR: {r} Wdh. mit {w} kg (vorher {p} kg)', { r: x.r, w: fmt(x.w), p: prevAt ? fmt(prevAt) : '–' });
+  else if (best.set && x.w * x.r > best.set.v) msg = $tf('Neuer PR: schwerster Satz nach Volumen, {v} kg', { v: fmt(x.w * x.r, 0) });
   if (msg) {
     S.meta.prLast = { d: today(), txt: $t(LIB[exId] ? LIB[exId].name : exId) + ' ' + fmt(x.w) + ' kg × ' + x.r };
     setTimeout(() => toast(msg), 400);

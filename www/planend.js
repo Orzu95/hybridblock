@@ -202,7 +202,7 @@ function viewPlanEnd__base() {
     $t('</div><div class="s">e1RM der Hauptübungen</div></div></div>') +
     (lifts
       ? $t('<h3 style="margin-top:14px">Hauptübungen</h3><ul class="rules small">') + lifts + '</ul>'
-      : $t('<p class="small muted" style="margin-top:12px">Für einen Kraftvergleich fehlen geloggte Sätze.</p>')) +
+      : $t('<p class="small muted" style="margin-top:12px">Für einen Kraftvergleich fehlen eingetragene Sätze.</p>')) +
     (st.bw != null
       ? '<p class="small" style="margin-top:8px"><b>' + $t('Körpergewicht (Trend):') + '</b> ' + (st.bw >= 0 ? '+' : '') + fmt(st.bw, 1) + $t(' kg') + '</p>'
       : '') +

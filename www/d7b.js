@@ -137,7 +137,7 @@ function d7Planner() {
       .map(x => '<button class="btn sm ' + (x === n ? 'dark' : 'fog') + '" data-act="d7pN" data-v="' + x + '" type="button">' + $tf('{n} Wochen', { n: x }) + '</button>')
       .join('') +
     '</div><p class="small muted" style="margin:0 0 10px">' +
-    $t('Offene Einheiten per Ziehen auf einen anderen Tag derselben Woche legen. Die Woche plant die übrigen Einheiten danach neu.') +
+    $t('Offene Einheiten per Ziehen auf einen anderen Tag derselben Woche legen. Die App plant die übrigen Einheiten danach neu.') +
     '</p><div class="d7p-head"><span></span>' +
     [1, 2, 3, 4, 5, 6, 7].map(i => '<span>' + $t('Tag') + ' ' + i + '</span>').join('') +
     '<span>' +

@@ -132,7 +132,7 @@ function ordSheet() {
       '</button></div>' +
       (ui.ordRestore
         ? '<p class="small muted" style="margin-top:6px">' +
-          $t('Setzt Reihenfolge, Supersätze und Übungsänderungen dieser Einheit auf die Vorlage zurück. Deine eingetragenen Sätze bleiben.') +
+          $t('Setzt Reihenfolge, Supersets und Übungsänderungen dieser Einheit auf die Vorlage zurück. Deine eingetragenen Sätze bleiben.') +
           '</p>'
         : '')
   );

@@ -159,7 +159,7 @@ function energyCard() {
       : low
         ? note(
             'amber',
-            $t('Nach dem Training bleibt wenig Energie. Das kann Hormone, Erholung und Leistung bremsen. Iss an Trainingstagen mehr oder plane langsamer ab.')
+            $t('Nach dem Training bleibt wenig Energie. Das kann Hormone, Erholung und Leistung bremsen. Iss an Trainingstagen mehr oder nimm langsamer ab.')
           )
         : '') +
     '<label class="row" style="gap:10px;margin-top:10px"><input type="checkbox" data-act="eaGuard"' +

@@ -25,7 +25,7 @@ const MOB_RT_TXT = {
 };
 const MOB_REG_TXT = { hip: 'Hüfte', ankle: 'Sprunggelenk', tspine: 'Brustwirbelsäule', shoulder: 'Schulter', lowback: 'Unterer Rücken', neck: 'Nacken', hams: 'Oberschenkel hinten' };
 const MOB_ONDEMAND = ['hip', 'ankle', 'tspine', 'shoulder', 'lowback', 'squat', 'overhead', 'runner', 'desk'];
-Object.assign(WU_PH_TXT, { cars: 'Gelenkkreise', dyn: 'Dynamisch', stat: 'Dehnen', act: 'Aktiv', load: 'Mit Last' });
+Object.assign(WU_PH_TXT, { cars: 'Gelenkkreise', dyn: 'Dynamisch', stat: 'Dehnen', act: 'Aktiv', load: 'Mit Gewicht' });
 /* Mobility-Region → Region der Körperkarte */
 const MOB_PAINREG = { hip: ['hip'], ankle: ['ankle', 'calf'], tspine: ['upperback'], shoulder: ['shoulder'], lowback: ['lowback'], neck: ['neck'], hams: ['hamstring'] };
 const MOB_TST_REG = { wblt: 'ankle', aslr: 'hams', hipir: 'hip', thomas: 'hip', tsrot: 'tspine', wallflex: 'shoulder', squat: 'hip' };
@@ -616,13 +616,13 @@ function mobResult(id) {
       esc($t('Dein Beweglichkeitstest')) +
       '</h2><p class="small muted">' +
       esc(mobFmtD(rec.d)) +
-      (prev ? ' · ' + esc($t('Veränderung erst ab Messfehler gezählt')) : '') +
+      (prev ? ' · ' + esc($t('Eine Veränderung zählt erst, wenn sie größer ist als der Messfehler')) : '') +
       '</p>' +
       rows +
       (hint ? '<p class="wu-warn">' + esc($t('Sehr deutlicher Seitenunterschied. Wenn das nach einer früheren Verletzung auftritt oder Beschwerden macht, lass es physiotherapeutisch anschauen.')) + '</p>' : '') +
       (recs.length
         ? '<div class="wu-lab">' + esc($t('Empfohlene Routinen')) + '</div><div class="wu-chips">' + recs.map(k => '<button class="wu-chip" type="button" data-act="mobGo" data-k="' + k + '">' + esc($t(MOB_RT_TXT[k])) + ' <small>' + MOB_RT[k].min + '′</small></button>').join('') + '</div><p class="small muted">' + esc($t('3–4 Mal pro Woche, Re-Test in 4 Wochen.')) + '</p>'
-        : '<p class="wu-done">' + esc($t('Alles im grünen Bereich – zum Erhalten reicht 1–2 Mal pro Woche, Re-Test in 8 Wochen.')) + '</p>') +
+        : '<p class="wu-done">' + esc($t('Alles im grünen Bereich. Zum Erhalten reicht 1–2 Mal pro Woche, Re-Test in 8 Wochen.')) + '</p>') +
       '<button class="btn block" type="button" data-act="mobHub">' +
       esc($t('Zur Übersicht')) +
       '</button></div>'

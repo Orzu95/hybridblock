@@ -369,6 +369,163 @@ Fundstelle: `www/plans7.js`, dualdrive, Kraft A, Kniebeuge (`dua_a1`). Text unve
 
 Die Wochenwerte lauten 2 × 9, 3 × 9, 4 × 9. In Woche 3 sind es also 4 Sätze. Der Wochenverlauf nennt für Woche 3 ebenfalls „Kraft A 3 × 9“.
 
+### K41 springloaded: Deload-Woche und Woche 7
+
+Fundstelle: `www/plans7.js`, springloaded. Nichts geändert.
+
+Drei Aussagen passen nicht zusammen: (1) Der Wochenverlauf nennt Woche 7 „Pflicht-Deload“, und Woche 7 ist als Deload-Phase markiert. (2) Der Evidenz-Check nennt als Nachteil „Deload nur optional“. (3) Die Hinweise der Phase 3 geben für Woche 7 einen schweren Satz vor („in Woche 7 drei Wiederholungen, in Woche 8 zwei, in Woche 9 eine“). Laut Aufbau hat der Plan drei Phasen von je 3 Wochen, also Phase 3 in Woche 7 bis 9.
+
+Frage: Ist Woche 7 Deload-Woche oder die erste Woche von Phase 3?
+
+### K42 springloaded: „Top-Sätze bis RPE 10“
+
+Fundstelle: Evidenz-Check, Nachteile. Text unverändert.
+
+Im Aufbau, im Wochenverlauf und in den Hinweisen steht höchstens RPE 9. Frage: Gilt RPE 10 oder RPE 9?
+
+### K43 springloaded: „2+2 → 2+1 → 1+1, jede Runde schwerer.“
+
+Fundstelle: `www/plans7.js`, springloaded, Reißen-Komplex (`spr_ap8`), 4 Sätze, Wiederholungen „2+2“. Text unverändert.
+
+Mögliche Bedeutungen: (a) von Satz zu Satz weniger Wiederholungen und mehr Gewicht, (b) von Woche zu Woche (Woche 7, 8, 9). „Runde“ kommt in der Übung sonst nicht vor.
+
+### K44 tripleplay: 45 oder 50 Minuten, 90 s oder 2 Minuten
+
+Fundstelle: `www/plans7.js`, tripleplay. Zahlen unverändert.
+
+1. Kurztext und Beschreibung nennen 45 Minuten, die Plandaten 50 Minuten.
+2. Wochenverlauf ab Woche 9: „Hauptübung 5 × 5, alle 2 Minuten ein Satz“. Die Hinweise der drei Hauptübungen sagen „Alle 90 s ein Satz.“, die Pause steht auf 90 s.
+
+### K45 tripleplay: Cluster ohne Angaben
+
+Fundstelle: tripleplay, Y-Raise am Kabel (`tri_ap14`) und Overhead-Kabel-Trizeps (`tri_ap16`), je 2 × 10–15.
+
+„Als Cluster.“ ist jetzt erklärt („mit kurzen Pausen mitten im Satz“). Wie lang die Pausen sind und nach wie vielen Wiederholungen sie kommen, steht nirgends.
+
+### K46 temposhift: „Tempo 3131“ beim Kreuzheben mit Pausen
+
+Fundstelle: `www/plans7.js`, temposhift, Kreuzheben (`tem_b1`: „Umsetzgriff, mit Pausen. Tempo 3131, Halte unter Knie und am Oberschenkel.“, `tem_bp1`: „Reißgriff, drei Pausen. Tempo 3131.“). Texte unverändert.
+
+Nach der Tempo-Regel hieße 3131: 3 s ablassen, 1 s unten halten, 3 s heben, 1 s oben halten. Die Hinweise nennen aber Halte unter dem Knie und am Oberschenkel, einmal zwei, einmal drei Pausen. Beides zusammen ergibt keine eindeutige Anweisung. Frage: Wo und wie lange wird gehalten, beim Heben, beim Ablassen oder in beiden Richtungen?
+
+### K47 razor: „Kombi-Cardio“
+
+Fundstelle: `www/plans7.js`, razor, Wochenverlauf Woche 3 bis 8 („Kombi-Cardio 10 Runden“, „12 Runden“, dann „Kombi-Cardio 14“, „15“, „16“, „17“). Begriff und Zahlen unverändert.
+
+Keine Einheit im Plan heißt so. Mögliche Bedeutungen: (a) die Zone-4-Intervalle am Mittwoch (dort stehen aber fest „10–12 × 1 Minute“), (b) ein eigener Block, der im Plan fehlt. Ab Woche 5 steht hinter der Zahl keine Einheit mehr (Runden oder Minuten).
+
+### K48 razor: Medball-Scoop-Toss „5+20“
+
+Fundstelle: razor, `raz_a1` und `raz_a21`, 3 Sätze, Wiederholungen „5+20“, Hinweis „Einsteiger: nur Würfe.“ Text unverändert.
+
+Wofür die 20 stehen, sagt der Plan nicht (Sprünge, Sekunden, Meter?). Der Untertitel der Einheit nennt „Kontrastsprünge“.
+
+### K49 razor: „Anti-Rotation in drei Varianten.“
+
+Fundstelle: razor, Pallof Press in Phase 2 (`raz_kp5`, `raz_k2p5`, `raz_k3p5`), 3 × 6. Text unverändert.
+
+Welche drei Varianten gemeint sind und wie sie auf die 3 Sätze verteilt werden, steht nirgends.
+
+### K50 longhaul: „Aufwärm-Test“, „Pyramiden“, „Fahrtspiel 30/30“
+
+Fundstelle: `www/plans7.js`, longhaul. Begriffe unverändert übernommen.
+
+1. Aufbau: „Ruhetage flexibel nach Aufwärm-Test.“ Der Test ist nirgends beschrieben. Was wird getestet, und ab welchem Ergebnis ist Ruhetag?
+2. Wochenverlauf Woche 5: „Pyramiden im Wasser“. Strecken und Pausen fehlen.
+3. Wochenverlauf Woche 13: „Fahrtspiel 30/30“. Vermutlich 30 s schnell und 30 s locker. Die Sportart (Lauf oder Rad) und die Dauer stehen nicht da.
+4. Wochenverlauf Woche 23: „Sa 3 h + 20 min“. In Woche 17 und 21 steht hinter dem Plus ein Koppellauf. Hier fehlt das Wort, und die App zeigt für diesen Samstag 200 Minuten Rad. Sind die 20 Minuten ein Koppellauf?
+
+### K51 Dips: „Ellbogen bis knapp unter Schulterhöhe.“
+
+Fundstelle: `www/data.js`, Übung „Dips mit Zusatzgewicht“ (`dip_w`), Hinweis zur Übung. Der Satz ist unverändert, davor steht jetzt „Trag das Zusatzgewicht in kg ein.“
+
+Üblich ist die umgekehrte Angabe (Schultern bis knapp unter Ellbogenhöhe). Mögliche Bedeutungen: (a) so gemeint wie geschrieben, also eine geringere Tiefe, (b) Schulter und Ellbogen sind vertauscht.
+
+## Oberfläche (Teil 1, Punkt 3)
+
+### K52 Gruppenname „Zubehör“ bei Übungen
+
+Fundstelle: `www/plans8.js`, Gruppenfeld bei 53 Übungen der neuen Pläne, dazu `www/plans7.js`, hightide, Wochenverlauf (dort als Überschrift). Text: „Zubehör“.
+
+In allen Sätzen der App heißen diese Übungen „Zusatzübungen“. „Zubehör“ liest man im Deutschen als Ausrüstung. In `plans8.js` ist das Feld zugleich die Kennung der Gruppe (`superset.js` fasst Übungen mit gleichem Wert zusammen), deshalb habe ich es nicht umbenannt. Mögliche Lösungen: (a) „Zusatz“ als Gruppenname, der alte Schlüssel bleibt für begonnene Pläne, (b) so lassen.
+
+### K53 „Reps“ und „Wdh.“ für dasselbe
+
+Fundstelle: `www/app.js` Zeile 1854 und 1919 (Eingabefeld und Spaltenkopf im Training), `www/settypes.js` Zeile 116, 148, 152: „Reps“. Überall sonst steht „Wdh.“ (Schlüssel „Wdh.“ in 16 Dateien), in Sätzen „Wiederholungen“.
+
+Beides ist verständlich, aber es sind zwei Wörter für dieselbe Sache. Mögliche Lösungen: (a) im Training auch „Wdh.“, (b) „Reps“ bleibt als kurzer Gym-Begriff im Eingabefeld.
+
+Erledigt mit dem Nachschlagewerk (Paket 59): Dort ist „Wdh.“ der bestätigte Begriff. „Reps“ ist an allen 6 Stellen durch „Wdh.“ ersetzt. Beide Wörter sind gleich lang, die Spaltenbreite bleibt.
+
+### K54 „Maximalpuls“, „HFmax“ und „maximale Herzfrequenz“
+
+Fundstelle: „Maximalpuls“ in den Einstellungen und in `rules.js`, `cloud.js`, `runzones.js`, `glossary.js`. „HFmax“ ohne Erklärung in `app.js` („90 % HFmax“, „Zonen in % von HFmax“), `results.js`, `zeit.js`, `spowi.js`. In den Plantexten steht seit Teil 1 beim ersten Vorkommen „maximale Herzfrequenz (HFmax)“.
+
+Gemeint ist immer derselbe Wert. Vorschlag: überall „Maximalpuls“ als Wort und „HFmax“ nur als Abkürzung dahinter, also „Maximalpuls (HFmax)“. Das würde auch die Plantexte noch einmal ändern. Bis zur Entscheidung unverändert.
+
+### K55 „Eiweiß“ und „Protein“
+
+Fundstelle: „Protein“ in 26 Texten (Ziele, Check-in, Regeln, Coach-Bereich: `app.js`, `nutri.js`, `macro.js`, `rules.js`, `cloud.js` und weitere). „Eiweiß“ in 15 Texten (Rezepte, Essensplan, KI-Erkennung, Fasten: `dietplan.js`, `shop.js`, `aifood.js`, `fasting.js`, `carbs.js`, `zeit.js`).
+
+Beides ist richtig und üblich, es sind aber zwei Wörter für denselben Nährstoff. Mögliche Lösungen: (a) überall „Protein“, weil das Tagesziel so heißt, (b) überall „Eiweiß“, (c) so lassen. Nicht geändert.
+
+### K56 Aufwärmphase „Potenzieren“
+
+Fundstelle: `www/warmup.js` Zeile 53, Namen der vier Aufwärmphasen: „Erwärmen“, „Mobilisieren“, „Aktivieren“, „Potenzieren“.
+
+„Potenzieren“ ist der Fachbegriff aus dem RAMP-Schema und für die meisten nicht verständlich. Gemeint ist die letzte Phase, in der man sich mit schnellen oder schwerer werdenden Wiederholungen an die Belastung der Einheit herantastet. Mögliche Namen: (a) „Steigern“, (b) „Herantasten“, (c) so lassen. Nicht geändert, weil der Name eine Festlegung ist.
+
+## Begriffe nach dem Nachschlagewerk (Paket 59)
+
+### K57 Englische Namen bei Übungsvarianten
+
+Fundstelle: Übungskatalog (`www/data.js`, `www/library.js`, `www/exvar.js`, `www/plans8.js`), 1.027 Übungen.
+
+Die Tabelle „Festgelegt von Orzu“ ist umgesetzt: Klimmzug, Beinbeuger, Beinstrecker, Romanian Deadlift. Dazu „Wadenheben“ statt „Calf Raise“, weil das Nachschlagewerk den Begriff bestätigt. Viele Varianten haben aber weiter einen englischen Namen, obwohl es für die Grundübung einen bestätigten deutschen Begriff gibt:
+
+- „Lunge“ in 21 Namen (Reverse Lunge, Walking Lunges, Jump Lunges), bestätigt ist „Ausfallschritt“.
+- „Push-up“ in 11 Namen (Ring Push-up, Handstand Push-up, Scapular Push-up), bestätigt ist „Liegestütz“.
+- „Pulldown“ in 6 Namen (Straight-Arm Pulldown), bestätigt ist „Latzug“.
+- „Row“ in 33 Namen (Chest-Supported Row, Inverted Row, Upright Row), bestätigt ist „Rudern“.
+- „Deadlift“ außerhalb von „Romanian Deadlift“ (Stiff-Leg Deadlift, Suitcase Deadlift), bestätigt ist „Kreuzheben“.
+- „Stretch“ in 12 Namen (Glute Stretch, Quad Stretch, Hamstring Stretch), bestätigt ist „Dehnen“.
+
+Nicht geändert: Das Nachschlagewerk bestätigt nur die Grundbegriffe, nicht diese Varianten. Eine wörtliche Übersetzung wäre bei manchen Namen erfunden („Scapular Push-up“).
+
+Mein Vorschlag: Varianten umbenennen, bei denen nur das Grundwort englisch ist und der Rest schon deutsch gebildet werden kann (Reverse Lunge → Ausfallschritt rückwärts, Walking Lunges → Ausfallschritte im Gehen, Ring Push-up → Liegestütz an Ringen, Chest-Supported Row → Rudern mit Brustauflage). Feste Eigennamen bleiben englisch (Upright Row, Inverted Row, Straight-Arm Pulldown). Wenn du zustimmst, mache ich eine Liste mit allen Namen zum Abhaken.
+
+### K58 „Chin-Up“ neben „Klimmzug“
+
+Fundstelle: 6 Übungen (Chin-Up, Weighted Chin-Up, Chin-Up assistiert, Ring Chin-Up, Enger Chin-Up, Negativer Chin-Up).
+
+„Pull-Up“ heißt jetzt „Klimmzug“. „Chin-Up“ steht nicht in deiner Tabelle und ist geblieben. Im Katalog gibt es außerdem schon „Latzug eng (Untergriff)“, also die deutsche Schreibweise für den Griff.
+
+Mein Vorschlag: „Klimmzug im Untergriff“ statt „Chin-Up“, passend zu „Klimmzug Neutralgriff“. Dann ist an jedem Namen zu sehen, dass es dieselbe Übung mit anderem Griff ist.
+
+### K59 Englische Gerätenamen in der Geräteliste
+
+Fundstelle: `www/equipment.js`, zweite Zeile unter dem Gerätenamen, zum Beispiel „Leg Extension, Beinstreckmaschine“, „Lying Leg Curl, liegender Beinbeuger“, „Seated Leg Curl, sitzender Beinbeuger“, „Assisted Pull-up, Klimmzughilfe“, „Pull-up Bar, Reckstange, Türreck“.
+
+Die Zeile nennt andere Namen für dasselbe Gerät. Die englischen Namen stehen oft so auf dem Gerät im Studio. Nicht geändert.
+
+Mein Vorschlag: so lassen. Der Titel ist deutsch („Beinstrecker“, „Klimmzugstange“), die englische Aufschrift hilft beim Wiederfinden.
+
+### K60 „Hamstrings“ und „Beinbeuger“ für denselben Muskel
+
+Fundstelle: Muskelname in `www/data.js` Zeile 6 („Hamstrings“), Körperkarte in `www/app.js` („Beinbeuger“), dazu Plantexte wie „Beinbeuger: wenig Volumen.“ und 8 Texte mit „Hamstring“.
+
+Die App nennt den Muskel mal „Hamstrings“, mal „Beinbeuger“. Seit Paket 59 heißt außerdem die Übung „Beinbeuger“ (liegend, sitzend). Das Nachschlagewerk lässt „Hamstrings“ offen und warnt, dass „Beinbeuger“ Übung und Muskel zugleich ist. Nicht geändert. In vier Technik-Hinweisen hatte ich in Paket 56 „Hamstring“ durch „Beinbeuger“ oder „Oberschenkel“ ersetzt, das habe ich zurückgenommen.
+
+Mein Vorschlag: Muskel überall „Beinbeuger“ (deutsch, wird im Gym verstanden), „Hamstrings“ nur noch in festen Übungsnamen. Dass Übung und Muskel gleich heißen, stört nicht, weil der Zusammenhang es klärt: In der Muskelliste ist es der Muskel, im Plan die Übung.
+
+### K61 „Curl“ und „Latziehen“
+
+Fundstelle: Übungsnamen wie „EZ-Curl“, „KH-Curl“, „Kabel-Curl“ und „Hammer Curl“ in `www/data.js`, dazu „Latziehen“ in 3 Plantexten.
+
+Das Nachschlagewerk nennt „Bizepscurl“ und „Latzug“. Ich habe „Curl“ und „Latziehen“ als Wortform derselben Begriffe gewertet und nicht geändert.
+
+Mein Vorschlag: „Curl“ so lassen, weil das Gerät im Namen den Bizeps schon klarmacht. „Latziehen“ in den 3 Plantexten auf „Latzug“ umstellen, so heißt die Übung im Katalog.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
@@ -380,7 +537,21 @@ Die Wochenwerte lauten 2 × 9, 3 × 9, 4 × 9. In Woche 3 sind es also 4 Sätze.
 - squatlab, Wochenverlauf Woche 6 bis 9: Dort stand „(A)“ und „Tag B“. Gemeint sind die Montags- und die Donnerstags-Einheit, das zeigen die Plandaten (Montag 1 × AMRAP mit 85 %, Donnerstag 5 × 3 mit 80 %). Jetzt steht wie in Woche 1 bis 4 „(Mo)“ und „Donnerstag“.
 - squatlab, „Oberkörper“: Die Übung heißt „Schulterdrücken stehend (LH)“, der Hinweis dazu lautet „Sitzend. Rücken an der Lehne.“ Beides unverändert. Frage: stehend oder sitzend?
 - hightide, Woche 7: Die Phase ist als Deload markiert. Die Plandaten sind in Woche 7 nicht leichter (Kniebeuge 3 × 4 mit 80 %, RPE 7), und laut Evidenz-Check hat der Plan keine feste Deload-Woche.
-- hightide, Wochenverlauf „Zubehör“: Laut Text steigt die Anstrengung der Zusatzübungen in jeder Welle von RPE 7–8 auf 9–10. In den Plandaten hat jede Zusatzübung in allen Wochen denselben RPE-Wert.
+- hightide, Wochenverlauf „Zubehör“ (siehe K52): Laut Text steigt die Anstrengung der Zusatzübungen in jeder Welle von RPE 7–8 auf 9–10. In den Plandaten hat jede Zusatzübung in allen Wochen denselben RPE-Wert.
 - bedrock, „Kurze Sprints (optional)“: Die Einheit ist als Intervall-Einheit angelegt, die Wochenwerte stehen aber als lockere Ausdauer mit 20 Minuten (Deload-Wochen 12 Minuten). Zahlen unverändert.
 - dualdrive, Wochenverlauf: Die Angaben zu den Muskeltagen (4 × 6, 3 × 8 mit 60 s Pause, 3 × 9, 3 × 5) stimmen nur für einen Teil der Übungen. Je nach Übung sind es 2 bis 4 Sätze und 45 bis 90 s Pause.
 - dualdrive, Woche 4 und 8: Die Wechselwochen sind als Deload-Phase markiert.
+- springloaded, Wochenverlauf: Für Woche 2 und 3 nennt der Text schwerere Top-Sätze (RPE 8,5 und 9) und andere Back-off-Sätze (2 × 5, 2 × 3). Die Plandaten haben keine Wochenwerte, in der App steht in allen drei Wochen 1 × 5 bei RPE 7 und 2 × 7.
+- temposhift, Wochenverlauf: Laut Text ändern sich Sätze und Pausen alle 2 Wochen (3 Sätze mit 75 s, dann 60 s, ab Woche 6 4 Sätze, ab Woche 8 45 s). Die Plandaten haben keine Wochenwerte. In der App stehen in allen Wochen 3 Sätze mit den Pausen aus Woche 1 (60 bis 90 s).
+- razor, Wochenverlauf und Zone 2: Der Text nennt 3 × 20, 25, 30 und 35 Minuten (Woche 1 bis 4). In der App stehen 20, 22, 24, 26, 29, 31, 33 und 35 Minuten (Woche 1 bis 8).
+- razor, Wochenverlauf und Zone 5: Der Text steigert von 10 × 15 s auf 15 × 20 s. Die Einheit „Zone-5-Sprints“ zeigt in allen Wochen „10–12 × 15 s“ und 12 Minuten.
+- razor, Woche 2: „Rudern mit 10 Wiederholungen, Curls mit 15“. Die Plandaten haben keine Wochenwerte, in der App bleiben 3 × 8 und 3 × 12 stehen.
+- razor, Phase 3 (ab Woche 5): Der Wochenverlauf nennt eine Aufteilung in Unterkörper- und Oberkörpertage. Die Einheiten heißen weiter „Ganzkörperkraft A/B“ und „Rumpf & Beweglichkeit“.
+- longhaul: Der Plan ist mit 6 Tagen pro Woche angegeben. Die Einheiten liegen auf 7 Tagen (Montag bis Sonntag, am Donnerstag nur Kraft A).
+- longhaul, Wochenverlauf Woche 5: „Donnerstag Rad 1 Stunde“. Am Donnerstag liegt laut Plan nur Kraft A, die Radeinheiten liegen am Dienstag und Samstag.
+- longhaul, Wochenverlauf Woche 17 und 23: „Kraft nur 1-mal“ und „Kein Krafttraining“. In der App stehen in allen Wochen beide Krafteinheiten.
+- longhaul, Untertitel der Ausdauereinheiten: Die Zeiten gelten nur für die ersten Wochen („Rad lang: 1:30–1:45 h“, „Lauf lang: 1:00–1:15 h“, „Laufen locker: 30–45 min“). Die App zeigt später bis zu 300, 135 und 65 Minuten, der Untertitel bleibt gleich.
+- longhaul, Hinweise „Ab Phase 3: 4 × 4–6 bei RPE 8.“ und „Ab Phase 3 schwerer mit Langhantel.“: Die Plandaten haben keine Wochenwerte, in der App bleiben 3 × 5–8 und der Goblet Squat stehen.
+- longhaul, Evidenz-Check: Als Nachteil steht „Keine Deload-Wochen“, der Plan hat jede 4. Woche eine leichtere Woche (wie K37).
+- irongrip, Wochenverlauf: Die zusätzlichen Sätze ab Woche 3, 5 und 7 und der Deload in Woche 9 stehen nur im Text. Die Plandaten haben keine Wochenwerte, in der App bleiben überall 2 Sätze.
+- hybrid (Hybrid Block), Aufbau: „1 HIIT-Einheit mit 4 × 4 Minuten“. In Phase 1 (Woche 1 bis 3) zeigt die App 4 × 3 Minuten, 4 × 4 erst ab Phase 2.

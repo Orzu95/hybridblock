@@ -321,6 +321,140 @@ Erledigt: 109 Texte gelesen (broadside 51, dualdrive 58), 44 neu formuliert, je 
 - Unverändert und in der Klärungsliste: K38 bis K40, dazu zwei Beobachtungen zum Planinhalt.
 - Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
 
-Offen: 13 ältere Pläne, `covers.js`, `data.js`.
+### Paket 4: springloaded und tripleplay
 
-Nächster Schritt: Paket 4 (springloaded, tripleplay).
+Erledigt: 153 Texte gelesen (springloaded 91, tripleplay 62), 49 neu formuliert, je mit Englisch und Russisch.
+
+- springloaded: Top-Satz, Back-off-Sätze und Komplex sind beim ersten Vorkommen erklärt. „@ 68 %.“ heißt „Nimm 68 % deines Maximums.“, „Zusatzlast“ heißt wie in den neuen Plänen „Zusatzgewicht“.
+- springloaded, Wochenverlauf: Kurzformen wie „1×5 @ RPE 7 + 2×7 @ −20 % + AMRAP“ stehen als Sätze da.
+- tripleplay: Beschreibung, Zielgruppe, Voraussetzungen und Aufbau in kurzen Sätzen, ohne Gedankenstriche. „Rampe“ heißt „Du steigerst das Gewicht von Satz zu Satz“, „Partner“ heißt „zweite Übung“. Cluster und 1¼-Wiederholungen sind erklärt wie in den neuen Plänen.
+- Unverändert und in der Klärungsliste: K41 bis K45, dazu eine Beobachtung zum Planinhalt.
+- Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
+
+### Paket 5: temposhift
+
+Erledigt: 80 Texte gelesen, 51 neu formuliert, je mit Englisch und Russisch.
+
+- 32 Hinweise mit Tempo-Code: Das Tempo steht jetzt ausgeschrieben da, der Code in Klammern, in derselben Schreibweise wie in den neuen Plänen: „3 s ablassen, 1 s halten, so schnell wie möglich heben (Tempo 31X0).“ Auf Englisch und Russisch war das bei reinen Tempo-Hinweisen schon so, auf Deutsch stand nur der Code. Zusätze wie „oben 1 s halten“ entfallen, wenn das Tempo dasselbe schon sagt.
+- Beschreibung, Voraussetzungen und Aufbau in kurzen Sätzen. „Übungssatz A/B“ und „Satz A/B“ heißen jetzt „Auswahl A/B“, damit „Satz“ nur noch den Trainingssatz meint.
+- Konditionsblöcke: Aufzählungen mit „+“ und Gedankenstrich sind Sätze („Erst Rudern und Handstand-Liegestütze, dann Airbike und GHD-Sit-ups.“). „Air-Bike“ heißt wie überall „Airbike“.
+- Unverändert und in der Klärungsliste: K46, dazu eine Beobachtung zum Planinhalt.
+- Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
+
+### Paket 6: razor
+
+Erledigt: 80 Texte gelesen, 27 neu formuliert, je mit Englisch und Russisch.
+
+- Beschreibung, Voraussetzungen, Aufbau und zwei Vorteile im Evidenz-Check in kurzen Sätzen.
+- Wochenverlauf: „Z5“ und „Z2“ heißen „Zone 5“ und „Zone 2“, „Mo/Fr“ ist ausgeschrieben.
+- Cardio-Untertitel: „20 → 35 min über die Phasen“ heißt „Die Dauer steigt über die Phasen von 20 auf 35 Minuten.“
+- „Optional.“ heißt wie in den anderen Plänen „Kannst du weglassen.“
+- „Als 21er.“ ist in razor erklärt („7 Wiederholungen in der unteren Hälfte, 7 in der oberen, 7 ganze“). Die Reihenfolge steht bei derselben Übung im selben Plan. In hightide bleibt der Text offen (K35).
+- Der Hinweis zum Kurzhantel-Komplex nennt jetzt, was ein Komplex ist: drei Übungen direkt hintereinander, ohne abzusetzen.
+- Unverändert und in der Klärungsliste: K47 bis K49, dazu vier Beobachtungen zum Planinhalt.
+- Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
+
+### Paket 7: longhaul und irongrip
+
+Erledigt: 86 Texte gelesen (longhaul 47, irongrip 39), 35 neu formuliert, je mit Englisch und Russisch.
+
+- longhaul: Beschreibung, Zielgruppe, Voraussetzungen und Aufbau in kurzen Sätzen. Koppeleinheit und Taper sind erklärt. Der Hinweis auf die ärztliche Abklärung ist inhaltlich unverändert.
+- longhaul, Wochenverlauf: Wochentage und Einheiten sind ausgeschrieben („Samstag 4:30–5:00 Stunden und direkt danach 20–30 Minuten Koppellauf“), „@ 50 U/min“ heißt „bei 50 Umdrehungen pro Minute“.
+- irongrip: Aufbau und Evidenz-Check ohne Fachwörter wie „doppelte Progression“, „Volumenstufen“ und „Hypertrophie“. Der Brachioradialis hat jetzt seinen deutschen Namen dabei.
+- Unverändert und in der Klärungsliste: K50, dazu sieben Beobachtungen zum Planinhalt.
+- Geprüft: `node --check`, Trainingsdaten unverändert, `tests/plans8.cjs` und `tests/covers.cjs` je mit `de`, `en`, `ru` bestanden.
+
+Damit sind die 11 Pläne aus `plans7.js` durch.
+
+### Paket 8: die 7 Pläne aus `library.js`
+
+Erledigt: 121 Texte gelesen (hybrid 17, gk3 15, fatloss 18, bwrr 18, c25k 13, vo2 14, lowerfb 26), 33 neu formuliert, je mit Englisch und Russisch. Zwei davon stehen in `data.js` (Beschreibung von hybrid und gk3).
+
+- Kurzformen wie „3× Kraft, 1× HIIT, 1× Z2“ und „2× pro Woche 4×4 min bei 90–95 % HFmax“ sind ganze Sätze. „Z2“ heißt beim ersten Vorkommen „Zone 2 (Z2)“, „HFmax“ heißt „maximale Herzfrequenz (HFmax)“, „VO₂max“ heißt „maximale Sauerstoffaufnahme (VO₂max)“.
+- „Volumen“ heißt „Sätze“, „doppelte Progression“ heißt „erst die Wiederholungen, dann das Gewicht“, „RPE-Autoregulation“ heißt „Das Gewicht steuerst du über RPE“.
+- Die Hinweise zu Herzbeschwerden (vo2) und zur ärztlichen Abklärung (c25k) sind inhaltlich unverändert, der zweite auch im Wortlaut.
+- c25k: nichts geändert außer einem Nachteil im Evidenz-Check. Die Lauf- und Gehzeiten stimmen mit den Plandaten überein.
+- Die Namen in den Quellenlisten (`src`) sind unverändert.
+- Geprüft: `node --check`, Trainingsdaten unverändert. `tests/plans8.cjs`, `covers`, `plancover`, `libfor`, `planswitch`, `planwide`, `planend`, `flows`, `smoke` und `core` je mit `de`, `en`, `ru` bestanden (30 von 30 Läufen).
+
+Damit sind alle 18 älteren Pläne durch: 883 Texte gelesen, 389 neu formuliert (darin die 71 Zahlenhinweise aus Paket 1).
+
+### Paket 9: `covers.js`, `data.js` und die Schreibweise „Air-Bike“
+
+Erledigt:
+
+- `covers.js`: 33 sichtbare Texte gelesen (18 Einzeiler der älteren Pläne, Namen, Beschriftungen), 4 Einzeiler neu formuliert: zwei ohne Gedankenstrich, zwei mit erklärter Welle („in drei Wellen von je 3 Wochen“). Diese Texte werden nicht in begonnenen Plänen gespeichert, deshalb sind die alten Schlüssel entfernt.
+- `data.js`: 233 Texte gelesen (Muskeln, Übungen, Hinweise im Plan Hybrid Block, Aktivitäten, Lebensmittel), 19 Hinweise neu formuliert, je mit Englisch und Russisch. „3RM“ ist erklärt, „Top-Set“ heißt wie in den Plänen „Top-Satz“, „Reps“ heißt „Wiederholungen“, „Zusatzgewicht als kg.“ heißt „Trag das Zusatzgewicht in kg ein.“ Die alten Schlüssel bleiben.
+- Schreibweise: In den Plantexten stand nach Teil 1.1 „Airbike“, in der Oberfläche „Air-Bike“. Die Oberfläche speichert den Gerätenamen in den Nutzerdaten und vergleicht ihn später, sie bleibt deshalb unverändert. Die Plantexte heißen jetzt auch „Air-Bike“: 20 Stellen in `plans8.js` und `plans7.js`, dazu der Übungsname „Air-Bike-Intervall“ in `exvar.js`. Die 21 Wörterbuchschlüssel sind umbenannt, die Übersetzungen unverändert.
+- Unverändert und in der Klärungsliste: K51.
+- Geprüft: `node --check`, Trainingsdaten unverändert, Wörterbücher mit je 12 014 Schlüsseln. `tests/plans8.cjs`, `covers`, `plancover`, `exscan`, `core`, `flows`, `smoke`, `training` und `einheit` je mit `de`, `en`, `ru` bestanden.
+
+### Paket 10: Übungen, Ausrüstung und Beschriftungen in `library.js` und `plans7.js`
+
+Erledigt: 246 Texte gelesen (`library.js`: 59 Übungsnamen und Übungshinweise, 44 Geräte und Gruppen, 26 Ziele, Stufen, Orte, Körperregionen und Einheitentitel; `plans7.js`: 117 Übungsnamen). 3 Übungshinweise neu formuliert, je mit Englisch und Russisch.
+
+- Übungs- und Gerätenamen bleiben, wie sie sind. Sie stehen in Protokollen und Auswertungen.
+- „BWS“ (Brustwirbelsäule) steht in zwei Übungsnamen und an weiteren Stellen der App (Mobility, Hinweise). Das kläre ich in Punkt 3 für die ganze App.
+- Geprüft: `node --check`, Trainingsdaten unverändert.
+
+Damit ist Teil 1 Punkt 2 fertig.
+
+## Teil 1, Punkt 3: alle übrigen sichtbaren Texte in `www/`
+
+Bestandsaufnahme: Die Wörterbücher haben 12 036 Schlüssel. 3 792 gehören zu den Plandateien aus Punkt 1 und 2, 2 152 sind alte Schlüssel für begonnene Pläne. Für Punkt 3 bleiben rund 5 500 Texte in 138 Dateien, dazu 573 Texte, die erst zur Laufzeit zusammengesetzt werden, und die HTML-Seiten. Reihenfolge: `app.js` (998 Texte), dann die übrigen Dateien nach Größe.
+
+Arbeitsregel für diesen Punkt: Ich ändere einen Text nur, wenn er beim ersten Lesen nicht klar ist, wenn er ein Wort benutzt, das die App an anderer Stelle anders nennt, oder wenn er gegen den Stil aus dem Auftrag verstößt. Kurze Beschriftungen bleiben. Die alten Schlüssel entfallen hier, weil diese Texte nicht in begonnenen Plänen gespeichert sind.
+
+Pakete:
+- Paket 11: `app.js`, Texte 1–150 (Tagesansicht, Empfehlung für das nächste Gewicht). 150 gelesen, 6 geändert. Dazu ein Begriff für die ganze App: „loggen“ heißt jetzt überall „eintragen“ (12 Texte in `app.js`, `nutri.js`, `planend.js`, `planner.js`, `cloud.js`, `msgs3.js`, `rules.js`), „Top-Set“ heißt „Top-Satz“. Tests `smoke`, `flows`, `core` in de, en, ru bestanden.
+- Paket 12: `app.js`, Texte 151–300 (Ernährungsziel, Heute, Gesundheit, Wochenabschluss). 150 gelesen, nichts geändert.
+- Paket 13: `app.js`, Texte 301–450 (Einheit, Cardio, Aktivitäten, Essen). 150 gelesen, 3 geändert, darunter „(Bereitschaft −1)“ statt „(Readiness −1)“. Test `smoke` in de, en, ru bestanden.
+- Paket 14: `app.js`, Texte 451–600 (Lebensmittelsuche, Barcode, Import, Auswertung). 150 gelesen, 4 geändert: „Essens-Log“ heißt „eingetragenes Essen“, „Wiederholungen im Tank“ heißt wie überall „in Reserve“, „Setzung der App“ ist ausgeschrieben. Test `smoke` in de, en, ru bestanden.
+- Paket 15: `app.js`, Texte 601–750 (Einstellungen, Regeln und Evidenz, Aufwärmen, Plus-Menü). 150 gelesen, 2 geändert. Dazu für die ganze App: „Setzung der App“ heißt „von der App festgelegt“ (3 weitere Texte in `rules.js`, `plancheck.js`), und der Wert auf „Heute“ heißt überall „Bereitschaft“ statt einmal „Tagesform“ und einmal „Readiness“ (3 Texte in `rules.js`). Tests `smoke`, `core` in de, en, ru bestanden.
+- Paket 16: `app.js`, Texte 751–900 (Plus-Menü, RPE-Skala, Meldungen, Bereitschaft, Zonen, Scheibenrechner). 150 gelesen, 1 geändert. Dazu für die ganze App: „Zubehör“ für Übungen heißt „Zusatzübungen“ (2 weitere Texte in `week.js`). Test `smoke` in de, en, ru bestanden.
+- Paket 17: `app.js`, Texte 901–999 (Muskelkarte, Übungsanleitung, Fotos, Erinnerungen, Rezepte). 99 gelesen, 1 geändert. Tests `smoke`, `flows` in de, en, ru bestanden. Damit ist `app.js` durch: 999 Texte gelesen, 32 geändert.
+- Paket 18: `exvar.js`, Varianten 1–120. Die Datei hat 467 Hinweise („Unterschied zur Basisübung“), die nur auf Deutsch erscheinen. Sie waren durchgehend im Nominalstil mit Fachwörtern geschrieben („Anti-Extensions-Kraft“, „Dehnungs-Verkürzungs-Zyklus“, „Sticking Point“). 120 gelesen, 120 neu formuliert: kurze Sätze, erst was du machst, dann was es bringt. Aussagen und Einschränkungen („kaum belegt“) sind gleich geblieben. Die Namen der Varianten bleiben. Tests `exscan`, `smoke` in de, en, ru bestanden.
+- Paket 19: `exvar.js`, Varianten 121–240. 120 gelesen, 120 neu formuliert. Tests `exscan`, `smoke` in de, en, ru bestanden.
+- Paket 20: `exvar.js`, Varianten 241–360. 120 gelesen, 120 neu formuliert. Tests `exscan`, `smoke` in de, en, ru bestanden.
+- Paket 21: `exvar.js`, Varianten 361–467. 107 gelesen, 107 neu formuliert. „BWS“ ist in den Hinweisen als Brustwirbelsäule ausgeschrieben. Tests `exscan`, `smoke`, `core` in de, en, ru bestanden. Damit sind alle 467 Varianten-Hinweise neu geschrieben. Die 603 Namen in `exvar.js` sind gelesen und bleiben.
+- Paket 22: `cloud.js`, Texte 1–150. 150 gelesen, 1 geändert (Einstiegssatz ohne „Autoregulation“ und „adaptiv“). Tests `smoke`, `flows` in de, en, ru bestanden.
+- Paket 23: `cloud.js`, Texte 151–277. 127 gelesen, 2 geändert (Gedankenstriche raus, „adaptive Anpassung“ erklärt). Tests `smoke`, `coach` in de, en, ru bestanden.
+- Paket 24: `rules.js`. 119 gelesen, 3 geändert („Gewicht senken“ statt „Last senken“, „Verhältnis“ statt „Quotient“, Regel zur Erhaltungsphase nach dem Code in `app.js` `effRate` klar formuliert). Tests `smoke`, `review` in de, en, ru und `rules_check.py` bestanden.
+- Paket 25: `equipment.js`. 111 gelesen, 4 geändert („isoliert“ und „exzentrische Belastung“ ersetzt). Test `smoke` in de, en, ru bestanden.
+- Paket 26: `results.js`. 107 gelesen, keine Änderung nötig (fast nur Feldnamen).
+- Paket 27: `account.js`. 100 gelesen, keine Änderung nötig.
+- Paket 28: `planner.js`. 96 gelesen, 3 geändert („Gewicht“ statt „Last“, Gedankenstrich raus, „Nach festen Regeln“ statt „Regelbasiert“). Neue Fragen K52 bis K54 in `KLAERUNG.md` (Gruppenname „Zubehör“, „Reps“ und „Wdh.“, „Maximalpuls“ und „HFmax“). Tests `smoke`, `planend`, `planswitch` in de, en, ru bestanden.
+- Paket 29: `week.js`. 94 gelesen, 1 geändert („beste Investition“ ersetzt). Gesundheitstexte (Infekt, Schmerzen) unverändert. Tests `smoke`, `training` in de, en, ru bestanden.
+- Paket 30: `appt.js`. 82 gelesen, 2 geändert („eintragen“ statt „verbuchen“). Test `smoke` in de, en, ru bestanden.
+- Paket 31: `aifood.js` (80) und `track.js` (70). 150 gelesen, keine Änderung nötig. Die Datenschutz-Hinweise zur KI-Erkennung bleiben wörtlich.
+- Paket 32: `community.js`. 78 gelesen, keine Änderung nötig. Texte zu Meldungen und Einspruch sind rechtlich und bleiben wörtlich.
+- Paket 33: `mobility.js`. 78 gelesen, 3 geändert („Mit Gewicht“ statt „Mit Last“, Satz zum Messfehler ausgeschrieben, Gedankenstrich raus). Warnhinweise unverändert. Tests `smoke`, `mobility`, `warmup` in de, en, ru bestanden.
+- Paket 34: `coachcfg.js`. 76 gelesen, keine Änderung nötig.
+- Paket 35: `dietplan.js`. 72 gelesen, 1 geändert (Gedankenstrich raus). Neue Frage K55 („Eiweiß“ und „Protein“). Tests `smoke`, `dietplan` in de, en, ru bestanden.
+- Paket 36: `recipes.js` (69, Zutaten) und `runzones.js` (68). 137 gelesen, keine Änderung nötig. Der Hinweis zum Maximaltest bleibt wörtlich.
+- Paket 37: `zeit.js` (65) und `coachmedia.js` (65). 130 gelesen, keine Änderung nötig. Texte zu Krankheit, Verletzung, Warnzeichen und Gesundheits-Check bleiben wörtlich.
+- Paket 38: `coachplan.js` (61) und `coach.js` (60). 121 gelesen, keine Änderung nötig.
+- Paket 39: `challenges.js` (60) und `evidence.js` (54). 114 gelesen, 4 geändert („Bestenliste nach Übung“ statt „nach Lift“; „Wissensbank“ statt „Wissensbasis“ in `evidence.js`, `learn.js`, `tour.js`, weil die App sie an 8 anderen Stellen so nennt). Der Einwilligungstext zur Bestenliste bleibt wörtlich. Die Änderungen stehen im Commit von Paket 40. Tests `smoke`, `challenges`, `wissen2` in de, en, ru bestanden. Beobachtung für Teil 4: `tests/wissen2.cjs` Zeile 74 („Erklärung mit Quelle“) schlug in 1 von 8 Läufen fehl, ohne dass sich etwas geändert hatte. Das Quiz zieht die Fragen zufällig.
+- Paket 40: `ondemand.js` (52) und `coachpro2.js` (53). 105 gelesen, keine Änderung nötig.
+- Paket 41: `plancheck.js` (52) und `review.js` (51). 103 gelesen, 4 geändert in `review.js` („Gewicht“ statt „Last“, „Trag … ein“ statt „Logge“, „Verhältnis akut zu chronisch“ ausgeschrieben). Tests `smoke`, `review`, `review1` in de, en, ru bestanden.
+- Paket 42: `libtabs.js` (49) und `fasting.js` (46). 95 gelesen, keine Änderung nötig. Die Sicherheitsfragen und Warnzeichen zum Essenspausen-Timer bleiben wörtlich.
+- Paket 43: `cycle.js` (45), `connect.js` (45) und `libreview.js` (40). 130 gelesen, keine Änderung nötig. Einwilligung und Hinweise zum Zyklus bleiben wörtlich.
+- Paket 44: `learn.js` (38), `noir.js` (39) und `cues.js` (38, nur die Schlüssel im Wörterbuch). 115 gelesen, keine Änderung nötig.
+- Paket 45: `chat.js` (38), `warmup.js` (39), `ops.js` (37) und `nutri.js` (35). 149 gelesen, 1 geändert (Gedankenstrich raus). Neue Frage K56 (Aufwärmphase „Potenzieren“). Tests `smoke`, `warmup` in de, en, ru bestanden.
+- Paket 46: `planend.js` (35), `confirm.js` (35), `gaps2.js` (35) und `modday.js` (35). 140 gelesen, keine Änderung nötig.
+- Paket 47: `shop.js` (35), `coachseiten.js` (30), `macro.js` (29) und `gaps3.js` (29). 123 gelesen, 2 geändert in `shop.js` (Gedankenstriche raus). Tests `smoke`, `dietplan` in de, en, ru bestanden.
+- Paket 48: `energy.js` (29), `today.js` (28), `kwins.js` (28), `levels.js` (27) und `d7b.js` (26). 138 gelesen, 5 geändert („nimm langsamer ab“ statt „plane langsamer ab“; „Belastung“ und „Wochenbelastung“ statt „Last“ und „Wochenlast“, weil sie im Check-in so heißt; „Die App plant“ statt „Die Woche plant“). Tests `smoke`, `d7`, `kwins` in de, en, ru bestanden.
+- Paket 49: `teamtab.js` (26), `superset.js` (24), `msgs3.js` (25), `dashboard.js` (24), `consent3.js` (24) und `storage.js` (24). 147 gelesen, keine Änderung nötig. Einwilligungen und Lizenzangaben bleiben wörtlich.
+- Paket 50: `gaps4.js` (24), `gaps5.js` (24), `pace.js` (23), `spowi.js` (22), `exscan.js` (22) und `gaps1.js` (21). 136 gelesen, keine Änderung nötig. Hinweise zum Abnehmtempo bleiben wörtlich.
+- Paket 51: `planweeks.js` (20), `shift.js` (20), `kbver.js` (19), `carbs.js` (19), `symp.js` (19), `privacy.js` (18) und `queue.js` (18). 133 gelesen, 2 geändert („Gewichte“ statt „Lasten“ und klar gesagt, was halbiert wird; „fragt die App“ statt „fragen wir“). Einwilligung und „kein Medizinprodukt“ bleiben wörtlich. Tests `smoke`, `symp` in de, en, ru bestanden.
+- Paket 52: `coachonb.js` (18), `planwide.js` (17), `glossary.js` (16, nur die Schlüssel im Wörterbuch), `fazit.js` (16), `passkey.js` (15), `exorder.js` (15), `csvio.js` (15), `plandays.js` (15) und `tour.js` (14). 141 gelesen, 3 geändert (2 Gedankenstriche raus, „empfiehlt die App“ statt „empfehlen wir“). Test `smoke` in de, en, ru bestanden.
+- Paket 53: `food.js`, `home.js`, `gymfree.js`, `freefix.js`, `coachtabs.js`, `settypes.js`, `micro.js`, `seiten.js`, `einheit.js`, `mobility-data.js` (nur Schlüssel), `gpsfix.js`, `foodbase.js`, `coachexp.js`, `formpro.js`. 148 gelesen, 2 geändert in `settypes.js` (Grammatikfehler „Nach dem letzten vollen Wiederholung“, „Drop“ statt „Abwurf“, weil die Zeile daneben „Drop {n}“ heißt). Tests `smoke`, `einheit`, `formpro` in de, en, ru bestanden.
+- Paket 54: die restlichen 30 kleinen JS-Dateien von `safety.js` bis `csp.js`. 137 gelesen, keine Änderung nötig. Der Text zum Vertrag zur Auftragsverarbeitung bleibt wörtlich.
+- Paket 55: HTML-Seiten `index.html`, `avv.html`, `konto-loeschen.html`, `datenquellen.html` und `privacypolicy.html` vollständig gelesen (deutscher Teil). Keine Änderung: Vertrag zur Auftragsverarbeitung, Datenschutzerklärung und Löschhinweise sind Rechtstexte und bleiben wörtlich. Aufgefallen: Platzhalter wie „[Name / Firma]“ und „[Kontakt-E-Mail]“ sind noch nicht ausgefüllt, und in `konto-loeschen.html` fehlt der letzte deutsche Satz in der englischen und russischen Fassung (siehe Bericht).
+- Paket 56: `cues.js`, Technik-Hinweise zu 709 Übungen (je 3 kurze Hinweise, deutsch). Alle gelesen, 56 Hinweise bei 49 Übungen geändert: „Gewicht“ statt „Last“, Fachjargon ersetzt („Lockout“, „im Rack“, „Front-Rack“, „Hamstring“, „Quads“, „BWS“, „Dip“ für das kurze Einknicken, „sperren“, „kontaktieren“, „hochcurlen“, „isometrisch“, „Außenrotation“), ein Grammatikfehler („Mit festen Rumpf“) und ein Sachfehler im Wort („Sehr breiter Handstand“ bei der Bogenschützen-Liegestütze, gemeint ist die Handposition). Alle Hinweise bleiben höchstens 60 Zeichen lang wie bisher. Englisch und Russisch stehen in derselben Datei und waren an diesen Stellen schon klar, sie bleiben. Tests `smoke`, `training`, `einheit` in de, en, ru bestanden.
+- Paket 57: `glossary.js` (32 Fachbegriffe mit Erklärung), `mobility-data.js` (43 Übungen, 7 Tests) und `warmup-data.js` (40 Übungen, 5 Hinweise): alle deutschen Texte gelesen. Geändert: „Akute Belastung“ und „Chronische Belastung“ statt „Akute Last“ und „Chronische Last“ (im Glossar und in der Belastungs-Karte, damit es zu „Wochenbelastung“ passt; das Suchmuster des Glossars ist mit umgestellt), „ohne Gewicht auf dem Rücken“ in `equipment.js`, 2 Mobility-Hinweise („LWS“ ausgeschrieben, Beckenkippen verständlich) und 5 Warm-up-Texte („rpm“ ausgeschrieben, „Gesprächstempo“, Aufwärmsätze klarer, Gedankenstrich raus, auch in EN und RU). Der Hinweis „Kein Medizinprodukt“ und der Schmerz-Hinweis bleiben wörtlich. Tests `smoke`, `warmup`, `mobility`, `seiten`, `lernseiten` in de, en, ru bestanden.
+- Paket 58: Schlüssel im Wörterbuch ohne feste Stelle im Code geprüft (2.726). Davon sind 2.158 alte Fassungen von Plantexten, die laut Regel 7 bleiben. 177 sind Zielgruppen und Themennamen aus der Wissensbank (`evidence.json`), gelesen und verständlich. 25 setzt die App zur Laufzeit zusammen („Einheit E“ bis „Einheit Z“, „Satz {n} kg“, „Satz {n} RPE“, „Satz {n} erledigt“), gelesen und in Ordnung. Die übrigen 366 hatten schon auf `main` keine Stelle im Code mehr (Reste früherer Fassungen, zum Beispiel alle Texte mit „Zepp“); sie werden nirgends angezeigt und stehen als Aufräumpunkt im Code-Bericht. Außerdem die Kurzbeschreibung der App in `index.html` und `manifest.webmanifest` verständlich gefasst und angeglichen (im Manifest stand noch „Zepp-Gesundheitsdaten“). Die 182 Lebensmittelnamen in `foodbase.js` gelesen, keine Änderung. Damit ist Teil 1 durch. Nicht vollständig gelesen: die Studientexte der Wissensbank (`wissen-de.json`, `evidence.json`), laut Auftrag nur bei echten Verständnisproblemen. Test `smoke` in de, en, ru bestanden.
+- Paket 59: Deutsche Begriffe nach Orzus Nachschlagewerk (kam als Ergänzung zum Auftrag, liegt nicht im Repo). 119 Texte geändert. Tabelle „Festgelegt von Orzu“ überall umgesetzt: „Klimmzug“ statt „Pull-Up“ (17 Übungsnamen), „Beinbeuger“ statt „Leg Curl“ (9 Namen, 2 Sätze), „Beinstrecker“ statt „Leg Extension“ (3 Namen, 1 Satz), „Romanian Deadlift“ statt „Rumänisches Kreuzheben“ (2), „Supersets“ statt „Supersätze“ (1), „PR“ statt „Rekord“, „Bestleistung“ und „Bestwert“ (10). Dazu „Top-Set“ statt „Top-Satz“ (19, laut Prüfauftrag), „Wadenheben“ statt „Calf Raise“ (10 Namen), „Muskelversagen“ statt „Versagen“ (9), „Zirkel“ statt „Circuit“ (7), „Isolationsübungen“ (2), „Dropset“ statt „Dropsatz“ (2), „Wdh.“ statt „Reps“ im Training (6 Stellen, 1 Schlüssel), Muskelnamen „Po“ und „Quadrizeps“ statt „Glutes“ und „Quads“. 18 Listen mit Übungsnamen in den Plantexten nachgezogen. 4 Technik-Hinweise aus Paket 56 korrigiert (2 zurück auf „Hamstring“, 2 auf „Quadrizeps“). Vorher geprüft: Übungsnamen sind keine Kennung für gespeicherte Trainingsdaten, Pläne und Protokolle arbeiten mit IDs. Einzige Ausnahme ist der CSV-Import, siehe Paket 60. Alte Schlüssel der Plantexte bleiben im Wörterbuch (Regel 7), 4 alte Schlüssel der Oberfläche entfernt. Trainingsdaten unverändert: 18 ältere Pläne im Vergleich gleich, in `plans8.js` 28 Texte anders und sonst nichts. Nicht geändert und als Frage notiert: englische Namen bei Varianten, „Chin-Up“, Gerätenamen, „Hamstrings“ (K57 bis K61). K53 ist damit erledigt.
+- Paket 60: Kleiner Fehler mit Test behoben, eigener Commit. Der CSV-Import erkennt Übungen am Namen. Nach den Umbenennungen aus Paket 59 hätte er ältere Exporte mit den früheren deutschen Namen („Pull-Up“, „Leg Curl liegend“) nicht mehr zugeordnet. `csvMatch` in `www/csvio.js` kennt jetzt auch die früheren Namen: Jeder deutsche Wörterbuchschlüssel mit derselben englischen Übersetzung zeigt auf dieselbe Übung. Neuer Test `tests/csvnames.cjs`. Zwei verwandte Fehler nur notiert (für Teil 4): Im russischen Modus erkennt der Import keine englischen Namen, und im englischen Modus trifft ein aktueller deutscher Name mit Klammervariante die falsche Übung.
+
+Nächster Schritt: Teil 2 (Übersetzungen EN und RU, Glossar) auf `review/2-uebersetzung`.

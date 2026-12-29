@@ -224,7 +224,7 @@ function spowiProgressCard() {
     $t('Belastung') +
     '</h3>' +
     swR(
-      $t('Akute Last'),
+      $t('Akute Belastung'),
       fmt(lm.acute, 0),
       lm.chronic
         ? pill(
@@ -241,11 +241,11 @@ function spowiProgressCard() {
       acwr == null
         ? $t('Braucht mindestens 3 Wochen Daten, sonst ist der Wert verzerrt.')
         : $t(
-            'Last dieser Woche geteilt durch den 4-Wochen-Schnitt. Nur ein grober Hinweis: Der Wert sagt Verletzungen kaum voraus und ist methodisch umstritten. Die App stützt keine Warnung allein darauf.'
+            'Belastung dieser Woche geteilt durch den 4-Wochen-Schnitt. Nur ein grober Hinweis: Der Wert sagt Verletzungen kaum voraus und ist methodisch umstritten. Die App stützt keine Warnung allein darauf.'
           )
     ) +
     swR($t('Monotonie'), lm.mono != null ? fmt(lm.mono, 2) : '–', mSt, $t('Wie gleich deine Tage sind. Unter 1,5: genug leichte und harte Tage im Wechsel.')) +
-    swR($t('Strain'), lm.strain != null ? fmt(lm.strain, 0) : '–', '', $t('Wochenlast × Monotonie. Nur im Verlauf aussagekräftig: plötzliche Sprünge beachten.')) +
+    swR($t('Strain'), lm.strain != null ? fmt(lm.strain, 0) : '–', '', $t('Wochenbelastung × Monotonie. Nur im Verlauf aussagekräftig: plötzliche Sprünge beachten.')) +
     '</div>';
   const g2 =
     hv || base

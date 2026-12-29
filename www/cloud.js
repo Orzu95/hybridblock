@@ -583,7 +583,7 @@ function viewStart__base(arg) {
   let body = '';
   if (ONB.step === 'welcome')
     body =
-      head(...$tp('Hybridblock', 'Training und Ernährung'), $t('Kraft mit Autoregulation, Cardio nach Puls und Ernährung mit adaptivem Kalorienbedarf.')) +
+      head(...$tp('Hybridblock', 'Training und Ernährung'), $t('Krafttraining, das sich nach deiner Tagesform richtet, Cardio nach Puls und ein Kalorienziel, das sich an deinen Gewichtsverlauf anpasst.')) +
       lang +
       $t(
         '<div class="stack" style="margin-top:20px"><button class="btn brand block" data-act="onbGo" data-v="code" type="button">Ich habe einen Einladungscode</button><button class="btn block fog" data-act="onbGo" data-v="login" type="button">Ich habe schon ein Konto</button><button class="btn block" data-act="onbGo" data-v="noacc" type="button" style="background:none">Ohne Konto starten</button></div>'
@@ -1252,7 +1252,7 @@ function viewClient__base(uid) {
     st(
       $t('Ø Kalorien 7 Tage'),
       s.kcal7 != null ? fmt(s.kcal7, 0) : '–',
-      $t('Ziel ') + (s.kcalT != null ? fmt(s.kcalT, 0) : '–') + ' · ' + (s.logged7 || 0) + $t(' Tage geloggt')
+      $t('Ziel ') + (s.kcalT != null ? fmt(s.kcalT, 0) : '–') + ' · ' + (s.logged7 || 0) + $t(' Tage eingetragen')
     ) +
     st($t('Ø Protein'), s.prot7 != null ? fmt(s.prot7, 0) + $t(' g') : '–', $t('Ziel ') + (s.protT != null ? fmt(s.protT, 0) + $t(' g') : '–')) +
     st($t('Ø Schritte'), s.steps7 != null ? fmt(s.steps7, 0) : '–', s.sleep7 != null ? $t('Schlaf ') + fmtMin(s.sleep7) : '') +
@@ -1702,7 +1702,7 @@ function viewPlan__base(arg) {
     '<div class="card"><label class="row" style="gap:10px"><input type="checkbox" data-pep="targetsOn"' +
     (tgOn ? ' checked' : '') +
     $t(
-      '> <h2 style="margin:0">Ernährungsziele vorgeben</h2></label><p class="small muted">Leer gelassene Felder bleiben beim Athleten wie sie sind. Die adaptive Anpassung beim wöchentlichen Check-in läuft danach weiter.</p>'
+      '> <h2 style="margin:0">Ernährungsziele vorgeben</h2></label><p class="small muted">Leere Felder bleiben beim Athleten, wie sie sind. Der wöchentliche Check-in passt die Ziele danach weiter an.</p>'
     ) +
     '<div class="fields" style="margin-top:12px">' +
     tgf('kcal', $t('Kalorien')) +
@@ -2370,7 +2370,7 @@ document.addEventListener('click', async e => {
       openSheet(
         sheetHead($t('Passwort zurücksetzen')) +
           '<p class="muted">' +
-          esc($t('Aus Sicherheitsgründen kann nur dein Athlet sein Passwort ändern. Auf dem Anmeldebildschirm unter „Passwort vergessen?“ geht das mit seinem Wiederherstellungscode oder – falls hinterlegt – per E-Mail-Link.')) +
+          esc($t('Aus Sicherheitsgründen kann nur dein Athlet sein Passwort ändern. Auf dem Anmeldebildschirm unter „Passwort vergessen?“ geht das mit seinem Wiederherstellungscode. Hat er eine E-Mail-Adresse hinterlegt, geht es auch per E-Mail-Link.')) +
           '</p>'
       );
       break;

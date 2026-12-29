@@ -321,7 +321,7 @@ function viewRecipes() {
     '</a><div class="top"><div class="grow"><h1>' +
     $t('Rezepte') +
     '</h1><div class="sub">' +
-    $t('Ein Rezept aussuchen und einmalig essen – mit oder ohne Plan.') +
+    $t('Ein Rezept aussuchen und einmalig essen, mit oder ohne Plan.') +
     '</div></div></div><div class="stack dp-v rb-v" data-pl="' +
     (pl === 'ALL' ? 'none' : pl) +
     '"><div class="rb-chips">' +
@@ -365,7 +365,7 @@ function viewRecipes() {
           })
           .join('') +
         '</div>' +
-        (list.length > 120 ? '<p class="small muted">' + $tf('{a} von {n} Rezepten – grenze mit Suche oder Filter ein.', { a: 120, n: list.length }) + '</p>' : '')
+        (list.length > 120 ? '<p class="small muted">' + $tf('{a} von {n} Rezepten. Grenze mit Suche oder Filter ein.', { a: 120, n: list.length }) + '</p>' : '')
       : '<p class="small muted">' + $t('Keine Rezepte gefunden.') + '</p>') +
     '<p class="small muted">' +
     $t('Mengen sind auf deine Ziele für die jeweilige Mahlzeit umgerechnet.') +

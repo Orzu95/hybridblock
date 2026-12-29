@@ -28,7 +28,7 @@ const TOUR = () => [
     t: $t('Verlauf'),
     d: $t('Trendgewicht, echter Kalorienbedarf, Kraft, Belastung und Schlaf über die Wochen. Tage und Balken lassen sich antippen.')
   },
-  { sel: '.tabbar a[data-r=lernen]', t: $t('Quiz und Lernen'), d: $t('Lernkarten und kurze Quizze aus der geprüften Wissensbasis.'), opt: true },
+  { sel: '.tabbar a[data-r=lernen]', t: $t('Quiz und Lernen'), d: $t('Lernkarten und kurze Quizze aus der geprüften Wissensbank.'), opt: true },
   {
     sel: '.top [data-act=searchOpen]',
     route: 'heute',

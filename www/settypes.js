@@ -101,7 +101,7 @@ function stSheet(c, type) {
       '<p class="small muted">' +
       $t('Direkt nach dem Satz Gewicht reduzieren und ohne Pause weitermachen.') +
       ' ' +
-      $t('Zählt im Wochenvolumen als 1,5 Sätze (1 Abwurf) bzw. 2 Sätze (ab 2 Abwürfen).') +
+      $t('Zählt im Wochenvolumen als 1,5 Sätze (1 Drop) bzw. 2 Sätze (ab 2 Drops).') +
       ' ' +
       evBtn('HYP-113') +
       '</p>' +
@@ -113,7 +113,7 @@ function stSheet(c, type) {
             $tf('Drop {n}', { n: j + 1 }) +
             '</span>' +
             inp('st-d' + j + 'w', d.w, $t('kg')) +
-            inp('st-d' + j + 'r', d.r, $t('Reps'), 'numeric') +
+            inp('st-d' + j + 'r', d.r, $t('Wdh.'), 'numeric') +
             '</div>'
           );
         })
@@ -132,7 +132,7 @@ function stSheet(c, type) {
   else if (type === 'lp')
     f =
       '<p class="small muted">' +
-      $t('Nach dem letzten vollen Wiederholung noch Teilwiederholungen in der gedehnten Position.') +
+      $t('Nach der letzten vollen Wiederholung noch Teilwiederholungen in der gedehnten Position.') +
       '</p><div class="field" style="margin-top:8px"><label for="st-lp">' +
       $t('Teilwiederholungen') +
       '</label>' +
@@ -145,11 +145,11 @@ function stSheet(c, type) {
       '</p><div class="row" style="gap:8px;margin-top:8px"><div class="field grow"><label for="st-l">' +
       $t('Links') +
       '</label>' +
-      inp('st-l', v.rl, $t('Reps'), 'numeric') +
+      inp('st-l', v.rl, $t('Wdh.'), 'numeric') +
       '</div><div class="field grow"><label for="st-rr">' +
       $t('Rechts') +
       '</label>' +
-      inp('st-rr', v.rr, $t('Reps'), 'numeric') +
+      inp('st-rr', v.rr, $t('Wdh.'), 'numeric') +
       '</div></div>';
   openSheet(
     sheetHead($tf('Satz {n}: Art', { n: c.i + 1 })) +

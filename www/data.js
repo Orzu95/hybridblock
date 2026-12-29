@@ -3,7 +3,7 @@
 
 /* ---------- Muskeln ----------
    Schwerpunkt (mehr Volumen + näher am Versagen) wählt jede Person selbst (S.settings.prio), es gibt keine festen Defizit-Muskeln */
-const MUSCLES = { c:$t('Waden'), h:$t('Hamstrings'), bi:$t('Bizeps'), ab:$t('Bauch'), q:$t('Quads'), g:$t('Glutes'), ch:$t('Brust'), t:$t('Trizeps'), fd:$t('Schulter vorn'), sd:$t('Schulter seitlich'), rd:$t('Schulter hinten'), b:$t('Rücken') };
+const MUSCLES = { c:$t('Waden'), h:$t('Hamstrings'), bi:$t('Bizeps'), ab:$t('Bauch'), q:$t('Quadrizeps'), g:$t('Po'), ch:$t('Brust'), t:$t('Trizeps'), fd:$t('Schulter vorn'), sd:$t('Schulter seitlich'), rd:$t('Schulter hinten'), b:$t('Rücken') };
 const PRIORITY = [];
 /* Schwerpunkt pro Person: eigene Wahl, sonst aus dem Fokus im Fragebogen (Unterkörper → Glutes, Quads, Hamstrings), sonst keiner */
 function prioMuscles() { const st = (typeof S !== 'undefined' && S && S.settings) || {}; if (Array.isArray(st.prio)) return st.prio.filter(m => MUSCLES[m]).slice(0, 4);
@@ -27,40 +27,40 @@ L('hyper45',$t('45°-Hyperextension'),{g:1,h:.5},['rdl_db','glute_bridge']);
 L('glute_bridge',$t('Glute Bridge (Langhantel)'),{g:1},['ht','ht_machine']);
 L('ht',$t('Hip Thrust'),{g:1,h:.25},['ht_machine','glute_bridge']);
 L('ht_machine',$t('Hip-Thrust-Maschine'),{g:1},['ht','glute_bridge']);
-L('legext',$t('Leg Extension'),{q:1},['sissy']);
+L('legext',$t('Beinstrecker'),{q:1},['sissy']);
 L('sissy',$t('Sissy Squat'),{q:1},['legext']);
 L('bss',$t('Bulgarian Split Squat'),{q:1,g:1},['rev_lunge','stepup']);
 L('rev_lunge',$t('Reverse Lunge (KH)'),{q:1,g:1},['bss','stepup']);
 L('stepup',$t('Step-up (KH)'),{q:1,g:.5},['bss','rev_lunge']);
-L('curl_seated',$t('Leg Curl sitzend'),{h:1},['curl_lying','nordic'],$t('Sitzend schlägt liegend beim Muskelaufbau (Maeo 2021): Hüfte gebeugt = Hamstrings gedehnt.'));
-L('curl_lying',$t('Leg Curl liegend'),{h:1},['curl_seated','nordic']);
+L('curl_seated',$t('Beinbeuger sitzend'),{h:1},['curl_lying','nordic'],$t('Sitzend baut mehr Muskeln auf als liegend (Maeo 2021). Bei gebeugter Hüfte sind die Hamstrings gedehnt.'));
+L('curl_lying',$t('Beinbeuger liegend'),{h:1},['curl_seated','nordic']);
 L('nordic',$t('Nordic Curl (assistiert)'),{h:1},['curl_seated','curl_lying'],$t('Langsam ablassen, mit Band oder Händen abfangen.'));
-L('calf_st',$t('Calf Raise stehend'),{c:1},['calf_lp','calf_smith']);
-L('calf_lp',$t('Calf Raise an der Beinpresse'),{c:1},['calf_st','calf_smith']);
-L('calf_smith',$t('Calf Raise Multipresse'),{c:1},['calf_st','calf_lp']);
-L('calf_se',$t('Calf Raise sitzend'),{c:1},['calf_lp','calf_st']);
+L('calf_st',$t('Wadenheben stehend'),{c:1},['calf_lp','calf_smith']);
+L('calf_lp',$t('Wadenheben an der Beinpresse'),{c:1},['calf_st','calf_smith']);
+L('calf_smith',$t('Wadenheben Multipresse'),{c:1},['calf_st','calf_lp']);
+L('calf_se',$t('Wadenheben sitzend'),{c:1},['calf_lp','calf_st']);
 /* Druck */
 L('bench',$t('Bankdrücken (LH)'),{ch:1,t:.5,fd:.5},['db_bench','smith_bench','machine_press']);
 L('db_bench',$t('KH-Bankdrücken'),{ch:1,t:.5,fd:.5},['bench','machine_press']);
 L('smith_bench',$t('Bankdrücken Multipresse'),{ch:1,t:.5,fd:.5},['bench','db_bench']);
 L('machine_press',$t('Brustpresse Maschine'),{ch:1,t:.5,fd:.5},['db_bench','bench']);
-L('dip_w',$t('Dips mit Zusatzgewicht'),{ch:1,t:1,fd:.5},['dip','dip_machine'],$t('Zusatzgewicht als kg. Ellbogen bis knapp unter Schulterhöhe.'));
-L('dip',$t('Dips (Körpergewicht)'),{ch:1,t:1,fd:.5},['dip_w','dip_assist','dip_machine'],$t('Gewicht leer lassen. Oben am Rep-Ziel: Zusatzgewicht.'));
-L('dip_assist',$t('Dips assistiert'),{ch:1,t:1,fd:.5},['dip','dip_machine'],$t('Unterstützung als negative kg, z. B. −20.'));
+L('dip_w',$t('Dips mit Zusatzgewicht'),{ch:1,t:1,fd:.5},['dip','dip_machine'],$t('Trag das Zusatzgewicht in kg ein. Ellbogen bis knapp unter Schulterhöhe.'));
+L('dip',$t('Dips (Körpergewicht)'),{ch:1,t:1,fd:.5},['dip_w','dip_assist','dip_machine'],$t('Lass das Gewichtsfeld leer. Schaffst du die obere Wiederholungszahl, nimm Zusatzgewicht.'));
+L('dip_assist',$t('Dips assistiert'),{ch:1,t:1,fd:.5},['dip','dip_machine'],$t('Trag die Unterstützung als negative kg ein, z. B. −20.'));
 L('dip_machine',$t('Dip-Maschine'),{ch:1,t:1,fd:.5},['dip','dip_assist']);
 L('incl',$t('Schrägbank-KH-Drücken'),{ch:1,fd:.5,t:.5},['incl_machine']);
 L('incl_machine',$t('Schrägbank-Maschine'),{ch:1,fd:.5,t:.5},['incl']);
 L('db_ohp',$t('KH-Schulterdrücken sitzend'),{fd:1,sd:.5,t:.5},['machine_ohp']);
 L('machine_ohp',$t('Schulterpresse Maschine'),{fd:1,sd:.5,t:.5},['db_ohp']);
 /* Zug */
-L('pullup_w',$t('Weighted Pull-Up'),{b:1,bi:.5},['chinup_w','latpd_heavy'],$t('Zusatzgewicht als kg.'));
-L('chinup_w',$t('Weighted Chin-Up'),{b:1,bi:.75},['pullup_w','latpd_heavy'],$t('Zusatzgewicht als kg.'));
+L('pullup_w',$t('Klimmzug mit Zusatzgewicht'),{b:1,bi:.5},['chinup_w','latpd_heavy'],$t('Trag das Zusatzgewicht in kg ein.'));
+L('chinup_w',$t('Weighted Chin-Up'),{b:1,bi:.75},['pullup_w','latpd_heavy'],$t('Trag das Zusatzgewicht in kg ein.'));
 L('latpd_heavy',$t('Latzug schwer'),{b:1,bi:.5},['pullup_w']);
-L('pullup',$t('Pull-Up'),{b:1,bi:.5},['neutral_pu','chinup','latpd','assisted_pu']);
-L('neutral_pu',$t('Pull-Up Neutralgriff'),{b:1,bi:.5},['pullup','latpd']);
+L('pullup',$t('Klimmzug'),{b:1,bi:.5},['neutral_pu','chinup','latpd','assisted_pu']);
+L('neutral_pu',$t('Klimmzug Neutralgriff'),{b:1,bi:.5},['pullup','latpd']);
 L('chinup',$t('Chin-Up'),{b:1,bi:.75},['pullup','latpd']);
 L('latpd',$t('Latzug'),{b:1,bi:.5},['pullup','assisted_pu']);
-L('assisted_pu',$t('Pull-Up assistiert'),{b:1,bi:.5},['pullup','latpd'],$t('Unterstützung als negative kg, z. B. −20.'));
+L('assisted_pu',$t('Klimmzug assistiert'),{b:1,bi:.5},['pullup','latpd'],$t('Trag die Unterstützung als negative kg ein, z. B. −20.'));
 L('row',$t('Chest-Supported Row'),{b:1,rd:.5,bi:.5},['cable_row','db_row','tbar_cs']);
 L('cable_row',$t('Kabelrudern sitzend'),{b:1,rd:.5,bi:.5},['row','db_row']);
 L('db_row',$t('Einarmiges KH-Rudern'),{b:1,rd:.5,bi:.5},['row','cable_row']);
@@ -101,12 +101,12 @@ L('broad',$t('Broad Jump'),{},['mb_toss']);
 /* Zuordnung zu RepDB (repdb.co, Free Tier): Bilder und Anleitungen werden zur Laufzeit geladen, nicht mitgeliefert */
 const REPDB = {"fs":"front-squat","hack":"hack-squat","legpress":"leg-press","goblet":"goblet-squat","rdl_db":"dumbbell-romanian-deadlift","hyper45":"back-extension","glute_bridge":"barbell-glute-bridge","ht":"hip-thrust","ht_machine":"hip-thrust","legext":"leg-extension","bss":"bulgarian-split-squat","rev_lunge":"reverse-lunge","stepup":"step-ups","curl_seated":"seated-leg-curl","curl_lying":"leg-curl","nordic":"nordic-hamstring-curl","calf_st":"standing-calf-raise","calf_smith":"smith-machine-calf-raise","calf_se":"seated-calf-raise","calf_lp":"machine-calf-raise","bench":"bench-press","db_bench":"db-bench-press","smith_bench":"smith-machine-bench-press","machine_press":"chest-press-machine","dip_w":"dips","dip":"dips","dip_assist":"assisted-dips","dip_machine":"plate-loaded-seated-dip-machine","incl":"incline-db-press","db_ohp":"seated-db-press","machine_ohp":"machine-shoulder-press","pullup_w":"weighted-pull-up","chinup_w":"chin-ups","latpd_heavy":"lat-pulldown","pullup":"pull-up","neutral_pu":"neutral-grip-pull-ups","chinup":"chin-ups","latpd":"lat-pulldown","assisted_pu":"assisted-pull-ups","row":"chest-supported-db-row","cable_row":"seated-cable-row","tbar_cs":"t-bar-row","face":"face-pull","rev_fly":"dumbbell-reverse-fly","lat":"lateral-raise","lat_cable":"cable-lateral-raise","incline_curl":"incline-db-curl","curl":"ez-bar-curl","db_curl":"seated-dumbbell-curl","cable_curl":"cable-curl","preacher":"preacher-curl","hammer":"hammer-curl","tri_oh":"cable-overhead-tricep-extension","db_oh_ext":"overhead-tricep-extension","tri_pd":"tricep-pushdown","crunch":"cable-crunch","machine_crunch":"machine-seated-crunch","decline_crunch":"decline-crunch","hlr":"hanging-leg-raise","captain":"captains-chair-knee-raise","rev_crunch":"reverse-crunches","carry":"suitcase-carry","farmer":"dumbbell-farmers-walk","box":"box-jump","squat_jump":"jump-squat"};
 
-const LP = $t('Letzter Satz: bis zum Versagen, dann 4–6 Teilwiederholungen in der gedehnten Position.');
+const LP = $t('Letzter Satz: bis zum Muskelversagen, dann 4–6 Teilwiederholungen in der gedehnten Position.');
 
 /* ---------- Plan ---------- */
 function phase(w){ const P = typeof S !== 'undefined' && S && S.plan && S.plan.phases; if (P && P[w - 1]) return P[w - 1]; if(w<=3) return 'b1'; if(w===4||w===8) return 'dl'; if(w<=7) return 'b2'; if(w<=11) return 'b3'; return 'test'; }
 const PH_LABEL = { b1:$t('Einstieg'), b2:$t('Aufbau'), b3:$t('Intensiv'), dl:$t('Deload'), test:$t('Testwoche') };
-const BACK_NOTE = $t('Rücken-Ampel rot → Pendulum Squat.');
+const BACK_NOTE = $t('Zeigt die Rücken-Ampel Rot, mach stattdessen Pendulum Squat.');
 /* slot · ex · sets · reps · rpe · rest (s) · type: main|bo|dp|bw|power|carry · note · superset */
 const S_ = (slot, ex, sets, reps, rpe, rest, type, note, sup) => ({ slot, ex, sets, reps, rpe, rest, type, note: note || '', sup: sup || '' });
 
@@ -114,37 +114,37 @@ function gymA(w){ const p=phase(w), i=(w-1)%4, lite=p==='dl'||p==='test'; let fs
   if(p==='b1') fs=S_('fs','fs',3,6,[6,6.5,7][i],180,'main',BACK_NOTE);
   else if(p==='b2') fs=S_('fs','fs',4,5,[7,7.5,8][i],180,'main',BACK_NOTE);
   else if(p==='b3') fs=S_('fs','fs',5,4,8,180,'main',BACK_NOTE);
-  else if(p==='dl') fs=S_('fs','fs',2,5,6,180,'main',$t('Deload: locker, Technik.'));
-  else fs=S_('fs','fs',1,3,9,240,'main',$t('3RM: in 2,5–5-kg-Schritten hocharbeiten, Stopp bei RPE 9. Nur bei grüner Rücken-Ampel.'));
+  else if(p==='dl') fs=S_('fs','fs',2,5,6,180,'main',$t('Deload: locker, achte auf die Technik.'));
+  else fs=S_('fs','fs',1,3,9,240,'main',$t('Test für dein Maximum mit 3 Wiederholungen (3RM): Steigere in Schritten von 2,5–5 kg und hör bei RPE 9 auf. Nur bei grüner Rücken-Ampel.'));
   fs.sup='F'; fs.gm='fa'; /* Seitheben als Füllsatz in den Front-Squat-Pausen */
   return [
     S_('box','box',lite?2:3,3,null,90,'power',$t('Explosiv hoch, weich landen, runtersteigen.')),
     S_('calf_a','calf_st',lite?2:4,'8–12',lite?7:9.5,60,'dp',lite?'':$t('2 s Pause unten. ')+LP),
     fs,
-    Object.assign(S_('lat_a','lat',lite?2:3,'15–20',lite?7:9,0,'dp',$t('Füllsatz in den Front-Squat-Pausen.'),'F'),{gm:'fill'}),
+    Object.assign(S_('lat_a','lat',lite?2:3,'15–20',lite?7:9,0,'dp',$t('Mach diese Sätze in den Pausen zwischen den Front-Squat-Sätzen.'),'F'),{gm:'fill'}),
     S_('hc_a','curl_seated',lite?2:4,'8–12',lite?7:9.5,60,'dp',lite?'':LP,'S1'),
     S_('legext','legext',lite?2:3,'12–15',lite?7:9,60,'dp','','S1'),
     S_('ht','ht',lite?2:3,'8–12',lite?6:8,120,'dp',$t('Kinn eingezogen, oben 1 s halten.')),
-    S_('pu_light','pullup',lite?2:3,4,6,60,'bw',$t('~4 Reps Reserve. Der schwere Zug kommt in Gym B.'),'S2'),
+    S_('pu_light','pullup',lite?2:3,4,6,60,'bw',$t('Lass etwa 4 Wiederholungen Reserve. Die schweren Klimmzüge kommen in Gym B.'),'S2'),
     S_('bi_a','bayes',lite?2:3,'10–15',lite?7:9.5,60,'dp',lite?'':LP,'S2'),
-    S_('ab_a','hlr',lite?2:3,'10–15',lite?7:9,60,'dp',$t('Becken einrollen, nicht schwingen. Ab 15 Reps: Gewicht zwischen die Füße.'))
+    S_('ab_a','hlr',lite?2:3,'10–15',lite?7:9,60,'dp',$t('Roll das Becken ein und schwing nicht. Schaffst du 15 Wiederholungen, klemm ein Gewicht zwischen die Füße.'))
   ]; }
 function gymB(w){ const p=phase(w), i=(w-1)%4, lite=p==='dl'||p==='test';
   const out=[S_('mb_chest','mb_chest',lite?2:3,5,null,60,'power',$t('Maximal explosiv.'))];
-  if(p==='b1'){ out.push(S_('bench_top','bench',1,6,[7,7.5,8][i],180,'main')); out.push(S_('bench_bo','bench',3,6,7,120,'bo',$t('≈ 90 % vom heutigen Top-Set.'))); }
-  else if(p==='b2'){ out.push(S_('bench_top','bench',1,5,8,180,'main')); out.push(S_('bench_bo','bench',3,5,7,120,'bo',$t('≈ 90 % vom heutigen Top-Set.'))); }
-  else if(p==='b3'){ out.push(S_('bench_top','bench',1,3,8.5,240,'main')); out.push(S_('bench_bo','bench',3,5,7,120,'bo',$t('≈ 85 % vom heutigen Top-Set.'))); }
+  if(p==='b1'){ out.push(S_('bench_top','bench',1,6,[7,7.5,8][i],180,'main')); out.push(S_('bench_bo','bench',3,6,7,120,'bo',$t('Etwa 90 % vom Gewicht deines schwersten Satzes heute (Top-Set).'))); }
+  else if(p==='b2'){ out.push(S_('bench_top','bench',1,5,8,180,'main')); out.push(S_('bench_bo','bench',3,5,7,120,'bo',$t('Etwa 90 % vom Gewicht deines schwersten Satzes heute (Top-Set).'))); }
+  else if(p==='b3'){ out.push(S_('bench_top','bench',1,3,8.5,240,'main')); out.push(S_('bench_bo','bench',3,5,7,120,'bo',$t('Etwa 85 % vom Gewicht deines schwersten Satzes heute (Top-Set).'))); }
   else if(p==='dl') out.push(S_('bench_top','bench',2,6,6,120,'main',$t('Deload: locker.')));
-  else out.push(S_('bench_top','bench',1,3,9,240,'main',$t('3RM: hocharbeiten, Stopp bei RPE 9. Spotter oder Safeties.')));
-  if(p==='test') out.push(S_('pu_max','pullup',1,$t('AMRAP'),10,120,'bw',$t('Max-Test ohne Zusatzgewicht: tot hängen, Kinn über die Stange.'),'S1'));
+  else out.push(S_('bench_top','bench',1,3,9,240,'main',$t('Test für dein Maximum mit 3 Wiederholungen (3RM): Steigere das Gewicht von Satz zu Satz und hör bei RPE 9 auf. Nur mit Helfer oder Sicherheitsablagen.')));
+  if(p==='test') out.push(S_('pu_max','pullup',1,$t('AMRAP'),10,120,'bw',$t('Maximaltest ohne Zusatzgewicht: Häng dich vor jeder Wiederholung ganz aus und zieh das Kinn über die Stange.'),'S1'));
   else if(p==='dl') out.push(S_('wpu','pullup',2,5,6,90,'bw',$t('Deload, ohne Zusatzgewicht.'),'S1'));
-  else out.push(S_('wpu','pullup_w',4,'3–5',p==='b1'?7:8,120,'dp',$t('Zusatzgewicht am Gürtel als kg.'),'S1'));
+  else out.push(S_('wpu','pullup_w',4,'3–5',p==='b1'?7:8,120,'dp',$t('Trag das Zusatzgewicht am Gürtel in kg ein.'),'S1'));
   out.push(
     S_('calf_b','calf_se',lite?2:3,'12–15',lite?7:9.5,60,'dp',lite?'':LP,'S1'),
     S_('dip_b',p==='dl'?'dip':'dip_w',lite?2:3,'6–10',lite?6:8,120,'dp','','S2'),
     S_('row','row',lite?2:3,'10–12',lite?6:8,90,'dp','','S2'),
     S_('lat_b','lat',lite?2:3,'15–20',lite?7:9,45,'dp','','S3'),
-    S_('bi_b','curl',lite?2:3,'8–12',lite?7:9.5,45,'dp',lite?'':$t('Letzter Satz bis zum Versagen.'),'S3'),
+    S_('bi_b','curl',lite?2:3,'8–12',lite?7:9.5,45,'dp',lite?'':$t('Letzter Satz bis zum Muskelversagen.'),'S3'),
     S_('ab_b','crunch',lite?2:4,'10–15',lite?7:9,60,'dp',$t('Rücken rund einrollen, Hüfte bleibt stehen. Gewicht steigern wie bei jeder Übung.')),
     S_('hc_b','nordic',2,'4–8',lite?6:8,90,'dp',$t('Langsam ablassen (3–5 s). Schützt nachweislich vor Hamstring-Verletzungen.')));
   return out; }
@@ -154,9 +154,9 @@ function gymC(w){ const p=phase(w), i=(w-1)%4, lite=p==='dl'||p==='test';
     S_('mb_toss','mb_toss',lite?2:3,3,null,60,'power',$t('Explosive Hüftstreckung, Rücken neutral.')),
     S_('calf_c','calf_lp',lite?2:4,'10–15',lite?7:9.5,60,'dp',lite?'':LP),
     S_('trap','trap',lite?2:3,5,trpe,180,'main',$t('Bleibt im ganzen Block bei maximal RPE 7.')),
-    S_('pu_vol','pullup',lite?3:5,5,8,60,'bw',$t('Pro Woche +1 Rep gesamt, bis 5×7.'),'S1'),
+    S_('pu_vol','pullup',lite?3:5,5,8,60,'bw',$t('Mach jede Woche insgesamt 1 Wiederholung mehr, bis du 5 × 7 schaffst.'),'S1'),
     p==='test' ? S_('dip_c','dip',1,$t('AMRAP'),10,60,'bw',$t('Dip-Test: Körpergewicht, saubere Tiefe.'),'S1') : S_('dip_c','dip',lite?2:3,'8–12',lite?6:8,60,'dp','','S1'),
-    S_('bss','bss',lite?2:3,'8–10',lite?6:8,90,'dp',$t('Reps pro Bein, schwaches Bein zuerst.')),
+    S_('bss','bss',lite?2:3,'8–10',lite?6:8,90,'dp',$t('Wiederholungen pro Bein. Fang mit dem schwächeren Bein an.')),
     S_('hc_c','curl_seated',lite?2:4,'10–15',lite?7:9.5,60,'dp',lite?'':LP,'S2'),
     S_('bi_c','incline_curl',lite?2:3,'10–12',lite?7:9.5,60,'dp',lite?'':LP,'S2'),
     S_('lat_c','lat',lite?2:3,'15–20',lite?7:9,30,'dp','','S3'),
@@ -170,7 +170,7 @@ function hiit(w){ const p=phase(w);
   if(p==='b1') return { mode:'int', reps:4, dur:3, title:$t('4 × 3 min'), sub:$t('3 min locker zwischen den Intervallen') };
   if(p==='b2') return { mode:'int', reps:4, dur:4, title:$t('4 × 4 min'), sub:$t('3 min locker zwischen den Intervallen') };
   if(p==='b3') return { mode:'int', reps:4, dur:4, title:$t('4 × 4 min, mehr Watt'), sub:$t('Umfang bleibt, Leistung pro Intervall steigt') };
-  return { mode:'test', title:$t('2000 m Rudern'), sub:$t('Test: gleichmäßig pacen, letzte 500 m alles') }; }
+  return { mode:'test', title:$t('2000 m Rudern'), sub:$t('Test: Teil dir das Tempo gleichmäßig ein und gib auf den letzten 500 m alles.') }; }
 const Z2MIN = [40,40,40,30,50,50,50,35,50,50,50,40];
 /* Einheiten des Hybridblock-Templates */
 const SESSIONS = [
@@ -187,9 +187,9 @@ const KIND_LABEL = { gym:'Kraft', hiit:'HIIT', z2:'Z2 Grundlage' };
    Ein Plan ist reine Daten: Einheiten mit Basis-Template (base) und/oder eigenen Übungen (add),
    Anpassungen pro Slot in ov. Deload- und Testwochen werden für eigene Übungen automatisch leichter. */
 const PLAN_TPL = {
-  hybrid: { name:'Hybridblock', desc:'3× Kraft, 1× HIIT, 1× Z2. Schwerpunkt-Muskeln wählst du selbst.',
+  hybrid: { name:'Hybridblock', desc:'Drei Krafteinheiten, eine HIIT-Einheit und eine lockere Ausdauereinheit in Zone 2 (Z2) pro Woche. Deine Schwerpunkt-Muskeln wählst du selbst.',
     sessions: () => [ { k:'A', kind:'gym', base:'A' }, { k:'B', kind:'gym', base:'B' }, { k:'H', kind:'hiit' }, { k:'C', kind:'gym', base:'C' }, { k:'Z', kind:'z2' } ] },
-  gk3: { name:'Ganzkörper 3×', desc:'Einsteigerfreundlich: drei Ganzkörper-Einheiten mit Maschinen und Kurzhanteln, dazu Z2.',
+  gk3: { name:'Ganzkörper 3×', desc:'Einsteigerfreundlich: drei Ganzkörper-Einheiten mit Maschinen und Kurzhanteln, dazu eine lockere Ausdauereinheit in Zone 2 (Z2).',
     sessions: () => [
       { k:'A', kind:'gym', title:'Ganzkörper A', sub:'Beine, Druck, Zug', add:[
         S_('x_a1','legpress',3,'8–12',8,120,'dp'), S_('x_a2','db_bench',3,'8–12',8,120,'dp'), S_('x_a3','latpd',3,'10–12',8,90,'dp'),
@@ -243,7 +243,7 @@ const ACT_TYPES = [
   { id:'treppen', name:$t('Treppen steigen'), short:$t('Trep'), cardio:true, dist:false, g:'indoor', gps:false, m:'none', hc:'stairClimbing', met:8 },
   { id:'seil', name:$t('Seilspringen'), short:$t('Seil'), cardio:true, dist:false, g:'indoor', gps:false, m:'none', hc:'jumpRope', met:11 },
   { id:'hiit', name:$t('HIIT'), short:$t('HIIT'), cardio:true, dist:false, g:'indoor', gps:false, m:'none', hc:'highIntensityIntervalTraining', met:8 },
-  { id:'zirkel', name:$t('Circuit / Functional'), short:$t('Circ'), cardio:true, dist:false, g:'indoor', gps:false, m:'none', hc:'crossTraining', met:8 },
+  { id:'zirkel', name:$t('Zirkel / Functional'), short:$t('Circ'), cardio:true, dist:false, g:'indoor', gps:false, m:'none', hc:'crossTraining', met:8 },
   { id:'kurs', name:$t('Fitnesskurs'), short:$t('Kurs'), cardio:true, dist:false, g:'indoor', gps:false, m:'none', hc:'exerciseClass', met:6 },
   { id:'tanzen', name:$t('Tanzen'), short:$t('Tanz'), cardio:true, dist:false, g:'indoor', gps:false, m:'none', hc:'dance', met:5.5 },
   { id:'fussball', name:$t('Fußball'), short:$t('Ball'), cardio:true, dist:true, run:true, g:'ball', gps:true, m:'none', hc:'soccer', met:7 },

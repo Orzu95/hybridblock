@@ -154,7 +154,7 @@ function reviewMetrics(r) {
     swRow($t('RPE-Abweichung Ø'), m.ovr != null ? (m.ovr >= 0 ? '+' : '') + fmt(m.ovr, 1) : '–', m.nOver + $t(' Sätze mit RPE')) +
     swRow($t('Bereitschaft Ø'), m.rdm != null ? m.rdm + ' %' : '–', '') +
     swRow($t('Tage Ruhepuls ≥ Basis + 5'), m.rhrHi, '') +
-    swRow($t('Wochenlast'), m.L != null ? fmt(m.L, 0) : '–', m.Lref != null ? $t('Vorwochen Ø ') + fmt(m.Lref, 0) : '') +
+    swRow($t('Wochenbelastung'), m.L != null ? fmt(m.L, 0) : '–', m.Lref != null ? $t('Vorwochen Ø ') + fmt(m.Lref, 0) : '') +
     swRow($t('Verhältnis zu den Vorwochen'), m.acwr != null ? fmt(m.acwr, 2) : '–', $t('Vorschlag ab 1,3')) +
     swRow($t('Monotonie'), m.mono != null ? fmt(m.mono, 1) : '–', m.strain != null ? $t('Strain ') + fmt(m.strain, 0) : '') +
     swRow($t('Umsetzung'), m.adh + ' %', '') +

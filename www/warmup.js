@@ -586,7 +586,7 @@ function wuFinish() {
     '<div class="wu-p wu-end" id="wu-p"><span class="wu-lab">' +
       esc($t('Aufwärmen')) +
       '</span><h2 class="wu-name">' +
-      esc($t('Fertig – du bist bereit.')) +
+      esc($t('Fertig. Du bist bereit.')) +
       '</h2><p class="wu-cue">' +
       esc(low ? wuMsg('post_warmup_checkin') : $t('Starte innerhalb der nächsten 10 Minuten, sonst verfliegt die Wärme.')) +
       '</p><button class="btn brand block" type="button" data-act="wuEnd">' +

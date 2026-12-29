@@ -387,7 +387,7 @@ function chkFindingHTML(f, where) {
     (gm === 'weak' && !f.ign
       ? '<p class="small muted" style="margin:4px 0 0">' + $t('Erste Hinweise aus der Forschung, noch nicht sicher belegt.') + '</p>'
       : '') +
-    (gm === 'info' ? '<p class="small muted" style="margin:4px 0 0">' + $t('Nur zur Information: eine Setzung der App, keine Studienlage.') + '</p>' : '') +
+    (gm === 'info' ? '<p class="small muted" style="margin:4px 0 0">' + $t('Nur zur Information: Das hat die App festgelegt, es stammt nicht aus Studien.') + '</p>' : '') +
     (f.ch && !f.ign && gm !== 'info' ? '<p class="small muted" style="margin:4px 0 0">' + $t('Vorschlag: ') + chkChTxt(f.ch) + '</p>' : '') +
     (f.dl && !f.ign
       ? '<p class="small muted" style="margin:4px 0 0">' + $t('Vorschlag: nach spätestens 8 harten Wochen eine Deload-Woche einbauen.') + '</p>'

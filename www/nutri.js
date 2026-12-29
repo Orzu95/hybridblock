@@ -235,9 +235,9 @@ function nrWeightSheet() {
       '" data-f="complete"' +
       (o.complete === false ? '' : ' checked') +
       '> ' +
-      $t('Tag vollständig geloggt') +
+      $t('Tag vollständig eingetragen') +
       '</label><p class="small muted">' +
-      $t('Nur vollständig geloggte Tage fließen in die Bedarfsberechnung. Hast du etwas vergessen, nimm den Haken raus.') +
+      $t('Nur vollständig eingetragene Tage zählen für die Bedarfsberechnung. Hast du etwas vergessen, nimm den Haken raus.') +
       '</p>' +
       '<div class="row" style="margin-top:12px"><div class="grow"></div><button class="btn brand" data-act="nrDone" type="button">' +
       $t('Fertig') +
@@ -576,7 +576,7 @@ function nhTrends() {
       .join('') +
     '</div>' +
     '<p class="small muted" style="margin-top:8px">' +
-    $tf('{k} von {n} Tagen vollständig geloggt', { k, n }) +
+    $tf('{k} von {n} Tagen vollständig eingetragen', { k, n }) +
     '</p>' +
     (md !== 'p' && pts.some(p => p.kcal != null)
       ? lineChart(
