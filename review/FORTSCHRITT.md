@@ -488,5 +488,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 24: Einträge 2317 bis 2466 (`plans8.js`, Plantexte und erzeugte Hinweise zu Gewicht, Strecke, Dauer und Tempo). Gelesen DE, EN, RU. EN und RU: der Warnhinweis „Sehr hohes Volumen“ lautet in beiden Plänen gleich. RU: „в сумме“ statt „всего“ in zwei Hinweisen.
 - Paket 25: Einträge 2467 bis 2538 (`plans8.js`, erzeugte Hinweise und Listen aus Übungsnamen). Gelesen DE, EN, RU. EN: keine Änderung; die gemischte Groß- und Kleinschreibung der Übungsnamen ist als Frage vorgemerkt. RU: „в сумме“ statt „всего“ in fünf Hinweisen.
 - Paket 26: Einträge 2539 bis 2648 (`plans8.js`, Namenslisten und kurze Hinweise). Gelesen DE, EN, RU. EN: ein Titel angeglichen. RU: Haltehinweis oben einheitlich, ein Titel angeglichen. Uneinheitliche Übungsnamen sind für das Namenspaket vorgemerkt.
+- Paket 27: Einträge 2649 bis 2761 (Ende `plans8.js`, Beginn `plans7.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: Übungsnamen statt Jargon („молотки“, „становых“), „в сумме“ statt „всего“, zwei Gedankenstriche durch „с весом“ ersetzt, ein Satz geglättet. Branch zum ersten Mal gepusht.
 
-Nächster Schritt: Paket 27, ab Eintrag 2649 (`plans8.js`, dann `plans7.js`).
+Nächster Schritt: Paket 28, ab Eintrag 2762 (`plans7.js`).
