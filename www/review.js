@@ -23,7 +23,7 @@ const REV_EV = {
   spike: {
     g: 'C',
     txt: $t(
-      'Starke Sprünge in der Wochenbelastung gehen mit mehr Überlastungsbeschwerden einher. Die genaue Grenze (Verhältnis akut zu chronisch) ist umstritten.'
+      'Starke Sprünge in der Wochenbelastung gehen mit mehr Überlastungsbeschwerden einher. Wo genau die Grenze liegt (letzte Woche im Verhältnis zu den Wochen davor), ist umstritten.'
     ),
     src: [
       ['Gabbett 2016, Br J Sports Med', pm('Gabbett 2016 training-injury prevention paradox')],
@@ -56,7 +56,7 @@ const REV_EV = {
   },
   rpe: {
     g: 'B',
-    txt: $t('RPE-Steuerung passt die Last an die Tagesform an. Liegen die Sätze regelmäßig deutlich über dem Ziel, ist die Last zu hoch gewählt.'),
+    txt: $t('RPE-Steuerung passt das Gewicht an die Tagesform an. Liegen die Sätze regelmäßig deutlich über dem Ziel, ist das Gewicht zu hoch gewählt.'),
     src: [['Helms et al. 2018, RPE-basierte Steuerung', pm('Helms 2018 RPE autoregulation powerlifters')]]
   }
 };
@@ -357,7 +357,7 @@ function analyzeWeek(w) {
       id: 'rpe',
       kind: 'info',
       ev: 'rpe',
-      t: $t('Lasten etwas vorsichtiger wählen'),
+      t: $t('Gewichte etwas vorsichtiger wählen'),
       why:
         $t('Die Sätze lagen im Schnitt ') +
         fmt(ovr, 1) +
@@ -409,7 +409,7 @@ function analyzeWeek(w) {
       t: $t('Plan unverändert weiterführen'),
       why: perf.length
         ? $t('Fortschritt und Ermüdung passen zusammen.')
-        : $t('Noch zu wenig Daten für Änderungen. Logge Gewicht, Wiederholungen und RPE, dann werden die Vorschläge genauer.')
+        : $t('Noch zu wenig Daten für Änderungen. Trag Gewicht, Wiederholungen und RPE ein, dann werden die Vorschläge genauer.')
     });
   const dl = (weekWindow(w) || []).map(d => dailyLoad(d).load || 0);
   const dm = mean(dl) || 0;

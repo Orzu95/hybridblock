@@ -435,5 +435,6 @@ Pakete:
 - Paket 37: `zeit.js` (65) und `coachmedia.js` (65). 130 gelesen, keine Änderung nötig. Texte zu Krankheit, Verletzung, Warnzeichen und Gesundheits-Check bleiben wörtlich.
 - Paket 38: `coachplan.js` (61) und `coach.js` (60). 121 gelesen, keine Änderung nötig.
 - Paket 40: `ondemand.js` (52) und `coachpro2.js` (53). 105 gelesen, keine Änderung nötig.
+- Paket 41: `plancheck.js` (52) und `review.js` (51). 103 gelesen, 4 geändert in `review.js` („Gewicht“ statt „Last“, „Trag … ein“ statt „Logge“, „Verhältnis akut zu chronisch“ ausgeschrieben). Tests `smoke`, `review`, `review1` in de, en, ru bestanden.
 
-Nächster Schritt: Paket 41 (`plancheck.js`, `review.js`).
+Nächster Schritt: Paket 42 (`libtabs.js`, `fasting.js`).
