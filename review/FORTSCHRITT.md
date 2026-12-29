@@ -503,5 +503,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 39: Einträge 4185 bis 4334 (`exvar.js`, Übungsnamen). Gelesen DE, EN, RU. EN: keine Änderung. RU: eine ergänzte Zahl entfernt. Weitere uneinheitliche Namen für das Namenspaket gesammelt.
 - Paket 40: Einträge 4335 bis 4484 (Ende `exvar.js`, Beginn `account.js`). Gelesen DE, EN, RU. EN: „Fortgeschrittene“ war „Advanced“, jetzt „Intermediate“ wie die Stufe. RU: „Fortgeschrittene“ nach dem Nachschlagewerk „Средний уровень“, zwei Hinweise zum Wiederherstellungscode genauer, zwei Angleichungen.
 - Paket 41: Einträge 4485 bis 4634 (`account.js`, `acticons.js`, `aifood.js`, Beginn `app.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: Datenschutzhinweis zur KI-Erkennung genau wie im Deutschen, „Gesamt“ passte nicht zur Summe einer Mahlzeit, ein unrussischer Satz, ein fehlendes „trotzdem“.
+- Paket 42: Einträge 4635 bis 4784 (`app.js`). Gelesen DE, EN, RU. EN: „Anzahl“ war „Reps“, obwohl der Schlüssel die Zahl der Intervalle und der Gewichtsstufen meint; „Standard“ und das Kurzlabel für Badminton angepasst; ein Gedankenstrich entfernt; zwei Fassungen desselben Satzes angeglichen. RU: dieselben drei Schlüssel, dazu ein ausgelassener Satz, drei fehlende Wörter („bewusst“, „langsam“, „zur Laufzeit“) und drei Kurzlabels.
 
-Nächster Schritt: Paket 42, ab Eintrag 4635 (`app.js`).
+Nächster Schritt: Paket 43, ab Eintrag 4785 (`app.js`).
