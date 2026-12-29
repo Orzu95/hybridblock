@@ -496,5 +496,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 32: Einträge 3258 bis 3375 (`plans7.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: „Rennwoche“ einheitlich „неделя старта“, „N раза в неделю“ statt „N×“ (auch in `library.js` und `cloud.js`), Split Squat nach dem Nachschlagewerk, Übungsnamen ausgeschrieben, Pins und Box-Kniebeuge einheitlich.
 - Paket 33: Einträge 3376 bis 3480 (Ende `plans7.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: PR als „личный рекорд“, zwei Texte näher am Deutschen, Titel angeglichen, „взятие на грудь“ einheitlich.
 - Paket 34: Einträge 3481 bis 3584 (`library.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: fehlende Zahlen der Gehpausen ergänzt, „Athletik“ als „атлетическая подготовка“, eine Aussage war als Anweisung übersetzt, ein Name bleibt unübersetzt, zwei Schlusspunkte entfernt.
+- Paket 35: Einträge 3585 bis 3734 (Ende `library.js`, `covers.js`, Beginn `data.js`). Gelesen DE, EN, RU. EN: einmal „advanced lifters“ zu „intermediates“. RU: Wortfehler „страховщик“ (Versicherer) zu „страхующий“, Titelzeilen der Pläne geglättet, PR als „личный рекорд“, Tagestitel „Зал A/B/C“, Kurzlabel fürs E-Bike gekürzt.
 
-Nächster Schritt: Paket 35, ab Eintrag 3585 (`library.js`, danach `covers.js` und `data.js`).
+Nächster Schritt: Paket 36, ab Eintrag 3735 (`data.js`, danach `exvar.js`).

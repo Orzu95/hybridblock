@@ -9451,7 +9451,7 @@ I18N.en = {
 "Wenig Isolation, keine Waden": "Little isolation, no calves",
 "Wenig Isolationsübungen, keine Waden": "Little isolation, no calves",
 "Wenig Schlaf": "Little sleep",
-"Wenig Spezialisierung für Fortgeschrittene": "Little specialization for advanced lifters",
+"Wenig Spezialisierung für Fortgeschrittene": "Little specialization for intermediates",
 "Wenig Volumen für Muskelaufbau": "Little volume for muscle building",
 "Wenig Zeit heute?": "Short on time today?",
 "Weniger Studien, vor allem Praxiserfahrung": "Fewer studies, mostly practical experience",
