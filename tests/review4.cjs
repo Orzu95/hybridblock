@@ -87,6 +87,22 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   const cx = await ev(() => cxTraining({ sessions: { '1:A': { logs: { s1: { ex: 'squat', sets: [{ w: 100, r: 5, t: new Date(2026, 10, 14, 0, 30).getTime() }] } } } } })[1][0]);
   ok(cx === '2026-11-14', 'Coach-Export nimmt das Datum in Ortszeit', cx);
 
+  /* 8. Fazit: Bei „20/15/12“ ist 12/12/12 nicht „am oberen Ende“, 20/15/12 schon */
+  const fz = await ev(() => {
+    S.plan = makePlan('evergreen'); S.sessions = {}; S.block.week = 1; applyPlan();
+    const it = planFor(1, 'A').find(p => p.reps === '20/15/12');
+    if (!it) return null;
+    const run = reps => {
+      S.sessions = {};
+      sess(1, 'A').logs[it.slot] = { ex: it.ex, sets: reps.map(r => ({ w: 5, r, rpe: it.rpe, done: true })) };
+      sess(1, 'A').date = today();
+      return fzData(1, 'A').up.length;
+    };
+    return { low: run([12, 12, 12]), hit: run([20, 15, 12]) };
+  });
+  ok(fz && fz.low === 0, 'Fazit: 12/12/12 bei 20/15/12 heißt nicht „mehr Gewicht“', JSON.stringify(fz));
+  ok(fz && fz.hit === 1, 'Fazit: 20/15/12 geschafft heißt „mehr Gewicht“', JSON.stringify(fz));
+
   await browser.close(); server.close();
   if (errs.length) fails.push('Seitenfehler: ' + errs.slice(0, 3).join(' | '));
   if (fails.length) { console.log('FEHLER (' + LANG + '):\n- ' + fails.join('\n- ')); process.exit(1); }

@@ -22,7 +22,10 @@ function fzData(w, k) {
       tgt = p.rpe;
     const rp = done.filter(x => x.rpe != null).map(x => x.rpe);
     if (rp.length && tgt != null) rpeD.push(rp.reduce((a, b) => a + b, 0) / rp.length - tgt);
-    if (rr && done.length >= p.sets && done.every(x => x.r != null && x.r >= rr.hi) && (!rp.length || tgt == null || Math.max(...rp) <= tgt) && LIB[lg.ex])
+    /* „20/15/12“: jeder Satz zählt gegen seine eigene Zahl (wie im Gewichtsvorschlag), nicht gegen die kleinste der Liste */
+    const rl = repList(p.reps);
+    const top = i => (rl ? rl[Math.min(i, rl.length - 1)] : rr.hi);
+    if (rr && done.length >= p.sets && done.every((x, i) => x.r != null && x.r >= top(i)) && (!rp.length || tgt == null || Math.max(...rp) <= tgt) && LIB[lg.ex])
       up.push(lg.ex);
   });
   let vp = null;
