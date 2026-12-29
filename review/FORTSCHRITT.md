@@ -512,5 +512,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 48: Einträge 5535 bis 5684 (Ende `app.js`, Beginn `appt.js`). Gelesen DE, EN, RU. EN: „Neuer PR“ war „New record“. RU: im Knopf „Training planen“ stand das Trennzeichen „|“ der zweiteiligen Überschrift sichtbar im Text; eine falsche Aussage („in den Plan gestellt“ statt „eingetragen“); vier kleinere Korrekturen.
 - Paket 49: Einträge 5685 bis 5834 (`appt.js`, `avv.html`, `avv.js`, `boot.js`, `carbs.js`, `challenges.js`, Beginn `chat.js`). Gelesen DE, EN, RU. EN: ein Gedankenstrich. RU: Einwilligungstext der Bestenliste genau am Deutschen, Ernährungshinweis im Aufbau des Deutschen, ein Gedankenstrich.
 - Paket 50: Einträge 5835 bis 5984 (`cloud.js`). Gelesen DE, EN, RU. EN: „Load your athletes“ korrigiert (deutscher Satz geht in die Klärungsliste). RU: Formelhinweis mit „× Alltagsfaktor“ wie im Deutschen, drei kleinere Korrekturen.
+- Paket 51: Einträge 5985 bis 6134 (Ende `cloud.js`, Beginn `coach.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: „Athlet“ als betreute Person überall „атлет“ (8 Texte hatten „спортсмен“), ein Wort aus der Stoppliste, drei kleine Korrekturen.
 
-Nächster Schritt: Paket 51, ab Eintrag 5985 (`cloud.js`).
+Nächster Schritt: Paket 52, ab Eintrag 6135 (`coach.js`).
