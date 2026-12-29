@@ -526,5 +526,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 62: Einträge 7596 bis 7735 (`levels.js`, `libreview.js`, `libtabs.js`, `lockctl.js`, `logger.js`, Beginn `macro.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: zwei Zusätze gestrichen bzw. Auslassungen ergänzt, „geteilte Pläne“ eindeutig, Makros überall „БЖУ“, zwei Gedankenstriche, sechs kleinere Korrekturen.
 - Paket 63: Einträge 7736 bis 7875 (`macro.js`, `micro.js`, `mobility-data.js`, `mobility.js`, `modday.js`, Beginn `msgs3.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: „nicht pro Tag“ bei den Referenzwerten ergänzt, Knopfname „Heute nicht“ im Hinweis richtig, sechs Gedankenstriche, Ø-Zeichen in drei Texten ersetzt, fünf kleinere Korrekturen.
 - Paket 64: Einträge 7876 bis 8015 (`msgs3.js`, `noir.js`, `nutri.js`, Beginn `ondemand.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: ein Satz mit falschem Fall beim Namen, „лента“ für das Band, zwei Gedankenstriche, vier kleinere Korrekturen.
+- Paket 65: Einträge 8016 bis 8155 (`ondemand.js`, `ops.js`, `pace.js`, `passkey.js`, `plancheck.js`, Beginn `plancover.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: drei Gedankenstriche in der Plan-Prüfung, „Leitlinien“ als medizinische Leitlinien, eine Zahlform, vier kleinere Korrekturen.
 
-Nächster Schritt: Paket 65, ab Eintrag 8016 (`ondemand.js`).
+Nächster Schritt: Paket 66, ab Eintrag 8156 (`plancover.js`).
