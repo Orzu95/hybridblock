@@ -427,7 +427,7 @@ function lbView() {
 /* ---------- Einstiege ---------- */
 hbWrap('viewMehr', 'challenges', function (__next) {
   const h = __next.apply(this, Array.prototype.slice.call(arguments, 1));
-  const card = '<a class="card odentry" href="#challenges"><span class="grow"><b>' + $t('Challenges und Bestenliste') + '</b><small>' + $t('Mit Freunden oder deinem Team, Bestenliste nach Lift') + '</small></span>›</a>';
+  const card = '<a class="card odentry" href="#challenges"><span class="grow"><b>' + $t('Challenges und Bestenliste') + '</b><small>' + $t('Mit Freunden oder deinem Team, Bestenliste nach Übung') + '</small></span>›</a>';
   const i = h.indexOf('<div class="stack">');
   return i < 0 ? card + h : h.slice(0, i + 19) + card + h.slice(i + 19);
 });

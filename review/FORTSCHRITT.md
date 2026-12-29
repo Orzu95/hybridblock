@@ -434,5 +434,6 @@ Pakete:
 - Paket 36: `recipes.js` (69, Zutaten) und `runzones.js` (68). 137 gelesen, keine Änderung nötig. Der Hinweis zum Maximaltest bleibt wörtlich.
 - Paket 37: `zeit.js` (65) und `coachmedia.js` (65). 130 gelesen, keine Änderung nötig. Texte zu Krankheit, Verletzung, Warnzeichen und Gesundheits-Check bleiben wörtlich.
 - Paket 38: `coachplan.js` (61) und `coach.js` (60). 121 gelesen, keine Änderung nötig.
+- Paket 40: `ondemand.js` (52) und `coachpro2.js` (53). 105 gelesen, keine Änderung nötig.
 
-Nächster Schritt: Paket 39 (`challenges.js`, `evidence.js`).
+Nächster Schritt: Paket 41 (`plancheck.js`, `review.js`).

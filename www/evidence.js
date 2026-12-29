@@ -299,7 +299,7 @@ function evSheet(ids) {
     openSheet(sheetHead($t('Studienlage')) + '<p class="muted">' + $t('Lade …') + '</p>');
     loadEvid()
       .then(() => evSheet(ids))
-      .catch(() => openSheet(sheetHead($t('Studienlage')) + '<p>' + $t('Wissensbasis nicht erreichbar.') + '</p>'));
+      .catch(() => openSheet(sheetHead($t('Studienlage')) + '<p>' + $t('Wissensbank nicht erreichbar.') + '</p>'));
     return;
   }
   const xs = ids.map(i => EVID.by[i]).filter(Boolean);
