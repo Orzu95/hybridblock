@@ -72,6 +72,17 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   const eq = await ev(() => [OD_EQ().band, ACT_MAP.laufband.short, $t('Widerstandsband')]);
   ok(eq[0] && eq[0] !== eq[1] && eq[0] === eq[2], 'Geräte-Filter zeigt das Widerstandsband', eq);
 
+  /* 6. CSV-Import: dieselbe Datei ein zweites Mal legt nichts an und meldet auch keine Sätze */
+  const ci = await ev(async () => {
+    await loadLangFile('en'); CSV_IDX = null; CSV_OLD = null;
+    const csv = 'Date,Workout Name,Exercise Name,Weight,Reps\n2026-11-02,Push,Bench Press (Barbell),80,5\n2026-11-02,Push,Bench Press (Barbell),80,5\n2026-11-02,Push,Romanian Deadlift (KH),30,10';
+    const a = csvImport(csv), n = S.activities.filter(x => x.src === 'import').length, b = csvImport(csv);
+    const act = S.activities.find(x => x.src === 'import');
+    return { a: [a.nW, a.nSets], b: [b.nW, b.nSets], n, n2: S.activities.filter(x => x.src === 'import').length, ex: act ? act.exercises.map(e => e.ex + ':' + e.sets.length) : [] };
+  });
+  ok(ci.a[0] === 1 && ci.a[1] === 3 && ci.b[0] === 0 && ci.b[1] === 0 && ci.n === 1 && ci.n2 === 1, 'zweiter Import derselben Datei zählt nichts', ci);
+  ok(ci.ex.join() === 'bench:2,rdl_db:1', 'Import ordnet Grundübung und Variante richtig zu', ci.ex);
+
   await browser.close(); server.close();
   if (errs.length) fails.push('Seitenfehler: ' + errs.slice(0, 3).join(' | '));
   if (fails.length) { console.log('FEHLER (' + LANG + '):\n- ' + fails.join('\n- ')); process.exit(1); }

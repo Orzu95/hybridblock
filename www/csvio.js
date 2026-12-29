@@ -205,7 +205,6 @@ function csvImport(txt, lb) {
     const wk = (W[key] = W[key] || { date: d, title: c.title != null ? r[c.title] : $t('Import'), ex: {} });
     const e = (wk.ex[id] = wk.ex[id] || { ex: id, sets: [] });
     e.sets.push({ w: w != null ? w : null, r: reps, rpe: c.rpe != null ? num(r[c.rpe]) : null, done: true });
-    nSets++;
   });
   let nW = 0;
   Object.values(W).forEach(wk => {
@@ -222,6 +221,8 @@ function csvImport(txt, lb) {
       exercises: Object.values(wk.ex)
     });
     nW++;
+    /* nur Sätze neu angelegter Trainings zählen: beim zweiten Import derselben Datei hieß es sonst „0 Trainings mit 250 Sätzen importiert“ */
+    Object.values(wk.ex).forEach(e => (nSets += e.sets.length));
   });
   S.activities.sort((a, b) => ((a.date || '') < (b.date || '') ? -1 : 1));
   save();
