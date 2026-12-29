@@ -499,5 +499,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 35: Einträge 3585 bis 3734 (Ende `library.js`, `covers.js`, Beginn `data.js`). Gelesen DE, EN, RU. EN: einmal „advanced lifters“ zu „intermediates“. RU: Wortfehler „страховщик“ (Versicherer) zu „страхующий“, Titelzeilen der Pläne geglättet, PR als „личный рекорд“, Tagestitel „Зал A/B/C“, Kurzlabel fürs E-Bike gekürzt.
 - Paket 36: Einträge 3735 bis 3884 (Ende `data.js`, Beginn `exvar.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: eine Genitivkette aufgelöst, „Leistung“ als „мощность“, zwei Namen angeglichen.
 - Paket 37: Einträge 3885 bis 4034 (`exvar.js`, Übungsnamen). Gelesen DE, EN, RU. EN: keine Änderung, die gemischte Großschreibung der Namen kommt als Frage in die Klärungsliste. RU: Verweise auf den Tagestitel „Зал B/C“ nachgezogen. Uneinheitliche russische Übungsnamen sind gesammelt und werden in einem eigenen Namenspaket angeglichen.
+- Paket 38: Einträge 4035 bis 4184 (`exvar.js`, Übungsnamen). Gelesen DE, EN, RU. EN: keine Änderung. RU: ein Übersetzungsfehler („halbkniend“ war „в полуприседе“), ein widersprüchlicher Name, vier Varianten an ihren Grundnamen angeglichen.
 
-Nächster Schritt: Paket 38, ab Eintrag 4035 (`exvar.js`).
+Nächster Schritt: Paket 39, ab Eintrag 4185 (`exvar.js`).
