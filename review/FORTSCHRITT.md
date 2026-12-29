@@ -429,5 +429,6 @@ Pakete:
 - Paket 31: `aifood.js` (80) und `track.js` (70). 150 gelesen, keine Änderung nötig. Die Datenschutz-Hinweise zur KI-Erkennung bleiben wörtlich.
 - Paket 32: `community.js`. 78 gelesen, keine Änderung nötig. Texte zu Meldungen und Einspruch sind rechtlich und bleiben wörtlich.
 - Paket 33: `mobility.js`. 78 gelesen, 3 geändert („Mit Gewicht“ statt „Mit Last“, Satz zum Messfehler ausgeschrieben, Gedankenstrich raus). Warnhinweise unverändert. Tests `smoke`, `mobility`, `warmup` in de, en, ru bestanden.
+- Paket 34: `coachcfg.js`. 76 gelesen, keine Änderung nötig.
 
-Nächster Schritt: Paket 34 (`coachcfg.js`).
+Nächster Schritt: Paket 35 (`dietplan.js`).
