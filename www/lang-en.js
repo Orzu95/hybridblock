@@ -9325,7 +9325,7 @@ I18N.en = {
 "Von uns geprüft.": "Reviewed by us.",
 "Von zwei Boxen fallen lassen und abfangen.": "Drop from two boxes and catch yourself.",
 "Von {c}.": "From {c}.",
-"Vor dem Training: 1–4 Stunden vorher eine kohlenhydratreiche Mahlzeit. Einheiten über 60–90 Minuten: 30–60 g Kohlenhydrate pro Stunde. Danach eine Mahlzeit mit Eiweiß und Kohlenhydraten, bei zwei Einheiten am Tag möglichst bald.": "Before training: a carb-rich meal 1–4 hours beforehand. Sessions over 60–90 minutes: 30–60 g carbs per hour. Afterwards a meal with protein and carbs — as soon as possible if you train twice that day.",
+"Vor dem Training: 1–4 Stunden vorher eine kohlenhydratreiche Mahlzeit. Einheiten über 60–90 Minuten: 30–60 g Kohlenhydrate pro Stunde. Danach eine Mahlzeit mit Eiweiß und Kohlenhydraten, bei zwei Einheiten am Tag möglichst bald.": "Before training: a carb-rich meal 1–4 hours beforehand. Sessions over 60–90 minutes: 30–60 g carbs per hour. Afterwards a meal with protein and carbs, as soon as possible if you train twice that day.",
 "Voraussetzungen": "Prerequisites",
 "Vordere Schulter": "Front delt",
 "Vorher": "Before",
