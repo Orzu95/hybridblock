@@ -428,5 +428,6 @@ Pakete:
 - Paket 30: `appt.js`. 82 gelesen, 2 geändert („eintragen“ statt „verbuchen“). Test `smoke` in de, en, ru bestanden.
 - Paket 31: `aifood.js` (80) und `track.js` (70). 150 gelesen, keine Änderung nötig. Die Datenschutz-Hinweise zur KI-Erkennung bleiben wörtlich.
 - Paket 32: `community.js`. 78 gelesen, keine Änderung nötig. Texte zu Meldungen und Einspruch sind rechtlich und bleiben wörtlich.
+- Paket 33: `mobility.js`. 78 gelesen, 3 geändert („Mit Gewicht“ statt „Mit Last“, Satz zum Messfehler ausgeschrieben, Gedankenstrich raus). Warnhinweise unverändert. Tests `smoke`, `mobility`, `warmup` in de, en, ru bestanden.
 
-Nächster Schritt: Paket 33 (`mobility.js`).
+Nächster Schritt: Paket 34 (`coachcfg.js`).
