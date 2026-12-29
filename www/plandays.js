@@ -39,7 +39,7 @@ function daysFitHint() {
       '<b>' +
         $tf('Du möchtest {n}× pro Woche trainieren, der Plan hat {m} Einheiten.', { n: want, m: have }) +
         '</b> ' +
-        $t('Für die übrigen Tage empfehlen wir: ') +
+        $t('Für die übrigen Tage empfiehlt die App: ') +
         (extra > 1 ? extra + ' × ' : '') +
         '<b>' +
         kind +

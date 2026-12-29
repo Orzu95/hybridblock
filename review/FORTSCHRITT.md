@@ -447,5 +447,6 @@ Pakete:
 - Paket 49: `teamtab.js` (26), `superset.js` (24), `msgs3.js` (25), `dashboard.js` (24), `consent3.js` (24) und `storage.js` (24). 147 gelesen, keine Änderung nötig. Einwilligungen und Lizenzangaben bleiben wörtlich.
 - Paket 50: `gaps4.js` (24), `gaps5.js` (24), `pace.js` (23), `spowi.js` (22), `exscan.js` (22) und `gaps1.js` (21). 136 gelesen, keine Änderung nötig. Hinweise zum Abnehmtempo bleiben wörtlich.
 - Paket 51: `planweeks.js` (20), `shift.js` (20), `kbver.js` (19), `carbs.js` (19), `symp.js` (19), `privacy.js` (18) und `queue.js` (18). 133 gelesen, 2 geändert („Gewichte“ statt „Lasten“ und klar gesagt, was halbiert wird; „fragt die App“ statt „fragen wir“). Einwilligung und „kein Medizinprodukt“ bleiben wörtlich. Tests `smoke`, `symp` in de, en, ru bestanden.
+- Paket 52: `coachonb.js` (18), `planwide.js` (17), `glossary.js` (16, nur die Schlüssel im Wörterbuch), `fazit.js` (16), `passkey.js` (15), `exorder.js` (15), `csvio.js` (15), `plandays.js` (15) und `tour.js` (14). 141 gelesen, 3 geändert (2 Gedankenstriche raus, „empfiehlt die App“ statt „empfehlen wir“). Test `smoke` in de, en, ru bestanden.
 
-Nächster Schritt: Paket 52 (`coachonb.js` und die kleinen Dateien ab `planwide.js`).
+Nächster Schritt: Paket 53 (kleine Dateien ab `food.js`).
