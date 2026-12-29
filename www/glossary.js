@@ -69,8 +69,8 @@ const GLOSS = [
   },
   {
     id: 'strain',
-    p: { de: 'Strain', en: 'Strain', ru: 'Напряжение \\(strain\\)|Strain' },
-    t: { de: 'Strain', en: 'Strain', ru: 'Напряжение (strain)' },
+    p: { de: 'Strain', en: 'Strain', ru: 'Индекс нагрузки \\(Strain\\)|Strain' },
+    t: { de: 'Strain', en: 'Strain', ru: 'Индекс нагрузки (Strain)' },
     d: {
       de: 'Wochenbelastung × Monotonie. Hoch, wenn du viel und gleichförmig trainierst. Nach Foster ein Warnsignal für Infekte und Übertraining.',
       en: 'Weekly load × monotony. High when you train a lot and uniformly. Foster saw it as a warning sign for illness and overtraining.',
