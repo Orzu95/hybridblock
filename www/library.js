@@ -21,7 +21,7 @@ L('bb_row', $t('Langhantelrudern'), { b: 1, rd: 0.5, bi: 0.5 }, ['row', 'cable_r
 L('inv_row', $t('Inverted Row'), { b: 1, rd: 0.5, bi: 0.5 }, ['row', 'cable_row'], $t('Körper gestreckt, Brust zur Stange.'));
 L('ring_row', $t('Ringrudern schräg'), { b: 1, rd: 0.5, bi: 0.5 }, ['inv_row'], $t('Je aufrechter du stehst, desto leichter.'));
 L('neg_pu', $t('Negative Klimmzüge'), { b: 1, bi: 0.5 }, ['assisted_pu', 'latpd'], $t('Oben starten, 3–5 s ablassen.'));
-L('scap_pu', $t('Scapula Pull-Up'), { b: 0.5 }, ['neg_pu'], $t('Arme gestreckt, nur die Schulterblätter nach unten ziehen.'));
+L('scap_pu', $t('Scapula-Klimmzug'), { b: 0.5 }, ['neg_pu'], $t('Arme gestreckt, nur die Schulterblätter nach unten ziehen.'));
 L('pushup', $t('Liegestütz'), { ch: 1, t: 0.5, fd: 0.5 }, ['db_bench', 'machine_press']);
 L('incl_pushup', $t('Liegestütz erhöht'), { ch: 1, t: 0.5, fd: 0.5 }, ['pushup'], $t('Hände auf Bank oder Tisch. Je höher, desto leichter.'));
 L('knee_pushup', $t('Liegestütz auf Knien'), { ch: 1, t: 0.5, fd: 0.5 }, ['incl_pushup']);
@@ -115,8 +115,8 @@ const EQUIP = {
   hack: $t('Hackenschmidt'),
   pendulum: $t('Pendulum-Squat'),
   legext: $t('Beinstrecker'),
-  legcurl_s: $t('Leg Curl sitzend'),
-  legcurl_l: $t('Leg Curl liegend'),
+  legcurl_s: $t('Beinbeuger sitzend'),
+  legcurl_l: $t('Beinbeuger liegend'),
   calfm: $t('Wadenmaschine'),
   htm: $t('Hip-Thrust-Maschine'),
   abdm: $t('Abduktoren-Maschine'),

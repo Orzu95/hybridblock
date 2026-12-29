@@ -113,7 +113,7 @@ function stSheet(c, type) {
             $tf('Drop {n}', { n: j + 1 }) +
             '</span>' +
             inp('st-d' + j + 'w', d.w, $t('kg')) +
-            inp('st-d' + j + 'r', d.r, $t('Reps'), 'numeric') +
+            inp('st-d' + j + 'r', d.r, $t('Wdh.'), 'numeric') +
             '</div>'
           );
         })
@@ -145,11 +145,11 @@ function stSheet(c, type) {
       '</p><div class="row" style="gap:8px;margin-top:8px"><div class="field grow"><label for="st-l">' +
       $t('Links') +
       '</label>' +
-      inp('st-l', v.rl, $t('Reps'), 'numeric') +
+      inp('st-l', v.rl, $t('Wdh.'), 'numeric') +
       '</div><div class="field grow"><label for="st-rr">' +
       $t('Rechts') +
       '</label>' +
-      inp('st-rr', v.rr, $t('Reps'), 'numeric') +
+      inp('st-rr', v.rr, $t('Wdh.'), 'numeric') +
       '</div></div>';
   openSheet(
     sheetHead($tf('Satz {n}: Art', { n: c.i + 1 })) +

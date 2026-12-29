@@ -205,7 +205,7 @@ const CC_AUTO = () => ({
   idle: $t('Hey {name}, du hast ein paar Tage nicht trainiert. Alles okay? Sag Bescheid, wenn wir etwas anpassen sollen.'),
   form: $t('Hallo {name}, heute ist dein Check-in fällig. Nimm dir 2 Minuten, damit ich deine nächste Woche planen kann.'),
   end: $t('Hallo {name}, dein Plan geht in seine letzte Woche. Lass uns kurz besprechen, wie es danach weitergeht.'),
-  pr: $t('Stark, {name}! Neuer Rekord: {rekord}. Weiter so!'),
+  pr: $t('Stark, {name}! Neuer PR: {rekord}. Weiter so!'),
   d3: $t('Hallo {name}, wie fühlen sich die ersten Tage an? Passt die Belastung?'),
   d7: $t('Eine Woche geschafft, {name}! Was lief gut, was war schwer?'),
   d14: $t('Zwei Wochen dabei, {name}. Lass uns schauen, ob wir etwas anpassen sollten.')
@@ -393,7 +393,7 @@ function viewCoachCfg() {
     ) +
     auto('form', $t('Check-in fällig'), $t('am Check-in-Tag, wenn der Athlet noch nicht geantwortet hat (Fragebogen im Plan einrichten)')) +
     auto('end', $t('Plan endet bald'), $t('in der letzten Planwoche, höchstens einmal in 10 Tagen')) +
-    auto('pr', $t('Neuer Rekord'), $t('am Tag nach einem neuen Rekord; {rekord} wird durch Übung und Wert ersetzt')) +
+    auto('pr', $t('Neuer PR'), $t('am Tag nach einem neuen PR; {rekord} wird durch Übung und Wert ersetzt')) +
     (() => {
       const o = a.seq || {};
       const ta = (k, l) =>

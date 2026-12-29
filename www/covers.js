@@ -16,7 +16,7 @@ const PLAN_LINE = () => ({
   c25k: $t('In 9 Wochen vom Gehen zu 30 Minuten Laufen.'),
   vo2: $t('Mehr Ausdauer mit norwegischen 4×4-Intervallen.'),
   lowerfb: $t('Mehr Kraft und Form für Beine und Po, viermal pro Woche.'),
-  squatlab: $t('Zehn Wochen bis zur neuen Bestleistung in der Kniebeuge.'),
+  squatlab: $t('Zehn Wochen bis zum neuen PR in der Kniebeuge.'),
   hightide: $t('Masse und Kraft mit Ober- und Unterkörper-Tagen, in drei Wellen von je 3 Wochen.'),
   bedrock: $t('Mehr Kraft in den vier Grundübungen, in Wellen von je 4 Wochen.'),
   broadside: $t('Masse und Grundkraft mit schweren Sätzen und 5 × 10.'),

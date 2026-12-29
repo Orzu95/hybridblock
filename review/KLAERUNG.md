@@ -453,7 +453,9 @@ In allen Sätzen der App heißen diese Übungen „Zusatzübungen“. „Zubehö
 
 Fundstelle: `www/app.js` Zeile 1854 und 1919 (Eingabefeld und Spaltenkopf im Training), `www/settypes.js` Zeile 116, 148, 152: „Reps“. Überall sonst steht „Wdh.“ (Schlüssel „Wdh.“ in 16 Dateien), in Sätzen „Wiederholungen“.
 
-Beides ist verständlich, aber es sind zwei Wörter für dieselbe Sache. Mögliche Lösungen: (a) im Training auch „Wdh.“, (b) „Reps“ bleibt als kurzer Gym-Begriff im Eingabefeld. Nicht geändert, weil die Breite der Spalte davon abhängt.
+Beides ist verständlich, aber es sind zwei Wörter für dieselbe Sache. Mögliche Lösungen: (a) im Training auch „Wdh.“, (b) „Reps“ bleibt als kurzer Gym-Begriff im Eingabefeld.
+
+Erledigt mit dem Nachschlagewerk (Paket 59): Dort ist „Wdh.“ der bestätigte Begriff. „Reps“ ist an allen 6 Stellen durch „Wdh.“ ersetzt. Beide Wörter sind gleich lang, die Spaltenbreite bleibt.
 
 ### K54 „Maximalpuls“, „HFmax“ und „maximale Herzfrequenz“
 
@@ -472,6 +474,57 @@ Beides ist richtig und üblich, es sind aber zwei Wörter für denselben Nährst
 Fundstelle: `www/warmup.js` Zeile 53, Namen der vier Aufwärmphasen: „Erwärmen“, „Mobilisieren“, „Aktivieren“, „Potenzieren“.
 
 „Potenzieren“ ist der Fachbegriff aus dem RAMP-Schema und für die meisten nicht verständlich. Gemeint ist die letzte Phase, in der man sich mit schnellen oder schwerer werdenden Wiederholungen an die Belastung der Einheit herantastet. Mögliche Namen: (a) „Steigern“, (b) „Herantasten“, (c) so lassen. Nicht geändert, weil der Name eine Festlegung ist.
+
+## Begriffe nach dem Nachschlagewerk (Paket 59)
+
+### K57 Englische Namen bei Übungsvarianten
+
+Fundstelle: Übungskatalog (`www/data.js`, `www/library.js`, `www/exvar.js`, `www/plans8.js`), 1.027 Übungen.
+
+Die Tabelle „Festgelegt von Orzu“ ist umgesetzt: Klimmzug, Beinbeuger, Beinstrecker, Romanian Deadlift. Dazu „Wadenheben“ statt „Calf Raise“, weil das Nachschlagewerk den Begriff bestätigt. Viele Varianten haben aber weiter einen englischen Namen, obwohl es für die Grundübung einen bestätigten deutschen Begriff gibt:
+
+- „Lunge“ in 21 Namen (Reverse Lunge, Walking Lunges, Jump Lunges), bestätigt ist „Ausfallschritt“.
+- „Push-up“ in 11 Namen (Ring Push-up, Handstand Push-up, Scapular Push-up), bestätigt ist „Liegestütz“.
+- „Pulldown“ in 6 Namen (Straight-Arm Pulldown), bestätigt ist „Latzug“.
+- „Row“ in 33 Namen (Chest-Supported Row, Inverted Row, Upright Row), bestätigt ist „Rudern“.
+- „Deadlift“ außerhalb von „Romanian Deadlift“ (Stiff-Leg Deadlift, Suitcase Deadlift), bestätigt ist „Kreuzheben“.
+- „Stretch“ in 12 Namen (Glute Stretch, Quad Stretch, Hamstring Stretch), bestätigt ist „Dehnen“.
+
+Nicht geändert: Das Nachschlagewerk bestätigt nur die Grundbegriffe, nicht diese Varianten. Eine wörtliche Übersetzung wäre bei manchen Namen erfunden („Scapular Push-up“).
+
+Mein Vorschlag: Varianten umbenennen, bei denen nur das Grundwort englisch ist und der Rest schon deutsch gebildet werden kann (Reverse Lunge → Ausfallschritt rückwärts, Walking Lunges → Ausfallschritte im Gehen, Ring Push-up → Liegestütz an Ringen, Chest-Supported Row → Rudern mit Brustauflage). Feste Eigennamen bleiben englisch (Upright Row, Inverted Row, Straight-Arm Pulldown). Wenn du zustimmst, mache ich eine Liste mit allen Namen zum Abhaken.
+
+### K58 „Chin-Up“ neben „Klimmzug“
+
+Fundstelle: 6 Übungen (Chin-Up, Weighted Chin-Up, Chin-Up assistiert, Ring Chin-Up, Enger Chin-Up, Negativer Chin-Up).
+
+„Pull-Up“ heißt jetzt „Klimmzug“. „Chin-Up“ steht nicht in deiner Tabelle und ist geblieben. Im Katalog gibt es außerdem schon „Latzug eng (Untergriff)“, also die deutsche Schreibweise für den Griff.
+
+Mein Vorschlag: „Klimmzug im Untergriff“ statt „Chin-Up“, passend zu „Klimmzug Neutralgriff“. Dann ist an jedem Namen zu sehen, dass es dieselbe Übung mit anderem Griff ist.
+
+### K59 Englische Gerätenamen in der Geräteliste
+
+Fundstelle: `www/equipment.js`, zweite Zeile unter dem Gerätenamen, zum Beispiel „Leg Extension, Beinstreckmaschine“, „Lying Leg Curl, liegender Beinbeuger“, „Seated Leg Curl, sitzender Beinbeuger“, „Assisted Pull-up, Klimmzughilfe“, „Pull-up Bar, Reckstange, Türreck“.
+
+Die Zeile nennt andere Namen für dasselbe Gerät. Die englischen Namen stehen oft so auf dem Gerät im Studio. Nicht geändert.
+
+Mein Vorschlag: so lassen. Der Titel ist deutsch („Beinstrecker“, „Klimmzugstange“), die englische Aufschrift hilft beim Wiederfinden.
+
+### K60 „Hamstrings“ und „Beinbeuger“ für denselben Muskel
+
+Fundstelle: Muskelname in `www/data.js` Zeile 6 („Hamstrings“), Körperkarte in `www/app.js` („Beinbeuger“), dazu Plantexte wie „Beinbeuger: wenig Volumen.“ und 8 Texte mit „Hamstring“.
+
+Die App nennt den Muskel mal „Hamstrings“, mal „Beinbeuger“. Seit Paket 59 heißt außerdem die Übung „Beinbeuger“ (liegend, sitzend). Das Nachschlagewerk lässt „Hamstrings“ offen und warnt, dass „Beinbeuger“ Übung und Muskel zugleich ist. Nicht geändert. In vier Technik-Hinweisen hatte ich in Paket 56 „Hamstring“ durch „Beinbeuger“ oder „Oberschenkel“ ersetzt, das habe ich zurückgenommen.
+
+Mein Vorschlag: Muskel überall „Beinbeuger“ (deutsch, wird im Gym verstanden), „Hamstrings“ nur noch in festen Übungsnamen. Dass Übung und Muskel gleich heißen, stört nicht, weil der Zusammenhang es klärt: In der Muskelliste ist es der Muskel, im Plan die Übung.
+
+### K61 „Curl“ und „Latziehen“
+
+Fundstelle: Übungsnamen wie „EZ-Curl“, „KH-Curl“, „Kabel-Curl“ und „Hammer Curl“ in `www/data.js`, dazu „Latziehen“ in 3 Plantexten.
+
+Das Nachschlagewerk nennt „Bizepscurl“ und „Latzug“. Ich habe „Curl“ und „Latziehen“ als Wortform derselben Begriffe gewertet und nicht geändert.
+
+Mein Vorschlag: „Curl“ so lassen, weil das Gerät im Namen den Bizeps schon klarmacht. „Latziehen“ in den 3 Plantexten auf „Latzug“ umstellen, so heißt die Übung im Katalog.
 
 ## Beobachtungen zum Planinhalt (nicht geändert)
 

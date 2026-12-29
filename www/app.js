@@ -682,8 +682,8 @@ function planSuggestion__base(w, k, spec, exId, rd) {
   if (spec.type === 'bo') {
     const top = (sess(w, k).logs.bench_top ? loggedSets(sess(w, k).logs.bench_top) : []).find(s => s.w);
     const pct = phase(w) === 'b3' ? 0.85 : 0.9;
-    if (!top) return { txt: $t('Trag erst deinen Top-Satz ein, dann ') + Math.round(pct * 100) + $t(' % davon.'), cls: 'first' };
-    return { load: r25(top.w * pct), reps: rng && rng.lo, txt: fmt(r25(top.w * pct)) + $t(' kg, ') + Math.round(pct * 100) + $t(' % vom Top-Satz'), cls: '' };
+    if (!top) return { txt: $t('Trag erst dein Top-Set ein, dann ') + Math.round(pct * 100) + $t(' % davon.'), cls: 'first' };
+    return { load: r25(top.w * pct), reps: rng && rng.lo, txt: fmt(r25(top.w * pct)) + $t(' kg, ') + Math.round(pct * 100) + $t(' % vom Top-Set'), cls: '' };
   }
   if (!h)
     return {
@@ -747,7 +747,7 @@ function planSuggestion__base(w, k, spec, exId, rd) {
     return {
       load: top + inc,
       reps: rng && rng.lo,
-      txt: fmt(top + inc) + $t(' kg (+') + fmt(inc) + $t('), zurück auf ') + (rng ? rng.lo : '') + $t(' Reps'),
+      txt: fmt(top + inc) + $t(' kg (+') + fmt(inc) + $t('), zurück auf ') + (rng ? rng.lo : '') + $t(' Wdh.'),
       cls: ''
     };
   const minR = Math.min(...sets.map(s => s.r || 0));
@@ -784,7 +784,7 @@ function setSuggestion(w, k, spec, exId, i, base, rd, rawSets) {
     /* Weit weg vom Versagen (> 3 RIR) oder > 12 Wdh. ist die Selbsteinschätzung ungenau (ALG-104, ALG-105): nur ein kleiner Schritt statt Hochrechnung */
     const load = tgt != null && prev.rpe <= tgt - 1.5 ? prev.w + inc : prev.w;
     const reps = parseInt(spec.reps, 10) || prev.r;
-    return { load, reps, why: load > prev.w ? $t('Weit weg vom Versagen ist die Einschätzung ungenau, also nur ein kleiner Schritt mehr') : '' };
+    return { load, reps, why: load > prev.w ? $t('Weit weg vom Muskelversagen ist die Einschätzung ungenau, also nur ein kleiner Schritt mehr') : '' };
   }
   if (spec.type === 'main' && prev.rpe != null) {
     const reps = parseInt(spec.reps, 10) || prev.r;
@@ -1818,14 +1818,14 @@ function flagsHTML(w, k) {
         fmt(r.rhr, 0) +
         $t(' statt ') +
         r.base.v +
-        $t('). Top-Sätze heute eine RPE-Stufe leichter. Die Vorschläge sind schon angepasst.')
+        $t('). Top-Sets heute eine RPE-Stufe leichter. Die Vorschläge sind schon angepasst.')
     );
   else if (r.sleepBad)
     h += note(
       'amber',
       $t('<b>Wenig Schlaf') +
         (r.sleepMin != null ? ' (' + fmtMin(r.sleepMin) + ')' : '') +
-        $t('.</b> Top-Sätze eine RPE-Stufe leichter. Die Vorschläge sind schon angepasst.')
+        $t('.</b> Top-Sets eine RPE-Stufe leichter. Die Vorschläge sind schon angepasst.')
     );
   else if (r.dr && r.dr.score < 50)
     h += note(
@@ -1851,7 +1851,7 @@ function setRows__base(prefix, spec, raw, sugg, showRpe, tgt, isCarry, dataAttrs
     const v = raw[i] || {};
     const sg = sugg(i);
     const wPh = sg.load != null ? fmt(sg.load) : $t('kg'),
-      rPh = sg.reps != null ? String(sg.reps) : isCarry === 'time' ? 's' : isCarry ? 'm' : $t('Reps');
+      rPh = sg.reps != null ? String(sg.reps) : isCarry === 'time' ? 's' : isCarry ? 'm' : $t('Wdh.');
     rows +=
       '<div class="set' +
       (v.done ? $t(' done') : '') +
@@ -1916,7 +1916,7 @@ function setRows__base(prefix, spec, raw, sugg, showRpe, tgt, isCarry, dataAttrs
   }
   return (
     $t('<div class="sets"><div class="sethead"><span>#</span><span>kg</span><span>') +
-    (isCarry === 'time' ? $t('Sek.') : isCarry ? $t('Meter') : $t('Reps')) +
+    (isCarry === 'time' ? $t('Sek.') : isCarry ? $t('Meter') : $t('Wdh.')) +
     '</span><span>' +
     (showRpe ? $t('<button class="rpehelp" type="button" data-act="rpeHelp">RPE ?</button>') : '') +
     '</span><span></span></div>' +
@@ -4276,10 +4276,10 @@ function viewMehr__base() {
           '12–20 Sätze pro Woche, auf 2–3 Tage verteilt. Mehr Volumen bringt mehr Wachstum, aber mit abnehmendem Ertrag (Schoenfeld 2017, Pelland 2024).</li>'
         ) +
         $t(
-          '<li><b>Intensität:</b> Isolationsübungen bis RPE 9–10. Je näher am Versagen, desto mehr Muskeln baust du auf. Für die Kraft spielt es kaum eine Rolle (Robinson 2024). Hauptübungen bleiben bei RPE 6–8.</li>'
+          '<li><b>Intensität:</b> Isolationsübungen bis RPE 9–10. Je näher am Muskelversagen, desto mehr Muskeln baust du auf. Für die Kraft spielt es kaum eine Rolle (Robinson 2024). Hauptübungen bleiben bei RPE 6–8.</li>'
         ) +
         $t(
-          '<li><b>Gedehnte Position:</b> Leg Curl sitzend statt liegend (Maeo 2021), Curls mit gestrecktem Arm, Teilwiederholungen in der Dehnung bei den Waden (Kassiano 2023).</li>'
+          '<li><b>Gedehnte Position:</b> Beinbeuger sitzend statt liegend (Maeo 2021), Curls mit gestrecktem Arm, Teilwiederholungen in der Dehnung bei den Waden (Kassiano 2023).</li>'
         ) +
         $t(
           '<li><b>Nordic Curls:</b> zweimal 4–8 langsame Wiederholungen in Gym B. Exzentrisches Hamstring-Training senkt das Risiko für Zerrungen deutlich (van Dyk 2019).</li><li><b>Dips:</b> zweimal pro Woche. In Gym B schwer mit Zusatzgewicht, in Gym C mit Körpergewicht und mehr Wiederholungen.</li>'
@@ -4289,7 +4289,7 @@ function viewMehr__base() {
           '<li><b>Cardio und Kraft:</b> getrennte Tage oder mindestens 3–6 h Abstand. Laufen stört den Beinaufbau stärker als Rad oder Rudern (Schumann 2022).</li>'
         ) +
         $t('<li><b>Rücken-Ampel:</b> ab 4/10 oder schlechter als beim letzten Mal: Pendulum statt Front Squat, Glute Bridge statt Trap Bar.</li>') +
-        $t('<li><b>Ruhepuls +5 über Basis oder wenig Schlaf (unter 6 h):</b> Top-Sätze RPE −1, HIIT wird zu Z2.</li></ul></div></div>'))
+        $t('<li><b>Ruhepuls +5 über Basis oder wenig Schlaf (unter 6 h):</b> Top-Sets RPE −1, HIIT wird zu Z2.</li></ul></div></div>'))
   );
 }
 function viewMehr() {
@@ -5716,7 +5716,7 @@ function dailyReadiness(d) {
       : score >= 50
         ? $t('Normal trainieren, die RPE-Ziele ernst nehmen.')
         : score >= 34
-          ? $t('Top-Sätze eine RPE-Stufe leichter.')
+          ? $t('Top-Sets eine RPE-Stufe leichter.')
           : $t('Hauptübungen eine RPE-Stufe leichter, Zusatzübungen einen Satz weniger, HIIT als lockere Z2-Einheit.');
   return { score, level, comps, rec, leg };
 }

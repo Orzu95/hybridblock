@@ -63,7 +63,7 @@ function fzText(z) {
   const missHi = z.tot && z.miss / z.tot > 0.2;
   let h;
   if (pr.length)
-    h = pr.length === 1 ? $tf('Neuer Bestwert bei {e}.', { e: pr[0] }) : $tf('{n} neue Bestwerte, unter anderem bei {e}.', { n: pr.length, e: pr[0] });
+    h = pr.length === 1 ? $tf('Neuer PR bei {e}.', { e: pr[0] }) : $tf('{n} neue PRs, unter anderem bei {e}.', { n: pr.length, e: pr[0] });
   else if (missHi) h = $tf('{n} von {t} Sätzen ausgelassen.', { n: z.miss, t: z.tot });
   else if (z.vp != null && z.vp >= 5) h = $tf('Mehr bewegt als letzte Woche (+{p} % Volumen).', { p: z.vp });
   else if (z.vp != null && z.vp <= -10) h = $tf('Weniger Volumen als letzte Woche ({p} %).', { p: z.vp });
