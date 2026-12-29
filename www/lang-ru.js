@@ -7708,7 +7708,7 @@ I18N.ru = {
 "Nach so langer Pause: Freigabe durch Arzt oder Physiotherapie.": "После такой долгой паузы: нужно разрешение врача или физиотерапевта.",
 "Nach so langer oder schwerer Krankheit: ärztliche Freigabe.": "После такой долгой или тяжёлой болезни: нужно разрешение врача.",
 "Nach unten": "Ниже",
-"Nach zwei harten Tagen hintereinander ist ein freier Tag die beste Investition.": "После двух тяжёлых дней подряд лучше запланировать день отдыха.",
+"Nach zwei harten Tagen hintereinander bringt dir ein freier Tag am meisten.": "После двух тяжёлых дней подряд лучше запланировать день отдыха.",
 "Nachholen oder vorziehen": "Наверстать или сделать заранее",
 "Nachricht": "Сообщение",
 "Nachricht an Coach": "Написать тренеру",

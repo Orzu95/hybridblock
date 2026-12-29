@@ -7708,7 +7708,7 @@ I18N.en = {
 "Nach so langer Pause: Freigabe durch Arzt oder Physiotherapie.": "After a break this long: get clearance from a doctor or physio.",
 "Nach so langer oder schwerer Krankheit: ärztliche Freigabe.": "After such a long or severe illness: get medical clearance.",
 "Nach unten": "Move down",
-"Nach zwei harten Tagen hintereinander ist ein freier Tag die beste Investition.": "After two hard days in a row, a day off is the best investment.",
+"Nach zwei harten Tagen hintereinander bringt dir ein freier Tag am meisten.": "After two hard days in a row, a day off does you the most good.",
 "Nachholen oder vorziehen": "Catch up or move forward",
 "Nachricht": "Message",
 "Nachricht an Coach": "Message your coach",

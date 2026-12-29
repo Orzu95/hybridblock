@@ -424,5 +424,6 @@ Pakete:
 - Paket 26: `results.js`. 107 gelesen, keine Änderung nötig (fast nur Feldnamen).
 - Paket 27: `account.js`. 100 gelesen, keine Änderung nötig.
 - Paket 28: `planner.js`. 96 gelesen, 3 geändert („Gewicht“ statt „Last“, Gedankenstrich raus, „Nach festen Regeln“ statt „Regelbasiert“). Neue Fragen K52 bis K54 in `KLAERUNG.md` (Gruppenname „Zubehör“, „Reps“ und „Wdh.“, „Maximalpuls“ und „HFmax“). Tests `smoke`, `planend`, `planswitch` in de, en, ru bestanden.
+- Paket 29: `week.js`. 94 gelesen, 1 geändert („beste Investition“ ersetzt). Gesundheitstexte (Infekt, Schmerzen) unverändert. Tests `smoke`, `training` in de, en, ru bestanden.
 
-Nächster Schritt: Paket 29 (`week.js`).
+Nächster Schritt: Paket 30 (`appt.js`, `aifood.js` Anfang).
