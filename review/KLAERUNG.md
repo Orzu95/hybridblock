@@ -467,6 +467,12 @@ Fundstelle: „Protein“ in 26 Texten (Ziele, Check-in, Regeln, Coach-Bereich: 
 
 Beides ist richtig und üblich, es sind aber zwei Wörter für denselben Nährstoff. Mögliche Lösungen: (a) überall „Protein“, weil das Tagesziel so heißt, (b) überall „Eiweiß“, (c) so lassen. Nicht geändert.
 
+### K56 Aufwärmphase „Potenzieren“
+
+Fundstelle: `www/warmup.js` Zeile 53, Namen der vier Aufwärmphasen: „Erwärmen“, „Mobilisieren“, „Aktivieren“, „Potenzieren“.
+
+„Potenzieren“ ist der Fachbegriff aus dem RAMP-Schema und für die meisten nicht verständlich. Gemeint ist die letzte Phase, in der man sich mit schnellen oder schwerer werdenden Wiederholungen an die Belastung der Einheit herantastet. Mögliche Namen: (a) „Steigern“, (b) „Herantasten“, (c) so lassen. Nicht geändert, weil der Name eine Festlegung ist.
+
 ## Beobachtungen zum Planinhalt (nicht geändert)
 
 - crosswind, Mittwoch Ausdauer: Die Einheit ist als gleichmäßige Ausdauer angelegt, steht aber in Woche 4 bis 6 bei RPE 9 bis 10 über 20 bis 45 Minuten. Das passt nicht zu „gleichmäßig“. Zahlen unverändert.
