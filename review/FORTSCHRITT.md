@@ -443,5 +443,6 @@ Pakete:
 - Paket 45: `chat.js` (38), `warmup.js` (39), `ops.js` (37) und `nutri.js` (35). 149 gelesen, 1 geändert (Gedankenstrich raus). Neue Frage K56 (Aufwärmphase „Potenzieren“). Tests `smoke`, `warmup` in de, en, ru bestanden.
 - Paket 46: `planend.js` (35), `confirm.js` (35), `gaps2.js` (35) und `modday.js` (35). 140 gelesen, keine Änderung nötig.
 - Paket 47: `shop.js` (35), `coachseiten.js` (30), `macro.js` (29) und `gaps3.js` (29). 123 gelesen, 2 geändert in `shop.js` (Gedankenstriche raus). Tests `smoke`, `dietplan` in de, en, ru bestanden.
+- Paket 48: `energy.js` (29), `today.js` (28), `kwins.js` (28), `levels.js` (27) und `d7b.js` (26). 138 gelesen, 5 geändert („nimm langsamer ab“ statt „plane langsamer ab“; „Belastung“ und „Wochenbelastung“ statt „Last“ und „Wochenlast“, weil sie im Check-in so heißt; „Die App plant“ statt „Die Woche plant“). Tests `smoke`, `d7`, `kwins` in de, en, ru bestanden.
 
-Nächster Schritt: Paket 48 (`energy.js`, `today.js`, `kwins.js`, `levels.js`, `d7b.js`).
+Nächster Schritt: Paket 49 (`teamtab.js`, `superset.js`, `msgs3.js`, `dashboard.js`, `consent3.js`, `storage.js`).
