@@ -154,7 +154,7 @@ function symFlags(w, k) {
           '</p>'
       );
     } else if (st === 'mid') {
-      h += note('amber', '<b>' + esc(REGION_TXT[r]) + ':</b> ' + $t('spürbar, aber okay. Trainieren ist in Ordnung, solange es nicht stärker wird. Morgen fragen wir kurz nach.'));
+      h += note('amber', '<b>' + esc(REGION_TXT[r]) + ':</b> ' + $t('spürbar, aber okay. Trainieren ist in Ordnung, solange es nicht stärker wird. Morgen fragt die App kurz nach.'));
     }
   });
   return h;

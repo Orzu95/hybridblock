@@ -164,7 +164,7 @@ function peWeeksCard() {
   const wkTools = !w
     ? '<p class="small muted" style="margin-top:8px">' +
       $t(
-        '„Alle Wochen“ ist der Standard. Die App steigert Sätze und Lasten über die Phasen und halbiert in Deload-Wochen automatisch. Tippe auf eine Woche, um sie eigens zu planen.'
+        '„Alle Wochen“ ist der Standard. Die App steigert Sätze und Gewichte über die Phasen und halbiert die Sätze in Deload-Wochen automatisch. Tippe auf eine Woche, um sie eigens zu planen.'
       ) +
       '</p>'
     : '<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px">' +
