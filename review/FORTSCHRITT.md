@@ -448,5 +448,6 @@ Pakete:
 - Paket 50: `gaps4.js` (24), `gaps5.js` (24), `pace.js` (23), `spowi.js` (22), `exscan.js` (22) und `gaps1.js` (21). 136 gelesen, keine Änderung nötig. Hinweise zum Abnehmtempo bleiben wörtlich.
 - Paket 51: `planweeks.js` (20), `shift.js` (20), `kbver.js` (19), `carbs.js` (19), `symp.js` (19), `privacy.js` (18) und `queue.js` (18). 133 gelesen, 2 geändert („Gewichte“ statt „Lasten“ und klar gesagt, was halbiert wird; „fragt die App“ statt „fragen wir“). Einwilligung und „kein Medizinprodukt“ bleiben wörtlich. Tests `smoke`, `symp` in de, en, ru bestanden.
 - Paket 52: `coachonb.js` (18), `planwide.js` (17), `glossary.js` (16, nur die Schlüssel im Wörterbuch), `fazit.js` (16), `passkey.js` (15), `exorder.js` (15), `csvio.js` (15), `plandays.js` (15) und `tour.js` (14). 141 gelesen, 3 geändert (2 Gedankenstriche raus, „empfiehlt die App“ statt „empfehlen wir“). Test `smoke` in de, en, ru bestanden.
+- Paket 53: `food.js`, `home.js`, `gymfree.js`, `freefix.js`, `coachtabs.js`, `settypes.js`, `micro.js`, `seiten.js`, `einheit.js`, `mobility-data.js` (nur Schlüssel), `gpsfix.js`, `foodbase.js`, `coachexp.js`, `formpro.js`. 148 gelesen, 2 geändert in `settypes.js` (Grammatikfehler „Nach dem letzten vollen Wiederholung“, „Drop“ statt „Abwurf“, weil die Zeile daneben „Drop {n}“ heißt). Tests `smoke`, `einheit`, `formpro` in de, en, ru bestanden.
 
-Nächster Schritt: Paket 53 (kleine Dateien ab `food.js`).
+Nächster Schritt: Paket 54 (restliche kleine Dateien ab `safety.js`).

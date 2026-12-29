@@ -101,7 +101,7 @@ function stSheet(c, type) {
       '<p class="small muted">' +
       $t('Direkt nach dem Satz Gewicht reduzieren und ohne Pause weitermachen.') +
       ' ' +
-      $t('Zählt im Wochenvolumen als 1,5 Sätze (1 Abwurf) bzw. 2 Sätze (ab 2 Abwürfen).') +
+      $t('Zählt im Wochenvolumen als 1,5 Sätze (1 Drop) bzw. 2 Sätze (ab 2 Drops).') +
       ' ' +
       evBtn('HYP-113') +
       '</p>' +
@@ -132,7 +132,7 @@ function stSheet(c, type) {
   else if (type === 'lp')
     f =
       '<p class="small muted">' +
-      $t('Nach dem letzten vollen Wiederholung noch Teilwiederholungen in der gedehnten Position.') +
+      $t('Nach der letzten vollen Wiederholung noch Teilwiederholungen in der gedehnten Position.') +
       '</p><div class="field" style="margin-top:8px"><label for="st-lp">' +
       $t('Teilwiederholungen') +
       '</label>' +
