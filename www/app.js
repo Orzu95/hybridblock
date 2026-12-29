@@ -184,7 +184,12 @@ const fmtDay = s => {
   const t = d.toLocaleDateString(LOCALE, { weekday: 'short', day: 'numeric', month: 'short' });
   return t.charAt(0).toUpperCase() + t.slice(1);
 };
-const fmtMin = m => (m == null ? '–' : Math.floor(m / 60) + ':' + pad(Math.round(m % 60)) + (LANG === 'ru' ? ' ч' : ' ' + $t('h')));
+/* erst auf ganze Minuten runden: ein Mittelwert wie 419,6 min ergab sonst „6:60 h“ */
+const fmtMin = m => {
+  if (m == null) return '–';
+  const t = Math.round(m);
+  return Math.floor(t / 60) + ':' + pad(t % 60) + (LANG === 'ru' ? ' ч' : ' ' + $t('h'));
+};
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast__base(t) {
   const el = $('#toast');
