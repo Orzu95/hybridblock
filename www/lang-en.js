@@ -11925,7 +11925,7 @@ I18N.en = {
 "Zwei Wochen dabei, {name}. Lass uns schauen, ob wir etwas anpassen sollten.": "Two weeks in, {name}. Let's see whether we should adjust anything.",
 "Plan endet bald": "Plan ending soon",
 "in der letzten Planwoche, höchstens einmal in 10 Tagen": "in the last week of the plan, at most once in 10 days",
-"Neuer PR": "New record",
+"Neuer PR": "New PR",
 "am Tag nach einem neuen PR; {rekord} wird durch Übung und Wert ersetzt": "the day after a new record; {rekord} is replaced by exercise and value",
 "Begleitung in den ersten zwei Wochen": "Check-ins during the first two weeks",
 "Tag 3, 7 und 14 nach dem Start mit dir, jede Nachricht nur einmal. Leeres Feld = an diesem Tag nichts.": "Day 3, 7 and 14 after starting with you, each message only once. Empty field = nothing on that day.",

@@ -509,5 +509,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 45: Einträge 5085 bis 5234 (`app.js`). Gelesen DE, EN, RU. EN: drei kleine Angleichungen. RU: „Schulter“ nach dem Nachschlagewerk „Плечи“, Schwierigkeitsstufen in einer Form (Лёгкий, Средний, Сложный), „Zubehör“ nicht mehr als Szenejargon, drei kleine Angleichungen.
 - Paket 46: Einträge 5235 bis 5384 (`app.js`). Gelesen DE, EN, RU. EN: „Zusatzübung“ überall „accessory exercise“ (6 Texte, vorher auch „supplemental lift“ und „extra exercise“). RU: „Zusatzübung“ überall „вспомогательное упражнение“ (11 Texte, vorher auch „дополнительное“), RPE-Stufe überall „балл“, zwei Einzelkorrekturen.
 - Paket 47: Einträge 5385 bis 5534 (`app.js`, viele Satzteile). Gelesen DE, EN, RU. EN: ein doppeltes „today“ in einem zusammengesetzten Satz. RU: eine dazuerfundene Zahl entfernt, Formeltext mit dem Glossarbegriff „e1RM“, drei kleine Korrekturen.
+- Paket 48: Einträge 5535 bis 5684 (Ende `app.js`, Beginn `appt.js`). Gelesen DE, EN, RU. EN: „Neuer PR“ war „New record“. RU: im Knopf „Training planen“ stand das Trennzeichen „|“ der zweiteiligen Überschrift sichtbar im Text; eine falsche Aussage („in den Plan gestellt“ statt „eingetragen“); vier kleinere Korrekturen.
 
-Nächster Schritt: Paket 48, ab Eintrag 5535 (`app.js`).
+Nächster Schritt: Paket 49, ab Eintrag 5685 (`appt.js`, `avv.html`, danach weitere Dateien).
