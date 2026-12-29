@@ -465,5 +465,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 1: Einträge 0 bis 149 (`plans8.js`, Hinweise zu Übungen). Gelesen DE, EN, RU. EN: keine Änderung. RU: 1 Wortform angeglichen („рукоятками“). Dazu ein Muster in allen Wörterbuch-Einträgen bereinigt (110): „Начни с 70 % от максимума … и дойди максимум до 85 %“ enthielt „максимум“ zweimal mit zwei Bedeutungen, jetzt „… и поднимайся не выше 85 %“. Zahlen unverändert.
 - Paket 2: Einträge 150 bis 299 (`plans8.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: Grammatikfehler „на 3 повторений“ in 20 Einträgen des Wörterbuchs behoben („на 3 повторения“), „nur“ in einem Hinweis ergänzt, „лыжного эргометра“ statt „лыжного тренажёра“ (Glossar).
 - Paket 3: Einträge 300 bis 449 (`plans8.js`). Gelesen DE, EN, RU. EN: 2 unvollständige Sätze ergänzt („Alternatively as a cluster.“). RU: 4 Einträge an den Wortlaut der Nachbareinträge angeglichen („круг“ für Runde, „затем ходьба“).
+- Paket 4: Einträge 450 bis 599 (`plans8.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: 4 Einträge sprachlich berichtigt (unklares „навесь“, „упор для плеч“ für Oberarmstütze, „Число указано всего“, „сжимай друг к другу“).
 
-Nächster Schritt: Paket 4, Einträge 450 bis 599 (`plans8.js`).
+Nächster Schritt: Paket 5, ab Eintrag 600 (`plans8.js`).
