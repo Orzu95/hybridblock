@@ -422,5 +422,6 @@ Pakete:
 - Paket 24: `rules.js`. 119 gelesen, 3 geändert („Gewicht senken“ statt „Last senken“, „Verhältnis“ statt „Quotient“, Regel zur Erhaltungsphase nach dem Code in `app.js` `effRate` klar formuliert). Tests `smoke`, `review` in de, en, ru und `rules_check.py` bestanden.
 - Paket 25: `equipment.js`. 111 gelesen, 4 geändert („isoliert“ und „exzentrische Belastung“ ersetzt). Test `smoke` in de, en, ru bestanden.
 - Paket 26: `results.js`. 107 gelesen, keine Änderung nötig (fast nur Feldnamen).
+- Paket 27: `account.js`. 100 gelesen, keine Änderung nötig.
 
-Nächster Schritt: Paket 27 (`account.js`).
+Nächster Schritt: Paket 28 (`planner.js`, `week.js` Anfang).
