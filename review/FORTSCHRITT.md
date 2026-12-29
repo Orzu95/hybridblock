@@ -481,5 +481,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 17: Einträge 1978 bis 2022 (`plans8.js`, Plantexte). Gelesen DE, EN, RU. EN: keine Änderung. RU: beim Imperativ „своего“ statt „твоего“ (12 Einträge), „PRs“ = „личные рекорды“, „im Knien“ = „на коленях“, „гало“ einheitlich.
 - Paket 18: Einträge 2023 bis 2070 (`plans8.js`, Plantexte). Gelesen DE, EN, RU. EN: keine Änderung. RU: der Hinweis „Viele harte Sätze in einer Einheit“ lautet jetzt in allen Plänen gleich und kommt ohne Gedankenstriche aus, „Tempoläufe“ einheitlich „темповые отрезки“, ein Zusatz („остаётся“) entfernt.
 - Paket 19: Einträge 2071 bis 2128 (`plans8.js`, Plantexte). Gelesen DE, EN, RU. EN: keine Änderung. RU: „длительный бег“ einheitlich, eine Nominalkette aufgelöst.
+- Paket 20: Einträge 2129 bis 2179 (`plans8.js`, Plantexte). Gelesen DE, EN, RU. EN: keine Änderung. RU: „Tempoläufe“ nicht mehr „забеги“ (das heißt Wettlauf), Titel „… schwer“ einheitlich, „в сумме“ statt „всего“, eine Lehnübersetzung ersetzt.
 
-Nächster Schritt: Paket 20, ab Eintrag 2129 (`plans8.js`, Plantexte).
+Nächster Schritt: Paket 21, ab Eintrag 2180 (`plans8.js`, Plantexte).
