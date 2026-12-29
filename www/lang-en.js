@@ -11271,7 +11271,7 @@ I18N.en = {
 "Zubereitung": "Preparation",
 "Allergene": "Allergens",
 "Für die nächsten 7 Tage, ohne bereits gegessene Mahlzeiten. Gewürze nicht enthalten.": "For the next 7 days, excluding meals already eaten. Spices not included.",
-"Fertige Rezepte für 7 Tage, passend zu deinen Zielen – mit Einkaufsliste.": "Ready-made recipes for 7 days, matched to your targets – with a shopping list.",
+"Fertige Rezepte für 7 Tage, passend zu deinen Zielen, mit Einkaufsliste.": "Ready-made recipes for 7 days, matched to your targets, with a shopping list.",
 "{n} Mahlzeiten geplant": "{n} meals planned",
 "Alle geplanten Mahlzeiten eingetragen": "All planned meals logged",
 "Plan öffnen": "Open plan",

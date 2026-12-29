@@ -430,5 +430,6 @@ Pakete:
 - Paket 32: `community.js`. 78 gelesen, keine Änderung nötig. Texte zu Meldungen und Einspruch sind rechtlich und bleiben wörtlich.
 - Paket 33: `mobility.js`. 78 gelesen, 3 geändert („Mit Gewicht“ statt „Mit Last“, Satz zum Messfehler ausgeschrieben, Gedankenstrich raus). Warnhinweise unverändert. Tests `smoke`, `mobility`, `warmup` in de, en, ru bestanden.
 - Paket 34: `coachcfg.js`. 76 gelesen, keine Änderung nötig.
+- Paket 35: `dietplan.js`. 72 gelesen, 1 geändert (Gedankenstrich raus). Neue Frage K55 („Eiweiß“ und „Protein“). Tests `smoke`, `dietplan` in de, en, ru bestanden.
 
-Nächster Schritt: Paket 35 (`dietplan.js`).
+Nächster Schritt: Paket 36 (`recipes.js`, `runzones.js`).

@@ -11271,7 +11271,7 @@ I18N.ru = {
 "Zubereitung": "Приготовление",
 "Allergene": "Аллергены",
 "Für die nächsten 7 Tage, ohne bereits gegessene Mahlzeiten. Gewürze nicht enthalten.": "На ближайшие 7 дней, без уже съеденных приёмов пищи. Специи не включены.",
-"Fertige Rezepte für 7 Tage, passend zu deinen Zielen – mit Einkaufsliste.": "Готовые рецепты на 7 дней под твои цели – со списком покупок.",
+"Fertige Rezepte für 7 Tage, passend zu deinen Zielen, mit Einkaufsliste.": "Готовые рецепты на 7 дней под твои цели, со списком покупок.",
 "{n} Mahlzeiten geplant": "Запланировано приёмов пищи: {n}",
 "Alle geplanten Mahlzeiten eingetragen": "Все запланированные приёмы пищи внесены",
 "Plan öffnen": "Открыть план",
