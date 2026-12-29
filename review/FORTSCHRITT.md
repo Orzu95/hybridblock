@@ -485,5 +485,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 21: Einträge 2180 bis 2217 (`plans8.js`, Laufeinheiten). Gelesen DE, EN, RU. EN: keine Änderung. RU: „rechnet mit 6 Meilen“ genauer übersetzt.
 - Paket 22: Einträge 2218 bis 2266 (`plans8.js`, Plantexte). Gelesen DE, EN, RU. EN: „noch 2 Tage“ richtig als nur noch zwei Tage (vorher „2 more days“), vier Titel mit „schwer“ einheitlich. RU: derselbe Sinnfehler behoben („только 2 дня“), „квадрицепс“ im Volumenhinweis einheitlich, eine Wortverbindung geglättet.
 - Paket 23: Einträge 2267 bis 2316 (`plans8.js`, Plantexte). Gelesen DE, EN, RU. EN und RU: „Hantelkomplex“ ist ein Langhantelkomplex (vorher Kurzhanteln, gegen Plandaten geprüft). RU: „Box“ = „ящик“ statt „бокс“, „Bretter“ = „бруски“, Pull-Through und Glute Ham Raise wie die Übungsnamen.
+- Paket 24: Einträge 2317 bis 2466 (`plans8.js`, Plantexte und erzeugte Hinweise zu Gewicht, Strecke, Dauer und Tempo). Gelesen DE, EN, RU. EN und RU: der Warnhinweis „Sehr hohes Volumen“ lautet in beiden Plänen gleich. RU: „в сумме“ statt „всего“ in zwei Hinweisen.
 
-Nächster Schritt: Paket 24, ab Eintrag 2317 (`plans8.js`, Plantexte).
+Nächster Schritt: Paket 25, ab Eintrag 2467 (`plans8.js`).
