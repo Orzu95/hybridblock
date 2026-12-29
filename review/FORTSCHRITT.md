@@ -462,5 +462,6 @@ Pakete:
 Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quelltext und werden angezeigt, die übrigen 2.819 sind alte Fassungen von Plantexten (Regel 7) oder Reste. Geprüft wird jeder der 9.362 Einträge: deutscher Text, englische und russische Übersetzung nebeneinander gelesen, in Paketen von 150 in fester Reihenfolge (nach Quelldatei, Nummern 0 bis 9.361). Für Russisch gelten zusätzlich die Begriffe und der Abschnitt „Sauberes Russisch“ aus Orzus Nachschlagewerk. Vor dem Lesen markiert ein Skript mögliche Fehler (Zahlen, Platzhalter, HTML, Sie-Form, Dezimalzeichen, Gedankenstriche, Begriffe); entschieden wird beim Lesen.
 
 - Paket 0: Version auf hb-v214. Glossar an das Nachschlagewerk angepasst (Dropset russisch „дроп-сет“, neue Zeilen für die Begriffe aus Orzus Tabelle). Russisch „дропсет“ überall durch „дроп-сет“ ersetzt: 78 Einträge, davon 40 angezeigte und 38 alte Fassungen.
+- Paket 1: Einträge 0 bis 149 (`plans8.js`, Hinweise zu Übungen). Gelesen DE, EN, RU. EN: keine Änderung. RU: 1 Wortform angeglichen („рукоятками“). Dazu ein Muster in allen Wörterbuch-Einträgen bereinigt (110): „Начни с 70 % от максимума … и дойди максимум до 85 %“ enthielt „максимум“ zweimal mit zwei Bedeutungen, jetzt „… и поднимайся не выше 85 %“. Zahlen unverändert.
 
-Nächster Schritt: Paket 1, Einträge 0 bis 149 (`plans8.js`).
+Nächster Schritt: Paket 2, Einträge 150 bis 299 (`plans8.js`).
