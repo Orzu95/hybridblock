@@ -8437,7 +8437,7 @@ I18N.ru = {
 "Scapula Pull-Up": "Подтягивания лопатками",
 "Scarecrow (KH)": "Скэркроу (гантели)",
 "Scheiben": "Блины",
-"Scheiben, die du hast, unter Einstellungen → Training festlegen.": "Укажи, какие блины у тебя есть, в разделе «Настройки» → «Тренировки».",
+"Leg unter Einstellungen → Training fest, welche Scheiben du hast.": "Укажи, какие блины у тебя есть, в разделе «Настройки» → «Тренировки».",
 "Schlaf": "Сон",
 "Schlaf (Stunden)": "Сон (ч)",
 "Schlaf zählt als": "Сон учитывается как",

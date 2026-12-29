@@ -8437,7 +8437,7 @@ I18N.en = {
 "Scapula Pull-Up": "Scapular pull-up",
 "Scarecrow (KH)": "Scarecrow (dumbbell)",
 "Scheiben": "Plates",
-"Scheiben, die du hast, unter Einstellungen → Training festlegen.": "Set the plates you own under Settings → Training.",
+"Leg unter Einstellungen → Training fest, welche Scheiben du hast.": "Set the plates you own under Settings → Training.",
 "Schlaf": "Sleep",
 "Schlaf (Stunden)": "Sleep (hours)",
 "Schlaf zählt als": "Sleep counts as",

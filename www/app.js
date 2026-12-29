@@ -6381,7 +6381,7 @@ function plateSheet(load, isMain, exId) {
       bar +
       '"></div></div><div id="plBody">' +
       plateBody(load, isMain, bar) +
-      $t('</div><p class="src">Scheiben, die du hast, unter Einstellungen → Training festlegen.</p>')
+      $t('</div><p class="src">Leg unter Einstellungen → Training fest, welche Scheiben du hast.</p>')
   );
 }
 
