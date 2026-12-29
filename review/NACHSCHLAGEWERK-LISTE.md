@@ -2,7 +2,7 @@
 
 Diese Liste gehört zum Prüfauftrag aus Orzus Nachschlagewerk (Punkt 9): jede Stelle, die bei der Prüfung der deutschen und russischen Texte geändert wurde, mit altem Text, neuem Text und der Regel dahinter. Das Nachschlagewerk selbst ist intern und liegt nicht im Repo.
 
-- 509 Einträge: Deutsch 136, Russisch 363, Englisch 10 (nur Folgeänderungen, damit Englisch zum deutschen Text passt).
+- 510 Einträge: Deutsch 136, Russisch 364, Englisch 10 (nur Folgeänderungen, damit Englisch zum deutschen Text passt).
 - Lange Texte sind auf die geänderte Stelle gekürzt, „…“ steht für den unveränderten Rest.
 - Trainingsinhalte (Übung, Sätze, Wiederholungen, RPE, Prozente, Pausen, Wochen, Reihenfolge) und Plan-Namen sind nirgends geändert.
 - Geänderte deutsche Texte aus den Plänen haben ihren alten Wörterbuchschlüssel behalten. Übungen werden über IDs gespeichert, nicht über Namen. Der CSV-Import erkennt alte deutsche Namen weiter über diese alten Schlüssel.
@@ -292,7 +292,7 @@ Diese Liste gehört zum Prüfauftrag aus Orzus Nachschlagewerk (Punkt 9): jede S
 | www/lang-ru.js, Schlüssel „Stiff-Leg Deadlift“ | Становая на прямых ногах | Становая тяга на прямых ногах | Kreuzheben in Namen immer «становая тяга» (Nachschlagewerk: Deadlift ✅) |
 | www/lang-ru.js, Schlüssel „Sumo-Kreuzheben“ | Становая сумо | Становая тяга сумо | Kreuzheben in Namen immer «становая тяга» (Nachschlagewerk: Deadlift ✅) |
 
-## 4. Russisch: Schlussprüfung, vor allem eingebettete Texte außerhalb des Wörterbuchs (230)
+## 4. Russisch: Schlussprüfung, vor allem eingebettete Texte außerhalb des Wörterbuchs (231)
 
 Gelesen wurden dafür alle russischen Technik-Hinweise (`cues.js`, `cues-ru.js`), „Begriffe erklärt“ (`glossary.js`), Mobility und Aufwärmen, die Lebensmittelnamen, die HTML-Seiten und alle 355 Rezepte.
 
@@ -528,6 +528,7 @@ Gelesen wurden dafür alle russischen Technik-Hinweise (`cues.js`, `cues-ru.js`)
 | www/recipes.js, FAST-039 | Рисовые хлебцы с копченым лососем и сливочным сыром | Рисовые хлебцы с копчёным лососем и сливочным сыром | Schreibweise mit «ё» wie in der übrigen App |
 | www/recipes.js, FAST-039 | Выложи сверху копченый лосось и огурец | Выложи сверху копчёный лосось и огурец | Schreibweise mit «ё» wie in der übrigen App |
 | www/foodbase.js | "ru":"Черника" | "ru":"Голубика" | Gleiches gleich benennen: Heidelbeeren heißen in den Rezepten «голубика» |
+| www/glossary.js, Titel des Begriffs Strain | Напряжение (strain) | Индекс нагрузки (Strain) | Gleiches gleich benennen: die Kennzahl heißt im Wörterbuch «Индекс нагрузки (Strain)» |
 
 ## 5. Englisch: Folgeänderungen (10)
 
