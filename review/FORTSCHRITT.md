@@ -426,5 +426,6 @@ Pakete:
 - Paket 28: `planner.js`. 96 gelesen, 3 geändert („Gewicht“ statt „Last“, Gedankenstrich raus, „Nach festen Regeln“ statt „Regelbasiert“). Neue Fragen K52 bis K54 in `KLAERUNG.md` (Gruppenname „Zubehör“, „Reps“ und „Wdh.“, „Maximalpuls“ und „HFmax“). Tests `smoke`, `planend`, `planswitch` in de, en, ru bestanden.
 - Paket 29: `week.js`. 94 gelesen, 1 geändert („beste Investition“ ersetzt). Gesundheitstexte (Infekt, Schmerzen) unverändert. Tests `smoke`, `training` in de, en, ru bestanden.
 - Paket 30: `appt.js`. 82 gelesen, 2 geändert („eintragen“ statt „verbuchen“). Test `smoke` in de, en, ru bestanden.
+- Paket 31: `aifood.js` (80) und `track.js` (70). 150 gelesen, keine Änderung nötig. Die Datenschutz-Hinweise zur KI-Erkennung bleiben wörtlich.
 
-Nächster Schritt: Paket 31 (`aifood.js`, `track.js`).
+Nächster Schritt: Paket 32 (`community.js`).
