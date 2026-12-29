@@ -490,5 +490,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 26: Einträge 2539 bis 2648 (`plans8.js`, Namenslisten und kurze Hinweise). Gelesen DE, EN, RU. EN: ein Titel angeglichen. RU: Haltehinweis oben einheitlich, ein Titel angeglichen. Uneinheitliche Übungsnamen sind für das Namenspaket vorgemerkt.
 - Paket 27: Einträge 2649 bis 2761 (Ende `plans8.js`, Beginn `plans7.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: Übungsnamen statt Jargon („молотки“, „становых“), „в сумме“ statt „всего“, zwei Gedankenstriche durch „с весом“ ersetzt, ein Satz geglättet. Branch zum ersten Mal gepusht.
 - Paket 28: Einträge 2762 bis 2885 (`plans7.js`, Hinweise). Gelesen DE, EN, RU. EN: keine Änderung. RU: „je Seite“ richtig (vorher „in jeder Hand“), Defizit-Hinweis wie in den anderen Plänen, „на RPE“ einheitlich, zwei kleine Glättungen.
+- Paket 29: Einträge 2886 bis 3011 (`plans7.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: „Kondition“ einheitlich „выносливость“, „Evidenz-Check“ als „проверка доказательности“ (auch in `planner.js`), fehlender Begriff Back-off-Sätze ergänzt, Übungsnamen statt Jargon, zwei Gedankenstriche entfernt.
 
-Nächster Schritt: Paket 29, ab Eintrag 2886 (`plans7.js`).
+Nächster Schritt: Paket 30, ab Eintrag 3012 (`plans7.js`).
