@@ -436,5 +436,6 @@ Pakete:
 - Paket 38: `coachplan.js` (61) und `coach.js` (60). 121 gelesen, keine Änderung nötig.
 - Paket 40: `ondemand.js` (52) und `coachpro2.js` (53). 105 gelesen, keine Änderung nötig.
 - Paket 41: `plancheck.js` (52) und `review.js` (51). 103 gelesen, 4 geändert in `review.js` („Gewicht“ statt „Last“, „Trag … ein“ statt „Logge“, „Verhältnis akut zu chronisch“ ausgeschrieben). Tests `smoke`, `review`, `review1` in de, en, ru bestanden.
+- Paket 42: `libtabs.js` (49) und `fasting.js` (46). 95 gelesen, keine Änderung nötig. Die Sicherheitsfragen und Warnzeichen zum Essenspausen-Timer bleiben wörtlich.
 
-Nächster Schritt: Paket 42 (`libtabs.js`, `fasting.js`).
+Nächster Schritt: Paket 43 (`cycle.js`, `connect.js`, `libreview.js`).
