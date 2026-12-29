@@ -4276,7 +4276,7 @@ function viewMehr__base() {
           '12–20 Sätze pro Woche, auf 2–3 Tage verteilt. Mehr Volumen bringt mehr Wachstum, aber mit abnehmendem Ertrag (Schoenfeld 2017, Pelland 2024).</li>'
         ) +
         $t(
-          '<li><b>Intensität:</b> Isolationsübungen bis RPE 9–10. Je näher am Versagen, desto mehr Hypertrophie, für Kraft spielt es kaum eine Rolle (Robinson 2024). Hauptübungen bleiben bei RPE 6–8.</li>'
+          '<li><b>Intensität:</b> Isolationsübungen bis RPE 9–10. Je näher am Versagen, desto mehr Muskeln baust du auf. Für die Kraft spielt es kaum eine Rolle (Robinson 2024). Hauptübungen bleiben bei RPE 6–8.</li>'
         ) +
         $t(
           '<li><b>Gedehnte Position:</b> Leg Curl sitzend statt liegend (Maeo 2021), Curls mit gestrecktem Arm, Teilwiederholungen in der Dehnung bei den Waden (Kassiano 2023).</li>'
@@ -4284,7 +4284,7 @@ function viewMehr__base() {
         $t(
           '<li><b>Nordic Curls:</b> zweimal 4–8 langsame Wiederholungen in Gym B. Exzentrisches Hamstring-Training senkt das Risiko für Zerrungen deutlich (van Dyk 2019).</li><li><b>Dips:</b> zweimal pro Woche. In Gym B schwer mit Zusatzgewicht, in Gym C mit Körpergewicht und mehr Wiederholungen.</li>'
         ) +
-        $t('<li><b>Im Defizit:</b> Ziel ist Muskeln halten und leicht aufbauen. Die Rest-Muskulatur läuft bewusst auf Erhaltungsvolumen.</li>') +
+        $t('<li><b>Im Defizit:</b> Ziel ist, Muskeln zu halten und leicht aufzubauen. Die übrigen Muskeln bekommen bewusst nur so viele Sätze, wie sie zum Erhalten brauchen.</li>') +
         $t(
           '<li><b>Cardio und Kraft:</b> getrennte Tage oder mindestens 3–6 h Abstand. Laufen stört den Beinaufbau stärker als Rad oder Rudern (Schumann 2022).</li>'
         ) +
