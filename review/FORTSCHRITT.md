@@ -541,4 +541,17 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 77: Eingebettete Texte, drei bekannte Stellen: `konto-loeschen.html` (RU ohne Geschlechtsform, letzter deutscher Satz in EN und RU ergänzt), `warmup-data.js` (EN und RU nannten „2–4“ Sätze, die im Deutschen nicht stehen). `review/GLOSSAR.md` neu geschrieben mit allen Entscheidungen aus Teil 2 und nach dem Nachschlagewerk.
 - Offen für die Schlussprüfung (Nachtrag, Punkt 3): die eingebetteten russischen Texte in `cues.js`, `cues-ru.js`, `glossary.js`, `mobility-data.js`, `warmup-data.js`, `foodbase.js` und den HTML-Seiten vollständig lesen und an Glossar und Nachschlagewerk angleichen.
 
-Nächster Schritt: Teil 4 (Code) auf `review/4-code`, danach Schlussprüfung der deutschen und russischen Texte.
+## Teil 4: Code
+
+Branch `review/4-code`, baut auf `review/2-uebersetzung` auf. `VERSION` hb-v215. Alle Funde, die Stufe der Prüfung je Datei und alles, was nicht vollständig gelesen ist, stehen in `review/CODE-STAND.md`.
+
+- Paket 1: `www/sw.js`, `www/hooks.js`, `www/i18n.js`, `www/csvio.js`, `www/storage.js` gelesen. Behoben: Zahlformen im Russischen (`a9697b8`), CSV-Import erkennt Namen mit Klammerzusatz und in jeder Sprache (`04a50b9`), Zählung der importierten Sätze (`4fdd3da`). `node --check` ok, `review4` und `csvnames` in DE, EN, RU ok.
+- Paket 2: `www/app.js` Zeilen 150–930, `www/plans8.js` (Code), `www/syncmerge.js`, `www/wbmerge.js` gelesen. Behoben: Zeitangabe „6:60 h“ (`bf42f15`), Gewichtsvorschlag bei Hauptübung ohne Ziel-RPE (`45717ba`), Namen für die Felder der Körpermaße (`d6a8cec`). Lauf über alle 51 Pläne und die 4.674 Übungszeilen der 32 neuen Pläne ohne Fehler. `plans8` in DE, EN, RU ok.
+- Paket 3: `www/cloud.js` Zeilen 1–400, Teile von `www/fazit.js`, `www/gaps2.js`, `www/coachexp.js`, `www/pace.js` gelesen. Behoben: Geräte-Filter der Kurzprogramme (`ba5acf7`), Datum im Coach-Export (`5a5a2fc`), Fazit bei Wiederholungslisten (`c8dc83c`). `ondemand` und `review4` in DE, EN, RU ok.
+- Pakete 4 und 5: `supabase/schema.sql`, die acht Migrationen nach dem 13.11.2026 und `supabase/tests/rls_check.sql` gelesen. Nichts geändert, nichts ausgeführt.
+- Pakete 6 und 7: die sechs Edge Functions, `.github/workflows/build.yml` und die Android-Einstellungen gelesen. Nichts geändert.
+- Paket 8: `MainActivity.java`, `HbHealthPlugin.kt`, `HbWorkoutPlugin.kt`, `file_paths.xml` gelesen. Nichts geändert.
+- Paket 9: `tests/smoke.cjs` und `tests/csvnames.cjs` gelesen, alle 59 `.cjs` auf Netzsperre und Sprachparameter durchsucht. Neu: `tests/review4.cjs`, erweitert: `tests/csvnames.cjs`.
+- Paket 10: alle übrigen Dateien in `www/` nur über Mustersuche und Läufe im Browser geprüft, nicht Zeile für Zeile. Das ist keine vollständige Durchsicht, siehe `review/CODE-STAND.md`.
+
+Nächster Schritt: Schlussprüfung der deutschen und russischen Texte mit dem Nachschlagewerk, danach alle Tests und der Bericht.
