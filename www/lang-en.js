@@ -9211,7 +9211,7 @@ I18N.en = {
 "Unterkörper Kraft": "Lower body strength",
 "Unterkörper Pause & Po": "Lower body pause & glutes",
 "Unterkörper Volumen": "Lower body volume",
-"Unterkörper schnell": "Lower body fast",
+"Unterkörper schnell": "Fast lower body",
 "Unterkörper schwer": "Heavy lower body",
 "Unterstrichene Begriffe wie RPE oder Deload kannst du überall antippen. Viel Erfolg beim Training.": "You can tap underlined terms like RPE or deload anywhere. Enjoy your training.",
 "Unterstützung": "Assist level",
