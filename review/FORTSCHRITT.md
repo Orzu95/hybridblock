@@ -431,5 +431,6 @@ Pakete:
 - Paket 33: `mobility.js`. 78 gelesen, 3 geändert („Mit Gewicht“ statt „Mit Last“, Satz zum Messfehler ausgeschrieben, Gedankenstrich raus). Warnhinweise unverändert. Tests `smoke`, `mobility`, `warmup` in de, en, ru bestanden.
 - Paket 34: `coachcfg.js`. 76 gelesen, keine Änderung nötig.
 - Paket 35: `dietplan.js`. 72 gelesen, 1 geändert (Gedankenstrich raus). Neue Frage K55 („Eiweiß“ und „Protein“). Tests `smoke`, `dietplan` in de, en, ru bestanden.
+- Paket 36: `recipes.js` (69, Zutaten) und `runzones.js` (68). 137 gelesen, keine Änderung nötig. Der Hinweis zum Maximaltest bleibt wörtlich.
 
-Nächster Schritt: Paket 36 (`recipes.js`, `runzones.js`).
+Nächster Schritt: Paket 37 (`zeit.js`, `coachmedia.js`).
