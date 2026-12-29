@@ -47,7 +47,7 @@ I18N.en = {
 "Mein Studio, Uhr verbinden, Ziele, Sprache und wie viel Wissenschaft du siehst (Basis, Plus, Labor). Diese Einführung kannst du dort wiederholen.": "My gym, connecting your watch, goals, language and how much science you see (Basic, Plus, Lab). You can replay this intro there.",
 "Kein Training geplant": "No workout planned",
 "Einheit ansehen": "View session",
-"Mehr zur Woche": "More for this week",
+"Mehr zur Woche": "More about this week",
 "Frühere Tage": "Earlier days",
 "1 Eintrag": "1 entry",
 "{n} Einträge": "{n} entries",
