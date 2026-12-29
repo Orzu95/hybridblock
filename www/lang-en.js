@@ -11584,7 +11584,7 @@ I18N.en = {
 "Masters-Läufer": "Masters runners",
 "Triathleten": "Triathletes",
 "Wettkampfläufer": "Competitive runners",
-"Fortgeschrittene": "Advanced",
+"Fortgeschrittene": "Intermediate",
 "Herz-Kreislauf-Risikogruppen": "People at cardiovascular risk",
 "Leistungsläufer": "Performance runners",
 "Alle Altersgruppen": "All age groups",
