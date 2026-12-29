@@ -11,7 +11,8 @@ const OD_POOL = {
   db: ['rev_lunge', 'walk_lunge', 'db_rdl_b', 'db_row', 'db_ohp', 'db_curl', 'db_oh_ext', 'db_kick', 'db_clean_press', 'db_snatch'],
   band: ['band_press', 'band_curl', 'band_abd', 'band_leg_raise', 'band_fin', 'bridge_march']
 };
-const OD_EQ = () => ({ bw: $t('Ohne Gerät'), db: $t('Kurzhanteln'), band: $t('Band') });
+/* „Band“ ist im Wörterbuch schon das Kürzel fürs Laufband (EN „Tread“, RU „Дорожка“), deshalb hier das volle Wort */
+const OD_EQ = () => ({ bw: $t('Ohne Gerät'), db: $t('Kurzhanteln'), band: $t('Widerstandsband') });
 const T_ = (id, name, coll, eq, rounds, work, rest, exs) => ({ id, name, coll, eq, rounds, work, rest, items: exs.map(ex => ({ ex })) });
 const OD_TPL = () => [
   T_('od_hotel20', $t('Hotelzimmer Ganzkörper'), 'home', ['bw'], 3, 40, 20, ['bw_squat', 'pushup', 'lat_lunge', 'bw_bridge', 'plank', 'dead_bug']),

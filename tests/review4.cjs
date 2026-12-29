@@ -68,6 +68,10 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   const bm = await ev(() => [...document.querySelectorAll('input[data-bw]')].map(e => e.getAttribute('aria-label') || ''));
   ok(bm.length >= 20 && bm.every(x => /\S, \S+ \d+$/.test(x)) && new Set(bm).size === bm.length, 'Körpermaß-Felder haben eindeutige Namen', [bm.length, bm.slice(0, 2), bm.filter(x => !x).length]);
 
+  /* 5. Geräte-Filter der Kurzprogramme: „Band“ ist das Widerstandsband, nicht das Laufband */
+  const eq = await ev(() => [OD_EQ().band, ACT_MAP.laufband.short, $t('Widerstandsband')]);
+  ok(eq[0] && eq[0] !== eq[1] && eq[0] === eq[2], 'Geräte-Filter zeigt das Widerstandsband', eq);
+
   await browser.close(); server.close();
   if (errs.length) fails.push('Seitenfehler: ' + errs.slice(0, 3).join(' | '));
   if (fails.length) { console.log('FEHLER (' + LANG + '):\n- ' + fails.join('\n- ')); process.exit(1); }
