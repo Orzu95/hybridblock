@@ -7247,7 +7247,7 @@ I18N.ru = {
 "Kraft erhalten": "Сохранить силу",
 "Kraft im Schnitt": "Сила в среднем",
 "Kraft mit Autoregulation nach RPE": "Сила с авторегуляцией по RPE",
-"Kraft mit Autoregulation, Cardio nach Puls und Ernährung mit adaptivem Kalorienbedarf.": "Силовые с авторегуляцией, кардио по пульсу и питание с учётом расхода калорий.",
+"Krafttraining, das sich nach deiner Tagesform richtet, Cardio nach Puls und ein Kalorienziel, das sich an deinen Gewichtsverlauf anpasst.": "Силовые тренировки, которые подстраиваются под твоё самочувствие, кардио по пульсу и цель по калориям, которая следует за динамикой твоего веса.",
 "Kraft oder Trainingsleistung lassen über Wochen nach": "Сила или результаты на тренировках снижаются неделями",
 "Kraft pro Übung, Belastung, Schlaf, Schritte": "Сила по упражнениям, нагрузка, сон, шаги",
 "Kraft und Ausdauer am selben Tag": "Силовая и кардио в один день",

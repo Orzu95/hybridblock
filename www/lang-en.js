@@ -7247,7 +7247,7 @@ I18N.en = {
 "Kraft erhalten": "Maintain strength",
 "Kraft im Schnitt": "Average strength",
 "Kraft mit Autoregulation nach RPE": "Strength with RPE-based autoregulation",
-"Kraft mit Autoregulation, Cardio nach Puls und Ernährung mit adaptivem Kalorienbedarf.": "Strength with autoregulation, cardio by heart rate and nutrition with adaptive calorie needs.",
+"Krafttraining, das sich nach deiner Tagesform richtet, Cardio nach Puls und ein Kalorienziel, das sich an deinen Gewichtsverlauf anpasst.": "Strength training that follows how you feel on the day, cardio by heart rate and a calorie target that adapts to your weight trend.",
 "Kraft oder Trainingsleistung lassen über Wochen nach": "Strength or training performance declining over weeks",
 "Kraft pro Übung, Belastung, Schlaf, Schritte": "Strength per exercise, load, sleep, steps",
 "Kraft und Ausdauer am selben Tag": "Strength and cardio on the same day",

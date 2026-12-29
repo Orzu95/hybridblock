@@ -417,5 +417,6 @@ Pakete:
 - Paket 19: `exvar.js`, Varianten 121–240. 120 gelesen, 120 neu formuliert. Tests `exscan`, `smoke` in de, en, ru bestanden.
 - Paket 20: `exvar.js`, Varianten 241–360. 120 gelesen, 120 neu formuliert. Tests `exscan`, `smoke` in de, en, ru bestanden.
 - Paket 21: `exvar.js`, Varianten 361–467. 107 gelesen, 107 neu formuliert. „BWS“ ist in den Hinweisen als Brustwirbelsäule ausgeschrieben. Tests `exscan`, `smoke`, `core` in de, en, ru bestanden. Damit sind alle 467 Varianten-Hinweise neu geschrieben. Die 603 Namen in `exvar.js` sind gelesen und bleiben.
+- Paket 22: `cloud.js`, Texte 1–150. 150 gelesen, 1 geändert (Einstiegssatz ohne „Autoregulation“ und „adaptiv“). Tests `smoke`, `flows` in de, en, ru bestanden.
 
-Nächster Schritt: Paket 22 (`cloud.js`, Texte 1–150).
+Nächster Schritt: Paket 23 (`cloud.js`, Texte 151–277).

@@ -583,7 +583,7 @@ function viewStart__base(arg) {
   let body = '';
   if (ONB.step === 'welcome')
     body =
-      head(...$tp('Hybridblock', 'Training und Ernährung'), $t('Kraft mit Autoregulation, Cardio nach Puls und Ernährung mit adaptivem Kalorienbedarf.')) +
+      head(...$tp('Hybridblock', 'Training und Ernährung'), $t('Krafttraining, das sich nach deiner Tagesform richtet, Cardio nach Puls und ein Kalorienziel, das sich an deinen Gewichtsverlauf anpasst.')) +
       lang +
       $t(
         '<div class="stack" style="margin-top:20px"><button class="btn brand block" data-act="onbGo" data-v="code" type="button">Ich habe einen Einladungscode</button><button class="btn block fog" data-act="onbGo" data-v="login" type="button">Ich habe schon ein Konto</button><button class="btn block" data-act="onbGo" data-v="noacc" type="button" style="background:none">Ohne Konto starten</button></div>'
