@@ -419,5 +419,6 @@ Pakete:
 - Paket 21: `exvar.js`, Varianten 361–467. 107 gelesen, 107 neu formuliert. „BWS“ ist in den Hinweisen als Brustwirbelsäule ausgeschrieben. Tests `exscan`, `smoke`, `core` in de, en, ru bestanden. Damit sind alle 467 Varianten-Hinweise neu geschrieben. Die 603 Namen in `exvar.js` sind gelesen und bleiben.
 - Paket 22: `cloud.js`, Texte 1–150. 150 gelesen, 1 geändert (Einstiegssatz ohne „Autoregulation“ und „adaptiv“). Tests `smoke`, `flows` in de, en, ru bestanden.
 - Paket 23: `cloud.js`, Texte 151–277. 127 gelesen, 2 geändert (Gedankenstriche raus, „adaptive Anpassung“ erklärt). Tests `smoke`, `coach` in de, en, ru bestanden.
+- Paket 24: `rules.js`. 119 gelesen, 3 geändert („Gewicht senken“ statt „Last senken“, „Verhältnis“ statt „Quotient“, Regel zur Erhaltungsphase nach dem Code in `app.js` `effRate` klar formuliert). Tests `smoke`, `review` in de, en, ru und `rules_check.py` bestanden.
 
-Nächster Schritt: Paket 24 (`rules.js`).
+Nächster Schritt: Paket 25 (`equipment.js`).
