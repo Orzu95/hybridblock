@@ -440,5 +440,6 @@ Pakete:
 - Paket 42: `libtabs.js` (49) und `fasting.js` (46). 95 gelesen, keine Änderung nötig. Die Sicherheitsfragen und Warnzeichen zum Essenspausen-Timer bleiben wörtlich.
 - Paket 43: `cycle.js` (45), `connect.js` (45) und `libreview.js` (40). 130 gelesen, keine Änderung nötig. Einwilligung und Hinweise zum Zyklus bleiben wörtlich.
 - Paket 44: `learn.js` (38), `noir.js` (39) und `cues.js` (38, nur die Schlüssel im Wörterbuch). 115 gelesen, keine Änderung nötig.
+- Paket 45: `chat.js` (38), `warmup.js` (39), `ops.js` (37) und `nutri.js` (35). 149 gelesen, 1 geändert (Gedankenstrich raus). Neue Frage K56 (Aufwärmphase „Potenzieren“). Tests `smoke`, `warmup` in de, en, ru bestanden.
 
-Nächster Schritt: Paket 45 (`chat.js`, `warmup.js`, `ops.js`, `nutri.js`).
+Nächster Schritt: Paket 46 (`planend.js`, `confirm.js`, `gaps2.js`, `modday.js`).

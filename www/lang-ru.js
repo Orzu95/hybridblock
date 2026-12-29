@@ -11902,7 +11902,7 @@ I18N.ru = {
 "Draußen kalt (unter 10 °C): länger erwärmen": "Холодно на улице (ниже 10 °C): разогреваться дольше",
 "Erste Seite": "Первая сторона",
 "Erwärmen": "Разогрев",
-"Fertig – du bist bereit.": "Готово — можно начинать.",
+"Fertig. Du bist bereit.": "Готово. Можно начинать.",
 "Fuß": "Стопа",
 "Für heute: {t}": "На сегодня: {t}",
 "Gilt für alle Einheiten, bis du es wieder änderst.": "Действует для всех тренировок, пока ты не изменишь.",

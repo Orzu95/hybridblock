@@ -11902,7 +11902,7 @@ I18N.en = {
 "Draußen kalt (unter 10 °C): länger erwärmen": "Cold outside (below 10 °C): warm up longer",
 "Erste Seite": "First side",
 "Erwärmen": "Raise",
-"Fertig – du bist bereit.": "Done – you’re ready.",
+"Fertig. Du bist bereit.": "Done. You’re ready.",
 "Fuß": "Foot",
 "Für heute: {t}": "For today: {t}",
 "Gilt für alle Einheiten, bis du es wieder änderst.": "Applies to all sessions until you change it.",
