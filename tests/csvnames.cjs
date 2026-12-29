@@ -39,17 +39,22 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   await ev(async () => { await loadLangFile('en'); CSV_IDX = null; CSV_OLD = null; });
   const m = n => ev(x => csvMatch(x), n);
   ok((await m('Pull-up')) === 'pullup', 'englischer Name: Pull-up', await m('Pull-up'));
-  if (LANG !== 'ru') ok((await m('Lying leg curl')) === 'curl_lying', 'englischer Name: Lying leg curl', await m('Lying leg curl'));
+  ok((await m('Lying leg curl')) === 'curl_lying', 'englischer Name: Lying leg curl', await m('Lying leg curl'));
   ok((await m('Bench Press')) === 'bench', 'Alias: Bench Press', await m('Bench Press'));
+  ok((await m('Bench Press (Barbell)')) === 'bench', 'Alias mit Klammerzusatz: Bench Press (Barbell)', await m('Bench Press (Barbell)'));
   ok((await m('Gibt es nicht xyz')) === null, 'unbekannter Name bleibt unbekannt', await m('Gibt es nicht xyz'));
-  if (LANG !== 'ru') {
-    /* aktuelle deutsche Namen */
-    const now = { Klimmzug: 'pullup', 'Beinbeuger liegend': 'curl_lying', 'Wadenheben stehend': 'calf_st', Beinstrecker: 'legext', 'Klimmzug mit Zusatzgewicht': 'pullup_w' };
-    if (LANG === 'de') for (const n in now) ok((await m(n)) === now[n], 'aktueller Name: ' + n, await m(n));
-    /* frühere deutsche Namen aus älteren Exporten */
-    const old = { 'Pull-Up': 'pullup', 'Leg Curl liegend': 'curl_lying', 'Calf Raise stehend': 'calf_st', 'Leg Extension': 'legext', 'Weighted Pull-Up': 'pullup_w', 'Leg Curl sitzend': 'curl_seated' };
-    for (const n in old) ok((await m(n)) === old[n], 'früherer Name: ' + n, await m(n));
-  }
+  /* aktuelle deutsche Namen, in jeder App-Sprache (Export aus der deutschen App, Import in der englischen oder russischen) */
+  const now = { Klimmzug: 'pullup', 'Beinbeuger liegend': 'curl_lying', 'Wadenheben stehend': 'calf_st', Beinstrecker: 'legext', 'Klimmzug mit Zusatzgewicht': 'pullup_w' };
+  for (const n in now) ok((await m(n)) === now[n], 'aktueller Name: ' + n, await m(n));
+  /* frühere deutsche Namen aus älteren Exporten */
+  const old = { 'Pull-Up': 'pullup', 'Leg Curl liegend': 'curl_lying', 'Calf Raise stehend': 'calf_st', 'Leg Extension': 'legext', 'Weighted Pull-Up': 'pullup_w', 'Leg Curl sitzend': 'curl_seated' };
+  for (const n in old) ok((await m(n)) === old[n], 'früherer Name: ' + n, await m(n));
+  /* Klammerzusatz unterscheidet Varianten: die Kurzhantel-Variante darf nicht bei der Grundübung landen */
+  ok((await m('Beinbeuger liegend (KH)')) === 'curl_lying_db', 'Variante mit Klammerzusatz: Beinbeuger liegend (KH)', await m('Beinbeuger liegend (KH)'));
+  ok((await m('Romanian Deadlift (KH)')) === 'rdl_db', 'Variante mit Klammerzusatz: Romanian Deadlift (KH)', await m('Romanian Deadlift (KH)'));
+  /* Der eigene Export muss beim Import wieder bei derselben Übung landen, für jede Übung der Bibliothek */
+  const rt = await ev(() => Object.keys(LIB).filter(id => { const x = csvMatch(LIB[id].name); return x !== id && !(x && LIB[x].name === LIB[id].name); }).map(id => id + ' → ' + csvMatch(LIB[id].name)));
+  ok(rt.length === 0, 'Export und Import treffen dieselbe Übung (alle ' + (await ev(() => Object.keys(LIB).length)) + ')', rt.slice(0, 8));
   ok(!errs.length, 'keine JS-Fehler', errs.slice(0, 3));
   console.log((fails.length ? 'FEHLER ' : 'OK ') + steps + ' Prüfungen' + (fails.length ? '\n - ' + fails.join('\n - ') : ''));
   await browser.close(); server.close(); process.exit(fails.length ? 1 : 0);

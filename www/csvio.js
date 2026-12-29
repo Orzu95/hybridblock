@@ -44,17 +44,38 @@ const csvNorm = s =>
     .replace(/\(.*?\)/g, ' ')
     .replace(/[^a-z0-9äöüßа-яё]+/g, ' ')
     .trim();
+/* wie csvNorm, aber mit dem Klammerinhalt: so bleibt „Beinbeuger liegend (KH)“ von „Beinbeuger liegend“ unterscheidbar */
+const csvNormFull = s =>
+  String(s || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9äöüßа-яё]+/g, ' ')
+    .trim();
+/* Deutsche Quellnamen zu einem angezeigten Namen. LIB-Namen sind beim Laden schon übersetzt; das Wörterbuch der aktuellen Sprache
+   führt zurück (auch zu früheren deutschen Namen, die als Schlüssel im Wörterbuch bleiben). */
+let CSV_DE = null;
+function csvDeNames(n) {
+  if (typeof LANG === 'undefined' || LANG === 'de') return [n];
+  if (!CSV_DE) {
+    CSV_DE = {};
+    const cur = (typeof I18N !== 'undefined' && I18N[LANG]) || {};
+    for (const k in cur) (CSV_DE[cur[k]] = CSV_DE[cur[k]] || []).push(k);
+  }
+  return CSV_DE[n] || [];
+}
 let CSV_IDX = null;
 function csvIndex() {
   if (CSV_IDX) return CSV_IDX;
   const idx = [];
   const en = (typeof I18N !== 'undefined' && I18N.en) || {};
-  const rev = {};
-  for (const k in en) rev[en[k]] = k;
   for (const id in LIB) {
     const n = LIB[id].name;
-    const names = new Set([n, en[n], rev[n]].filter(Boolean));
-    names.forEach(x => idx.push([id, csvNorm(x)]));
+    /* angezeigter Name, deutsche Quellnamen und deren englische Namen: so passen Exporte aus jeder App-Sprache und aus Strong/Hevy */
+    const names = new Set([n]);
+    csvDeNames(n).forEach(k => {
+      names.add(k);
+      if (en[k]) names.add(en[k]);
+    });
+    names.forEach(x => idx.push([id, csvNorm(x), csvNormFull(x)]));
   }
   return (CSV_IDX = idx);
 }
@@ -79,8 +100,9 @@ function csvOldNames() {
   const byEn = {};
   for (const id in LIB) {
     const n = LIB[id].name;
-    const e = en[n] || n;
-    if (!byEn[e]) byEn[e] = id;
+    [n].concat(csvDeNames(n).map(k => en[k] || k)).forEach(e => {
+      if (!byEn[e]) byEn[e] = id;
+    });
   }
   const old = {};
   let cnt = 0;
@@ -99,9 +121,15 @@ function csvOldNames() {
 function csvMatch(name) {
   const n = csvNorm(name);
   if (!n) return null;
-  if (CSV_ALIAS[n] && LIB[CSV_ALIAS[n]]) return CSV_ALIAS[n];
+  const full = csvNormFull(name);
+  if (full === n && CSV_ALIAS[n] && LIB[CSV_ALIAS[n]]) return CSV_ALIAS[n];
   const idx = csvIndex();
-  const ex = idx.find(x => x[1] === n);
+  /* erst der ganze Name samt Klammerzusatz, sonst landete „Romanian Deadlift (KH)“ bei der Langhantel-Variante */
+  let ex = idx.find(x => x[2] === full);
+  if (ex) return ex[0];
+  if (CSV_ALIAS[n] && LIB[CSV_ALIAS[n]]) return CSV_ALIAS[n];
+  /* ohne Klammerzusatz: Übungen bevorzugen, deren eigener Name keinen Zusatz hat */
+  ex = idx.find(x => x[1] === n && x[2] === x[1]) || idx.find(x => x[1] === n);
   if (ex) return ex[0];
   const was = csvOldNames()[n];
   if (was) return was;
