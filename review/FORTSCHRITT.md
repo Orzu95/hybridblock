@@ -478,5 +478,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 14: Einträge 1624 bis 1773 (`plans8.js`, Übungsnamen). Gelesen DE, EN, RU. EN: keine Änderung. RU: Hantelscheibe einheitlich „блин“ (8 Einträge, vorher teils „диск“), Mountain Climbers einheitlich „альпинист“ wie im Übungsnamen (3 Plantexte).
 - Paket 15: Einträge 1774 bis 1908 (`plans8.js`, Übungsnamen und erste Plantexte). Gelesen DE, EN, RU. EN: keine Änderung. RU: Muskel „Beinbeuger“ einheitlich „задняя поверхность бедра“ (4 Einträge), 2 Übungsnamen geglättet, „длительный бег“ einheitlich.
 - Paket 16: Einträge 1909 bis 1977 (`plans8.js`, Plantexte). Gelesen DE, EN, RU. Keine Änderung nötig.
+- Paket 17: Einträge 1978 bis 2022 (`plans8.js`, Plantexte). Gelesen DE, EN, RU. EN: keine Änderung. RU: beim Imperativ „своего“ statt „твоего“ (12 Einträge), „PRs“ = „личные рекорды“, „im Knien“ = „на коленях“, „гало“ einheitlich.
 
-Nächster Schritt: Paket 17, ab Eintrag 1978 (`plans8.js`, Plantexte).
+Nächster Schritt: Paket 18, ab Eintrag 2023 (`plans8.js`, Plantexte).
