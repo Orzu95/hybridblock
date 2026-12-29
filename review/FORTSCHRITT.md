@@ -475,5 +475,6 @@ Stand zu Beginn: 12.181 Schlüssel je Wörterbuch. 9.362 davon stehen im Quellte
 - Paket 11: Einträge 1267 bis 1380 (`plans8.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: „(дефицит)“ in 3 Einträgen ergänzt (fehlte gegenüber dem Deutschen), „с лентой в помощь“, „squeeze press“ einheitlich, eine Lehnübersetzung.
 - Paket 12: Einträge 1381 bis 1473 (`plans8.js`). Gelesen DE, EN, RU. EN: keine Änderung. RU: 2 Einträge an den einheitlichen Wortlaut angeglichen („на возвышении“).
 - Paket 13: Einträge 1474 bis 1623 (`plans8.js`, Hinweise und erste Übungsnamen). Gelesen DE, EN, RU. EN: keine Änderung (die drei Hinweise mit „chin-up“ gehören zur Übung Chin-Up, geprüft). RU: „брусок“ einheitlich für Brett wie im Übungsnamen (vorher „доска“ in den Hinweisen), Grammatik „со 2-й недели“.
+- Paket 14: Einträge 1624 bis 1773 (`plans8.js`, Übungsnamen). Gelesen DE, EN, RU. EN: keine Änderung. RU: Hantelscheibe einheitlich „блин“ (8 Einträge, vorher teils „диск“), Mountain Climbers einheitlich „альпинист“ wie im Übungsnamen (3 Plantexte).
 
-Nächster Schritt: Paket 14, ab Eintrag 1624 (`plans8.js`, Übungsnamen).
+Nächster Schritt: Paket 15, ab Eintrag 1774 (`plans8.js`, Übungsnamen).
