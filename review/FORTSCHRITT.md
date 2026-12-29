@@ -444,5 +444,6 @@ Pakete:
 - Paket 46: `planend.js` (35), `confirm.js` (35), `gaps2.js` (35) und `modday.js` (35). 140 gelesen, keine Änderung nötig.
 - Paket 47: `shop.js` (35), `coachseiten.js` (30), `macro.js` (29) und `gaps3.js` (29). 123 gelesen, 2 geändert in `shop.js` (Gedankenstriche raus). Tests `smoke`, `dietplan` in de, en, ru bestanden.
 - Paket 48: `energy.js` (29), `today.js` (28), `kwins.js` (28), `levels.js` (27) und `d7b.js` (26). 138 gelesen, 5 geändert („nimm langsamer ab“ statt „plane langsamer ab“; „Belastung“ und „Wochenbelastung“ statt „Last“ und „Wochenlast“, weil sie im Check-in so heißt; „Die App plant“ statt „Die Woche plant“). Tests `smoke`, `d7`, `kwins` in de, en, ru bestanden.
+- Paket 49: `teamtab.js` (26), `superset.js` (24), `msgs3.js` (25), `dashboard.js` (24), `consent3.js` (24) und `storage.js` (24). 147 gelesen, keine Änderung nötig. Einwilligungen und Lizenzangaben bleiben wörtlich.
 
-Nächster Schritt: Paket 49 (`teamtab.js`, `superset.js`, `msgs3.js`, `dashboard.js`, `consent3.js`, `storage.js`).
+Nächster Schritt: Paket 50 (`gaps4.js`, `gaps5.js`, `pace.js`, `spowi.js`, `exscan.js`, `gaps1.js`).
