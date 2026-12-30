@@ -163,8 +163,8 @@ const RE_TAB = {
 };
 const RE_CAP = () => ({
   away: $t('Intensität: zuerst nur locker (Zone 1–2), Intervalle erst ab Woche 2.'),
-  mild: $t('Intensität: nur locker (Zone 1–2, unter etwa 75 % HFmax), 15–30 Minuten.'),
-  fever: $t('Intensität: nur locker (unter 70 % HFmax), 15–30 Minuten, nach jeder Stufe 24 Stunden beobachten.'),
+  mild: $t('Intensität: nur locker (Zone 1–2, unter etwa 75 % des Maximalpulses), 15–30 Minuten.'),
+  fever: $t('Intensität: nur locker (unter 70 % des Maximalpulses), 15–30 Minuten, nach jeder Stufe 24 Stunden beobachten.'),
   light: $t('Nur flach und locker laufen, keine Sprints, solange es nicht mehr weh tut als 3 von 10.'),
   struct: $t('Lockeres Laufen nur, wenn der Schmerz am nächsten Morgen nicht steigt.')
 });
@@ -391,10 +391,10 @@ function pauseCard() {
   const food =
     p.why === 'injury'
       ? $t(
-          'Dein Kalorienziel steht während der Pause auf Erhaltung. Eiweiß ist auf mindestens 2 g pro kg Körpergewicht angehoben, verteilt auf 4–5 Mahlzeiten. Das bremst den Muskelabbau.'
+          'Dein Kalorienziel steht während der Pause auf Erhaltung. Protein ist auf mindestens 2 g pro kg Körpergewicht angehoben, verteilt auf 4–5 Mahlzeiten. Das bremst den Muskelabbau.'
         )
       : p.why === 'sick'
-        ? $t('Dein Kalorienziel steht während der Pause auf Erhaltung, Eiweiß bleibt hoch. Das hilft beim Gesundwerden und schützt die Muskeln.')
+        ? $t('Dein Kalorienziel steht während der Pause auf Erhaltung, Protein bleibt hoch. Das hilft beim Gesundwerden und schützt die Muskeln.')
         : '';
   return (
     '<div class="card" style="box-shadow:inset 4px 0 0 var(--sky)"><div class="row" style="align-items:baseline"><h2 class="grow" style="margin:0">' +

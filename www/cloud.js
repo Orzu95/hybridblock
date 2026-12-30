@@ -1167,7 +1167,7 @@ function viewAdmin__base(arg) {
     pageTop(
       $t('Team'),
       '',
-      list.length ? list.length + (list.length === 1 ? $t(' Athlet') : $t(' Athleten')) : $t('Lade deine Athleten und schick Einladungen.')
+      list.length ? list.length + (list.length === 1 ? $t(' Athlet') : $t(' Athleten')) : $t('Lade deine Athleten ein.')
     ) +
     '<div class="stack">' +
     (ADMIN.err ? note('red', esc(ADMIN.err), $t('<button class="btn sm" data-act="adminReload" type="button">Neu laden</button>')) : '') +

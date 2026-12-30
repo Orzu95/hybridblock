@@ -50,7 +50,7 @@ const WU_REG_TXT = {
   cardio: 'Kreislauf',
   achilles: 'Achillessehne'
 };
-const WU_PH_TXT = { raise: 'Erwärmen', mobilise: 'Mobilisieren', activate: 'Aktivieren', potentiate: 'Potenzieren' };
+const WU_PH_TXT = { raise: 'Erwärmen', mobilise: 'Mobilisieren', activate: 'Aktivieren', potentiate: 'Herantasten' };
 const WU_PH_ORDER = ['raise', 'mobilise', 'activate', 'potentiate'];
 
 /* ---------- Einheitstyp erkennen ---------- */

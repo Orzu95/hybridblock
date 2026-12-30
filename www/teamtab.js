@@ -276,7 +276,7 @@ function viewTeamTable() {
     pageTop(
       $t('Team'),
       '',
-      all.length ? $tf('{n} Athleten · {a} brauchen Aufmerksamkeit', { n: all.length, a: all.length - cnt('ok') }) : $t('Lade deine Athleten und schick Einladungen.')
+      all.length ? $tf('{n} Athleten · {a} brauchen Aufmerksamkeit', { n: all.length, a: all.length - cnt('ok') }) : $t('Lade deine Athleten ein.')
     ) +
     '<div class="tt-grid' + (ui.ttSel && all.some(c => c.id === ui.ttSel) ? ' has-side' : '') + '"><div class="tt-main stack">' +
     (ADMIN.err ? note('red', esc(ADMIN.err), '<button class="btn sm" data-act="adminReload" type="button">' + $t('Neu laden') + '</button>') : '') +

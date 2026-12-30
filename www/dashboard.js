@@ -217,7 +217,7 @@ hbWrap('viewAdmin', 'dashboard', function (__next, arg) {
       '',
       all.length
         ? $tf('{n} Athleten · {a} brauchen Aufmerksamkeit', { n: all.length, a: all.length - cnt('ok') })
-        : $t('Lade deine Athleten und schick Einladungen.')
+        : $t('Lade deine Athleten ein.')
     ) +
     '<div class="stack">' +
     (ADMIN.err ? note('red', esc(ADMIN.err), '<button class="btn sm" data-act="adminReload" type="button">' + $t('Neu laden') + '</button>') : '') +

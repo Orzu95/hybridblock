@@ -448,7 +448,7 @@ function effectCard(tkey, rpe, dur) {
       hi = z[3] + z[4];
     if (hi > 0.2) {
       lab = $t('Hoher Reiz (Schwelle / VO₂max)');
-      txt = $t('Mehr als ein Fünftel der Zeit über 85 % HFmax. Danach 1–2 lockere Tage einplanen.');
+      txt = $t('Mehr als ein Fünftel der Zeit über 85 % des Maximalpulses. Danach 1–2 lockere Tage einplanen.');
     } else if (mid > 0.35) {
       lab = $t('Mittlerer Reiz (Tempo)');
       txt = $t('Viel Zeit in Zone 3. Gut für Tempohärte, ermüdet aber mehr als Zone 2.');

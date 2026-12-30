@@ -187,7 +187,7 @@ function viewTemplates() {
           '</p></div>') +
     '<p class="small muted" style="margin:0 4px">' +
     $t(
-      'Was du bei einem einzelnen Athleten anpasst, ändert nie die Vorlage. Änderungen an der Vorlage gelten für neue Zuweisungen. Nur wenn du ausdrücklich „übertragen“ wählst, bekommen auch die zugewiesenen Athleten die neue Version.'
+      'Was du bei einem einzelnen Athleten anpasst, ändert nie die Vorlage. Änderungen an der Vorlage gelten für neue Zuweisungen. Nur wenn du „An alle zugewiesenen senden“ wählst, bekommen auch die zugewiesenen Athleten die neue Version.'
     ) +
     '</p></div>'
   );

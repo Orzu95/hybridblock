@@ -38,7 +38,7 @@ L('ab_wheel', $t('Ab-Wheel Rollout'), { ab: 1 }, ['plank', 'crunch']);
 L('pallof', $t('Pallof Press'), { ab: 0.5 }, ['carry'], $t('Kabel oder Band seitlich, Arme strecken, nicht verdrehen lassen.'));
 L('sled_push', $t('Sled Push'), { q: 1, g: 0.5 }, ['farmer'], $t('Strecke in Metern.'));
 L('row_erg', $t('Rudergerät-Intervall'), {}, ['bike_int'], $t('Strecke in Metern, gleichmäßig hart.'));
-L('bike_int', $t('Rad- oder Seil-Intervall'), {}, ['row_erg'], $t('Zeit in Sekunden, bei etwa 80 % deiner maximalen Herzfrequenz (HFmax).'));
+L('bike_int', $t('Intervall auf dem Rad oder mit Springseil'), {}, ['row_erg'], $t('Zeit in Sekunden, bei etwa 80 % deines Maximalpulses (HFmax).'));
 L('jump_rope', $t('Seilspringen'), { c: 0.5 }, ['bike_int'], $t('Zeit in Sekunden.'));
 /* Gesäß und Beine */
 L('ht_db', $t('Hip Thrust (Kurzhantel)'), { g: 1, h: 0.25 }, ['ht', 'glute_bridge'], $t('Schultern auf der Bank, oben 1 s halten, Becken leicht einrollen.'));
@@ -671,7 +671,7 @@ const LIBRARY = {
     who: 'Für alle, die ihre maximale Sauerstoffaufnahme (VO₂max) gezielt steigern wollen. Mit der Krafteinheit zum Erhalt passt der Plan auch für Hybrid-Athleten.',
     prereq: 'Du bist einigermaßen fit und hast keine Herzbeschwerden. Du brauchst ein Laufband, ein Rad, ein Rudergerät oder eine Strecke bergauf.',
     struct:
-      'Pro Woche 2 Einheiten mit 4 × 4 Minuten bei 90–95 % deiner maximalen Herzfrequenz (HFmax), dazwischen je 3 Minuten locker. Dazu 1 lockere Einheit in Zone 2 mit 40–60 Minuten und 1 Ganzkörper-Krafteinheit zum Erhalt. Woche 4 und 8 sind Deload-Wochen mit 3 × 4 Minuten.',
+      'Pro Woche 2 Einheiten mit 4 × 4 Minuten bei 90–95 % deines Maximalpulses (HFmax), dazwischen je 3 Minuten locker. Dazu 1 lockere Einheit in Zone 2 mit 40–60 Minuten und 1 Ganzkörper-Krafteinheit zum Erhalt. Woche 4 und 8 sind Deload-Wochen mit 3 × 4 Minuten.',
     ev: {
       g: 'A',
       pros: ['In der Studie stieg die VO₂max mit 4×4 um 7 % mehr als mit Dauerlauf bei gleicher Arbeit', 'Nur 2 harte Einheiten pro Woche'],
@@ -686,7 +686,7 @@ const LIBRARY = {
         warm: 10,
         cool: 5,
         hi: true,
-        sub: '90–95 % deiner maximalen Herzfrequenz (HFmax), dazwischen 3 min locker'
+        sub: '90–95 % deines Maximalpulses (HFmax), dazwischen 3 min locker'
       });
       const ws = Array.from({ length: 12 }, (_, i) => int(i + 1));
       const z = [40, 45, 45, 35, 50, 50, 55, 40, 55, 60, 60, 45].map(m => ({ mode: 'z2', min: m }));

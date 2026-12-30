@@ -48,10 +48,10 @@ class HbWorkoutPlugin : Plugin() {
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             /* Kanal mit Standard-Wichtigkeit (ohne Ton/Vibration): stumme Kanäle (LOW) blendet Android auf dem Sperrbildschirm aus */
             try { nm.deleteNotificationChannel("hb_workout") } catch (e: Exception) {}
-            val ch = NotificationChannel(CHANNEL, "Training", NotificationManager.IMPORTANCE_DEFAULT)
+            val ch = NotificationChannel(CHANNEL, context.getString(R.string.workout_channel_name), NotificationManager.IMPORTANCE_DEFAULT)
             ch.setSound(null, null)
             ch.enableVibration(false)
-            ch.description = "Aktuelle Übung und Pause auf dem Sperrbildschirm"
+            ch.description = context.getString(R.string.workout_channel_description)
             ch.lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
             ch.setShowBadge(false)
             nm.createNotificationChannel(ch)

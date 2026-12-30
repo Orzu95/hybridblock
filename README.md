@@ -141,7 +141,7 @@ Nur noch 9 Stellen nutzen das alte Alias-Muster (`const _x = fn; fn = function (
 
 **Fachregeln.** Zahlen stehen in `rules.js` (`RV('…')`) mit Evidenzgrad und Quellen; `tests/rules_check.py` gleicht sie mit der Wissensbank `evidence.json` ab.
 
-**Übersetzungen.** Deutsch ist Quellsprache. Jeder sichtbare Text läuft durch `$t()` oder `$tf()` (mit Platzhaltern). `lang-en.js` und `lang-ru.js` werden erzeugt, nicht von Hand bearbeitet.
+**Übersetzungen.** Deutsch ist Quellsprache. Jeder sichtbare Text läuft durch `$t()` oder `$tf()` (mit Platzhaltern). `lang-en.js` und `lang-ru.js` werden von Hand gepflegt: Schlüssel ist der exakte deutsche Text. Ändert sich ein deutscher Text, kommt der neue Schlüssel in beide Dateien. Der alte bleibt stehen, damit begonnene Pläne und alte CSV-Dateien weiter übersetzt werden.
 
 **Fehler.** `logErr(ctx, e)` schreibt ins Fehlerprotokoll auf dem Gerät (Datenschutz → Speicher). Leere `catch`-Blöcke nur für wirklich erwartbare Fehler.
 

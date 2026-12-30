@@ -158,7 +158,7 @@ function cbCard() {
     r.lv >= 2
       ? '<p class="small" style="margin:8px 0 0">' +
         $t(
-          'Vor dem Training: 1–4 Stunden vorher eine kohlenhydratreiche Mahlzeit. Einheiten über 60–90 Minuten: 30–60 g Kohlenhydrate pro Stunde. Danach eine Mahlzeit mit Eiweiß und Kohlenhydraten, bei zwei Einheiten am Tag möglichst bald.'
+          'Vor dem Training: 1–4 Stunden vorher eine kohlenhydratreiche Mahlzeit. Einheiten über 60–90 Minuten: 30–60 g Kohlenhydrate pro Stunde. Danach eine Mahlzeit mit Protein und Kohlenhydraten, bei zwei Einheiten am Tag möglichst bald.'
         ) +
         '</p>'
       : r.prevHigh
@@ -175,7 +175,7 @@ function cbCard() {
     $t('g/kg') +
     '</span></div>' +
     '<p class="small muted" style="margin:6px 0 0">' +
-    $tf('Heute {c} g Kohlenhydrate, {f} g Fett, {p} g Eiweiß, {k} kcal. Dein Wochenschnitt bleibt bei {w} kcal.', {
+    $tf('Heute {c} g Kohlenhydrate, {f} g Fett, {p} g Protein, {k} kcal. Dein Wochenschnitt bleibt bei {w} kcal.', {
       c: fmt(r.c, 0),
       f: fmt(r.f, 0),
       p: fmt(r.p, 0),

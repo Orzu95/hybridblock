@@ -195,7 +195,7 @@ hbWrap('viewFree', 'spowi', function (__next, id) {
     $t('Kennzahlen') +
     '</h2><span class="tag">SpoWi</span></div><table class="tbl small" style="width:100%;margin-top:8px">' +
     (tp
-      ? swRow($t('TRIMP nach Banister'), tp.ban, $t('mit Ruhepuls-Basis und HFmax')) +
+      ? swRow($t('TRIMP nach Banister'), tp.ban, $t('mit Ruhepuls-Basis und Maximalpuls')) +
         swRow($t('TRIMP nach Edwards'), tp.edw, $t('Minuten × Zone (50–100 % HFmax)'))
       : '') +
     (dc ? swRow($t('Effizienz (m pro Herzschlag)'), fmt(dc.ef1, 2) + ' → ' + fmt(dc.ef2, 2), $t('1. gegen 2. Hälfte')) : '') +

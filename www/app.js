@@ -4299,7 +4299,7 @@ function viewMehr__base() {
           '<li><b>Gedehnte Position:</b> Beinbeuger sitzend statt liegend (Maeo 2021), Curls mit gestrecktem Arm, Teilwiederholungen in der Dehnung bei den Waden (Kassiano 2023).</li>'
         ) +
         $t(
-          '<li><b>Nordic Curls:</b> zweimal 4–8 langsame Wiederholungen in Gym B. Exzentrisches Hamstring-Training senkt das Risiko für Zerrungen deutlich (van Dyk 2019).</li><li><b>Dips:</b> zweimal pro Woche. In Gym B schwer mit Zusatzgewicht, in Gym C mit Körpergewicht und mehr Wiederholungen.</li>'
+          '<li><b>Nordic Curls:</b> zweimal 4–8 langsame Wiederholungen in Gym B. Exzentrisches Training des Beinbeugers senkt das Risiko für Zerrungen deutlich (van Dyk 2019).</li><li><b>Dips:</b> zweimal pro Woche. In Gym B schwer mit Zusatzgewicht, in Gym C mit Körpergewicht und mehr Wiederholungen.</li>'
         ) +
         $t('<li><b>Im Defizit:</b> Ziel ist, Muskeln zu halten und leicht aufzubauen. Die übrigen Muskeln bekommen bewusst nur so viele Sätze, wie sie zum Erhalten brauchen.</li>') +
         $t(
@@ -6199,10 +6199,10 @@ function traceCard(tkey, win, isHiit) {
       dec: 0,
       noLegend: true,
       ref: Math.round(hf * 0.9),
-      refLabel: $t('90 % HFmax'),
+      refLabel: $t('90 % des Maximalpulses'),
       height: 180
     }) +
-    (isHiit ? '<p style="margin:10px 0 0"><b>' + fmt(zt[4] / 60, 1) + $t(' min</b> über 90 % HFmax. Ziel bei 4×4: etwa 2 min pro Intervall.</p>') : '') +
+    (isHiit ? '<p style="margin:10px 0 0"><b>' + fmt(zt[4] / 60, 1) + $t(' min</b> über 90 % des Maximalpulses. Ziel bei 4×4: etwa 2 min pro Intervall.</p>') : '') +
     '<div class="vol" style="margin-top:12px">' +
     ZONES.map(
       (z, i) =>
@@ -6219,7 +6219,7 @@ function traceCard(tkey, win, isHiit) {
         $t(' min</span>')
     ).join('') +
     '</div>' +
-    $t('<p class="src sw-only" style="margin-top:8px">Zonen in % von HFmax ') +
+    $t('<p class="src sw-only" style="margin-top:8px">Zonen in % des Maximalpulses ') +
     hf +
     $t(': Z1 unter 65, Z2 65–75, Z3 75–85, Z4 85–90, Z5 ab 90. Quelle: ') +
     (tr.src === 'zepp' ? $t('Zepp-Export') : $t('Health Connect')) +

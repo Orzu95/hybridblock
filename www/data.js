@@ -3,7 +3,7 @@
 
 /* ---------- Muskeln ----------
    Schwerpunkt (mehr Volumen + näher am Versagen) wählt jede Person selbst (S.settings.prio), es gibt keine festen Defizit-Muskeln */
-const MUSCLES = { c:$t('Waden'), h:$t('Hamstrings'), bi:$t('Bizeps'), ab:$t('Bauch'), q:$t('Quadrizeps'), g:$t('Po'), ch:$t('Brust'), t:$t('Trizeps'), fd:$t('Schulter vorn'), sd:$t('Schulter seitlich'), rd:$t('Schulter hinten'), b:$t('Rücken') };
+const MUSCLES = { c:$t('Waden'), h:$t('Beinbeuger'), bi:$t('Bizeps'), ab:$t('Bauch'), q:$t('Quadrizeps'), g:$t('Po'), ch:$t('Brust'), t:$t('Trizeps'), fd:$t('Schulter vorn'), sd:$t('Schulter seitlich'), rd:$t('Schulter hinten'), b:$t('Rücken') };
 const PRIORITY = [];
 /* Schwerpunkt pro Person: eigene Wahl, sonst aus dem Fokus im Fragebogen (Unterkörper → Glutes, Quads, Hamstrings), sonst keiner */
 function prioMuscles() { const st = (typeof S !== 'undefined' && S && S.settings) || {}; if (Array.isArray(st.prio)) return st.prio.filter(m => MUSCLES[m]).slice(0, 4);
@@ -30,9 +30,9 @@ L('ht_machine',$t('Hip-Thrust-Maschine'),{g:1},['ht','glute_bridge']);
 L('legext',$t('Beinstrecker'),{q:1},['sissy']);
 L('sissy',$t('Sissy Squat'),{q:1},['legext']);
 L('bss',$t('Bulgarian Split Squat'),{q:1,g:1},['rev_lunge','stepup']);
-L('rev_lunge',$t('Reverse Lunge (KH)'),{q:1,g:1},['bss','stepup']);
+L('rev_lunge',$t('Ausfallschritt rückwärts (KH)'),{q:1,g:1},['bss','stepup']);
 L('stepup',$t('Step-up (KH)'),{q:1,g:.5},['bss','rev_lunge']);
-L('curl_seated',$t('Beinbeuger sitzend'),{h:1},['curl_lying','nordic'],$t('Sitzend baut mehr Muskeln auf als liegend (Maeo 2021). Bei gebeugter Hüfte sind die Hamstrings gedehnt.'));
+L('curl_seated',$t('Beinbeuger sitzend'),{h:1},['curl_lying','nordic'],$t('Sitzend baut mehr Muskeln auf als liegend (Maeo 2021). Bei gebeugter Hüfte ist der Beinbeuger gedehnt.'));
 L('curl_lying',$t('Beinbeuger liegend'),{h:1},['curl_seated','nordic']);
 L('nordic',$t('Nordic Curl (assistiert)'),{h:1},['curl_seated','curl_lying'],$t('Langsam ablassen, mit Band oder Händen abfangen.'));
 L('calf_st',$t('Wadenheben stehend'),{c:1},['calf_lp','calf_smith']);
@@ -44,7 +44,7 @@ L('bench',$t('Bankdrücken (LH)'),{ch:1,t:.5,fd:.5},['db_bench','smith_bench','m
 L('db_bench',$t('KH-Bankdrücken'),{ch:1,t:.5,fd:.5},['bench','machine_press']);
 L('smith_bench',$t('Bankdrücken Multipresse'),{ch:1,t:.5,fd:.5},['bench','db_bench']);
 L('machine_press',$t('Brustpresse Maschine'),{ch:1,t:.5,fd:.5},['db_bench','bench']);
-L('dip_w',$t('Dips mit Zusatzgewicht'),{ch:1,t:1,fd:.5},['dip','dip_machine'],$t('Trag das Zusatzgewicht in kg ein. Ellbogen bis knapp unter Schulterhöhe.'));
+L('dip_w',$t('Dips mit Zusatzgewicht'),{ch:1,t:1,fd:.5},['dip','dip_machine'],$t('Trag das Zusatzgewicht in kg ein. Geh so tief, bis die Schultern knapp unter Ellbogenhöhe sind.'));
 L('dip',$t('Dips (Körpergewicht)'),{ch:1,t:1,fd:.5},['dip_w','dip_assist','dip_machine'],$t('Lass das Gewichtsfeld leer. Schaffst du die obere Wiederholungszahl, nimm Zusatzgewicht.'));
 L('dip_assist',$t('Dips assistiert'),{ch:1,t:1,fd:.5},['dip','dip_machine'],$t('Trag die Unterstützung als negative kg ein, z. B. −20.'));
 L('dip_machine',$t('Dip-Maschine'),{ch:1,t:1,fd:.5},['dip','dip_assist']);
@@ -54,14 +54,14 @@ L('db_ohp',$t('KH-Schulterdrücken sitzend'),{fd:1,sd:.5,t:.5},['machine_ohp']);
 L('machine_ohp',$t('Schulterpresse Maschine'),{fd:1,sd:.5,t:.5},['db_ohp']);
 /* Zug */
 L('pullup_w',$t('Klimmzug mit Zusatzgewicht'),{b:1,bi:.5},['chinup_w','latpd_heavy'],$t('Trag das Zusatzgewicht in kg ein.'));
-L('chinup_w',$t('Weighted Chin-Up'),{b:1,bi:.75},['pullup_w','latpd_heavy'],$t('Trag das Zusatzgewicht in kg ein.'));
+L('chinup_w',$t('Klimmzug im Untergriff mit Zusatzgewicht'),{b:1,bi:.75},['pullup_w','latpd_heavy'],$t('Trag das Zusatzgewicht in kg ein.'));
 L('latpd_heavy',$t('Latzug schwer'),{b:1,bi:.5},['pullup_w']);
 L('pullup',$t('Klimmzug'),{b:1,bi:.5},['neutral_pu','chinup','latpd','assisted_pu']);
 L('neutral_pu',$t('Klimmzug Neutralgriff'),{b:1,bi:.5},['pullup','latpd']);
-L('chinup',$t('Chin-Up'),{b:1,bi:.75},['pullup','latpd']);
+L('chinup',$t('Klimmzug im Untergriff'),{b:1,bi:.75},['pullup','latpd']);
 L('latpd',$t('Latzug'),{b:1,bi:.5},['pullup','assisted_pu']);
 L('assisted_pu',$t('Klimmzug assistiert'),{b:1,bi:.5},['pullup','latpd'],$t('Trag die Unterstützung als negative kg ein, z. B. −20.'));
-L('row',$t('Chest-Supported Row'),{b:1,rd:.5,bi:.5},['cable_row','db_row','tbar_cs']);
+L('row',$t('Rudern mit Brustauflage'),{b:1,rd:.5,bi:.5},['cable_row','db_row','tbar_cs']);
 L('cable_row',$t('Kabelrudern sitzend'),{b:1,rd:.5,bi:.5},['row','db_row']);
 L('db_row',$t('Einarmiges KH-Rudern'),{b:1,rd:.5,bi:.5},['row','cable_row']);
 L('tbar_cs',$t('T-Bar-Rudern mit Brustauflage'),{b:1,rd:.5,bi:.5},['row','cable_row']);
@@ -146,7 +146,7 @@ function gymB(w){ const p=phase(w), i=(w-1)%4, lite=p==='dl'||p==='test';
     S_('lat_b','lat',lite?2:3,'15–20',lite?7:9,45,'dp','','S3'),
     S_('bi_b','curl',lite?2:3,'8–12',lite?7:9.5,45,'dp',lite?'':$t('Letzter Satz bis zum Muskelversagen.'),'S3'),
     S_('ab_b','crunch',lite?2:4,'10–15',lite?7:9,60,'dp',$t('Rücken rund einrollen, Hüfte bleibt stehen. Gewicht steigern wie bei jeder Übung.')),
-    S_('hc_b','nordic',2,'4–8',lite?6:8,90,'dp',$t('Langsam ablassen (3–5 s). Schützt nachweislich vor Hamstring-Verletzungen.')));
+    S_('hc_b','nordic',2,'4–8',lite?6:8,90,'dp',$t('Langsam ablassen (3–5 s). Schützt nachweislich vor Verletzungen des Beinbeugers.')));
   return out; }
 function gymC(w){ const p=phase(w), i=(w-1)%4, lite=p==='dl'||p==='test';
   const trpe = p==='b1' ? [6,6.5,7][i] : p==='dl' ? 5 : 7;

@@ -1,4 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="capacitor_background_geolocation_notification_channel_name">Workout in progress</string>
+    <string name="workout_channel_name">Workout</string>
+    <string name="workout_channel_description">Current exercise and rest on the lock screen</string>
 </resources>

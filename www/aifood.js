@@ -222,7 +222,7 @@ function aiResult() {
             ' ' +
             $t('g') +
             ' ' +
-            $t('Eiweiß') +
+            $t('Protein') +
             (x.conf < 0.6 ? ' · <span class="ai-unsure">' + $t('Menge unsicher') + '</span>' : '') +
             '</div>' +
             '<div class="ai-q"><button data-act="aiQ" data-i="' +
@@ -258,7 +258,7 @@ function aiResult() {
       ' ' +
       $t('kcal') +
       ' · ' +
-      $t('Eiweiß') +
+      $t('Protein') +
       ' ' +
       fmt(tot.p, 0) +
       ' ' +

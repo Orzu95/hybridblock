@@ -6,10 +6,10 @@
    gerundet auf die Schritte aus den Mengengrenzen. „Gegessen“ trägt die Zutaten ins Tagebuch ein. */
 const DP_PL = () => [
   ['MIX', 'mix', $t('Mischkost'), $t('Alles erlaubt, sportlich ausbalanciert, 1–2× fettreicher Fisch pro Woche.')],
-  ['VEG', 'veg', $t('Vegetarisch'), $t('Ohne Fleisch und Fisch, Eiweiß aus Ei, Milchprodukten, Käse und Hülsenfrüchten.')],
+  ['VEG', 'veg', $t('Vegetarisch'), $t('Ohne Fleisch und Fisch, Protein aus Ei, Milchprodukten, Käse und Hülsenfrüchten.')],
   ['VGN', 'vgn', $t('Vegan'), $t('Rein pflanzlich: Tofu, Tempeh, Seitan, Hülsenfrüchte und Sojaskyr.')],
   ['MED', 'med', $t('Mediterran'), $t('Olivenöl, Fisch, Gemüse und Hülsenfrüchte, wenig rotes Fleisch.')],
-  ['LOW', 'low', $t('Low Carb'), $t('Wenig Kohlenhydrate (unter 25 % der Kalorien), viel Eiweiß, nicht ketogen.')],
+  ['LOW', 'low', $t('Low Carb'), $t('Wenig Kohlenhydrate (unter 25 % der Kalorien), viel Protein, nicht ketogen.')],
   ['BUD', 'bud', $t('Günstig'), $t('Einfache, sättigende Gerichte mit preiswerten Zutaten.')],
   ['PREP', 'prep', $t('Meal-Prep'), $t('Einmal kochen, zweimal essen: das Abendessen wird am nächsten Tag zum Mittagessen.')],
   ['OST', 'ost', $t('Osteuropäisch und zentralasiatisch'), $t('Syrniki, Plov, Borschtsch und Co. in proteinreicher Form.')],
@@ -372,7 +372,7 @@ const DP_TIPS = () => ({
     [$t('Vorgekochtes höchstens 3 Tage lagern, Fisch 2 Tage, und einmal auf mindestens 70 °C im Kern erhitzen.'), 'ERNPL-134']
   ],
   FAST: [[$t('TK-Gemüse und TK-Beeren sind meist genauso nährstoffreich wie frische Ware.'), 'ERNPL-143']],
-  BUD: [[$t('Günstigstes Eiweiß: Quark, Eier, Geflügel und Hülsenfrüchte.'), 'ERNPL-127,ERNPL-128']]
+  BUD: [[$t('Günstigstes Protein: Quark, Eier, Geflügel und Hülsenfrüchte.'), 'ERNPL-127,ERNPL-128']]
 });
 function dpTipsCard(pl) {
   const L = DP_TIPS()[pl];
@@ -483,7 +483,7 @@ function viewDietPlan() {
       '<div class="top"><div class="grow"><h1>' +
       $t('Ernährungsplan') +
       '</h1><div class="sub">' +
-      $t('Wähle eine Ernährungsform. Die Mengen passen sich deinem Kalorien- und Eiweißziel an.') +
+      $t('Wähle eine Ernährungsform. Die Mengen passen sich deinem Kalorien- und Proteinziel an.') +
       '</div></div></div><div class="stack dp-v" data-pl="none">' +
       dpPicker() +
       (st ? '<button class="btn block" style="background:var(--fog)" data-act="dpPickClose" type="button">' + $t('Abbrechen') + '</button>' : '') +
@@ -555,7 +555,7 @@ function viewDietPlan() {
       ? '<label class="card dp-late row" style="gap:12px;cursor:pointer"><input type="checkbox" data-act="dpLate"' +
         (st.late ? ' checked' : '') +
         '><span class="grow"><b>' +
-        $t('Eiweiß-Snack vor dem Schlafen') +
+        $t('Protein-Snack vor dem Schlafen') +
         '</b><small>' +
         $t('Der Snack wird zur Spätmahlzeit mit 30–40 g langsamem Protein (Quark, Skyr, Hüttenkäse).') +
         '</small></span><button class="lnk small" data-act="evOpen" data-ids="ERNPL-105,ERNPL-140" type="button">' +

@@ -7,4 +7,6 @@
     <string name="capacitor_background_geolocation_notification_channel_name">Training läuft</string>
     <string name="capacitor_background_geolocation_notification_icon" translatable="false">drawable/ic_tracking</string>
     <string name="health_connect_privacy_policy_url" translatable="false">https://orzu95.github.io/hybridblock/privacypolicy.html</string>
+    <string name="workout_channel_name">Training</string>
+    <string name="workout_channel_description">Aktuelle Übung und Pause auf dem Sperrbildschirm</string>
 </resources>

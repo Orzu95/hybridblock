@@ -101,7 +101,7 @@ function faCard() {
       '<div class="card" id="facard"><div class="row" style="align-items:center;gap:10px"><div class="grow"><b>' +
       $t('Essenspausen-Timer') +
       '</b><div class="small muted">' +
-      $t('Optional: strukturiert deine Mahlzeiten in einem festen Zeitfenster. Dein Kalorien- und Eiweißziel bleibt gleich.') +
+      $t('Optional: strukturiert deine Mahlzeiten in einem festen Zeitfenster. Dein Kalorien- und Proteinziel bleibt gleich.') +
       '</div></div><button class="btn sm" data-act="faOpen" type="button">' +
       $t('Ansehen') +
       '</button></div></div>'
@@ -124,7 +124,7 @@ function faCard() {
     (!faGymRecent()
       ? note(
           'sky',
-          $t('Diese Woche ist noch kein Krafttraining eingetragen. Mit 2–3 Krafteinheiten pro Woche und genug Eiweiß bleiben die Muskeln beim Fasten erhalten.')
+          $t('Diese Woche ist noch kein Krafttraining eingetragen. Mit 2–3 Krafteinheiten pro Woche und genug Protein bleiben die Muskeln beim Fasten erhalten.')
         )
       : '');
   return (
@@ -138,7 +138,7 @@ function faCard() {
     $t('Erlaubt in der Pause und Warnzeichen') +
     '</summary><p class="small" style="margin:8px 0">' +
     $t(
-      'Wasser, schwarzer Kaffee und ungesüßter Tee sind in der Pause in Ordnung. Wenn du trainierst, iss möglichst im Essensfenster oder direkt danach eine eiweißreiche Mahlzeit.'
+      'Wasser, schwarzer Kaffee und ungesüßter Tee sind in der Pause in Ordnung. Wenn du trainierst, iss möglichst im Essensfenster oder direkt danach eine proteinreiche Mahlzeit.'
     ) +
     '</p><p class="small" style="margin:0 0 4px"><b>' +
     $t('Beende das Fasten und lass dich bei Bedarf ärztlich beraten bei:') +
@@ -160,7 +160,7 @@ const FA_Q = () => [
   ['dmIns', $t('Nimmst du Insulin, Sulfonylharnstoffe oder Glinide gegen Diabetes?'), 'hard'],
   [
     'reds',
-    $t('Ist deine Periode in den letzten Monaten ohne Verhütung ausgeblieben, oder wurde bei dir ein Energiemangel im Sport (REDs) festgestellt?'),
+    $t('Ist deine Periode in den letzten Monaten ohne hormonelle Verhütung ausgeblieben, oder wurde bei dir ein Energiemangel im Sport (REDs) festgestellt?'),
     'hard'
   ],
   ['dm', $t('Hast du einen anderen Diabetes oder nimmst du andere blutzuckersenkende Mittel (z. B. SGLT2-Hemmer)?'), 'soft'],
@@ -206,7 +206,7 @@ function faSheet() {
           ? note(
               'ember',
               $t(
-                'Dann ist der Essenspausen-Timer für dich nicht geeignet. Dein Kalorien- und Eiweißziel funktioniert ohne festes Zeitfenster genauso. Bei Fragen hilft dir deine Ärztin oder dein Arzt.'
+                'Dann ist der Essenspausen-Timer für dich nicht geeignet. Dein Kalorien- und Proteinziel funktioniert ohne festes Zeitfenster genauso. Bei Fragen hilft dir deine Ärztin oder dein Arzt.'
               )
             )
           : all
@@ -255,7 +255,7 @@ function faSheet() {
         .join('') +
       '</div>' +
       (FA_PROTO[p] >= 18
-        ? note('ember', $t('Essensfenster unter 8 Stunden können das Cholesterin erhöhen und machen es schwer, genug Eiweiß und Nährstoffe zu essen.'))
+        ? note('ember', $t('Essensfenster unter 8 Stunden können das Cholesterin erhöhen und machen es schwer, genug Protein und Nährstoffe zu essen.'))
         : '') +
       '<div class="fields on-white" style="margin-top:10px"><div class="field"><label for="fa-start">' +
       $t('Essensfenster beginnt um') +
@@ -365,7 +365,7 @@ async function faNotify() {
         {
           id: 140,
           title: $t('Essensfenster offen'),
-          body: $tf('Bis {e} Uhr. Plane eine eiweißreiche Mahlzeit ein.', { e: s.end }),
+          body: $tf('Bis {e} Uhr. Plane eine proteinreiche Mahlzeit ein.', { e: s.end }),
           schedule: { on: at(a), allowWhileIdle: true }
         },
         {

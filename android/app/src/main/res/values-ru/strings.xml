@@ -1,4 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="capacitor_background_geolocation_notification_channel_name">Идёт тренировка</string>
+    <string name="workout_channel_name">Тренировка</string>
+    <string name="workout_channel_description">Текущее упражнение и отдых на экране блокировки</string>
 </resources>
