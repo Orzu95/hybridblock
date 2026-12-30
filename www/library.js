@@ -417,7 +417,7 @@ const LIBRARY = {
     who: 'Für Leute mit Erfahrung im Krafttraining, die gleichzeitig abnehmen, ihre maximale Sauerstoffaufnahme (VO₂max) steigern und ihre Kraft halten wollen.',
     prereq: 'Du beherrschst Kniebeuge, Kreuzheben und Bankdrücken sicher. Du trainierst im Fitnessstudio.',
     struct:
-      'Pro Woche 3 Krafteinheiten (Unterkörper und Zug, Oberkörper, Ganzkörper), 1 HIIT-Einheit mit 4 × 4 Minuten und 1 lockere Einheit in Zone 2. Deine Schwerpunkt-Muskeln bekommen 12–20 Sätze pro Woche. Das Gewicht steuerst du über RPE, also nach deiner Tagesform. Woche 4 und 8 sind Deload-Wochen, Woche 12 ist die Testwoche.',
+      'Pro Woche 3 Krafteinheiten (Unterkörper und Zug, Oberkörper, Ganzkörper), 1 HIIT-Einheit (bis Woche 3 mit 4 × 3 Minuten, danach mit 4 × 4 Minuten) und 1 lockere Einheit in Zone 2. Deine Schwerpunkt-Muskeln bekommen 12–20 Sätze pro Woche. Das Gewicht steuerst du über RPE, also nach deiner Tagesform. Woche 4 und 8 sind Deload-Wochen, Woche 12 ist die Testwoche.',
     ev: {
       g: 'A',
       pros: [
