@@ -71,7 +71,8 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   for (let i = 0; i < 4; i++) {
     await ev(() => document.querySelector('.qzo:not([disabled])').click()); await page.waitForTimeout(250);
     ok(await ev(() => !!document.querySelector('.qzx')), 'Erklärung nach Antwort ' + (i + 1));
-    if (de && i === 0) ok(await ev(() => !!document.querySelector('.qzx .w2src')), 'Erklärung mit Quelle');
+    /* Einträge ohne Karte in wissen-de.json (REV-040) zeigen die alte Erklärung ohne Quelle */
+    if (de && i === 0 && (await ev(() => !!EVID.by[QZ.items[0].id].w))) ok(await ev(() => !!document.querySelector('.qzx .w2src')), 'Erklärung mit Quelle');
     await ev(() => document.querySelector('[data-act="qzNext"]').click()); await page.waitForTimeout(250);
   }
   ok(await ev(() => !!document.querySelector('.qzflask')), 'Quiz-Ergebnis');
