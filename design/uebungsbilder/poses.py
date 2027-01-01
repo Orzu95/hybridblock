@@ -3,9 +3,12 @@ from scene import *
 DAT=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'muskeln.json')))
 m=lambda v:(v[0],-v[1],v[2])
 AXS={'P':(0,-1,0),'S':(0,1,0),'N':(1,0,0),'U':(0,0,1),'D':(0,0,-1),'B':(-1,0,0)}
-def arm(s='L',h=None,d=None,ax='P',e=None,**k):
+def arm(s='L',hc=None,h=None,d=None,ax='P',e=None,**k):
     a={} ;f=(lambda v:v) if s=='L' else m
     if h is not None: a['h']=f(h)
+    if hc is not None: a['hc']=f(hc)
+    for q in('sc','ec'):
+        if q in k: a[q]=f(k.pop(q))
     if d is not None: a['d']=f(d)
     a['ax']=f(AXS[ax] if isinstance(ax,str) else ax)
     if e is not None: a['e']=f(e)
@@ -71,3 +74,31 @@ def wall(x,w=1.5,h=2.1): box((x,0,h/2),(.08,w,h),WALL,bev=.004)
 def post(x,y=0,h=1.9): cyl((x,y,0),(x,y,h),.03,FRAME);box((x,y,.02),(.35,.35,.04),FRAME)
 SC=[]
 def sc_(name,ids,az,A,B=None,**k): SC.append((name,ids.split(),az,A,B,k))
+
+ANI={}
+def mix(a,b,t):
+    if t<=0: return a
+    if t>=1: return b
+    if isinstance(a,dict) and isinstance(b,dict):
+        q={}
+        for k in {**a,**b}:
+            x,y=a.get(k),b.get(k)
+            if x is None or y is None:
+                z=x if y is None else y
+                q[k]=mix(x or 0,y or 0,t) if isinstance(z,(int,float)) else z
+            else: q[k]=mix(x,y,t)
+        return q
+    if isinstance(a,(tuple,list,np.ndarray)) and isinstance(b,(tuple,list,np.ndarray)): return tuple(x+(y-x)*t for x,y in zip(a,b))
+    if isinstance(a,(int,float)) and isinstance(b,(int,float)): return a+(b-a)*t
+    return a if t<.5 else b
+def D_(*ds,**kw):
+    q={}
+    for d in ds: q.update(d)
+    q.update(kw);return q
+def M(name,ids,az,A,B=None,eq=None,**k):
+    """Bewegung von A nach B, Geräte über eq(o,t). Jede Zwischenposition ist möglich."""
+    def F(t):
+        o=figure(MUS,**(mix(A,B,t) if B else A))
+        if eq: eq(o,t)
+        return o
+    ANI[name]=F;SC.append((name,ids.split(),az,lambda:F(0),(lambda:F(1)) if B else None,k))

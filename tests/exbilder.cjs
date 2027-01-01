@@ -69,13 +69,23 @@ const ok = (c, t) => {
     const html = {};
     const near = Object.keys(EX_NEAR).find(id => !EX_EIGEN[id]),
       seq = Object.keys(EX_SEQ).find(id => EX_SEQ[id].length === 3 && !EX_EIGEN[id]) || Object.keys(EX_SEQ).find(id => !EX_EIGEN[id]);
-    for (const [k, id] of [['near', near], ['seq', seq], ['same', 'db_row'], ['own', Object.keys(EX_EIGEN)[0]]])
+    for (const [k, id] of [['near', near], ['seq', seq], ['same', Object.keys(EX_SAME).find(id => !EX_EIGEN[id])], ['own', Object.keys(EX_EIGEN).find(id => !EX_MOVE.includes(EX_EIGEN[id]))], ['move', Object.keys(EX_EIGEN).find(id => EX_MOVE.includes(EX_EIGEN[id]))]])
       if (id) {
         await exInfoSheet(id);
         await new Promise(x => setTimeout(x, 150));
         html[k] = document.getElementById('sheetCard').innerHTML;
       }
+    /* Bewegung: 16 quadratische Bilder untereinander */
+    const strip = await Promise.all(
+      EX_MOVE.map(async m => {
+        const i = new Image();
+        i.src = 'ex/' + m + '-m.webp';
+        await i.decode().catch(() => 0);
+        return m + ' ' + i.naturalHeight / i.naturalWidth;
+      })
+    );
     return {
+      strip,
       unknown: all.filter(id => !LIB[id]),
       none: [...used].filter(id => LIB[id] && !exThumb(id)),
       total: used.size,
@@ -91,6 +101,8 @@ const ok = (c, t) => {
   if (r.html.near) ok(/class="demo[ "]/.test(r.html.near) && /demonote/.test(r.html.near), 'Hinweis bei ähnlicher Übung');
   if (r.html.seq) ok((r.html.seq.match(/<figure>/g) || []).length === r.seqN, 'Bildfolge vollständig');
   ok(/class="demo[ "]/.test(r.html.same), 'gleiche Übung zeigt Bild');
+  r.strip.forEach(x => ok(x.endsWith(' 16'), 'Bewegung: ' + x));
+  ok(/class="mv"/.test(r.html.move) && !/class="b"/.test(r.html.move), 'Bewegung statt Überblendung');
   if (r.html.own) ok(/src="ex\//.test(r.html.own), 'eigenes Bild');
   console.log(`[${lang}] ${r.total - r.none.length} von ${r.total} Übungen in Plänen mit Bild, ${r.files.length} eigene Dateien, ${bad} Fehler`);
   if (process.argv.includes('--list')) console.log(r.none.join(' '));
