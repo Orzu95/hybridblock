@@ -150,8 +150,9 @@ function studioCard__base() {
           .join('') +
         '</div>'
     ).join('') +
-    '<p class="small muted" style="margin-top:10px">' +
+    '<p class="small muted" style="margin-top:10px"><span data-eqn>' +
     n +
+    '</span>' +
     $t(' von ') +
     Object.keys(EQUIP).length +
     $t(' Geräten vorhanden') +
@@ -163,6 +164,28 @@ function studioCard__base() {
 }
 function studioCard() {
   return hbRun('studioCard', this, arguments, studioCard__base);
+}
+/* „Mein Studio“ als Fenster (Einrichtung): Titel steht schon im Fensterkopf */
+function studioSheet() {
+  openSheet(
+    sheetHead($t('Mein Studio')) +
+      studioCard()
+        .replace('class="card"', 'class="card on-white" style="background:none;border:0;box-shadow:none;border-radius:0;padding:0"')
+        .replace(/<h2>[^<]*<\/h2>/, '')
+  );
+}
+const studioSheetOpen = () => !$('#sheet').hidden && !!$('#sheetCard').querySelector('#studiocard');
+/* Gerätechips im offenen Fenster an Ort und Stelle aktualisieren, Scrollposition bleibt */
+function studioSync() {
+  const miss = S.settings.missingEq || [],
+    box = $('#sheetCard');
+  box.querySelectorAll('[data-act=eqToggle]').forEach(x => {
+    const m = miss.includes(x.dataset.eq);
+    x.classList.toggle('on', !m);
+    x.textContent = (m ? '✕ ' : '✓ ') + (EQUIP[x.dataset.eq] || '');
+  });
+  const n = box.querySelector('[data-eqn]');
+  if (n) n.textContent = Object.keys(EQUIP).length - miss.length;
 }
 
 /* ======================= OHNE PLAN ======================= */
@@ -973,7 +996,11 @@ document.addEventListener('click', e => {
     case 'eqToggle':
       toggleIn('missingEq', b.dataset.eq);
       ui.genPlan = null;
-      if (!$('#sheet').hidden && ui.varCtx && route.name === 'training') {
+      if (navigator.vibrate) navigator.vibrate(10);
+      if (studioSheetOpen()) {
+        studioSync();
+        render();
+      } else if (!$('#sheet').hidden && ui.varCtx && route.name === 'training') {
         render();
         variantsSheet(ui.varCtx.w, ui.varCtx.k, ui.varCtx.slot);
       } else if (!$('#sheet').hidden && ui.exEqCtx) {
@@ -994,6 +1021,7 @@ document.addEventListener('click', e => {
     case 'noExReset':
       S.settings.noEx = [];
       save();
+      if (studioSheetOpen()) studioSheet();
       render();
       break;
     case 'woNew': {

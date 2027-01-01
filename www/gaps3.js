@@ -306,7 +306,7 @@ document.addEventListener('click', e => {
   if (!/^g3/.test(a)) return;
   const reopen = () => {
     const sc = document.getElementById('sheet');
-    if (sc && !sc.hidden && sc.querySelector('.g3gyms')) openSheet(sheetHead($t('Mein Studio')) + studioCard().replace('class="card"', 'class="card on-white" style="background:var(--paper);padding:0"'));
+    if (sc && !sc.hidden && sc.querySelector('.g3gyms')) studioSheet();
     render();
   };
   if (a === 'g3Gym') {

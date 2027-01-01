@@ -46,6 +46,21 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   ok(await ev(() => S.settings.gyms.length === 2 && S.settings.gymId !== 'g1' && S.settings.missingEq.length === 0 && S.settings.gyms[0].missingEq[0] === 'sled'), 'Neues Studio: eigene Geräteliste, altes gemerkt');
   await page.click('[data-act="g3Gym"][data-id="g1"]'); await page.waitForTimeout(300);
   ok(await ev(() => S.settings.gymId === 'g1' && S.settings.missingEq[0] === 'sled'), 'Zurückwechseln stellt Geräte wieder her');
+  /* Fenster „Mein Studio“: Tippen muss sofort sichtbar sein, ohne Schließen */
+  await ev(() => studioSheet()); await page.waitForTimeout(200);
+  const chip = '#sheetCard [data-act="eqToggle"][data-eq="kb"]';
+  const st = () => ev(c => { const x = document.querySelector(c); return { on: x.classList.contains('on'), t: x.textContent[0], n: +document.querySelector('#sheetCard [data-eqn]').textContent, miss: S.settings.missingEq.includes('kb') }; }, chip);
+  const s0 = await st();
+  await ev(() => { ui.exEqCtx = 'squat'; }); /* Rest aus einem früheren Fenster darf nicht stören */
+  await page.click(chip); await page.waitForTimeout(150);
+  const s1 = await st();
+  ok(s0.on && !s1.on && s1.t === '✕' && s1.n === s0.n - 1 && s1.miss, 'Studio-Fenster: Abwählen sofort sichtbar', [s0, s1]);
+  await page.click(chip); await page.waitForTimeout(150);
+  const s2 = await st();
+  ok(s2.on && s2.t === '✓' && s2.n === s0.n && !s2.miss, 'Studio-Fenster: Anwählen sofort sichtbar', s2);
+  ok(await ev(() => document.querySelectorAll('#sheetCard h2').length === 1), 'Studio-Fenster: nur eine Überschrift');
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+  await ev(() => { ui.exEqCtx = null; closeSheet(); });
   /* Standort */
   await page.click('[data-act="g3GymLoc"]'); await page.waitForTimeout(800);
   ok(await ev(() => Math.abs(gymCur().lat - 50.1) < 0.01), 'Standort gespeichert');

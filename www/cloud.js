@@ -2141,7 +2141,7 @@ document.addEventListener('click', async e => {
       toast($t('Viel Erfolg!'));
       break;
     case 'onbStudio':
-      openSheet(sheetHead($t('Mein Studio')) + studioCard().replace('class="card"', 'class="card on-white" style="background:var(--paper);padding:0"'));
+      studioSheet();
       break;
     case 'onbGoals': {
       const q = S.settings.q || {};

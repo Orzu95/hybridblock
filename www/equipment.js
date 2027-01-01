@@ -478,14 +478,7 @@ document.addEventListener(
       ui.eqBack = null;
       if (h) {
         $('#sheetCard').innerHTML = h;
-        const miss = S.settings.missingEq || [];
-        $('#sheetCard')
-          .querySelectorAll('[data-act=eqToggle]')
-          .forEach(x => {
-            const m = miss.includes(x.dataset.eq);
-            x.classList.toggle('on', !m);
-            x.textContent = (m ? '✕ ' : '✓ ') + (EQUIP[x.dataset.eq] || '');
-          });
+        studioSync();
       }
     } else if (b.dataset.act === 'eqInfo') {
       e.stopPropagation();
