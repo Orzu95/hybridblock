@@ -63,6 +63,9 @@ MU={
 'rd':ss(sho,.25,.6)*ss(Nm@n_([-1,.35,.15]),.25,.75)*ss(z,1.30,1.35),
 't':ss(arm,.4,.8)*ss(-bf,0,.4)*(1-ss(z,1.36,1.41)),
 'bi':ss(arm,.4,.8)*ss(bf,.1,.5)*(1-ss(z,1.36,1.41)),
+'tr':ss(Nm@n_([-1,0,.9]),.15,.6)*ss(z,1.36,1.42)*(1-ss(z,1.56,1.62))*(1-ss(ay,.15,.19))*(1-ss(sho,.5,.8)),
+'fa':ss(bw('lowerarm01','lowerarm02'),.5,.9),
+'ob':ss(Nm[:,1],.25,.7)*ss(z,.97,1.02)*(1-ss(z,1.17,1.24))*(ay<.24)*(1-ss(arm,.2,.5)),
 }
 for k in MU:
     m=np.asarray(MU[k],float)
@@ -100,6 +103,7 @@ def pose(pel=(0,0,.97),pitch=0,yaw=0,roll=0,turn=0,sp=0,sb=0,tw=0,nk=0,hyaw=0,L=
         sh0=P['spine01']+Rc@(head['upperarm01'+s]-head['spine01'])
         len_u=np.linalg.norm(head['lowerarm01'+s]-head['upperarm01'+s]);len_f=np.linalg.norm(head['wrist'+s]-head['lowerarm01'+s]);hand=.085
         LA=len_u+len_f
+        if 'hc' in a: a['h']=P['spine01']+Rc@(np.array([-.10,0,.10])+np.array(a['hc'],float))
         if 'h' in a: T=np.array(a['h'],float);d=T-sh0
         else: d=n_(a['d'])*a.get('r',.995)*LA
         dl=Rc.T@n_(d);el=np.degrees(np.arccos(np.clip(-dl[2],-1,1)))
@@ -116,7 +120,9 @@ def pose(pel=(0,0,.97),pitch=0,yaw=0,roll=0,turn=0,sp=0,sb=0,tw=0,nk=0,hyaw=0,L=
                 for _ in range(3): Wt=np.array(a['h'],float)-n_(Wt-S_ if a.get('wd') is None else a['wd'])*0 - n_(np.array(a['h'],float)-S_)*hand*.0
         else: Wt=S_+d
         # bei Griffziel: Handgelenk liegt vor der Griffmitte entlang des Unterarms (iterativ)
+        if 'sc' in a: Wt=S_+Rc@np.array(a['sc'],float)
         pole=np.array(a.get('e',Rc@np.array([-1.,sg*.35,-.25])),float)
+        if 'ec' in a: pole=Rc@np.array(a['ec'],float)
         corr=np.zeros(3);PN=lambda Rh:rot(Rh@ax0,(-1 if s=='.L' else 1)*90)@(Rh@fd0)
         for itr in range(6):
          tgt=Wt.copy()
@@ -154,7 +160,7 @@ def pose(pel=(0,0,.97),pitch=0,yaw=0,roll=0,turn=0,sp=0,sb=0,tw=0,nk=0,hyaw=0,L=
              c0=Rh@ax0;w=np.cross(c0,ax);ang=np.degrees(np.arctan2(np.linalg.norm(w),c0@ax))
              if ang>1: Rh=rot(w,min(ang,a.get('wm',45)))@Rh
          put('wrist'+s,Rh);P['wrist'+s]=Wr
-         if 'h' not in a or 'fd' in a: break
+         if 'h' not in a or 'fd' in a or 'sc' in a: break
          corr=corr+(np.array(a['h'],float)-(Wr+Rh@fd0*.078+PN(Rh)*.026))
         fist=a.get('fist',0 if 'fd' in a else 1)
         for b in names:
