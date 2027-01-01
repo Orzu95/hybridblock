@@ -1,5 +1,8 @@
 /* English. Von Hand gepflegt. Schlüssel = exakter deutscher Text */
 I18N.en = {
+"Schritt {n} von {m}": "Step {n} of {m}",
+"Du kannst jederzeit wechseln, oben über den Kolben.": "You can switch any time using the flask at the top.",
+"Wie viel Wissenschaft willst du sehen?": "How much science do you want to see?",
 "Pro Woche 3 Krafteinheiten (Unterkörper und Zug, Oberkörper, Ganzkörper), 1 HIIT-Einheit (bis Woche 3 mit 4 × 3 Minuten, danach mit 4 × 4 Minuten) und 1 lockere Einheit in Zone 2. Deine Schwerpunkt-Muskeln bekommen 12–20 Sätze pro Woche. Das Gewicht steuerst du über RPE, also nach deiner Tagesform. Woche 4 und 8 sind Deload-Wochen, Woche 12 ist die Testwoche.": "Per week 3 strength sessions (lower body and pull, upper body, full body), 1 HIIT session (4 × 3 minutes until week 3, then 4 × 4 minutes) and 1 easy zone 2 session. Your focus muscles get 12–20 sets per week. You set the weight by RPE, so by how you feel that day. Weeks 4 and 8 are deload weeks, week 12 is the test week.",
 "Hoher Zeitaufwand, in der Spitze 13 Stunden pro Woche": "Big time commitment, up to 13 hours per week at the peak",
 "Locker, Gehpausen erlaubt": "Easy, walking breaks allowed",

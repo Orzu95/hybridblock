@@ -45,7 +45,7 @@ const COACH = '11111111-1111-1111-1111-111111111111', ATH = '22222222-2222-2222-
   ok(await ev(() => document.getElementById('view').scrollHeight < innerHeight * 1.5), 'Lernen höchstens eineinhalb Bildschirme');
   ok(await ev(() => Object.keys(EVID.cats).every(c => document.querySelector('.evrow[data-cat="' + c + '"]'))), 'Lernkarten zu jeder Kategorie');
   await page.click('.tr-row[data-g=ln-opt]'); await page.click('[data-act=qzN][data-v="3"]'); await page.waitForTimeout(200);
-  ok((await ev(() => S.settings.qzN)) === 3 && (await vis('[data-act=qzN]')) === 4 && (await vis('[data-act=lvOpen]')) === 1, 'Anzahl und Schwierigkeit einstellbar, bleibt offen');
+  ok((await ev(() => S.settings.qzN)) === 3 && (await vis('[data-act=qzN]')) === 4 && (await vis('#view .linkbtn[data-act=lvOpen]')) === 1, 'Anzahl und Schwierigkeit einstellbar, bleibt offen');
   await page.click('.tr-row[data-g=ln-t1]'); ok((await vis('.evrow')) >= 6, 'Thema klappt auf');
   await page.click('.evrow[data-cat=FAT]'); await page.waitForTimeout(400); ok((await vis('.lcflip')) >= 1, 'Karte öffnet sich');
   await ev(() => closeSheet()); await page.waitForTimeout(400);

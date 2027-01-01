@@ -1,7 +1,7 @@
 'use strict';
 /* ======================= ANSICHTSSTUFEN: Basis · Plus · Labor (Kolben-Knopf oben) ======================= */
 /* 1 Basis: nur Eckdaten. 2 Plus: die wichtigsten Kennzahlen mit Einordnung. 3 Labor: alles (früher „SpoWi-Ansicht“).
-   Umschalten über den Kolben neben dem Zahnrad. Der Füllstand des Kolbens zeigt die Stufe. */
+   Umschalten über den Kolben neben dem Zahnrad (Hauptseiten) oder in den Einstellungen. Der Füllstand des Kolbens zeigt die Stufe. */
 const LV_NAMES = () => [
   null,
   { n: $t('Basis'), d: $t('Nur das Wichtigste: Training, Essen, Gewicht. Keine Fachzahlen.') },
@@ -101,7 +101,8 @@ function lvSheet() {
         .join('')
   );
 }
-/* Knöpfe oben: Suche und Einstellungen. Die Ansichtsstufe (Kolben) steht seit hb-v203 nur noch in den Einstellungen */
+/* Knöpfe oben: Suche, Kolben (nur Hauptseiten, seit hb-v219 wieder da), Einstellungen */
+const LV_PAGES = ['heute', 'training', 'essen', 'verlauf', 'lernen'];
 function topButtons() {
   const v = document.getElementById('view');
   if (!v || VIEW || route.name === 'start') return;
@@ -114,7 +115,10 @@ function topButtons() {
     $t('Suchen') +
     '">' +
     SEARCH_SVG +
-    '</button>';
+    '</button>' +
+    (LV_PAGES.includes(route.name)
+      ? '<button class="iconbtn lvbtn" data-act="lvOpen" type="button" aria-label="' + $t('Ansicht') + ': ' + LV_NAMES()[viewLv()].n + '">' + flaskSvg(viewLv()) + '</button>'
+      : '');
   const gear = top.querySelector('a.iconbtn[href="#mehr"]');
   if (gear) {
     gear.parentNode.insertBefore(box, gear);
@@ -333,7 +337,7 @@ function spowiCard() {
     '<div class="card"><h2>' +
     $t('Ansicht') +
     '</h2><p class="small muted">' +
-    $t('Wie viel Wissenschaft du sehen willst.') +
+    $t('Wie viel Wissenschaft du sehen willst. Auch oben über den Kolben umschaltbar.') +
     '</p>' +
     [1, 2, 3]
       .map(
@@ -364,7 +368,11 @@ document.addEventListener('click', e => {
     const inSheet = !!b.closest('#sheetCard');
     render();
     if (inSheet) lvSheet();
-    toast($t('Ansicht: ') + LV_NAMES()[v].n);
+    if (route.name !== 'start') toast($t('Ansicht: ') + LV_NAMES()[v].n);
   }
+});
+/* Onboarding: Vorbelegung folgt der Erfahrung, solange nichts gewählt ist */
+document.addEventListener('change', e => {
+  if (e.target.dataset && e.target.dataset.q === 'level' && route.name === 'start' && !S.settings.view) render();
 });
 render();

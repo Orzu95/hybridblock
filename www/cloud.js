@@ -567,7 +567,11 @@ function viewStart__base(arg) {
     (extra || '') +
     '></div>';
   const head = (a, b, sub) =>
-    '<div class="onb-top"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--on-ember)" stroke-width="2.4" stroke-linecap="round"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg></div><h1><span class="t-ember">' +
+    '<div class="onb-top">' +
+    (ONB.step === 'welcome'
+      ? '<div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--on-ember)" stroke-width="2.4" stroke-linecap="round"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg></div>'
+      : '') +
+    '<h1><span class="t-ember">' +
     a +
     '</span> ' +
     b +
@@ -586,7 +590,7 @@ function viewStart__base(arg) {
       head(...$tp('Hybridblock', 'Training und Ernährung'), $t('Krafttraining, das sich nach deiner Tagesform richtet, Cardio nach Puls und ein Kalorienziel, das sich an deinen Gewichtsverlauf anpasst.')) +
       lang +
       $t(
-        '<div class="stack" style="margin-top:20px"><button class="btn brand block" data-act="onbGo" data-v="code" type="button">Ich habe einen Einladungscode</button><button class="btn block fog" data-act="onbGo" data-v="login" type="button">Ich habe schon ein Konto</button><button class="btn block" data-act="onbGo" data-v="noacc" type="button" style="background:none">Ohne Konto starten</button></div>'
+        '<div class="stack" style="margin-top:20px"><button class="btn brand block" data-act="onbGo" data-v="code" type="button">Ich habe einen Einladungscode</button><button class="btn block fog" data-act="onbGo" data-v="noacc" type="button">Ohne Konto starten</button><button class="btn block" data-act="onbGo" data-v="login" type="button" style="background:none">Ich habe schon ein Konto</button></div>'
       ) +
       $t(
         '<p class="small muted" style="margin-top:14px">Mit Konto werden deine Daten gesichert und auf mehreren Geräten synchronisiert. Hast du einen Coach, sieht er deinen Fortschritt und schickt dir deinen Plan.</p>'
@@ -749,9 +753,10 @@ function viewStart__base(arg) {
       head(...$tp('Dein', 'Ziel'), $t('Damit passt der Plan zu dir: Ziel, Erfahrung, Zeit und wo du trainierst.')) +
       '<div class="card">' +
       goalsFields(S.settings.q || {}) +
-      $t('<button class="btn fog block" style="margin-top:14px" data-act="onbStudio" type="button">Geräte in meinem Studio festlegen (optional)</button>') +
+      $t('<button class="btn fog block" style="margin-top:14px" data-act="onbStudio" type="button">Geräte in meinem Studio festlegen (optional)</button></div>') +
+      onbLevelCard() +
       err +
-      $t('<button class="btn brand block" style="margin-top:12px" data-act="onbGoals" type="button">Weiter</button></div>');
+      $t('<button class="btn brand block" style="margin-top:16px" data-act="onbGoals" type="button">Weiter</button>');
   else if (ONB.step === 'path')
     body =
       back('goals') +
@@ -833,7 +838,51 @@ function viewStart__base(arg) {
       (ONB.busy ? $t('Einen Moment …') : $t('An meinen Coach senden')) +
       '</button></div>';
   }
-  return '<div class="onb">' + body + '</div>';
+  return '<div class="onb' + (ONB.step === 'welcome' ? '' : ' onb-step') + '">' + onbProgress() + body + '</div>';
+}
+/* Fortschritt: fünf Abschnitte, Anmeldung und Datenkonflikt zählen nicht */
+const ONB_PART = { profile: 1, goals: 2, path: 3, library: 3, genprev: 3, intake: 3, days: 4, summary: 5 };
+function onbProgress() {
+  const n = ONB_PART[ONB.step];
+  if (!n) return '';
+  return (
+    '<div class="onb-prog" role="img" aria-label="' +
+    $tf('Schritt {n} von {m}', { n, m: 5 }) +
+    '">' +
+    [1, 2, 3, 4, 5].map(i => '<i' + (i <= n ? ' class="on"' : '') + '></i>').join('') +
+    '</div>'
+  );
+}
+/* Ansichtsstufe schon im Onboarding wählen; vorbelegt aus der Erfahrung (viewLv) */
+function onbLevelCard() {
+  const lv = viewLv(),
+    N = LV_NAMES();
+  return (
+    '<div class="card onb-lv"><h2>' +
+    $t('Wie viel Wissenschaft willst du sehen?') +
+    '</h2><p class="small muted">' +
+    $t('Du kannst jederzeit wechseln, oben über den Kolben.') +
+    '</p>' +
+    [1, 2, 3]
+      .map(
+        i =>
+          '<button class="lvopt' +
+          (lv === i ? ' on' : '') +
+          '" data-act="lvSet" data-v="' +
+          i +
+          '" type="button" aria-pressed="' +
+          (lv === i) +
+          '">' +
+          flaskSvg(i, 30) +
+          '<span class="grow"><b>' +
+          N[i].n +
+          '</b><br><span class="small muted">' +
+          N[i].d +
+          '</span></span></button>'
+      )
+      .join('') +
+    '</div>'
+  );
 }
 function viewStart() {
   return hbRun('viewStart', this, arguments, viewStart__base);

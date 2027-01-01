@@ -1,5 +1,8 @@
 /* Русский. Von Hand gepflegt. Schlüssel = exakter deutscher Text */
 I18N.ru = {
+"Schritt {n} von {m}": "Шаг {n} из {m}",
+"Du kannst jederzeit wechseln, oben über den Kolben.": "Переключить можно в любой момент, колба вверху экрана.",
+"Wie viel Wissenschaft willst du sehen?": "Сколько науки показывать?",
 "Pro Woche 3 Krafteinheiten (Unterkörper und Zug, Oberkörper, Ganzkörper), 1 HIIT-Einheit (bis Woche 3 mit 4 × 3 Minuten, danach mit 4 × 4 Minuten) und 1 lockere Einheit in Zone 2. Deine Schwerpunkt-Muskeln bekommen 12–20 Sätze pro Woche. Das Gewicht steuerst du über RPE, also nach deiner Tagesform. Woche 4 und 8 sind Deload-Wochen, Woche 12 ist die Testwoche.": "В неделю 3 силовые тренировки (низ тела и тяги, верх тела, всё тело), 1 HIIT (до 3-й недели 4 × 3 минуты, затем 4 × 4 минуты) и 1 лёгкая тренировка в зоне 2. Приоритетные мышцы получают 12–20 подходов в неделю. Вес подбирай по RPE, то есть по самочувствию в этот день. Недели 4 и 8 разгрузочные, неделя 12 тестовая.",
 "Hoher Zeitaufwand, in der Spitze 13 Stunden pro Woche": "Много времени, на пике до 13 часов в неделю",
 "Locker, Gehpausen erlaubt": "Легко, можно переходить на шаг",

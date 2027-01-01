@@ -43,7 +43,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   /* Heute */
   await ev(() => { S.block.startedOn = S.block.startAt = addDays(today(), -9); for (let i = 24; i >= 0; i--) { const o = dayObj(addDays(today(), -i)); o.weight = 82 - i * 0.02; o.complete = i > 0; o.entries = [{ id: uid(), uid: uid(), name: 'Quark', kcal: 2100, p: 160, f: 60, c: 200, meal: 'Frühstück', qty: 500, unit: 'g' }]; } save(); });
   await go('#heute');
-  ok((await vis('#view .top .iconbtn')) === 2, 'Kopf: nur Suche und Einstellungen', await vis('#view .top .iconbtn'));
+  ok((await vis('#view .top .iconbtn')) === 3, 'Kopf: Suche, Kolben, Einstellungen', await vis('#view .top .iconbtn'));
   ok((await vis('.stack.hm>.note-card')) <= 1, 'höchstens ein Hinweis');
   if (await vis('[data-act=seNotes]')) { await page.click('[data-act=seNotes]'); ok((await vis('.stack.hm>.note-card')) > 1, 'weitere Hinweise klappen auf'); }
   ok(await ev(() => document.querySelector('#view').lastElementChild.classList.contains('se-foot')), 'Nebensachen am Ende');
@@ -55,7 +55,7 @@ const ok = (cond, label, info) => { steps++; if (!cond) fails.push(label + (info
   const y = q => ev(s => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().top + scrollY : -1; }, q);
   ok((await y('.nr-macros')) < (await y('.nr-search')) && (await y('.nr-search')) < (await y('.nr-meal')), 'Makros → Suche → Mahlzeiten');
   ok((await y('.nr-meal')) < 700, 'erste Mahlzeit im ersten Bildschirm', await y('.nr-meal'));
-  ok((await vis('#view .top .iconbtn')) === 2 && (await vis('.daynav a[href="#ernaehrung"]')) === 1, 'Rückblick am Datum');
+  ok((await vis('#view .top .iconbtn')) === 3 && (await vis('.daynav a[href="#ernaehrung"]')) === 1, 'Rückblick am Datum');
   ok((await vis('.dp-teaser')) === 0, 'Ernährungsplan eingeklappt');
   await page.click('[data-act=seOpen][data-g=plan]'); ok((await vis('.dp-teaser')) === 1 && (await vis('.rb-links')) === 1, 'Ernährungsplan und Rezepte klappen auf');
   await page.click('[data-act=seOpen][data-g=goals]'); ok((await vis('[data-act=msOpen]')) === 1, 'Makros anpassen erreichbar');
