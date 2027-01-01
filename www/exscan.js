@@ -104,8 +104,7 @@ async function xsRun(aid, image) {
 /* Für Einsteiger (Wunsch 10.12.): eigenes Foto neben dem Bild der Übung, Sicherheit in Worten, Muskeln, Anleitung,
    Prüf-Tipps und klarer Weg, wenn nichts passt. Kandidaten mit Vorschaubild, damit niemand nur nach Namen wählen muss. */
 function xsImg(id) {
-  const rid = typeof REPDB !== 'undefined' && REPDB[id];
-  const im = (typeof ownImg === 'function' && ownImg(id)) || (rid && typeof repdbImg === 'function' && repdbImg(rid));
+  const im = typeof exPic === 'function' && exPic(id);
   return im && im.a ? im.a : '';
 }
 const xsMus = e =>

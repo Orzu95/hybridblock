@@ -6427,10 +6427,11 @@ function saveMealTemplate(d, meal) {
 /* ======================= ÜBUNGSANLEITUNGEN (RepDB) ======================= */
 const REPDB_BASE = 'https://exercise-dataset.com/';
 const REPDB_L = LANG === 'en' ? 'en' : 'de',
-  REPDB_KEY = 'hb_repdb_v3_' + REPDB_L;
+  REPDB_KEY = 'hb_repdb_v4_' + REPDB_L;
 try {
   localStorage.removeItem('hb_repdb_v1');
   localStorage.removeItem('hb_repdb_v2_' + REPDB_L);
+  localStorage.removeItem('hb_repdb_v3_' + REPDB_L);
 } catch (e) {}
 const REPDB_G = () => (typeof REPDB_GUESS !== 'undefined' ? REPDB_GUESS : {});
 function repdbResolve(sub) {
@@ -6458,6 +6459,8 @@ function loadRepdb() {
   repdbLoading = fetchJson(REPDB_BASE + $t('exercises.json'), 25000)
     .then(j => {
       const want = new Set(Object.values(REPDB).concat(...Object.values(REPDB_G())));
+      /* nur Bild nötig (ähnliche Übung, Bildfolge): ohne Texte speichern */
+      const pic = new Set(Object.values(EX_NEAR).concat(...Object.values(EX_SEQ)).map(x => x.replace('<', '')));
       const sub = {};
       (j.exercises || []).forEach(x => {
         if (want.has(x.id))
@@ -6470,6 +6473,7 @@ function loadRepdb() {
             sec: x.secondary_muscles || [],
             img: (x.images && x.images.flat) || {}
           };
+        else if (pic.has(x.id)) sub[x.id] = { steps: [], tips: [], prim: [], sec: [], img: (x.images && x.images.flat) || {} };
       });
       REPDB_CACHE = repdbResolve(sub);
       try {
@@ -6523,8 +6527,33 @@ const RM_DE = {
   teres_major: $t('Großer Rundmuskel')
 };
 const rmName = k => RM_DE[k] || k.replace(/_/g, ' ');
-const EX_OWN = typeof EX_IMG7 !== 'undefined' ? EX_IMG7 : [];
-const ownImg = exId => (EX_OWN.includes(exId) ? { a: 'ex/' + exId + '-a.webp', b: 'ex/' + exId + '-b.webp' } : null);
+const ownImg = exId => {
+  const m = EX_EIGEN[exId];
+  if (!m) return null;
+  const one = Array.isArray(m);
+  const n = 'ex/' + (one ? m[0] : m);
+  return { a: n + '-a.webp', b: one ? null : n + '-b.webp', own: 1 };
+};
+/* Bild einer Übung: eigenes Bild, sonst dieselbe Übung in RepDB, sonst sehr ähnliche Übung (near), sonst Bildfolge (seq) */
+function exPic(exId) {
+  const own = ownImg(exId);
+  if (own) return own;
+  if (REPDB[exId]) return repdbImg(REPDB[exId]);
+  if (EX_NEAR[exId]) {
+    const im = repdbImg(EX_NEAR[exId]);
+    return im && im.a ? Object.assign(im, { near: EX_NEAR[exId] }) : null;
+  }
+  if (EX_SEQ[exId]) {
+    const seq = EX_SEQ[exId]
+      .map(x => {
+        const im = repdbImg(x.replace('<', ''));
+        return im && (x[0] === '<' ? im.a : im.b || im.a);
+      })
+      .filter(Boolean);
+    return seq.length ? { a: seq[seq.length - 1], b: null, seq } : null;
+  }
+  return null;
+}
 function repdbImg(rid) {
   const r = REPDB_CACHE && REPDB_CACHE[rid];
   if (!r) return null;
@@ -6533,8 +6562,7 @@ function repdbImg(rid) {
   return { a: a && REPDB_BASE + a, b: i.peak ? REPDB_BASE + i.peak : null };
 }
 function exThumb(exId) {
-  const rid = REPDB[exId];
-  const im = ownImg(exId) || (rid && repdbImg(rid));
+  const im = exPic(exId);
   if (!im || !im.a) return '';
   return (
     '<button class="thumb" type="button" data-act="exInfo" data-ex="' +
@@ -6545,14 +6573,31 @@ function exThumb(exId) {
   );
 }
 function demoHTML(im) {
+  if (im.seq)
+    return (
+      '<div class="demoseq">' +
+      im.seq.map((u, i) => '<figure><img src="' + u + '" alt="' + $t('Schritt') + ' ' + (i + 1) + '"><figcaption>' + (i + 1) + '</figcaption></figure>').join('') +
+      '</div><p class="small muted demonote">' +
+      $t('Kombinierte Übung: erst Bild 1, dann weiter zum nächsten Bild.') +
+      '</p>'
+    );
+  let hint = '';
+  if (im.near) {
+    const same = Object.keys(REPDB).find(id => REPDB[id] === im.near && LIB[id]);
+    hint =
+      '<p class="small muted demonote">' +
+      (same ? esc($tf('Bild zeigt eine sehr ähnliche Übung: {n}', { n: LIB[same].name })) : $t('Das Bild zeigt eine sehr ähnliche Übung.')) +
+      '</p>';
+  }
   return (
-    '<div class="demo' +
+    '<div class="demo' + (im.own ? ' own' : '') +
     (im.b ? $t(' two') : '') +
     '"><img src="' +
     im.a +
     $t('" alt="Startposition">') +
     (im.b ? '<img class="b" src="' + im.b + $t('" alt="Endposition">') : '') +
-    '</div>'
+    '</div>' +
+    hint
   );
 }
 async function exInfoSheet(exId) {
@@ -6587,12 +6632,24 @@ async function exInfoSheet(exId) {
       ? $t('<h3 style="margin:16px 0 6px">Ausführung</h3><ol class="rules">') + CUES_RU[exId].map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>'
       : '';
   if (!rid) {
+    if (!own && !REPDB_CACHE && (EX_NEAR[exId] || EX_SEQ[exId])) {
+      try {
+        await loadRepdb();
+      } catch (e) {
+        logErr('app:expic', e, 1);
+      }
+    }
+    const pic = exPic(exId);
     openSheet(
       head +
-        (own ? demoHTML(own) : '') +
+        (pic && pic.a ? demoHTML(pic) : '') +
         local +
         cues +
-        (own ? '' : $t('<p class="small muted" style="margin-top:12px">Für diese Übung gibt es in der Übungsdatenbank keine Bilder.</p>'))
+        (pic && pic.a
+          ? pic.own
+            ? ''
+            : $t('<p class="src">Übungsdaten von <a href="https://repdb.co" target="_blank" rel="noopener">RepDB (repdb.co)</a></p>')
+          : $t('<p class="small muted" style="margin-top:12px">Für diese Übung gibt es in der Übungsdatenbank keine Bilder.</p>'))
     );
     return;
   }

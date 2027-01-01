@@ -303,6 +303,13 @@ ul.rules{margin:6px 0 0;padding-left:20px} ul.rules li{margin-bottom:6px;max-wid
 .ex-h .prio{margin-left:6px}
 .demo{position:relative;width:100%;max-width:340px;aspect-ratio:1/1;margin:14px auto 0;border-radius:var(--r);background:var(--media);overflow:hidden}
 .demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* Bildfolge bei kombinierten Übungen, Hinweis unter dem Bild */
+.demoseq{display:flex;gap:8px;max-width:420px;margin:14px auto 0}
+.demoseq figure{position:relative;flex:1;margin:0;aspect-ratio:1/1;border-radius:var(--r);background:var(--media);overflow:hidden}
+.demoseq img{width:100%;height:100%;object-fit:contain}
+.demoseq figcaption{position:absolute;left:8px;top:8px;min-width:22px;height:22px;border-radius:11px;background:#1a1b1f;color:#fff;font-size:12px;font-weight:700;line-height:22px;text-align:center}
+.demonote{max-width:340px;margin:8px auto 0;text-align:center}
+.demo.own{background:#0b0b0d}
 .demo.two img.b{animation:hbFade 2.6s ease-in-out infinite alternate}
 @keyframes hbFade{0%,30%{opacity:0}70%,100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.demo.two img.b{animation:none;opacity:.0}}

@@ -12642,6 +12642,9 @@ I18N.ru = {
 "Tage mit Gewicht": "Дней с весом",
 "Tage mit Essen": "Дней с едой",
 "Strg K": "Ctrl K",
-"Laden fehlgeschlagen": "Не удалось загрузить"
+"Laden fehlgeschlagen": "Не удалось загрузить",
+"Kombinierte Übung: erst Bild 1, dann weiter zum nächsten Bild.": "Комбинированное упражнение: начни с картинки 1, затем переходи к следующей.",
+"Bild zeigt eine sehr ähnliche Übung: {n}": "На картинке очень похожее упражнение: {n}",
+"Das Bild zeigt eine sehr ähnliche Übung.": "На картинке очень похожее упражнение."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.ru['Einheit ' + l] = "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 " + l; });

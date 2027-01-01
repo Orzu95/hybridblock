@@ -12642,6 +12642,9 @@ I18N.en = {
 "Tage mit Gewicht": "Days with weight",
 "Tage mit Essen": "Days with food",
 "Strg K": "Ctrl K",
-"Laden fehlgeschlagen": "Loading failed"
+"Laden fehlgeschlagen": "Loading failed",
+"Kombinierte Übung: erst Bild 1, dann weiter zum nächsten Bild.": "Combined exercise: start with image 1, then move on to the next one.",
+"Bild zeigt eine sehr ähnliche Übung: {n}": "The image shows a very similar exercise: {n}",
+"Das Bild zeigt eine sehr ähnliche Übung.": "The image shows a very similar exercise."
 };
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => { I18N.en['Einheit ' + l] = "Session " + l; });
