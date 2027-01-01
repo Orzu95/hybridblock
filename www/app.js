@@ -6532,7 +6532,7 @@ const ownImg = exId => {
   if (!m) return null;
   const one = Array.isArray(m);
   const n = 'ex/' + (one ? m[0] : m);
-  return { a: n + '-a.webp', b: one ? null : n + '-b.webp', own: 1 };
+  return { a: n + '-a.webp', b: one ? null : n + '-b.webp', own: 1, mv: EX_MOVE.includes(m) ? n + '-m.webp' : null };
 };
 /* Bild einer Übung: eigenes Bild, sonst dieselbe Übung in RepDB, sonst sehr ähnliche Übung (near), sonst Bildfolge (seq) */
 function exPic(exId) {
@@ -6591,11 +6591,15 @@ function demoHTML(im) {
   }
   return (
     '<div class="demo' + (im.own ? ' own' : '') +
-    (im.b ? $t(' two') : '') +
+    (im.b && !im.mv ? $t(' two') : '') +
     '"><img src="' +
     im.a +
     $t('" alt="Startposition">') +
-    (im.b ? '<img class="b" src="' + im.b + $t('" alt="Endposition">') : '') +
+    (im.mv
+      ? '<span class="mv" style="background-image:url(' + im.mv + ')"></span>'
+      : im.b
+        ? '<img class="b" src="' + im.b + $t('" alt="Endposition">')
+        : '') +
     '</div>' +
     hint
   );
@@ -6682,6 +6686,7 @@ async function exInfoSheet(exId) {
     const box = $('#exinfo');
     if (box)
       box.innerHTML =
+        (own ? demoHTML(own) : '') +
         local +
         (cues ||
           $t(
