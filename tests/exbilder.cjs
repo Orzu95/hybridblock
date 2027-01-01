@@ -1,4 +1,4 @@
-/* Übungsbilder (hb-v220): jede Zuordnung zeigt auf eine vorhandene Übung, ähnliche Bilder tragen einen Hinweis, Bildfolgen zeigen alle Schritte,
+/* Übungsbilder (hb-v220, eigene Bilder seit hb-v221): jede Zuordnung zeigt auf eine vorhandene Übung, ähnliche Bilder tragen einen Hinweis, Bildfolgen zeigen alle Schritte,
    eigene Bilder liegen als Datei vor. RepDB ist durch eine kleine Attrappe ersetzt. Aufruf: node tests/exbilder.cjs [de|en|ru] */
 const http = require('http'),
   fs = require('fs'),
@@ -85,7 +85,7 @@ const ok = (c, t) => {
     };
   });
   ok(!errs.length, 'JS: ' + errs.join(' | '));
-  ok(r.total - r.none.length >= 617, 'zu wenige Übungen mit Bild: ' + (r.total - r.none.length));
+  ok(r.total - r.none.length >= 784, 'zu wenige Übungen mit Bild: ' + (r.total - r.none.length));
   ok(!r.unknown.length, 'unbekannte Übungen: ' + r.unknown.join(', '));
   r.files.forEach(f => ok(fs.existsSync(path.join(ROOT, 'ex', f + '.webp')), 'Bild fehlt: ' + f));
   if (r.html.near) ok(/class="demo[ "]/.test(r.html.near) && /demonote/.test(r.html.near), 'Hinweis bei ähnlicher Übung');
