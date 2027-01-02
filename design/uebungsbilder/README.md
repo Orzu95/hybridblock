@@ -20,7 +20,7 @@ Erzeugt `www/ex/<name>-a.webp` (Startbild, 512 px) und `www/ex/<name>-m.webp` (B
 - `rig.py`, `body.py`: Figur, Gelenke, Muskelmasken. `scene.py`: Geräte und Licht. `poses.py`: fertige Haltungen und `M`, `N`, `LOOP`.
 - `engine.py`: streckt Ellbogen und Knie an den Endpunkten auf Zielwinkel, setzt die Stange auf den Rücken und Körper aufs Polster, rechnet die Zwischenbilder im Gelenkraum.
 - `tab.py`: welche Gelenke bei den älteren Motiven gestreckt werden.
-- `s1.py` bis `s7.py`, `sz.py`, `sp.py`, `sq.py`: die Motive.
+- `s1.py` bis `s7.py`, `sz.py`, `sp.py`, `sq.py`: die Motive. `s8.py`: Varianten, mit `V` aus einem vorhandenen Motiv abgeleitet oder mit `A` damit verknüpft.
 
 ## Neues Motiv
 
