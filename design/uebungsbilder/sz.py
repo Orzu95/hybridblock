@@ -81,7 +81,7 @@ O('davinci','davinci',22,lambda:fig(line(),PUH),lambda:fig(line(),PUH,L=arm('L',
 def slid(x,y=0): box((x,y,.008),(.20,.16,.014),FRAME,bev=.004)
 def f(s,r=0):
     z=.0
-    if s==0: o=fig(line(-.84,.58,.14),PUH);fx=-.84
+    if s==0: o=fig(line(-.84,.62,.14),PUH);fx=-.84
     else: o=fig(pel=(.03,0,.92),pitch=138,nk=10,**puh(.44),lf=dict(f=(-.38,.09,.14),k=(1,0,0),**TOE),rf=dict(f=(-.38,-.09,.14),k=(1,0,0),**TOE));fx=-.38
     if r: box((fx,0,.055),(.24,.30,.05),PAD);cyl((-1.3,0,.018),(.0,0,.018),.022,STEEL)
     else: slid(fx+.02,.09);slid(fx+.02,-.09)
@@ -107,7 +107,7 @@ def f(s):
 O('fall_liegestuetz','drop_pushup depth_pushup',30,lambda f=f:f(0),lambda f=f:f(1))
 O('t_liegestuetz','hand_release_t_push_up',50,lambda:fig(pro_(.12),lf=dict(f=(-.87,.09,.12),**TOE),rf=dict(f=(-.87,-.09,.12),**TOE),**arms(d=(.05,1,.03),ax='N',fist=0)),lambda:fig(line(),PUH))
 def f(s):
-    o=fig(line(sz=.58 if not s else .26),L=puh()['L'],R=puh()['R'] if not s else dict(h=(.98,-.20,.055),fd=(1,0,0),ax=(0,1,0),e=(0,0,1)));x=(.47 if not s else .98);slid(x-.02,-.24 if not s else -.20)
+    o=fig(line(sz=.615 if not s else .26),L=puh()['L'],R=puh()['R'] if not s else dict(h=(.98,-.20,.055),fd=(1,0,0),ax=(0,1,0),e=(0,0,1)));x=(.47 if not s else .98);slid(x-.02,-.24 if not s else -.20)
 O('rollout_liegestuetz','single_arm_rollout_push_up',24,lambda f=f:f(0),lambda f=f:f(1))
 def f(s):
     post(-1.15,-.0,.02) if 0 else None

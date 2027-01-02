@@ -37,7 +37,7 @@ def eq(o,t):
     b=np.array([.16,0,.10])+u*1.95;cyl(b-[0,.42,0],b+[0,.42,0],.03,FRAME);cyl((b[0],0,0),b,.035,FRAME);box((.52,0,.14),(.55,.62,.04),FRAME,rig.rot([0,1,0],-28))
 HF=legs(.50,.14,.235,k=(1,.15,.5),fd=(.88,0,.47))
 GR=arms(hc=(.24,.20,.06),ax=(0,-1,0),e=(.5,.4,-1))
-M('hack_squat','hack',22,D_(dict(pel=(.12,0,1.02),pitch=-28,nk=6),HF,GR),D_(dict(pel=(.36,0,.57),pitch=-28,nk=6),HF,GR),eq)
+M('hack_squat','hack',22,D_(dict(pel=(.10,0,1.058),pitch=-28,nk=6),HF,GR),D_(dict(pel=(.36,0,.57),pitch=-28,nk=6),HF,GR),eq)
 # Beinpresse
 def press(o,t):
     an=(o['an.L']+o['an.R'])/2;u=n_([1,0,1]);v=n_([-1,0,1]);R=np.stack([u,[0,1,0],np.cross(u,[0,1,0])],1);off=.10
@@ -48,7 +48,7 @@ def press(o,t):
     for g in(1,-1): plate(q+np.array([0,.46*g,0]),(0,1,0),.20,.06);cyl(q+np.array([0,.25*g,0]),q+np.array([0,.50*g,0]),.02,STEEL)
 def LP(r,ft): a=np.array([.0,0,.52])+n_([1,0,1])*r;return D_(dict(pel=(-.02,0,.50),pitch=-60,nk=18),legs(a[0],.14,a[2],k=(-.7,.25,1),fd=ft),arms(h=(-.02,.28,.40),ax='N',e=(-1,.5,0)))
 V_=(-1,0,1)
-M('beinpresse','legpress',20,LP(.84,V_),LP(.47,V_),press)
+M('beinpresse','legpress',20,LP(.868,V_),LP(.47,V_),press)
 def eqc(o,t):
     press_=np.array(o['an.L']);press({**o,'an.L':np.array([.655,.14,1.175])+(t*.055)*np.array([.7,0,.7]),'an.R':np.array([.655,-.14,1.175])+(t*.055)*np.array([.7,0,.7])},t)
 M('wadenheben_beinpresse','calf_lp',18,LP(.90,(-.55,0,1)),LP(.90,(-.15,0,1)),eqc)
@@ -83,7 +83,7 @@ def eq(o,t):
     for g in(1,-1): box((x,.175*g,z),(.24,.11,.07),PAD,bev=.025);cyl((x+.08,.175*g,z+.02),(.62,.10*g,z+.02),.022,STEEL);handle(o,'LR'[g<0],.12);cyl(o['hand.'+'LR'[g<0]],(.45,.14*g,z+.02),.014,STEEL)
     cyl((.62,-.12,z+.02),(.62,.12,z+.02),.03,FRAME)
 CA=lambda z,a,u:D_(dict(pel=(0,0,z)),legs(.02,.10,a,fd=(1,0,u),k=(1,.05,0)),arms(hc=(.44,.24,-.08),ax='U',e=(0,.5,-1)))
-M('wadenheben_stehend','calf_st',22,CA(1.045,.165,.34),CA(1.175,.295,-.62),eq)
+M('wadenheben_stehend','calf_st',22,CA(1.062,.165,.34),CA(1.192,.295,-.62),eq)
 def eq(o,t):
     box((-.06,0,.42),(.40,.36,.09),PAD,bev=.03);cyl((-.06,0,.04),(-.06,0,.40),.04,FRAME);cyl((-.35,0,.04),(.75,0,.04),.035,FRAME);box((.50,0,.07),(.20,.56,.10),FRAME);k=(o['kn.L']+o['kn.R'])/2+np.array([-.06,0,.115]);cyl(k-[0,.27,0],k+[0,.27,0],.055,PAD);e=np.array([.72,0,.34])
     for g in(1,-1): cyl(k+[0,.27*g,0],e+[0,.27*g,0],.02,STEEL);plate((.66,.36*g,k[2]+.02),(0,1,0),.15,.05)
@@ -100,12 +100,12 @@ M('abduktoren','abduct',64,AB(.09,.0),AB(.40,.75),eq)
 def spl(z,x=0,f=.34,b=-.42,bz=.16,p=4,**k): return D_(dict(pel=(x,0,z),pitch=p,lf=dict(f=(f,.10,.08),k=(1,.05,0)),rf=dict(f=(b,-.10,bz),k=(1,0,-.8),fd=(.6,0,-.8))),k)
 HIP=arms(h=(.02,.20,.0),ax='N')
 HA=arms(hc=(.14,.30,-.52),ax=(.6,.2,.6),e=(-.5,1,0),fist=.3)
-M('split_squat','split_squat',26,spl(.86,**HA),spl(.55,-.02,.34,-.42,**HA))
-M('split_squat_kh','split_squat_db',26,spl(.86,**DBH),spl(.55,-.02,.34,-.42,**DBH),d2)
+M('split_squat','split_squat',26,spl(.895,**HA),spl(.55,-.02,.34,-.42,**HA))
+M('split_squat_kh','split_squat_db',26,spl(.895,**DBH),spl(.55,-.02,.34,-.42,**DBH),d2)
 def eq(o,t): bench(-1.02,-.50,.42) ;dbs(o)
 def eq(o,t): box((-.72,0,.385),(.30,.95,.09),PAD,bev=.03);[cyl((-.72,y,.03),(-.72,y,.34),.03,FRAME) for y in(-.34,.34)];cyl((-.72,-.34,.06),(-.72,.34,.06),.025,FRAME);dbs(o)
 BS=lambda z,x,p:D_(dict(pel=(x,0,z),pitch=p,nk=-p*.4,lf=dict(f=(.26,.10,.08),k=(1,.05,0)),rf=dict(f=(-.66,-.10,.50),k=(1,0,-1),fd=(-1,0,-.15),up=(0,0,-1))),DBH)
-M('bulgarian_split_squat','bss',22,BS(.90,.02,8),BS(.56,-.06,18),eq)
+M('bulgarian_split_squat','bss',22,BS(.945,.02,8),BS(.56,-.06,18),eq)
 ST=st(.10,6)
 LU=lambda **k:spl(.55,.10,.46,-.32,**k)
 M('ausfallschritt_gehen_kh','walk_lunge',26,D_(ST,DBH),LU(**DBH),d2)
@@ -114,15 +114,15 @@ RL=lambda **k:spl(.55,-.24,.08,-.68,p=10,**k)
 M('ausfallschritt_rueck_kh','rev_lunge',26,D_(ST,DBH),RL(**DBH),d2)
 M('ausfallschritt_rueck_lh','rev_lunge_bb',40,D_(ST,BACK),RL(**BACK),bn)
 def eq(o,t): plybox(.14,.66,.42);dbs(o)
-M('step_up','stepup',20,D_(dict(pel=(-.06,0,.86),pitch=16,nk=-6,lf=dict(f=(.34,.10,.50),k=(1,.05,.2)),rf=dict(f=(-.16,-.10,.08),k=(1,0,0))),DBH),D_(dict(pel=(.34,0,1.375),pitch=0,nk=0,lf=dict(f=(.34,.10,.50),k=(1,.05,.2)),rf=dict(f=(.34,-.10,.50),k=(1,0,0))),DBH),eq)
+M('step_up','stepup',20,D_(dict(pel=(-.06,0,.935),pitch=14,nk=-6,lf=dict(f=(.34,.10,.50),k=(1,.05,.2)),rf=dict(f=(-.16,-.10,.08),k=(1,0,0))),DBH),D_(dict(pel=(.34,0,1.375),pitch=0,nk=0,lf=dict(f=(.34,.10,.50),k=(1,.05,.2)),rf=dict(f=(.34,-.10,.50),k=(1,0,0))),DBH),eq)
 CL=arms(hc=(.42,.05,-.18),ax='U',e=(-.1,1,-.7))
 M('side_lunge','lat_lunge_side',62,D_(dict(pel=(0,0,.90)),legs(0,.42,out=10),CL),D_(dict(pel=(-.22,-.28,.54),pitch=36,nk=-14,lf=dict(f=(0,.42,.08),k=(1,.2,0)),rf=dict(f=(0,-.42,.08),k=(1,-.25,0))),CL))
 # ---------- Hüfte
 M('kreuzheben','dl dl_pause',34,D_(dict(pel=(-.27,0,.60),pitch=58,nk=-20),legs(0,.12),arms(h=(.12,.24,.235),ax='P')),D_(st(.12),arms(h=(.13,.24,.79),ax='P')),bh)
-M('sumo_kreuzheben','sumo_dl',58,D_(dict(pel=(-.20,0,.52),pitch=42,nk=-14),legs(0,.44,out=38),arms(h=(.09,.13,.235),ax='P')),D_(dict(pel=(0,0,.86)),legs(0,.44,out=38),arms(h=(.13,.13,.72),ax='P')),bh)
+M('sumo_kreuzheben','sumo_dl',58,D_(dict(pel=(-.20,0,.52),pitch=42,nk=-14),legs(0,.44,out=38),arms(h=(.09,.13,.235),ax='P')),D_(dict(pel=(.02,0,.88),pitch=-3),legs(0,.44,out=38),arms(h=(.13,.13,.72),ax='P')),bh)
 M('rdl','rdl sldl',30,D_(st(.12),arms(h=(.13,.25,.79),ax='P')),D_(hi(-.30,.86,76),arms(h=(.11,.25,.50),ax='P')),bh)
 M('rdl_kh','rdl_db sldl_db',30,D_(st(.12),arms(h=(.13,.20,.79),ax='P')),D_(hi(-.30,.86,76),arms(h=(.13,.18,.48),ax='P')),d2)
-M('good_morning','good_morning',32,D_(st(.14),BACK),D_(hi(-.32,.87,70,.14),BACK),bn)
+M('good_morning','good_morning',24,D_(st(.15,10),BACK),D_(dict(pel=(-.27,0,.90),pitch=66,nk=-26),legs(0,.15,out=10),BACK),bn,opt=dict(hinge=160))
 def eq(o,t):
     c=(o['hand.L']+o['hand.R'])/2;z=c[2];H=[(0,.34),(.30,.22),(.30,-.22),(0,-.34),(-.30,-.22),(-.30,.22)];tube([(c[0]+x,y,z) for x,y in H],.018,STEEL,True)
     for g in(1,-1): cyl((c[0],.34*g,z),(c[0],.80*g,z),.022);plate((c[0],.50*g,z),(0,1,0),.225,.05);plate((c[0],.56*g,z),(0,1,0),.225,.05)
@@ -237,13 +237,13 @@ def eq(o,t):
     z=1.02
     for g in(1,-1): cyl((0,.72*g,0),(0,.72*g,1.5),.03,FRAME);box((0,.72*g,.025),(.6,.08,.05),FRAME)
     cyl((0,-1.0,z),(0,1.0,z),.015)
-def IR(a,**k): r=math.radians(a);an=np.array([.90,0,.10]);p=an+.89*np.array([-math.cos(r),0,math.sin(r)]);return D_(dict(pel=tuple(p),pitch=-(90-a),nk=6),dict(lf=dict(f=(.90,.08,.10),k=(0,0,1),fd=(.3,0,1)),rf=dict(f=(.90,-.08,.10),k=(0,0,1),fd=(.3,0,1))),k)
+def IR(a,**k): r=math.radians(a);an=np.array([.90,0,.10]);p=an+.905*np.array([-math.cos(r),0,math.sin(r)]);return D_(dict(pel=tuple(p),pitch=-(90-a),nk=6),dict(lf=dict(f=(.90,.08,.10),k=(0,0,1),fd=(.3,0,1)),rf=dict(f=(.90,-.08,.10),k=(0,0,1),fd=(.3,0,1))),k)
 M('inverted_row','inv_row',34,IR(13,**arms(h=(0,.28,1.02),ax='P',e=(.2,1,-.5))),IR(32,**arms(h=(0,.28,1.02),ax='P',e=(.3,1,-.8))),eq)
 def eq(o,t):
     from sp import rings
     rings(o['hand.L'],o['hand.R'],2.3,.26)
-def RR(a,**k): r=math.radians(a);an=np.array([.95,0,.10]);p=an+.89*np.array([-math.cos(r),0,math.sin(r)]);return D_(dict(pel=tuple(p),pitch=-(90-a),nk=6),dict(lf=dict(f=(.95,.08,.10),k=(0,0,1),fd=(.3,0,1)),rf=dict(f=(.95,-.08,.10),k=(0,0,1),fd=(.3,0,1))),k)
-M('ring_row','ring_row',36,RR(36,**arms(h=(-.02,.22,1.36),ax='N',e=(0,1,-.6))),RR(50,**arms(h=(-.14,.22,1.24),ax='N',e=(-.4,.5,-1))),eq)
+def RR(a,**k): r=math.radians(a);an=np.array([.95,0,.10]);p=an+.905*np.array([-math.cos(r),0,math.sin(r)]);return D_(dict(pel=tuple(p),pitch=-(90-a),nk=6),dict(lf=dict(f=(.95,.08,.10),k=(0,0,1),fd=(.3,0,1)),rf=dict(f=(.95,-.08,.10),k=(0,0,1),fd=(.3,0,1))),k)
+M('ring_row','ring_row',36,RR(24,**arms(h=(-.08,.22,1.36),ax='N',e=(0,1,-.6))),RR(50,**arms(h=(-.14,.22,1.24),ax='N',e=(-.4,.5,-1))),eq)
 def eqs(z,w):
     def eq(o,t): cablestack(1.10,0,2.15,z);c=(o['hand.L']+o['hand.R'])/2;cable((1.05,0,z),c);a=n_(o['hand.L']-o['hand.R']);cyl(c-a*w,c+a*w,.014,STEEL)
     return eq

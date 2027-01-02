@@ -1,0 +1,39 @@
+# Nur auf dem Branch bilder-rendern: rechnet die Übungsanimationen und legt sie als Artefakt ab.
+name: Übungsbilder rendern
+on:
+  push:
+    branches: [bilder-rendern]
+permissions:
+  contents: read
+concurrency:
+  group: bilder
+  cancel-in-progress: true
+jobs:
+  rendern:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Blender und MakeHuman holen
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1 numpy scipy pillow
+          git init -q mh && cd mh && git remote add origin https://github.com/makehumancommunity/makehuman.git && git sparse-checkout set makehuman/data/3dobjs makehuman/data/rigs makehuman/data/targets/macrodetails && git fetch -q --depth 1 --filter=blob:none origin a8bc2d54ff0ac92e78ff71431b1023eda42bf482 && git checkout -q FETCH_HEAD
+      - name: Rendern
+        working-directory: design/uebungsbilder
+        env:
+          MH_DATA: ${{ github.workspace }}/mh/makehuman/data/
+        run: python3 streifen.py "$GITHUB_WORKSPACE/aus" ${{ matrix.teil }}/20 $(cat auftrag.txt) | grep -v Saved
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bilder-${{ matrix.teil }}
+          path: aus
+          retention-days: 3
