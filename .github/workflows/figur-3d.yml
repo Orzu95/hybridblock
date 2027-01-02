@@ -1,4 +1,4 @@
-# Nur auf dem Branch figur-3d: rechnet aus den Ansichten der Athletenfigur 3D-Netze (TripoSG, MIT) und legt sie auf dem Hilfsbranch figur-3d-ergebnis ab. Nie main/dev.
+# Nur auf dem Branch figur-3d: rechnet aus den Ansichten der Athletenfigur 3D-Netze (TripoSG, MIT) und legt sie auf dem Hilfsbranch figur-3d-frau ab. Nie main/dev.
 name: Figur 3D
 on:
   push:
@@ -16,14 +16,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: f1, bilder: vorn, seed: 1, tok: 2048, schritte: 50}
-          - {name: f2, bilder: vorn, seed: 2, tok: 2048, schritte: 50}
-          - {name: f3, bilder: vorn, seed: 3, tok: 2048, schritte: 50}
-          - {name: g1, bilder: vorn, seed: 1, tok: 4096, schritte: 35}
-          - {name: g2, bilder: vorn, seed: 2, tok: 4096, schritte: 35}
-          - {name: b1, bilder: hinten, seed: 1, tok: 2048, schritte: 50}
-          - {name: b2, bilder: hinten, seed: 2, tok: 2048, schritte: 50}
-          - {name: m1, bilder: 'vorn,hinten', seed: 1, tok: 2048, schritte: 35}
+          - {name: w1, bilder: frau_vorn, seed: 1, tok: 4096, schritte: 35}
+          - {name: w2, bilder: frau_vorn, seed: 2, tok: 4096, schritte: 35}
+          - {name: w3, bilder: frau_vorn, seed: 3, tok: 4096, schritte: 35}
+          - {name: w4, bilder: frau_vorn, seed: 4, tok: 4096, schritte: 35}
+          - {name: w5, bilder: frau_vorn, seed: 5, tok: 4096, schritte: 35}
+          - {name: w6, bilder: frau_vorn, seed: 6, tok: 4096, schritte: 35}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -52,14 +50,14 @@ jobs:
       contents: write
       actions: read
     steps:
-      - name: Auf figur-3d-ergebnis ablegen
+      - name: Auf figur-3d-frau ablegen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -D neu
-          mkdir erg && cd erg && git init -q -b figur-3d-ergebnis
+          mkdir erg && cd erg && git init -q -b figur-3d-frau
           find ../neu -type f \( -name '*.ply' -o -name '*.pt' \) -exec cp {} . \;
           ls -la
           git config user.name figur && git config user.email figur@users.noreply.github.com
           git add -A && git commit -qm "3D-Figur: Zwischenablage"
-          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" figur-3d-ergebnis
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" figur-3d-frau
