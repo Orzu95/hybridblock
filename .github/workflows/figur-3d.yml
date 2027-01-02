@@ -1,0 +1,65 @@
+# Nur auf dem Branch figur-3d: rechnet aus den Ansichten der Athletenfigur 3D-Netze (TripoSG, MIT) und legt sie auf dem Hilfsbranch figur-3d-ergebnis ab. Nie main/dev.
+name: Figur 3D
+on:
+  push:
+    branches: [figur-3d]
+permissions:
+  contents: read
+concurrency:
+  group: figur-3d
+  cancel-in-progress: true
+jobs:
+  rechnen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: f1, bilder: vorn, seed: 1, tok: 2048, schritte: 50}
+          - {name: f2, bilder: vorn, seed: 2, tok: 2048, schritte: 50}
+          - {name: f3, bilder: vorn, seed: 3, tok: 2048, schritte: 50}
+          - {name: g1, bilder: vorn, seed: 1, tok: 4096, schritte: 35}
+          - {name: g2, bilder: vorn, seed: 2, tok: 4096, schritte: 35}
+          - {name: b1, bilder: hinten, seed: 1, tok: 2048, schritte: 50}
+          - {name: b2, bilder: hinten, seed: 2, tok: 2048, schritte: 50}
+          - {name: m1, bilder: 'vorn,hinten', seed: 1, tok: 2048, schritte: 35}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: TripoSG holen
+        run: |
+          pip install -q torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers==0.32.2 transformers==4.49.0 "huggingface_hub<1" peft==0.14.0 accelerate==1.16.0 einops==0.8.2 trimesh==5.2.6 scikit-image==0.26.0 scipy jaxtyping==0.3.11 typeguard==4.8.0 omegaconf fast-simplification==0.2.0 opencv-python-headless
+          mkdir tsg && cd tsg && git init -q && git remote add origin https://github.com/VAST-AI-Research/TripoSG.git && git fetch -q --depth 1 origin a2fce33522cebc080247ad35ab811aeeedc19581 && git checkout -q FETCH_HEAD
+      - name: Rechnen
+        env:
+          PYTHONPATH: ${{ github.workspace }}/tsg
+        run: lscpu | grep 'Model name'; free -g; python design/figur-3d/figur.py ${{ matrix.name }} "${{ matrix.bilder }}" ${{ matrix.seed }} ${{ matrix.tok }} ${{ matrix.schritte }} aus
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: figur-${{ matrix.name }}
+          path: aus
+          retention-days: 7
+  ablegen:
+    needs: rechnen
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Auf figur-3d-ergebnis ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -D neu
+          mkdir erg && cd erg && git init -q -b figur-3d-ergebnis
+          find ../neu -type f \( -name '*.ply' -o -name '*.pt' \) -exec cp {} . \;
+          ls -la
+          git config user.name figur && git config user.email figur@users.noreply.github.com
+          git add -A && git commit -qm "3D-Figur: Zwischenablage"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" figur-3d-ergebnis
