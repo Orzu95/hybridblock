@@ -69,27 +69,19 @@ const ok = (c, t) => {
     const html = {};
     const near = Object.keys(EX_NEAR).find(id => !EX_EIGEN[id]),
       seq = Object.keys(EX_SEQ).find(id => EX_SEQ[id].length === 3 && !EX_EIGEN[id]) || Object.keys(EX_SEQ).find(id => !EX_EIGEN[id]);
-    for (const [k, id] of [['near', near], ['seq', seq], ['same', Object.keys(EX_SAME).find(id => !EX_EIGEN[id])], ['own', Object.keys(EX_EIGEN).find(id => !EX_MOVE.includes(EX_EIGEN[id]))], ['move', Object.keys(EX_EIGEN).find(id => EX_MOVE.includes(EX_EIGEN[id]))]])
+    for (const [k, id] of [['near', near], ['seq', seq], ['same', Object.keys(EX_SAME).find(id => !EX_EIGEN[id])], ['own', Object.keys(EX_EIGEN).find(id => Array.isArray(EX_EIGEN[id]))], ['move', 'squat'], ['kreis', 'farmer']])
       if (id) {
         await exInfoSheet(id);
         await new Promise(x => setTimeout(x, 150));
         html[k] = document.getElementById('sheetCard').innerHTML;
       }
-    /* Bewegung: 16 quadratische Bilder untereinander */
-    const strip = await Promise.all(
-      EX_MOVE.map(async m => {
-        const i = new Image();
-        i.src = 'ex/' + m + '-m.webp';
-        await i.decode().catch(() => 0);
-        return m + ' ' + i.naturalHeight / i.naturalWidth;
-      })
-    );
     return {
-      strip,
+      strip: Object.values(EX_EIGEN).filter(m => !Array.isArray(m)).map(m => [m, (EX_TEMPO[m] || [16])[0]]),
+      fremd: [...used].filter(id => LIB[id] && exPic(id) && exPic(id).a && !exPic(id).own),
       unknown: all.filter(id => !LIB[id]),
       none: [...used].filter(id => LIB[id] && !exThumb(id)),
       total: used.size,
-      files: Object.values(EX_EIGEN).flatMap(m => (Array.isArray(m) ? [m[0] + '-a'] : [m + '-a', m + '-b'])),
+      files: Object.values(EX_EIGEN).flatMap(m => (Array.isArray(m) ? [m[0] + '-a'] : [m + '-a', m + '-m'])),
       seqN: seq ? EX_SEQ[seq].length : 0,
       html
     };
@@ -100,8 +92,18 @@ const ok = (c, t) => {
   r.files.forEach(f => ok(fs.existsSync(path.join(ROOT, 'ex', f + '.webp')), 'Bild fehlt: ' + f));
   if (r.html.near) ok(/class="demo[ "]/.test(r.html.near) && /demonote/.test(r.html.near), 'Hinweis bei ähnlicher Übung');
   if (r.html.seq) ok((r.html.seq.match(/<figure>/g) || []).length === r.seqN, 'Bildfolge vollständig');
-  ok(/class="demo[ "]/.test(r.html.same), 'gleiche Übung zeigt Bild');
-  r.strip.forEach(x => ok(x.endsWith(' 16'), 'Bewegung: ' + x));
+  if (r.html.same) ok(/class="demo[ "]/.test(r.html.same), 'gleiche Übung zeigt Bild');
+  ok(!r.fremd.length, 'noch fremde Bilder: ' + r.fremd.join(', '));
+  /* Streifen: n quadratische Bilder untereinander (Größe aus dem WebP-Kopf) */
+  r.strip.forEach(([m, n]) => {
+    const f = path.join(ROOT, 'ex', m + '-m.webp');
+    if (!fs.existsSync(f)) return;
+    const d = fs.readFileSync(f).subarray(0, 30),
+      w = d.readUInt16LE(26) & 0x3fff,
+      h = d.readUInt16LE(28) & 0x3fff;
+    ok(h === w * n, 'Bewegung ' + m + ': ' + w + 'x' + h + ' statt ' + n + ' Bilder');
+  });
+  ok(/class="mv kreis"/.test(r.html.kreis), 'Gehen läuft als Umlauf');
   ok(/class="mv"/.test(r.html.move) && !/class="b"/.test(r.html.move), 'Bewegung statt Überblendung');
   if (r.html.own) ok(/src="ex\//.test(r.html.own), 'eigenes Bild');
   console.log(`[${lang}] ${r.total - r.none.length} von ${r.total} Übungen in Plänen mit Bild, ${r.files.length} eigene Dateien, ${bad} Fehler`);

@@ -6532,7 +6532,8 @@ const ownImg = exId => {
   if (!m) return null;
   const one = Array.isArray(m);
   const n = 'ex/' + (one ? m[0] : m);
-  return { a: n + '-a.webp', b: one ? null : n + '-b.webp', own: 1, mv: EX_MOVE.includes(m) ? n + '-m.webp' : null };
+  const [bilder, sek, umlauf] = EX_TEMPO[m] || [16, 1.7, 0];
+  return { a: n + '-a.webp', own: 1, mv: one ? null : { src: n + '-m.webp', cls: umlauf ? ' kreis' : bilder > 16 ? ' n' + bilder : '', sek } };
 };
 /* Bild einer Übung: eigenes Bild, sonst dieselbe Übung in RepDB, sonst sehr ähnliche Übung (near), sonst Bildfolge (seq) */
 function exPic(exId) {
@@ -6596,7 +6597,7 @@ function demoHTML(im) {
     im.a +
     $t('" alt="Startposition">') +
     (im.mv
-      ? '<span class="mv" style="background-image:url(' + im.mv + ')"></span>'
+      ? '<span class="mv' + im.mv.cls + '" style="background-image:url(' + im.mv.src + ');animation-duration:' + im.mv.sek + 's"></span>'
       : im.b
         ? '<img class="b" src="' + im.b + $t('" alt="Endposition">')
         : '') +
