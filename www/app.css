@@ -304,17 +304,16 @@ ul.rules{margin:6px 0 0;padding-left:20px} ul.rules li{margin-bottom:6px;max-wid
 .demo{position:relative;width:100%;max-width:340px;aspect-ratio:1/1;margin:14px auto 0;border-radius:var(--r);background:var(--media);overflow:hidden}
 .demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 /* Bildfolge bei kombinierten Übungen, Hinweis unter dem Bild */
-.demoseq{display:flex;gap:8px;max-width:420px;margin:14px auto 0}
-.demoseq figure{position:relative;flex:1;margin:0;aspect-ratio:1/1;border-radius:var(--r);background:var(--media);overflow:hidden}
-.demoseq img{width:100%;height:100%;object-fit:contain}
-.demoseq figcaption{position:absolute;left:8px;top:8px;min-width:22px;height:22px;border-radius:11px;background:#1a1b1f;color:#fff;font-size:12px;font-weight:700;line-height:22px;text-align:center}
-.demonote{max-width:340px;margin:8px auto 0;text-align:center}
 .demo.own{background:#0b0b0d}
-.demo.two img.b{animation:hbFade 2.6s ease-in-out infinite alternate}
 .demo .mv{position:absolute;inset:0;background-size:100% 1600%;animation:hbMove 1.7s infinite alternate}
 @keyframes hbMove{0%{background-position:0 0;animation-timing-function:step-end}10%{background-position:0 0;animation-timing-function:steps(15)}90%,to{background-position:0 100%}}
-@keyframes hbFade{0%,30%{opacity:0}70%,100%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.demo.two img.b{animation:none;opacity:.0}.demo .mv{animation:none}}
+.demo .mv.n24{background-size:100% 2400%;animation-name:hbMove24}
+.demo .mv.n32{background-size:100% 3200%;animation-name:hbMove32}
+.demo .mv.kreis{animation:hbKreis 1.1s steps(16) infinite}
+@keyframes hbMove24{0%{background-position:0 0;animation-timing-function:step-end}7%{background-position:0 0;animation-timing-function:steps(23)}93%,to{background-position:0 100%}}
+@keyframes hbMove32{0%{background-position:0 0;animation-timing-function:step-end}5%{background-position:0 0;animation-timing-function:steps(31)}95%,to{background-position:0 100%}}
+@keyframes hbKreis{to{background-position:0 106.66667%}}
+@media (prefers-reduced-motion:reduce){.demo .mv{animation:none}}
 .bodymap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .bodymap svg{width:100%;height:auto;display:block;max-height:420px}
 .rpehelp{border:0;background:none;font:inherit;font-family:var(--f-micro);font-size:12px;font-weight:700;color:var(--amber);cursor:pointer;padding:0;position:relative}
