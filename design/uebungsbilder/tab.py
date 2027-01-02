@@ -22,7 +22,7 @@ X('kreuzheben power_clean',('a','A','bz',173));X('kreuzheben sumo_kreuzheben rdl
 X('hang_power_clean',('a','A','r',173));X('kettlebell_swing',('a','A','r',173),('b','A','r',173),arm='arc')
 # Arme
 X('trizeps_ueberkopf_kabel',('b','A','f',172));X('trizeps_ueberkopf_kh trizeps_ueberkopf_kh_sitzend',('b','A','z',170));X('trizeps_kickback',('b','A','r',172));X('cross_body_trizeps',('b','L','f',170))
-X('hollow_pullover',('a','A','r',165),('b','A','r',165),arm='arc');X('ab_wheel',('a','A','r',170),('b','A','r',170),arm='arc')
+X('hollow_pullover',('a','A','r',165),('b','A','r',165),arm='arc');X('ab_wheel',('a','A','bz',170),('b','A','x',170),rollen=1)
 X('landmine_langsitz landmine_kniestand',('b','A','r',170));X('dips dips_gewicht ring_dips dips_aufrecht dips_vorgeneigt',('a','A','b',172))
 X('swiss_ball_pass',('a','A','z',170))
 # Beine

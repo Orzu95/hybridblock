@@ -1,4 +1,4 @@
-# Nur auf dem Branch bilder-rendern: rechnet die Übungsanimationen und legt sie als Artefakt ab.
+# Nur auf dem Branch bilder-rendern: rechnet die Übungsanimationen und legt sie auf dem Zwischenablage-Branch bilder-ergebnis ab (nur diese beiden Hilfsbranches, nie main/dev).
 name: Übungsbilder rendern
 on:
   push:
@@ -37,3 +37,30 @@ jobs:
           name: bilder-${{ matrix.teil }}
           path: aus
           retention-days: 3
+  ablegen:
+    needs: rendern
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+      - name: Vorlauf holen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir alt neu
+          V=$(cat design/uebungsbilder/vorlauf.txt 2>/dev/null || true)
+          if [ -n "$V" ]; then gh run download "$V" -R "$GITHUB_REPOSITORY" -D alt; fi
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -D neu || true
+      - name: Auf bilder-ergebnis ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir erg && cd erg && git init -q -b bilder-ergebnis
+          find ../alt -name '*.webp' -exec cp {} . \;
+          find ../neu -name '*.webp' -exec cp -f {} . \;
+          ls | wc -l; du -sh .
+          git config user.name bilder && git config user.email bilder@users.noreply.github.com
+          git add -A && git commit -qm "Übungsanimationen: Zwischenablage"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" bilder-ergebnis

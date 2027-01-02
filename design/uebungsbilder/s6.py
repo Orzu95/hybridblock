@@ -23,7 +23,7 @@ def e(o,t): cablestack(1.55,0,1.2,.30);[(cable((1.5,0,.30),o['an.'+s]+[.02,0,.03
 N('cable_reverse_crunch',12,RCA,RCB,e,mus=AB1,opt=dict(b=OB))
 def incr(o,t): pad((.16,0,.44),(-.86,0,.86),.34);cyl((.10,0,.05),(.10,0,.38),.03,FRAME);cyl((-.62,0,.04),(-.62,0,.70),.03,FRAME);cyl((-.72,0,.04),(.25,0,.04),.03,FRAME);[cyl((x,-.25,.03),(x,.25,.03),.025,FRAME) for x in(-.70,.23)];cyl((-.94,-.26,.92),(-.94,.26,.92),.018,STEEL);cyl((-.94,0,.92),(-.84,0,.84),.02,FRAME)
 RBA=lambda z,x,p,lg,sp=0,nk=6:D_(dict(pel=(x,0,z),pitch=p,sp=sp,nk=nk),lg,arms(h=(-.94,.16,.94),ax='P',e=(-.2,1,.3)))
-N('rev_crunch_bench',12,RBA(.60,.02,-67,legs(.50,.10,.74,k=(0,.1,1),fd=(.8,0,.5))),RBA(.72,-.03,-92,legs(-.02,.10,1.18,k=(-1,.1,.6),fd=(.1,0,1)),30),incr,mus=AB1)
+N('rev_crunch_bench',12,RBA(.60,.02,-67,legs(.50,.10,.74,k=(0,.1,1),fd=(.8,0,.5))),RBA(.72,-.03,-92,legs(-.02,.10,1.18,k=(-1,.1,.6),fd=(.1,0,1)),30),incr,mus=AB1,opt=dict(pad=((.16,.44),(-.86,.86))))
 N('lying_leg_raise',10,su(0,LZ(3),FLB),su(0,LZ(86),FLB),mus=AB1);N('leg_raise_hold',10,su(6,LZ(28),FLB),None,mus=AB1)
 def e(o,t): post(1.75,0,.5);[(band((1.7,0,.12),o['an.'+s]+[.03,0,.02]),ring(o['an.'+s],(1,0,.4),.06,.012,BAND)) for s in'LR']
 N('band_leg_raise',10,su(0,LZ(3),FLB),su(0,LZ(80),FLB),e,mus=AB1)
@@ -44,11 +44,11 @@ N('weighted_crunch',12,su(0,BENT,XC),su(36,BENT,XC,14),plc,mus=AB1)
 def twc(tw,lg,sp=32): return su(sp,lg,HE,12,tw=tw)
 def alt_leg(l,r): return {'lf':l['lf'],'rf':r['rf']}
 CBL=dict(lf=BENT['lf'],rf=dict(f=(.42,.02,.46),k=(0,-1,.6),fd=(.2,1,.2)))
-N('cross_body_crunch',18,su(0,CBL,HE),twc(-32,CBL),mus=ABO);N('oblique_crunch',18,twc(0,BENT,4),twc(34,BENT),mus=ABO)
+N('cross_body_crunch',18,su(0,CBL,HE),twc(-22,CBL),mus=ABO);N('oblique_crunch',18,twc(0,BENT,4),twc(20,BENT),mus=ABO)
 BIC=lambda l:alt_leg(TUCK(.22,.48) if l else LZ(12),LZ(12) if l else TUCK(.22,.48))
-N('bicycle_crunch',14,twc(-34,BIC(1),26),twc(34,BIC(0),26),mus=ABO)
+N('bicycle_crunch',14,twc(-22,BIC(1),26),twc(22,BIC(0),26),mus=ABO)
 K2E=lambda l:alt_leg(TUCK(.16,.50) if l else BENT,BENT if l else TUCK(.16,.50))
-N('knee_to_elbow_crunch',14,su(0,BENT,HE),twc(-34,K2E(1)),mus=ABO)
+N('knee_to_elbow_crunch',14,su(0,BENT,HE),twc(-22,K2E(1)),mus=ABO)
 def e(o,t): ball((o['an.L']+o['an.R'])/2+[-.06,0,-.34],.28,FRAME)
 LOB=legs(.52,.13,.60,k=(0,.1,1),fd=(.8,0,.6))
 N('legs_on_ball_crunch',12,su(0,LOB,HE),su(36,LOB,HE,14),e,mus=AB1)
@@ -60,7 +60,7 @@ BCH=arms(hc=(.14,.15,.24),ax=(0,-.5,-1),e=(.3,1,0))
 N('banded_crunch',12,su(0,BENT,BCH),su(36,BENT,BCH,14),e,mus=AB1)
 def e(o,t): ball((-.10,0,.30),.30,FRAME)
 SBL=legs(.55,.18,.08,k=(.2,.2,1),fd=(1,.1,0));SB_=lambda sp,p,nk:D_(dict(pel=(.12,0,.50),pitch=p,sp=sp,nk=nk),SBL,HE)
-N('stability_ball_crunch',14,SB_(-26,-84,-4),SB_(26,-78,14),e,mus=AB1,opt=dict(stand=0))
+N('stability_ball_crunch',14,SB_(-26,-84,-4),SB_(26,-78,14),e,mus=AB1,opt=dict(stand=0,ball=(-.10,.30,.30)))
 # Negativbank
 def dcr(o,t):
     pad((.12,0,.70),(-.84,0,.38),.30);cyl((.05,0,.04),(.05,0,.64),.035,FRAME);cyl((-.66,0,.04),(-.66,0,.38),.03,FRAME);cyl((-.70,0,.04),(.78,0,.04),.03,FRAME)
@@ -68,13 +68,14 @@ def dcr(o,t):
     for x,z in((.44,.70),(.74,.58)): cyl((x,-.24,z),(x,.24,z),.05,PAD)
     cyl((.05,0,.55),(.44,0,.66),.03,FRAME);cyl((.44,0,.66),(.66,0,.40),.02,FRAME);cyl((.66,0,.04),(.66,0,.50),.03,FRAME);cyl((.66,0,.50),(.74,0,.58),.02,FRAME)
 DL_=legs(.62,.12,.46,k=(.3,.1,1),fd=(1,0,.2))
-DC=lambda p,sp,nk,ar:D_(dict(pel=(.04,0,.80),pitch=p,sp=sp,nk=nk),DL_,ar)
-N('decline_crunch',14,DC(-108,0,6,XC),DC(-102,38,14,XC),lambda o,t:(dcr(o,t),plc(o,t)),mus=AB1);N('decline_crunch_bw',14,DC(-108,0,6,HE),DC(-102,38,14,HE),dcr,mus=AB1)
-N('decline_sit_up',14,DC(-108,0,6,HE),DC(-34,34,10,HE),dcr,mus=AB1);N('situp_w_decline',14,DC(-108,0,6,XC),DC(-34,34,10,XC),lambda o,t:(dcr(o,t),plc(o,t)),mus=AB1)
+DPP=dict(pad=((.12,.70),(-.84,.38)))
+DC=lambda p,sp,nk,ar:D_(dict(pel=(-.04,0,.80),pitch=p,sp=sp,nk=nk),DL_,ar)
+N('decline_crunch',14,DC(-108,0,6,XC),DC(-111,32,16,XC),lambda o,t:(dcr(o,t),plc(o,t)),mus=AB1,opt=DPP);N('decline_crunch_bw',14,DC(-108,0,6,HE),DC(-111,32,16,HE),dcr,mus=AB1,opt=DPP)
+N('decline_sit_up',14,DC(-108,0,6,HE),DC(-34,34,10,HE),dcr,mus=AB1,opt=DPP);N('situp_w_decline',14,DC(-108,0,6,XC),DC(-34,34,10,XC),lambda o,t:(dcr(o,t),plc(o,t)),mus=AB1,opt=DPP)
 # Hollow, V-up, Tuck-up
 HOL=lambda a=12,sp=24,ar=arms(d=(-1,.14,.22),ax='P',fist=0):su(sp,LZ(a),ar,12)
 def rk_(p): q=HOL(14);q['pitch']=-90+p;return q
-N('hollow_rock',8,D_(HOL(14),pitch=-100),D_(HOL(14),pitch=-76),mus=AB1,opt=dict(leg='j'))
+N('hollow_rock',8,D_(HOL(27),pitch=-102),D_(HOL(3),pitch=-78),mus=AB1,opt=dict(leg='j'))
 VB=D_(dict(pel=(0,0,.10),pitch=-42,sp=30,nk=10),legs(.56,.07,.80,k=(0,.1,1),fd=(.2,0,1)),arms(h=(.44,.08,.86),ax='P',fist=0))
 TUB=D_(dict(pel=(0,0,.10),pitch=-32,sp=32,nk=8),legs(.42,.10,.30,k=(-.2,.1,1),fd=(.8,0,.4)),arms(h=(.40,.22,.48),ax='U',e=(-.3,1,-.4),fist=.2))
 VA=D_(SUP,LONG,arms(d=(-1,.15,.08),ax='P',fist=0),nk=8)
@@ -142,8 +143,8 @@ N('hipflex_plank',12,knee(HP,'lf'),knee(HP,'rf'),e,via=[HP],mus={'ab':1,'q':.6},
 def mc(hp_,sl=0):
     def f(ph):
         q=dict(hp_);u=.5-.5*math.cos(2*math.pi*ph)
-        for s,g,w in(('lf',1,u),('rf',-1,1-u)): f0=np.array([-.84,.10*g,.125]);f1=np.array([-.10,.11*g,.125 if sl else .20]);p=f0+(f1-f0)*w;p[2]+=(0 if sl else .05*math.sin(math.pi*w));q[s]=dict(f=tuple(p),k=(1,.05*g,-.5*w),fd=(.25-.6*w,0,-1),up=(1,0,.2-.4*w))
-        q['pel']=(q['pel'][0],0,q['pel'][2]+.03);return q
+        for s,g,w in(('lf',1,u),('rf',-1,1-u)): f0=np.array([-.84,.10*g,.125]);f1=np.array([-.10,.11*g,.125 if sl else .20]);p=f0+(f1-f0)*w;p[2]+=(0 if sl else .13*math.sin(math.pi*w));q[s]=dict(f=tuple(p),k=(1,.05*g,-.5*w),fd=(.25-.6*w,0,-1),up=(1,0,.2-.4*w))
+        q['pel']=(q['pel'][0],0,q['pel'][2]+.03+(.11 if sl else .07)*math.sin(math.pi*u));return q
     return f
 LOOP('mountain_climber','mountain_climber',12,mc(HP),None,{'ab':1,'q':.6},.75);LOOP('sliding_mountain_climber','sliding_mountain_climber',12,mc(HP,1),sl2,{'ab':1,'q':.6},1.0);LOOP('ring_mountain_climbers','ring_mountain_climbers',20,mc(RPL),rg(),{'ab':1,'q':.6},.85)
 GRO=D_(dict(pel=(-.14,0,.50),pitch=74,nk=-20),dict(lf=dict(f=(.34,.36,.08),k=(.6,.6,1),fd=(1,.3,0)),rf=dict(f=(.34,-.36,.08),k=(.6,-.6,1),fd=(1,-.3,0))),arms(h=(.47,.14,.035),**FLAT,e=(-1,.3,.2)))
@@ -174,18 +175,18 @@ def e(o,t): a=(o['an.L']+o['an.R'])/2;ball((a[0]+.10*(1-t)+.02,0,.28),.28,FRAME)
 BP_=arms(h=(.47,.22,.035),**FLAT,e=(-1,.6,.2))
 N('exercise_ball_pull_in',12,line(az_=.60,sz=.62,y=.08,**BP_),D_(dict(pel=(.08,0,.74),pitch=112,nk=-10),legs(-.27,.09,.60,k=(1,.05,-.8),fd=(-1,0,-.3),up=(0,0,-1)),BP_),e,mus=AB1,opt=dict(leg='c',lift=0))
 def e(o,t): bar2(o,L=1.5,pl=.13)
-BRA=D_(dict(pel=(-.04,0,.50),pitch=72,sp=22,nk=-6),K2,arms(h=(.42,.24,.135),ax='P',x='r',xt=170));BRB=D_(dict(pel=(.33,0,.36),pitch=82,sp=4,nk=-10),K2,arms(h=(1.28,.24,.135),ax='P',x='r',xt=170))
-N('bb_rollout',16,BRA,BRB,e,mus=AB1,opt=dict(arm='arc'))
+BRA=D_(dict(pel=(-.04,0,.50),pitch=72,sp=22,nk=-6),K2,arms(h=(.42,.24,.135),ax='P',x='bz',xt=170));BRB=D_(dict(pel=(.33,0,.36),pitch=82,sp=4,nk=-10),K2,arms(h=(1.28,.24,.135),ax='P',x='x',xt=170))
+N('bb_rollout',16,BRA,BRB,e,mus=AB1,opt=dict(rollen=1))
 def e(o,t): bar2(o,L=1.5,pl=.13);bench(-.74,-.02,.20,0,.36,legs=False);box((-.38,0,.07),(.60,.34,.14),FRAME)
 dz=.20
-BBA=D_(dict(pel=(-.06,0,.70),pitch=82,sp=20,nk=-6),{k:{**v,'f':(v['f'][0],v['f'][1],v['f'][2]+dz)} for k,v in K2.items()},arms(h=(.46,.24,.135),ax='P',x='r',xt=170));BBB=D_(dict(pel=(.30,0,.53),pitch=90,sp=4,nk=-10),{k:{**v,'f':(v['f'][0],v['f'][1],v['f'][2]+dz)} for k,v in K2.items()},arms(h=(1.25,.24,.135),ax='P',x='r',xt=170))
-N('bench_barbell_rollout',16,BBA,BBB,e,mus=AB1,opt=dict(arm='arc'))
+BBA=D_(dict(pel=(-.06,0,.70),pitch=82,sp=20,nk=-6),{k:{**v,'f':(v['f'][0],v['f'][1],v['f'][2]+dz)} for k,v in K2.items()},arms(h=(.46,.24,.135),ax='P',x='bz',xt=170));BBB=D_(dict(pel=(.30,0,.53),pitch=90,sp=4,nk=-10),{k:{**v,'f':(v['f'][0],v['f'][1],v['f'][2]+dz)} for k,v in K2.items()},arms(h=(1.25,.24,.135),ax='P',x='x',xt=170))
+N('bench_barbell_rollout',16,BBA,BBB,e,mus=AB1,opt=dict(rollen=1))
 # Hängend
 RGT=lambda q:{**q,**{s:{**q[s],'h':(0,.22 if s=='L' else -.22,2.30),'ax':(1,0,0)} for s in'LR'}}
 def X2(q,f=0): q=X_(q);return {**q,**{s:{**q[s],'x':'r','xt':170} for s in('lf','rf')}} if f else q
 T2B=HG(legs(.20,.08,2.14,k=(-.5,.1,.5),fd=(-.7,0,.6)),30,-46,-.16,1.33);HA0=HG(H0)
 N('toes_to_rings',16,X2(RGT(HA0),1),X2(RGT(T2B),1),lambda o,t:rings(o['hand.L'],o['hand.R'],2.95,.26),mus=AB1)
-N('knees_to_elbows',16,X2(HA0,1),X2(HG(legs(.40,.10,1.50,k=(.2,.1,1),fd=(.6,0,-.7)),36,-46,-.16,1.33)),eqh,mus=AB1);N('strict_knees_to_bar',16,X2(HA0,1),X2(HG(legs(.34,.10,1.80,k=(-.1,.1,1),fd=(.5,0,.3)),38,-70,-.26,1.48)),eqh,mus=AB1)
+N('knees_to_elbows',16,X2(HA0,1),X2(HG(legs(.40,.10,1.50,k=(.2,.1,1),fd=(.6,0,-.7)),36,-46,-.16,1.33)),eqh,mus=AB1);N('strict_knees_to_bar',16,X2(HA0,1),X2(HG(legs(.34,.10,1.58,k=(.0,.1,1),fd=(.6,0,-.5)),38,-70,-.26,1.48)),eqh,mus=AB1)
 def e(o,t):
     for g in(1,-1): box((.10,.27*g,1.19),(.34,.09,.05),PAD,bev=.02);cyl((-.20,.27*g,.04),(-.20,.27*g,1.17),.03,FRAME);cyl((-.20,.27*g,1.17),(.20,.27*g,1.15),.025,FRAME);handle(o,'L' if g>0 else 'R',.14);cyl((.27,.27*g,1.16),o['hand.L' if g>0 else 'hand.R'],.018,STEEL)
     pad((-.13,0,1.05),(-.17,0,1.62),.28);cyl((-.20,-.27,.04),(-.20,.27,.04),.03,FRAME);cyl((-.20,-.27,1.0),(-.20,.27,1.0),.03,FRAME);[cyl((-.45,.27*g,.03),(.35,.27*g,.03),.03,FRAME) for g in(1,-1)]
@@ -208,8 +209,10 @@ def n9(g,up=0):
 N9M=D_(dict(pel=(0,0,.10),pitch=-8),legs(.50,.26,.08,k=(0,.1,1),fd=(1,.1,.1)))
 N9H=arms(h=(-.26,.26,.035),fd=(-.7,.7,0),ax=(-.7,-.7,0),e=(-1,.4,.2));CLP=arms(hc=(.42,.05,-.06),ax='U',e=(-.1,1,-.6),fist=.3)
 N('hip_9090',46,D_(n9(1),N9H),D_(n9(-1),N9H),via=[D_(N9M,N9H)],mus=MOB);N('hip_9090_lift',46,D_(n9(1,1),CLP),D_(n9(-1,1),CLP),via=[D_(N9M,CLP)],mus=MOB)
-TSA=D_(QP,tw=0,L=arm('L',hc=(.12,.16,.27),ax=(0,-.5,-1),e=(.1,1,.2),fist=.2))
-N('tspine_rot',40,D_(TSA,tw=-34,L=dict(hc=(.12,.16,.27),ax=(0,-.5,-1),e=(.5,-.3,-1),fist=.2)),D_(TSA,tw=48,hyaw=20,L=dict(hc=(.06,.17,.27),ax=(0,-.5,-1),e=(0,.6,1),fist=.2)),mus={'b':.6},opt=dict(stand=0))
+import engine as _en
+QPS=_en.solve(QP,dict(stand=0))
+TSA=D_(QPS,tw=0,L=arm('L',hc=(.12,.16,.27),ax=(0,-.5,-1),e=(.1,1,.2),fist=.2))
+N('tspine_rot',40,D_(TSA,tw=-4,L=dict(hc=(.12,.16,.27),ax=(0,-.5,-1),e=(.5,-.3,-1),fist=.2)),D_(TSA,tw=48,hyaw=20,L=dict(hc=(.06,.17,.27),ax=(0,-.5,-1),e=(0,.6,1),fist=.2)),mus={'b':.6},opt=dict(stand=0))
 LSA=dict(R=arm('R',hc=(.06,.26,-.50),ax=(.6,.2,.6),e=(-.3,1,0),fist=.3))
 N('lat_stretch',78,D_(st(.15),LSA,L=arm('L',d=(.05,.10,1),ax='N',fist=.1)),D_(st(.15),LSA,sb=26,roll=5,L=arm('L',d=(.05,-.55,1),ax='N',fist=.1)),mus={'b':1,'ob':1})
 def e(o,t): post(.66,0,1.9);cyl((.60,0,1.06),(.72,0,1.06),.02,STEEL)
@@ -230,7 +233,7 @@ N('calf_stretch',16,D_(dict(pel=(-.02,0,.93),pitch=8,nk=-4),lf=foot('L',.26,.1),
 def e(o,t): bench(.50,.96,.42,0,.6)
 HS_=lambda p,nk:D_(dict(pel=(-.06-.002*p,0,.95),pitch=p,nk=nk),lf=dict(f=(.70,.09,.50),k=(-.4,0,1),fd=(.2,0,1),x='r',xt=174),rf=foot('R',-.06,-.09))
 N('hamstring_stretch',14,D_(HS_(4,0),arms(hc=(.16,.24,-.52),ax=(.6,.2,.6),e=(-.5,1,0),fist=.3)),D_(HS_(56,-10),arms(h=(.50,.12,.72),ax='P',e=(0,1,-.3),fist=.2)),e,mus={'h':1},opt=dict(leg1='R'))
-N('adductor_stretch',60,D_(dict(pel=(0,0,.84)),dict(lf=dict(f=(0,.52,.08),k=(1,.2,0),fd=(1,.1,0)),rf=dict(f=(0,-.52,.08),k=(1,-.2,0))),HA),D_(dict(pel=(-.16,-.30,.60),pitch=24,nk=-8),dict(lf=dict(f=(0,.52,.08),k=(1,.2,0),fd=(1,.1,0)),rf=dict(f=(0,-.52,.08),k=(1,-.3,0))),arms(h=(.16,.20,.62),ax='P',e=(-.3,1,0),fist=.3)),mus={'q':.0,'h':.6,'g':.0} if 0 else {'h':.6})
+N('adductor_stretch',60,D_(dict(pel=(0,0,.84)),dict(lf=dict(f=(0,.52,.08),k=(1,.2,0),fd=(1,.1,0)),rf=dict(f=(0,-.52,.08),k=(1,-.2,0))),HA),D_(dict(pel=(-.16,-.30,.60),pitch=24,nk=-8),dict(lf=dict(f=(0,.52,.08),k=(1,.2,0),fd=(1,.1,0)),rf=dict(f=(0,-.52,.08),k=(1,-.3,0))),HA),mus={'q':.0,'h':.6,'g':.0} if 0 else {'h':.6})
 def pst(hz,up_):
     def e(o,t): cyl((.16,-.62,0),(.16,-.62,2.1),.045,FRAME);box((.16,-.62,.02),(.3,.3,.04),FRAME)
     A=lambda x,tw:D_(dict(pel=(x,0,.955),tw=tw),lf=foot('L',x+.20,.1),rf=dict(f=(x-.16,-.1,.08),k=(1,0,0)),L=HA['L'],R=dict(h=(.13,-.56,hz),fd=(0,0,1),ax=(0,1,0),e=(-.3,-1,-.6 if up_ else -1),fist=.1))

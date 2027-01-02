@@ -46,12 +46,13 @@ def decl(o=None,t=0):
     cyl((.44,0,.55),(.44,0,.66),.02,FRAME);cyl((.62,0,.52),(.70,0,.52),.02,FRAME);cyl((.62,0,.04),(.62,0,.52),.03,FRAME)
 def DE(**k): return D_(dict(pel=(.06,0,.755),pitch=-90-DG,nk=6),legs(.60,.12,.40,k=(.3,.1,1),fd=(1,0,.2)),k)
 DEA=lambda y,x=-.40,ax='P',e=E1:arms(h=(x,y,1.05),ax=ax,e=e,x='z',xt=172);DEB=lambda y,x=-.28,z=.85,ax='P',e=E1:arms(h=(x,y,z),ax=ax,e=e)
-N('bench_decline',34,DE(**DEA(.36)),DE(**DEB(.36)),lambda o,t:(decl(),bh(o,t)));N('db_bench_decline',34,DE(**DEA(.17)),DE(**DEB(.42,-.32,.82,e=(.2,1,-.9))),lambda o,t:(decl(),d2(o,t)))
-N('smith_bench_decline',34,DE(**DEA(.36,-.34)),DE(**DEB(.36,-.34,.84)),lambda o,t:(decl(),smh(o)))
+DP_=dict(pad=((.10,.66),(-.84,.36)))
+N('bench_decline',34,DE(**DEA(.36)),DE(**DEB(.36)),lambda o,t:(decl(),bh(o,t)),opt=DP_);N('db_bench_decline',34,DE(**DEA(.17)),DE(**DEB(.42,-.32,.82,e=(.2,1,-.9))),lambda o,t:(decl(),d2(o,t)),opt=DP_)
+N('smith_bench_decline',34,DE(**DEA(.36,-.34)),DE(**DEB(.36,-.34,.84)),lambda o,t:(decl(),smh(o)),opt=DP_)
 N('smith_bench',34,BNA(.36,-.38),BNB(.36,.80,-.38),eqb(smh))
 DF1=lambda a:DE(R=arm('R',**a),L=arm('L',hc=(.10,.28,-.56),ax='N',fist=.3))
 def e(o,t): decl();cablestack(-.30,-1.25,2.0,.25);cable((-.30,-1.20,.25),o['hand.R']);handle(o,'R')
-N('single_arm_decline_fly',50,DF1(dict(h=(-.40,.70,.74),ax='B',e=(0,.2,-1))),DF1(dict(h=(-.36,.02,1.12),ax='B',e=(0,1,-.2),x='z',xt=160)),lambda o,t:(decl(),db(o,'R')),opt=dict(arm='arc'))
+N('single_arm_decline_fly',50,DF1(dict(h=(-.40,.70,.74),ax='B',e=(0,.2,-1))),DF1(dict(h=(-.36,.02,1.12),ax='B',e=(0,1,-.2),x='z',xt=160)),lambda o,t:(decl(),db(o,'R')),opt=dict(DP_,arm='arc'))
 def e(o,t):
     bench(-.92,.20,.46);bh(o,t);c=(o['hand.L']+o['hand.R'])/2
     b=o['auf'](-.16,.07,1);box(b+[0,0,.035],(.34,.14,.07),WALL,bev=.006)

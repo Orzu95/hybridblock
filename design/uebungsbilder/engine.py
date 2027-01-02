@@ -80,6 +80,12 @@ def solve(kw,opt=None):
             kw=moved(kw,u*solve1(g,-.25,.40),hands=False,feet=feet)
     if kw['pel'][2]<=.165 and p<45 and opt.get('boden',1):
         Q=rig.pose(**cp(kw))[0];kw['pel']=sh3(kw['pel'],np.array([0,0,-float(Q[GR,2].min())+.002]))
+    if opt.get('pad'): # Rücken liegt auf dem Polster (Linie a-b, Oberkante)
+        a,b=[np.array([v[0],0,v[1]]) for v in opt['pad']];u=n_(b-a);n=np.array([-u[2],0,u[0]]);n=n if n[2]>0 else -n
+        Q=rig.pose(**cp(kw))[0];q=Q[(rig.TQ)&(np.abs(Q[:,1])<.14)];q=q[((q-a)@u>0)&((q-a)@u<np.linalg.norm(b-a))];kw['pel']=sh3(kw['pel'],-n*((q-a)@n).min())
+    if opt.get('ball'): # Rücken liegt auf dem Ball (x,z,r)
+        x,z,r=opt['ball'];c=np.array([x,0,z]);Q=rig.pose(**cp(kw))[0];q=Q[rig.TQ|(rig.leg*(rig.Vb[:,2]>.8)>.5)]
+        kw['pel']=sh3(kw['pel'],np.array([0,0,solve1(lambda d:np.linalg.norm(q+np.array([0,0,d])-c,axis=1).min()-r,-.2,.2)]))
     for s in('L','R'):
         if kw.get(s): kw[s].pop('x',None);kw[s].pop('xt',None)
     for s in('lf','rf'):
@@ -213,6 +219,10 @@ class Szene:
         i=min(int(t*n),n-1);t=t*n-i;fa,fb,ka,kb=S.F[i],S.F[i+1],S.KF[i],S.KF[i+1]
         if t<1e-6: return runf(fa,ka)[0]
         kw=[mixpose(a,b,t,{**S.opt,**S.opt.get('s%d'%i,{})}) for a,b in zip(ka,kb)]
+        if S.opt.get('rollen'): # Hände rollen auf fester Höhe, Arme bleiben gestreckt
+            for k,a,b in zip(kw,ka,kb):
+                for s in'LR': hA,hB=np.array(a[s]['h'],float),np.array(b[s]['h'],float);k[s]={'h':tuple(hA+(hB-hA)*t),'ax':a[s]['ax'],'x':'x','xt':170}
+            kw=[solve(k,dict(stand=0,boden=0)) for k in kw]
         a=runf(fa,kw)[0];b=runf(fb,kw)[0]
         if len(a)!=len(b) or any(x[0]!=y[0] for x,y in zip(a,b)): return a if t<.5 else b
         return [x if x[0]=='fig' else [x[0],[ml(p,q,t) for p,q in zip(x[1],y[1])],{k:ml(v,y[2].get(k,v),t) for k,v in x[2].items()}] for x,y in zip(a,b)]
