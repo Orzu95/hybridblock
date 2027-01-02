@@ -3,9 +3,9 @@
 import sys,os,math,json,time
 import engine
 from engine import *
-import poses,sz,sp,sq,s1,s2,s3,s4,s5,s6,s7,tab
+import poses,sz,sp,sq,s1,s2,s3,s4,s5,s6,s7,tab,s8
 from PIL import Image
-patch([poses,scene,sz,sp,sq,s1,s2,s3,s4,s5,s6,s7])
+patch([poses,scene,sz,sp,sq,s1,s2,s3,s4,s5,s6,s7,s8])
 OV2=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'muskeln_extra.json')))
 def plan(tup):
     """(Bilder, Sekunden, Umlauf)"""

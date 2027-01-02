@@ -83,7 +83,7 @@ const ok = (c, t) => {
     };
   });
   ok(!errs.length, 'JS: ' + errs.join(' | '));
-  ok(r.total - r.none.length >= 784, 'zu wenige Übungen mit Bild: ' + (r.total - r.none.length));
+  ok(r.total - r.none.length >= 800, 'zu wenige Übungen mit Bild: ' + (r.total - r.none.length));
   ok(!r.unknown.length, 'unbekannte Übungen: ' + r.unknown.join(', '));
   r.files.forEach(f => ok(fs.existsSync(path.join(ROOT, 'ex', f + '.webp')), 'Bild fehlt: ' + f));
   ok(!r.fremd.length, 'noch fremde Bilder: ' + r.fremd.join(', '));

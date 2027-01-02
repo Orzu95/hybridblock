@@ -166,13 +166,15 @@ def mixpose(A,B,t,opt=None):
     for s,f in(('L','lf'),('R','rf')): q[f]=mixleg(A.get(f) or {},B.get(f) or {},oA,oB,s,t,opt.get('leg'+s,opt.get('leg')),opt.get('lift',.07))
     return q
 # ---------- Szenen aufnehmen
-LOG=[];KW=[];FEED=[None]
+LOG=[];KW=[];FEED=[None];HOOK=[None];MUTE=[0];LAST=[None]   # HOOK/MUTE/LAST: Ableiten von Varianten (s8.py)
 def _fig(mus,**kw):
+    if HOOK[0]: kw=HOOK[0](kw)
     KW.append(kw);use=kw
     if FEED[0] is not None: use=FEED[0][len(KW)-1]
-    Q,o=rig.pose(**cp({k:v for k,v in use.items() if k!='_o'}));LOG.append(['fig',use]);return o
+    Q,o=rig.pose(**cp({k:v for k,v in use.items() if k!='_o'}));LOG.append(['fig',use]);LAST[0]=o;return o
 def _p(f):
-    def g(*a,**k): LOG.append([f,list(a),dict(k)])
+    def g(*a,**k):
+        if not MUTE[0]: LOG.append([f,list(a),dict(k)])
     return g
 def patch(mods):
     mods=[m for m in mods if m]
@@ -228,6 +230,7 @@ class Szene:
         return [x if x[0]=='fig' else [x[0],[ml(p,q,t) for p,q in zip(x[1],y[1])],{k:ml(v,y[2].get(k,v),t) for k,v in x[2].items()}] for x,y in zip(a,b)]
     def draw(S,t=0):
         scene.clear()
+        nf=0
         for p in S.prims(t):
-            if p[0]=='fig': RE['figure'](poses.MUS,**cp({k:v for k,v in p[1].items() if k!='_o'}))
+            if p[0]=='fig': nf+=1;RE['figure']({} if nf>1 and S.opt.get('partner') else poses.MUS,**cp({k:v for k,v in p[1].items() if k!='_o'}))
             else: RE[p[0]](*p[1],**p[2])
