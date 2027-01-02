@@ -72,10 +72,11 @@ for k in MU:
     for _ in range(5): m=.5*m+.5*(A@m)
     MU[k]=np.clip(m*1.15,0,1)
 shorts=((z>.66)&(z<1.01)&(ay<.27)&(bw('wrist','lowerarm02','lowerarm01')<.1)).astype(float);shorts=np.maximum(shorts,shoe)
+TQ=(tor>.5)|(bw('neck01') if 0 else WM[:,[i for i,b in enumerate(names) if b.startswith('neck')]].sum(1)>.5)|(bw('clavicle','shoulder01')>.4)
 # Handruhelage
 def hrest(s):
     fd=n_(tail['finger3-3'+s]-head['finger3-1'+s]);ax=n_(head['finger2-1'+s]-head['finger5-1'+s]);return fd,ax
-chain=lambda b:b
+FAST=False
 SPINE=['spine05','spine04','spine03','spine02','spine01']
 def pose(pel=(0,0,.97),pitch=0,yaw=0,roll=0,turn=0,sp=0,sb=0,tw=0,nk=0,hyaw=0,L=None,R=None,lf=None,rf=None,hp=0):
     """L/R: Arm: d=Richtung+r=Streckung oder h=Zielpunkt (Griffmitte); e=Ellbogenrichtung; ax=Griffachse (kleiner Finger→Daumen); fd=Fingerrichtung (flache Hand); fist 0..1
@@ -104,7 +105,8 @@ def pose(pel=(0,0,.97),pitch=0,yaw=0,roll=0,turn=0,sp=0,sb=0,tw=0,nk=0,hyaw=0,L=
         len_u=np.linalg.norm(head['lowerarm01'+s]-head['upperarm01'+s]);len_f=np.linalg.norm(head['wrist'+s]-head['lowerarm01'+s]);hand=.085
         LA=len_u+len_f
         if 'hc' in a: a['h']=P['spine01']+Rc@(np.array([-.10,0,.10])+np.array(a['hc'],float))
-        if 'h' in a: T=np.array(a['h'],float);d=T-sh0
+        if 'uf' in a: d=Rc@np.array(a['dcl'],float)
+        elif 'h' in a: T=np.array(a['h'],float);d=T-sh0
         else: d=n_(a['d'])*a.get('r',.995)*LA
         dl=Rc.T@n_(d);el=np.degrees(np.arccos(np.clip(-dl[2],-1,1)))
         up=np.clip((el-55)/125,0,1)*34+a.get('shr',0);fwd=np.clip(dl[0],-1,1)*14+a.get('pro',0)
@@ -121,8 +123,10 @@ def pose(pel=(0,0,.97),pitch=0,yaw=0,roll=0,turn=0,sp=0,sb=0,tw=0,nk=0,hyaw=0,L=
         else: Wt=S_+d
         # bei Griffziel: Handgelenk liegt vor der Griffmitte entlang des Unterarms (iterativ)
         if 'sc' in a: Wt=S_+Rc@np.array(a['sc'],float)
+        if 'uf' in a: uu,ff=a['uf'];Wt=S_+Rc@(n_(uu)*len_u+n_(ff)*len_f)
         pole=np.array(a.get('e',Rc@np.array([-1.,sg*.35,-.25])),float)
         if 'ec' in a: pole=Rc@np.array(a['ec'],float)
+        if 'pc' in a: pole=Rc@np.array(a['pc'],float)
         corr=np.zeros(3);PN=lambda Rh:rot(Rh@ax0,(-1 if s=='.L' else 1)*90)@(Rh@fd0)
         for itr in range(6):
          tgt=Wt.copy()
@@ -153,14 +157,17 @@ def pose(pel=(0,0,.97),pitch=0,yaw=0,roll=0,turn=0,sp=0,sb=0,tw=0,nk=0,hyaw=0,L=
          put('lowerarm01'+s,rot(f1,tws*.35)@Rf);P['lowerarm01'+s]=E
          put('lowerarm02'+s,rot(f1,tws*.8)@Rf)
          Rh=rot(f1,tws)@Rf
-         if 'fd' in a: Rh=mp(fd0,ax0,np.array(a['fd'],float),ax)
+         if 'rel' in a:
+             Rh=Rf@a['rel'];ax_=Rh@ax0;qa=q(ax_)
+             if np.linalg.norm(qa)>.15: A1=n_(qa);tws=np.degrees(np.arctan2(np.cross(n_(q(a0)),A1)@f1,n_(q(a0))@A1));put('lowerarm01'+s,rot(f1,tws*.35)@Rf);P['lowerarm01'+s]=E;put('lowerarm02'+s,rot(f1,tws*.8)@Rf)
+         elif 'fd' in a: Rh=mp(fd0,ax0,np.array(a['fd'],float),ax)
          else:
              # Hand gerade zum Unterarm, dann Griffachse ausrichten
              Rh=mp(fd0,ax0,Rh@fd0*.35+f1*.65,Rh@ax0)
              c0=Rh@ax0;w=np.cross(c0,ax);ang=np.degrees(np.arctan2(np.linalg.norm(w),c0@ax))
              if ang>1: Rh=rot(w,min(ang,a.get('wm',45)))@Rh
          put('wrist'+s,Rh);P['wrist'+s]=Wr
-         if 'h' not in a or 'fd' in a or 'sc' in a: break
+         if 'h' not in a or 'fd' in a or 'sc' in a or 'uf' in a: break
          corr=corr+(np.array(a['h'],float)-(Wr+Rh@fd0*.078+PN(Rh)*.026))
         fist=a.get('fist',0 if 'fd' in a else 1)
         for b in names:
@@ -177,15 +184,17 @@ def pose(pel=(0,0,.97),pitch=0,yaw=0,roll=0,turn=0,sp=0,sb=0,tw=0,nk=0,hyaw=0,L=
                 sgn=-1 if s=='.L' else 1
                 Rg=rot(axh,sgn*ang)@Rg if fi>1 else rot(Rh@fd0,-sgn*ang*.6)@Rg
                 put(b,Rg)
-        out['hand'+s]=Wr+Rh@fd0*.078+(PN(Rh)*.026 if 'fd' not in a else 0);out['ax'+s]=Rh@ax0;out['pn'+s]=PN(Rh); out['sh'+s]=S_;out['el'+s]=E;out['wr'+s]=Wr
+        out['hand'+s]=Wr+Rh@fd0*.078+(PN(Rh)*.026 if 'fd' not in a else 0);out['ax'+s]=Rh@ax0;out['pn'+s]=PN(Rh); out['Rf'+s]=Rf;out['Rh'+s]=Rh;out['pk'+s]=pk;out['dcl'+s]=Rc.T@d;out['fist'+s]=fist;out['sh'+s]=S_;out['el'+s]=E;out['wr'+s]=Wr
     for s,a in(('.L',lf),('.R',rf)):
         sg=1 if s=='.L' else -1
         a=dict(a or {'f':(0,sg*.12,.08)})
         if 'f' not in a: a['f']=(0,sg*.12,.08)
         H_=P['pelvis'+s]+R0@(head['upperleg01'+s]-head['pelvis'+s])
         K0=head['lowerleg01'+s];A0_=head['foot'+s];lu=np.linalg.norm(K0-head['upperleg01'+s]);ll=np.linalg.norm(A0_-K0)
+        if 'uf' in a: a['f']=H_+R0@(n_(a['uf'][0])*lu+n_(a['uf'][1])*ll)
         v=np.array(a['f'],float)-H_;D=np.clip(np.linalg.norm(v),.15,(lu+ll)*.9995);u=n_(v)
         pole=np.array(a.get('k',R0@np.array([1.,sg*.18,.0])),float)
+        if 'pc' in a: pole=R0@np.array(a['pc'],float)
         c=np.clip((lu**2+D**2-ll**2)/(2*lu*D),-1,1);pk=pole-u*(pole@u);pk=n_(pk) if np.linalg.norm(pk)>1e-3 else n_(R0@np.array([0,0,1.]))
         K=H_+u*c*lu+pk*np.sqrt(max(0,1-c*c))*lu;An=H_+u*D
         u0=K0-head['upperleg01'+s];f0=A0_-K0;kz=np.array([1.,0,0])
@@ -198,7 +207,9 @@ def pose(pel=(0,0,.97),pitch=0,yaw=0,roll=0,turn=0,sp=0,sb=0,tw=0,nk=0,hyaw=0,L=
             h=np.array([pk[0],pk[1],0]);fd=n_(h) if np.linalg.norm(h)>.3 else R2@np.array([1.,0,0])
         fd=n_(fd);upv=a.get('up',R2@np.array([0,0,1.]))
         Rf=mp(np.array([1.,sg*.0,0]),np.array([0,0,1.]),fd,upv)
-        put('foot'+s,Rf);P['foot'+s]=An
+        if 'rel' in a: Rf=R2@a['rel']
+        if 'Rw' in a: Rf=a['Rw']
+        put('foot'+s,Rf);P['foot'+s]=An;out['R2'+s]=R2;out['Rt'+s]=Rf;out['kpk'+s]=pk
         tb=a.get('toe',0);side=Rf@np.array([0,1.,0])
         for b in names:
             if b.endswith(s) and b.startswith('toe'): put(b,rot(side,-tb*(1 if b[4:6]=='-1' or '-1' in b else 1))@Rf)
@@ -209,11 +220,20 @@ def pose(pel=(0,0,.97),pitch=0,yaw=0,roll=0,turn=0,sp=0,sb=0,tw=0,nk=0,hyaw=0,L=
         for b in names:
             if b not in G and par[b] in G: put(b,G[par[b]])
     out['head']=P['head'];out['chest']=P['spine02']+G['spine02']@np.array([.12,0,.06]);out['back']=P['spine02']+G['spine02']@np.array([-.13,0,.08]);out['neck']=P['spine01']+G['spine01']@np.array([-.10,0,.10]);out['Rc']=Rc;out['Rp']=R0;out['pel']=np.array(pel,float)
-    out['footv']=None
+    if FAST: return None,out
     Q=np.zeros_like(Vb)
     for b,i in ix.items():
         w=WM[:,i]
         m=w>1e-5
         if m.any(): Q[m]+=w[m,None]*((Vb[m]-head[b])@G[b].T+P[b])
+    sk=Q[TQ];lc=(sk-out['neck'])@Rc
+    def seat(y=.16,z0=.085,r_=.0165):
+        # Höhe am Rumpf fest, dann von hinten heranschieben, bis die Stange aufliegt
+        g=sk[np.abs(lc[:,1])<y];l=(g-P['spine01'])@Rc;dz=np.abs(l[:,2]-z0);m=dz<r_
+        xb=(l[m,0]-np.sqrt(r_**2-dz[m]**2)).min();return P['spine01']+Rc@np.array([xb,0,z0])
+    def auf(z0=-.05,r_=.15,s=-1):
+        # Punkt, an dem eine Scheibe auf Rücken (s=-1) oder Brust (s=1) aufliegt
+        l=(sk-P['spine01'])@Rc;m=(np.abs(l[:,1])<r_)&(np.abs(l[:,2]-z0)<r_);xb=(l[m,0]*s).max()*s;return P['spine01']+Rc@np.array([xb,0,z0])
+    out['auf']=auf;out['seat']=seat;out['neck0']=out['neck'];out['neck']=seat()
     for s in('.L','.R'): out['foot'+s]=Q[(sf>.55)&(WM[:,ix['foot'+s]]+WM[:,[i for i,b in enumerate(names) if b.startswith('toe') and b.endswith(s)]].sum(1)>.55)]
     return Q,out

@@ -30,9 +30,9 @@ def stand(x=0,z=.955,**k): return dict(pel=(x,0,z),**legs(x+.01),**{**HANG,**k})
 def squat(z=.50,x=-.30,p=36,y=.17,out=18,nk=None,**k): return dict(pel=(x,0,z),pitch=p,nk=-p*.5 if nk is None else nk,**legs(0,y,out=out),**k)
 def hinge(x=-.26,z=.86,p=72,sp=0,nk=-20,**k): return dict(pel=(x,0,z),pitch=p,sp=sp,nk=nk,**legs(0),**k)
 TOE=dict(fd=(.25,0,-1),up=(1,0,.2))
-def line(ax_=-.84,sz=.58,az_=.125,y=.09,pike=0,**k):
+def line(ax_=-.84,sz=.615,az_=.125,y=.09,pike=0,**k):
     """gestreckter Körper, Kopf nach +x, auf den Zehen"""
-    a=math.asin((sz-az_)/1.36);hx=ax_+.89*math.cos(a);hz=az_+.89*math.sin(a)
+    a=math.asin((sz-az_)/1.36);hx=ax_+.905*math.cos(a);hz=az_+.905*math.sin(a)
     return dict(pel=(hx,0,hz),pitch=90-math.degrees(a),nk=-12,lf=dict(f=(ax_,y,az_),**TOE),rf=dict(f=(ax_,-y,az_),**TOE),**k)
 PUH=arms(h=(.47,.24,.035),**FLAT,e=(-1,.6,.2))
 def puh(x=.47,y=.24,z=.035): return arms(h=(x,y,z),**FLAT,e=(-1,.6,.2))
@@ -42,8 +42,8 @@ SUP=dict(pel=(0,0,.125),pitch=-90,nk=8)
 def sup(z=.125,**k): return dict(pel=(0,0,z),pitch=-90,nk=8,**k)
 ADOWN=arms(d=(1,.35,-.06),ax='P')
 BENT=legs(.50,.13,.08,k=(0,.1,1),fd=(1,0,0))
-LONG=legs(.885,.09,.08,k=(0,.1,1),fd=(.35,0,1))
-VERT=legs(.03,.07,1.0,k=(-1,0,0),fd=(-.5,0,1))
+LONG=legs(.905,.09,.08,k=(0,.1,1),fd=(.35,0,1))
+VERT=legs(.03,.07,1.02,k=(-1,0,0),fd=(-.5,0,1))
 def pro_(z=.125,**k): return dict(pel=(0,0,z),pitch=90,nk=-18,lf=dict(f=(-.885,.09,.10),fd=(-1,0,-.25),up=(0,0,-1)),rf=dict(f=(-.885,-.09,.10),fd=(-1,0,-.25),up=(0,0,-1)),**k)
 def sit(z=.56,x=0,fx=.40,p=0,**k): return dict(pel=(x,0,z),pitch=p,**legs(fx,.15),**k)
 def bar2(o,**k): barbell((o['hand.L']+o['hand.R'])/2,**k)
@@ -75,7 +75,7 @@ def post(x,y=0,h=1.9): cyl((x,y,0),(x,y,h),.03,FRAME);box((x,y,.02),(.35,.35,.04
 SC=[]
 def sc_(name,ids,az,A,B=None,**k): SC.append((name,ids.split(),az,A,B,k))
 
-ANI={}
+ANI={};MUX={}
 def mix(a,b,t):
     if t<=0: return a
     if t>=1: return b
@@ -95,10 +95,27 @@ def D_(*ds,**kw):
     q={}
     for d in ds: q.update(d)
     q.update(kw);return q
-def M(name,ids,az,A,B=None,eq=None,**k):
-    """Bewegung von A nach B, Geräte über eq(o,t). Jede Zwischenposition ist möglich."""
-    def F(t):
-        o=figure(MUS,**(mix(A,B,t) if B else A))
-        if eq: eq(o,t)
+EQS={}
+def M(name,ids,az,A,B=None,eq=None,via=None,mus=None,**k):
+    """Bewegung von A nach B (über via), Geräte über eq(o,t)."""
+    def F(P,t):
+        def g():
+            o=figure(MUS,**P)
+            if eq: eq(o,t)
+            return o
+        return g
+    EQS[name]=eq
+    if mus: MUX[name]=mus
+    if via: k['via']=[F(P,(i+1)/(len(via)+1)) for i,P in enumerate(via)]
+    assert name not in [s[0] for s in SC],name
+    SC.append((name,ids.split(),az,F(A,0),F(B,1) if B else None,k))
+def N(ids,*a,**k): M(ids.split()[0],ids,*a,**k)
+def LOOP(name,ids,az,pose,eq=None,mus=None,sek=1.1,**k):
+    """Umlauf: pose(ph) für ph 0..1, läuft nahtlos im Kreis"""
+    def g(ph):
+        o=figure(MUS,**pose(ph))
+        if eq: eq(o,ph)
         return o
-    ANI[name]=F;SC.append((name,ids.split(),az,lambda:F(0),(lambda:F(1)) if B else None,k))
+    if mus: MUX[name]=mus
+    k['loop']=g;LOOPS[name]=sek;SC.append((name,ids.split(),az,lambda:g(0),None,k))
+LOOPS={}
