@@ -1,5 +1,4 @@
-/* Übungsbilder (hb-v220, eigene Bilder seit hb-v221): jede Zuordnung zeigt auf eine vorhandene Übung, ähnliche Bilder tragen einen Hinweis, Bildfolgen zeigen alle Schritte,
-   eigene Bilder liegen als Datei vor. RepDB ist durch eine kleine Attrappe ersetzt. Aufruf: node tests/exbilder.cjs [de|en|ru] */
+/* Übungsbilder (hb-v220, eigene Bilder seit hb-v221): jede Zuordnung zeigt auf eine vorhandene Übung, alle Bilder sind eigene und liegen als Datei vor, die Streifen haben die richtige Länge. RepDB ist durch eine kleine Attrappe ersetzt. Aufruf: node tests/exbilder.cjs [de|en|ru] */
 const http = require('http'),
   fs = require('fs'),
   path = require('path');
@@ -54,7 +53,7 @@ const ok = (c, t) => {
   await p.waitForTimeout(800);
   const r = await p.evaluate(async () => {
     await loadRepdb();
-    const all = [].concat(Object.keys(EX_SAME), Object.keys(EX_FIX), Object.keys(EX_NEAR), Object.keys(EX_SEQ), Object.keys(EX_EIGEN));
+    const all = [].concat(Object.keys(EX_SAME), Object.keys(EX_FIX), Object.keys(EX_EIGEN));
     const used = new Set();
     Object.keys(LIBRARY).forEach(id => {
       const walk = o => {
@@ -67,9 +66,7 @@ const ok = (c, t) => {
       walk(makePlan(id));
     });
     const html = {};
-    const near = Object.keys(EX_NEAR).find(id => !EX_EIGEN[id]),
-      seq = Object.keys(EX_SEQ).find(id => EX_SEQ[id].length === 3 && !EX_EIGEN[id]) || Object.keys(EX_SEQ).find(id => !EX_EIGEN[id]);
-    for (const [k, id] of [['near', near], ['seq', seq], ['same', Object.keys(EX_SAME).find(id => !EX_EIGEN[id])], ['own', Object.keys(EX_EIGEN).find(id => Array.isArray(EX_EIGEN[id]))], ['move', 'squat'], ['kreis', 'farmer']])
+    for (const [k, id] of [['own', Object.keys(EX_EIGEN).find(id => Array.isArray(EX_EIGEN[id]))], ['move', 'squat'], ['kreis', 'farmer']])
       if (id) {
         await exInfoSheet(id);
         await new Promise(x => setTimeout(x, 150));
@@ -77,12 +74,11 @@ const ok = (c, t) => {
       }
     return {
       strip: Object.values(EX_EIGEN).filter(m => !Array.isArray(m)).map(m => [m, (EX_TEMPO[m] || [16])[0]]),
-      fremd: [...used].filter(id => LIB[id] && exPic(id) && exPic(id).a && !exPic(id).own),
+      fremd: Object.keys(LIB).filter(id => /exercise-dataset/.test(exThumb(id))),
       unknown: all.filter(id => !LIB[id]),
       none: [...used].filter(id => LIB[id] && !exThumb(id)),
       total: used.size,
       files: Object.values(EX_EIGEN).flatMap(m => (Array.isArray(m) ? [m[0] + '-a'] : [m + '-a', m + '-m'])),
-      seqN: seq ? EX_SEQ[seq].length : 0,
       html
     };
   });
@@ -90,9 +86,6 @@ const ok = (c, t) => {
   ok(r.total - r.none.length >= 784, 'zu wenige Übungen mit Bild: ' + (r.total - r.none.length));
   ok(!r.unknown.length, 'unbekannte Übungen: ' + r.unknown.join(', '));
   r.files.forEach(f => ok(fs.existsSync(path.join(ROOT, 'ex', f + '.webp')), 'Bild fehlt: ' + f));
-  if (r.html.near) ok(/class="demo[ "]/.test(r.html.near) && /demonote/.test(r.html.near), 'Hinweis bei ähnlicher Übung');
-  if (r.html.seq) ok((r.html.seq.match(/<figure>/g) || []).length === r.seqN, 'Bildfolge vollständig');
-  if (r.html.same) ok(/class="demo[ "]/.test(r.html.same), 'gleiche Übung zeigt Bild');
   ok(!r.fremd.length, 'noch fremde Bilder: ' + r.fremd.join(', '));
   /* Streifen: n quadratische Bilder untereinander (Größe aus dem WebP-Kopf) */
   r.strip.forEach(([m, n]) => {

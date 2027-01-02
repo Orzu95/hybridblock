@@ -1,21 +1,19 @@
 from poses import *
 O=sc_
-# ---------- Foam Rolling (ein Bild)
-def f():
-    o=fig(pro_(),pel=(0,0,.235),pitch=82,sp=-12,nk=-20,**elb(.36),lf=dict(f=(-.87,.08,.10),fd=(-1,0,-.2),up=(0,0,-1)),rf=dict(f=(-.20,-.88,.13),k=(1,-.55,.1),fd=(-.2,-1,-.1)));m_=o['hip.R']*.45+o['kn.R']*.55;roller((m_[0],m_[1],.075),(1,.25,0),.60)
-O('foam_adduktoren','adductor_foam_rolling',38,f)
-def f():
-    o=fig(pel=(0,0,.19),pitch=82,turn=-90,nk=0,sb=4,L=arm('L',d=(1,0,-.02),ax=(0,-1,0),fist=.2),R=dict(h=(.40,-.44,.04),fd=(.3,-1,0),ax=(1,0,0),e=(0,-.3,1)),lf=dict(f=(-.86,0,.09),k=(.2,-1,0),fd=(-.2,-1,0)),rf=dict(f=(-.32,-.46,.08),k=(.3,-1,1),fd=(.2,-1,0)));roller((.37,-.05,.075),(0,1,0),.60)
-O('foam_lat','lat_foam_rolling',14,f)
-def f():
-    o=fig(sup(.215),pitch=-63,sp=8,nk=14,**arms(h=(-.42,.26,.035),fd=(-1,.3,0),ax='S',e=(-1,.3,0)),lf=dict(f=(.87,.09,.17),k=(0,0,1),fd=(.3,0,1)),rf=dict(f=(.87,-.09,.17),k=(0,0,1),fd=(.3,0,1)));roller((.34,0,.073),L=.75)
-O('foam_beinbeuger','hamstring_foam_rolling',18,f)
-def f():
-    o=fig(pro_(),pel=(0,0,.245),pitch=84,sp=-12,nk=-22,**elb(.38),lf=dict(f=(-.87,.10,.10),fd=(-1,0,-.2),up=(0,0,-1)),rf=dict(f=(-.87,-.10,.10),fd=(-1,0,-.2),up=(0,0,-1)));roller((-.07,0,.075),L=.85)
-O('foam_hueftbeuger','hip_flexor_foam_rolling',26,f)
-def f():
-    o=fig(sup(.212),pitch=-90,nk=4,**arms(d=(-.25,1,-.16),ax=(-1,0,0),e=(0,0,-1),fist=.1),**legs(.48,.15,.08,k=(0,.1,1),fd=(1,0,0)));roller((-.33,0,.075),(1,0,0),.95)
-O('foam_brust','pec_foam_rolling',44,f)
+# ---------- Foam Rolling (Körper rollt über die Rolle, Hände und Füße bleiben stehen)
+FO=dict(stand=0,boden=0)
+def FR(name,ids,az,P,rol,d=(.14,0,0),mit=''): # mit: Beine, die gestreckt mitgleiten
+    def sh(u):
+        q=dict(P);p=q['pel'];q['pel']=(p[0]+d[0]*u,p[1]+d[1]*u,p[2])
+        for s in mit.split(): f=q[s]['f'];q[s]=dict(q[s],f=(f[0]+d[0]*u,f[1]+d[1]*u,f[2]))
+        return q
+    M(name,ids,az,sh(-.5),sh(.5),lambda o,t:rol((t-.5)*d[0]/2,(t-.5)*d[1]/2),opt=FO)
+FR('foam_adduktoren','adductor_foam_rolling',38,D_(pro_(),dict(pel=(0,0,.235),pitch=82,sp=-12,nk=-20),elb(.36),dict(lf=dict(f=(-.87,.08,.10),fd=(-1,0,-.2),up=(0,0,-1)),rf=dict(f=(-.20,-.84,.13),k=(1,-.55,.1),fd=(-.2,-1,-.1)))),lambda x,y:roller((.15+x,-.27+y,.075),(1,.25,0),.60),d=(.02,.11,0),mit='lf')
+FR('foam_lat','lat_foam_rolling',14,dict(pel=(0,0,.19),pitch=82,turn=-90,nk=0,sb=4,L=arm('L',d=(1,0,-.02),ax=(0,-1,0),fist=.2),R=dict(h=(.40,-.44,.04),fd=(.3,-1,0),ax=(1,0,0),e=(0,-.3,1)),lf=dict(f=(-.86,0,.09),k=(.2,-1,0),fd=(-.2,-1,0)),rf=dict(f=(-.32,-.46,.08),k=(.3,-1,1),fd=(.2,-1,0))),lambda x,y:roller((.37+x,-.05,.075),(0,1,0),.60),d=(.13,0,0),mit='lf')
+FR('foam_beinbeuger','hamstring_foam_rolling',18,D_(sup(.215),dict(pitch=-63,sp=8,nk=14),arms(h=(-.42,.26,.035),fd=(-1,.3,0),ax='S',e=(-1,.3,0)),dict(lf=dict(f=(.87,.09,.17),k=(0,0,1),fd=(.3,0,1)),rf=dict(f=(.87,-.09,.17),k=(0,0,1),fd=(.3,0,1)))),lambda x,y:roller((.34+x,0,.073),L=.75),mit='lf rf')
+FR('foam_hueftbeuger','hip_flexor_foam_rolling',26,D_(pro_(),dict(pel=(0,0,.245),pitch=84,sp=-12,nk=-22),elb(.38),dict(lf=dict(f=(-.87,.10,.10),fd=(-1,0,-.2),up=(0,0,-1)),rf=dict(f=(-.87,-.10,.10),fd=(-1,0,-.2),up=(0,0,-1)))),lambda x,y:roller((-.07+x,0,.075),L=.85),d=(.12,0,0),mit='lf rf')
+FB=lambda d_,e:D_(sup(.212),dict(pitch=-90,nk=4),arms(d=d_,ax=(-1,0,0),e=e,fist=.1),legs(.48,.15,.08,k=(0,.1,1),fd=(1,0,0)))
+M('foam_brust','pec_foam_rolling',44,FB((-.12,.25,1),(0,1,-.2)),FB((-.25,1,-.16),(0,0,-1)),lambda o,t:roller((-.33,0,.075),(1,0,0),.95),opt=FO)
 def f(s):
     o=fig(sup(.13),pitch=-70 if s else -62,sp=-44 if s else -4,nk=0 if s else 10,**arms(h=(-.60 if s else -.50,.09,.34 if s else .62),ax='D',e=(-.3,1,.2),fist=.4),**BENT);roller((-.33,0,.075),L=.6)
 O('bws_rolle','tspine_roller',14,lambda f=f:f(0),lambda f=f:f(1))
@@ -81,7 +79,7 @@ O('davinci','davinci',22,lambda:fig(line(),PUH),lambda:fig(line(),PUH,L=arm('L',
 def slid(x,y=0): box((x,y,.008),(.20,.16,.014),FRAME,bev=.004)
 def f(s,r=0):
     z=.0
-    if s==0: o=fig(line(-.84,.58,.14),PUH);fx=-.84
+    if s==0: o=fig(line(-.84,.62,.14),PUH);fx=-.84
     else: o=fig(pel=(.03,0,.92),pitch=138,nk=10,**puh(.44),lf=dict(f=(-.38,.09,.14),k=(1,0,0),**TOE),rf=dict(f=(-.38,-.09,.14),k=(1,0,0),**TOE));fx=-.38
     if r: box((fx,0,.055),(.24,.30,.05),PAD);cyl((-1.3,0,.018),(.0,0,.018),.022,STEEL)
     else: slid(fx+.02,.09);slid(fx+.02,-.09)
@@ -107,7 +105,7 @@ def f(s):
 O('fall_liegestuetz','drop_pushup depth_pushup',30,lambda f=f:f(0),lambda f=f:f(1))
 O('t_liegestuetz','hand_release_t_push_up',50,lambda:fig(pro_(.12),lf=dict(f=(-.87,.09,.12),**TOE),rf=dict(f=(-.87,-.09,.12),**TOE),**arms(d=(.05,1,.03),ax='N',fist=0)),lambda:fig(line(),PUH))
 def f(s):
-    o=fig(line(sz=.58 if not s else .26),L=puh()['L'],R=puh()['R'] if not s else dict(h=(.98,-.20,.055),fd=(1,0,0),ax=(0,1,0),e=(0,0,1)));x=(.47 if not s else .98);slid(x-.02,-.24 if not s else -.20)
+    o=fig(line(sz=.615 if not s else .26),L=puh()['L'],R=puh()['R'] if not s else dict(h=(.98,-.20,.055),fd=(1,0,0),ax=(0,1,0),e=(0,0,1)));x=(.47 if not s else .98);slid(x-.02,-.24 if not s else -.20)
 O('rollout_liegestuetz','single_arm_rollout_push_up',24,lambda f=f:f(0),lambda f=f:f(1))
 def f(s):
     post(-1.15,-.0,.02) if 0 else None
